@@ -8,6 +8,7 @@ export function useQuestionTimer(container: RefObject<HTMLElement | null>, clock
 
   useEffect(() => {
     let timeout: ReturnType<typeof setTimeout> | undefined;
+    let lastCheckpoint = performance.now();
     const update = (event?: Event) => {
       clearTimeout(timeout);
       const now = performance.now();
@@ -16,6 +17,10 @@ export function useQuestionTimer(container: RefObject<HTMLElement | null>, clock
         !container.current?.closest('.tmua-bank-root')?.querySelector('dialog[open]');
       if (active) clock.focus(now);
       else clock.pause(now);
+      if (active && now - lastCheckpoint >= 5000) {
+        clock.checkpoint(now);
+        lastCheckpoint = now;
+      }
       const next = clock.read(now);
       setSnapshot(previous => previous.phase === next.phase && previous.remainingSeconds === next.remainingSeconds &&
         Math.floor(previous.elapsedMs / 1000) === Math.floor(next.elapsedMs / 1000) ? previous : next);

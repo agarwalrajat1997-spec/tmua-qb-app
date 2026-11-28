@@ -9,7 +9,7 @@ import type { Question, StoredSolution } from '@/src/tmua-studio/types';
 import { loadProgress, saveQuestionProgress, sortQuestions, type BankQuestion, type QuestionProgress } from '@/lib/tmua-bank-client';
 import { supabaseBrowser } from '@/utils/supabase/browser';
 import PastPaperPracticeLink from '../components/PastPaperPracticeLink';
-import { focusedQuestion, formatQuestionTime, QuestionFocusTimer } from '@/lib/tmua-focus-timer';
+import { focusedQuestion, formatQuestionTime, QuestionFocusTimer, questionTimerKey, timerVisibilityKey } from '@/lib/tmua-focus-timer';
 import { useQuestionTimer } from './useQuestionTimer';
 import './bank.css';
 
@@ -106,12 +106,10 @@ function QuestionCard({ q, index, viewerId, state, onSave, onSolution, onStudio,
       <button className="tool-button ai-button" onClick={() => onStudio(q)}><Sparkles className="icon"/>AI feedback</button>
       <button className="tool-button hint-button" disabled={!detail} aria-expanded={hints>0} onClick={() => setHints(n=>n?0:1)}><Lightbulb className="icon"/>Hint</button>
       <div className="question-timer">
-        <button className="tool-button timer-toggle" aria-expanded={timerVisible} aria-controls={`timer-${q.qid}`} onClick={onToggleTimer}><Clock3 className="icon"/><span>{timerVisible ? 'Hide timer' : 'Show timer'}</span><span className={`timer-switch ${timerVisible ? 'on' : ''}`} aria-hidden="true"/></button>
-        <div id={`timer-${q.qid}`} className={`timer-display is-${timer.phase}`} hidden={!timerVisible}>
-          <span className="timer-caption">Time on question</span>
+        <button className="tool-button timer-toggle" aria-expanded={timerVisible} aria-controls={`timer-${q.qid}`} title="Show or hide timers on all questions" onClick={onToggleTimer}><Clock3 className="icon"/><span>{timerVisible ? 'Hide timers' : 'Show timers'}</span><span className={`timer-switch ${timerVisible ? 'on' : ''}`} aria-hidden="true"/></button>
+        <div id={`timer-${q.qid}`} className={`timer-display is-${timer.phase}`} hidden={!timerVisible} title="Starts after 4 seconds in focus. Pauses when you move away. Time is saved on this device.">
           <span className="timer-value" role="timer" aria-label={`Time on question ${index}`} aria-live="off">{formatQuestionTime(timer.elapsedMs)}</span>
-          <span className="timer-status" role="status">{checked ? 'Attempt complete' : timer.phase === 'running' ? 'Timing this question' : timer.phase === 'waiting' ? `Starts in ${timer.remainingSeconds}s` : 'Paused'}</span>
-          <span className="timer-help">Starts after 4s in focus.<br/>{' '}Pauses when you move away.</span>
+          <span className="timer-status" role="status">{checked ? 'Complete' : timer.phase === 'running' ? 'Timing' : timer.phase === 'waiting' ? `Starts in ${timer.remainingSeconds}s` : 'Paused'}</span>
         </div>
       </div>
     </aside></div>
@@ -144,13 +142,23 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
   const clocks = useRef(new Map<string, QuestionFocusTimer>());
   const [timerVisible, setTimerVisible] = useState(false);
   function questionClock(q: BankQuestion) {
-    const key = `${viewer}:${q.qid}@${q.content_version}`;
+    const key = questionTimerKey(viewer, q.qid, q.content_version);
     let clock = clocks.current.get(key);
-    if (!clock) { clock = new QuestionFocusTimer(); clocks.current.set(key, clock); }
+    if (!clock) { clock = new QuestionFocusTimer(key); clocks.current.set(key, clock); }
     return clock;
   }
   const [questions,setQuestions] = useState<BankQuestion[]>([]);
   const [viewer,setViewer] = useState('');
+  useEffect(() => {
+    if (!viewer) return;
+    try { setTimerVisible(localStorage.getItem(timerVisibilityKey(viewer)) === 'true'); }
+    catch { setTimerVisible(false); }
+  }, [viewer]);
+  function toggleTimers() {
+    const visible = !timerVisible;
+    setTimerVisible(visible);
+    try { localStorage.setItem(timerVisibilityKey(viewer), String(visible)); } catch { /* Session setting still works. */ }
+  }
   const [error,setError] = useState('');
   const [loading,setLoading] = useState(true);
   const [retry,setRetry] = useState(0);
@@ -276,7 +284,7 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
       })}</div></section> : <section className="qb-view"><div className="practice-topline"><button className="text-link" onClick={()=>openTopic('')}><ArrowLeft className="icon small"/>All topics</button><span className="view-label">QUESTION BANK</span></div><div className="page-heading"><div><h1>{topic==='all'?'All topics':cleanTopic(topic)}</h1><p>Start with the foundations and work towards harder questions.</p></div><button className="btn" onClick={()=>setStatus(status==='saved'?'all':'saved')} aria-pressed={status==='saved'}><Bookmark className="icon small"/>Saved {saved}</button></div>
         <div className="filter-panel" aria-label="Filter questions"><div className="field"><label htmlFor="bank-topic">Topic</label><select id="bank-topic" value={topic} onChange={e=>openTopic(e.target.value)}><option value="all">All topics</option>{topics.map(t=><option key={t} value={t}>{cleanTopic(t)}</option>)}</select></div><div className="field"><label htmlFor="bank-subtopic">Subtopic</label><select id="bank-subtopic" value={subtopic} onChange={e=>setSubtopic(e.target.value)}><option value="all">All subtopics</option>{[...new Set(questions.filter(q=>topic==='all'||q.topic===topic).map(q=>q.subtopic))].map(s=><option key={s} value={s}>{cleanTopic(s)}</option>)}</select></div><div className="field"><label htmlFor="bank-level">Difficulty</label><select id="bank-level" value={difficulty} onChange={e=>setDifficulty(e.target.value)}><option value="all">All levels</option>{[1,2,3,4,5].map(l=><option key={l} value={l}>Level {l}</option>)}</select></div><div className="field"><label htmlFor="bank-progress">Progress</label><select id="bank-progress" value={status} onChange={e=>setStatus(e.target.value)}><option value="all">All questions</option><option value="unattempted">Not attempted</option><option value="attempted">Attempted</option><option value="review">Needs review</option><option value="correct">Correct</option><option value="saved">Saved</option></select></div><div className="field"><label htmlFor="bank-search">Search</label><input id="bank-search" type="search" placeholder="Search topics or skills…" value={search} onChange={e=>setSearch(e.target.value)}/></div></div>
         <div className="results-bar"><span>{filtered.length ? `${page*PAGE_SIZE+1}–${Math.min((page+1)*PAGE_SIZE,filtered.length)} of ${filtered.length}`:'No matching questions'} · Easiest to hardest</span><button className="text-link" onClick={()=>openTopic(topic)}>Clear filters</button></div>
-        {visible.map((q,i)=><QuestionCard key={`${viewer}:${q.qid}@${q.content_version}`} q={q} viewerId={viewer} index={page*PAGE_SIZE+i+1} state={progress[q.qid]} onSave={save} onSolution={q=>void showSolution(q)} onStudio={showStudio} getDetail={getDetail} clock={questionClock(q)} timerVisible={timerVisible} onToggleTimer={()=>setTimerVisible(v=>!v)}/>)}
+        {visible.map((q,i)=><QuestionCard key={`${viewer}:${q.qid}@${q.content_version}`} q={q} viewerId={viewer} index={page*PAGE_SIZE+i+1} state={progress[q.qid]} onSave={save} onSolution={q=>void showSolution(q)} onStudio={showStudio} getDetail={getDetail} clock={questionClock(q)} timerVisible={timerVisible} onToggleTimer={toggleTimers}/>)}
         {filtered.length>PAGE_SIZE && <nav className="bank-pagination" aria-label="Question pages"><button className="btn" disabled={page===0} onClick={()=>{setPage(n=>n-1);document.getElementById('tmua-bank-main')?.scrollIntoView();}}><ArrowLeft className="icon small"/>Previous</button><span>Page {page+1} of {Math.ceil(filtered.length/PAGE_SIZE)}</span><button className="btn" disabled={(page+1)*PAGE_SIZE>=filtered.length} onClick={()=>{setPage(n=>n+1);document.getElementById('tmua-bank-main')?.scrollIntoView();}}>Next<ArrowRight className="icon small"/></button></nav>}
       </section>)}
       {!loading && <footer className="bank-past-paper-link"><PastPaperPracticeLink /></footer>}

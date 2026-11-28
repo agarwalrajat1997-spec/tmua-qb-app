@@ -1,9 +1,33 @@
 export const FOCUS_DELAY_MS = 4_000;
 
-/** Session-only clock. A fresh, uninterrupted dwell is required on every return. */
+type TimerStorage = Pick<Storage, 'getItem' | 'setItem'>;
+
+export function questionTimerKey(viewerId: string, qid: string, version: string) {
+  return `ts-tmua-focus-time:v1:${JSON.stringify([viewerId, qid, version])}`;
+}
+
+export function timerVisibilityKey(viewerId: string) {
+  return `ts-tmua-timer-visible:v1:${viewerId}`;
+}
+
+/** Persist elapsed time only; time spent away never counts towards a question. */
 export class QuestionFocusTimer {
   private elapsed = 0;
   private focusedAt: number | null = null;
+  private storage?: TimerStorage;
+  private storageKey?: string;
+  private savedElapsed = 0;
+
+  constructor(storageKey?: string, storage?: TimerStorage) {
+    this.storageKey = storageKey;
+    if (!storageKey) return;
+    try {
+      this.storage = storage ?? (typeof window === 'undefined' ? undefined : window.localStorage);
+      const saved = Number(this.storage?.getItem(storageKey));
+      if (Number.isSafeInteger(saved) && saved >= 0) this.elapsed = saved;
+      this.savedElapsed = this.elapsed;
+    } catch { /* Blocked storage keeps the in-memory timer usable. */ }
+  }
 
   focus(now: number) {
     if (this.focusedAt === null) this.focusedAt = now;
@@ -12,11 +36,22 @@ export class QuestionFocusTimer {
   pause(now: number) {
     this.elapsed = this.read(now).elapsedMs;
     this.focusedAt = null;
+    this.checkpoint(now);
+  }
+
+  checkpoint(now: number) {
+    const elapsed = Math.floor(this.read(now).elapsedMs);
+    if (!this.storageKey || !this.storage || elapsed === this.savedElapsed) return;
+    try {
+      this.storage.setItem(this.storageKey, String(elapsed));
+      this.savedElapsed = elapsed;
+    } catch { /* Full/private storage must not interrupt practice. */ }
   }
 
   reset() {
     this.elapsed = 0;
     this.focusedAt = null;
+    this.checkpoint(0);
   }
 
   read(now: number) {
