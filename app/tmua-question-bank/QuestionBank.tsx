@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ChevronLeft, Lightbulb, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ChevronLeft, Clock3, Lightbulb, Sparkles, X } from 'lucide-react';
 import { MathHtml, MathText } from '@/src/tmua-studio/components/MathHtml';
 import { skillName, type Guide } from '@/src/tmua-studio/lib/audited-content';
 import { studentMethods } from '@/src/tmua-studio/lib/student-content';
@@ -9,6 +9,8 @@ import type { Question, StoredSolution } from '@/src/tmua-studio/types';
 import { loadProgress, saveQuestionProgress, sortQuestions, type BankQuestion, type QuestionProgress } from '@/lib/tmua-bank-client';
 import { supabaseBrowser } from '@/utils/supabase/browser';
 import PastPaperPracticeLink from '../components/PastPaperPracticeLink';
+import { focusedQuestion, formatQuestionTime, QuestionFocusTimer, questionTimerKey, timerVisibilityKey } from '@/lib/tmua-focus-timer';
+import { useQuestionTimer } from './useQuestionTimer';
 import './bank.css';
 
 type Detail = { question: Question; guide: Guide; viewerId: string };
@@ -46,11 +48,12 @@ function BankLoading() {
   </section>;
 }
 
-function QuestionCard({ q, index, viewerId, state, onSave, onSolution, onStudio, getDetail }: {
+function QuestionCard({ q, index, viewerId, state, onSave, onSolution, onStudio, getDetail, clock, timerVisible, onToggleTimer }: {
   q: BankQuestion; index: number; viewerId: string; state?: QuestionProgress;
   onSave: (q: BankQuestion, patch: Partial<QuestionProgress>) => void;
   onSolution: (q: BankQuestion) => void; onStudio: (q: BankQuestion) => void;
   getDetail: (q: BankQuestion) => Promise<Detail>;
+  clock: QuestionFocusTimer; timerVisible: boolean; onToggleTimer: () => void;
 }) {
   const [detail, setDetail] = useState<Detail>();
   const [error, setError] = useState('');
@@ -58,9 +61,8 @@ function QuestionCard({ q, index, viewerId, state, onSave, onSolution, onStudio,
   const [checked, setChecked] = useState<{ correct: boolean; answer: string }>();
   const [busy, setBusy] = useState(false);
   const [hints, setHints] = useState(0);
-  const elapsed = useRef(0);
-  const activeSince = useRef<number | null>(null);
   const container = useRef<HTMLElement>(null);
+  const timer = useQuestionTimer(container, clock, !!detail && !checked && !busy);
   const load = useCallback(() => { setError(''); void getDetail(q).then(setDetail).catch(e => setError(e.message)); }, [getDetail,q]);
   useEffect(() => {
     const node = container.current; if (!node) return;
@@ -69,21 +71,10 @@ function QuestionCard({ q, index, viewerId, state, onSave, onSolution, onStudio,
     }, { rootMargin: '500px' });
     observer.observe(node); return () => observer.disconnect();
   }, [load]);
-  useEffect(() => {
-    const update = () => {
-      const now = Date.now();
-      if (activeSince.current !== null) elapsed.current += now - activeSince.current;
-      activeSince.current = !document.hidden && document.hasFocus() && container.current?.classList.contains('is-in-focus') && !document.querySelector('.tmua-bank-root dialog[open]') ? now : null;
-    };
-    window.addEventListener('ts-bank-focus', update);
-    window.addEventListener('focus', update);
-    window.addEventListener('blur', update);
-    document.addEventListener('visibilitychange', update);
-    return () => {window.removeEventListener('ts-bank-focus', update);window.removeEventListener('focus', update);window.removeEventListener('blur', update);document.removeEventListener('visibilitychange', update);};
-  }, []);
   async function check() {
     if (!selection || busy) return;
-    const answerSeconds = Math.max(0, Math.round((elapsed.current + (activeSince.current === null ? 0 : Date.now()-activeSince.current))/1000));
+    clock.pause(performance.now());
+    const answerSeconds = Math.floor(clock.read(performance.now()).elapsedMs / 1000);
     setBusy(true); setError('');
     try {
       const res = await fetch('/api/tmua/studio?action=answers', {method:'POST', headers:{'Content-Type':'application/json','X-TS-Studio':'1'}, body:JSON.stringify({expectedUserId:viewerId,exam:'tmua', qid:q.qid, answer:selection, contentVersion:q.content_version})});
@@ -106,7 +97,7 @@ function QuestionCard({ q, index, viewerId, state, onSave, onSolution, onStudio,
           {detail.question.options.map(o => <button key={o.label} className={`answer-option ${selection===o.label?'selected':''} ${checked && o.label===checked.answer?'correct':''} ${checked && selection===o.label && !checked.correct?'incorrect':''}`} aria-pressed={selection===o.label} disabled={!!checked || busy} onClick={() => setSelection(o.label)}><span className="answer-letter">{o.label}</span><MathHtml html={o.html} className="option-value" inline/></button>)}
         </div>
         {hints>0 && <div className="hint-box"><div className="hint-label"><Lightbulb className="icon small"/>Hint · {hints} / {detail.guide.enrichment.hints.length}</div>{detail.guide.enrichment.hints.slice(0,hints).map(h => <MathText key={h.hint_id} text={h.text} inline={false}/>)}{hints<detail.guide.enrichment.hints.length && <button className="text-link" onClick={() => setHints(n=>n+1)}>A little more help <ArrowRight className="icon small"/></button>}</div>}
-        <div className="check-row"><button className="btn primary" disabled={!selection || busy} onClick={() => { if(checked){setChecked(undefined);setSelection('');elapsed.current=0;if(activeSince.current!==null)activeSince.current=Date.now();} else void check(); }}>{busy?'Checking…':checked?'Try again':'Check answer'}</button><p className="check-message" role="status">{checked ? checked.correct ? 'Correct — well done.' : 'That answer needs another look. Try a hint or open the solution.' : state?.selected_answer ? `Previous attempt: ${state.selected_answer} · ${attemptLabel}` : ''}</p></div>
+        <div className="check-row"><button className="btn primary" disabled={!selection || busy} onClick={() => { if(checked){clock.reset();setChecked(undefined);setSelection('');} else void check(); }}>{busy?'Checking…':checked?'Try again':'Check answer'}</button><p className="check-message" role="status">{checked ? checked.correct ? 'Correct — well done.' : 'That answer needs another look. Try a hint or open the solution.' : state?.selected_answer ? `Previous attempt: ${state.selected_answer} · ${attemptLabel}` : ''}</p></div>
       </> : <div className="question-loading" role="status">{error ? <><p>{error}</p><button className="btn" onClick={load}>Retry</button></> : 'Loading question…'}</div>}
       {detail && error && <p className="bank-error" role="alert">{error}</p>}
     </div><aside className="question-tools" aria-label={`Tools for question ${index}`}>
@@ -114,6 +105,13 @@ function QuestionCard({ q, index, viewerId, state, onSave, onSolution, onStudio,
       <button className="tool-button solution-button" onClick={() => onSolution(q)}><BookOpen className="icon"/>Solution</button>
       <button className="tool-button ai-button" onClick={() => onStudio(q)}><Sparkles className="icon"/>AI feedback</button>
       <button className="tool-button hint-button" disabled={!detail} aria-expanded={hints>0} onClick={() => setHints(n=>n?0:1)}><Lightbulb className="icon"/>Hint</button>
+      <div className="question-timer">
+        <button className="tool-button timer-toggle" aria-expanded={timerVisible} aria-controls={`timer-${q.qid}`} title="Show or hide timers on all questions" onClick={onToggleTimer}><Clock3 className="icon"/><span>{timerVisible ? 'Hide timers' : 'Show timers'}</span><span className={`timer-switch ${timerVisible ? 'on' : ''}`} aria-hidden="true"/></button>
+        <div id={`timer-${q.qid}`} className={`timer-display is-${timer.phase}`} hidden={!timerVisible} title="Starts after 4 seconds in focus. Pauses when you move away. Time is saved on this device.">
+          <span className="timer-value" role="timer" aria-label={`Time on question ${index}`} aria-live="off">{formatQuestionTime(timer.elapsedMs)}</span>
+          <span className="timer-status" role="status">{checked ? 'Complete' : timer.phase === 'running' ? 'Timing' : timer.phase === 'waiting' ? `Starts in ${timer.remainingSeconds}s` : 'Paused'}</span>
+        </div>
+      </div>
     </aside></div>
   </article>;
 }
@@ -140,8 +138,27 @@ function Solution({ q, detail, result }: {q:BankQuestion; detail:Detail; result:
 }
 
 export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
+  const bankRoot = useRef<HTMLDivElement>(null);
+  const clocks = useRef(new Map<string, QuestionFocusTimer>());
+  const [timerVisible, setTimerVisible] = useState(false);
+  function questionClock(q: BankQuestion) {
+    const key = questionTimerKey(viewer, q.qid, q.content_version);
+    let clock = clocks.current.get(key);
+    if (!clock) { clock = new QuestionFocusTimer(key); clocks.current.set(key, clock); }
+    return clock;
+  }
   const [questions,setQuestions] = useState<BankQuestion[]>([]);
   const [viewer,setViewer] = useState('');
+  useEffect(() => {
+    if (!viewer) return;
+    try { setTimerVisible(localStorage.getItem(timerVisibilityKey(viewer)) === 'true'); }
+    catch { setTimerVisible(false); }
+  }, [viewer]);
+  function toggleTimers() {
+    const visible = !timerVisible;
+    setTimerVisible(visible);
+    try { localStorage.setItem(timerVisibilityKey(viewer), String(visible)); } catch { /* Session setting still works. */ }
+  }
   const [error,setError] = useState('');
   const [loading,setLoading] = useState(true);
   const [retry,setRetry] = useState(0);
@@ -205,20 +222,6 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
     }
     window.addEventListener('message',receive);return()=>window.removeEventListener('message',receive);
   },[studioQ,viewer,questions,loading]);
-  useEffect(()=>{
-    const update=()=>{
-      const cards=[...document.querySelectorAll<HTMLElement>('.tmua-bank-root .question-card')];
-      let current:HTMLElement|undefined;let most=0;
-      const top=document.querySelector('.tmua-bank-root .filter-panel')?.getBoundingClientRect().bottom ?? 64;
-      for(const card of cards){const r=card.getBoundingClientRect();const shown=Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(top,r.top));if(shown>most){most=shown;current=card;}}
-      cards.forEach(c=>c.classList.toggle('is-in-focus',c===current));
-      window.dispatchEvent(new Event('ts-bank-focus'));
-    };
-    let raf=0;const request=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(update);};
-    const observer=new ResizeObserver(request);document.querySelectorAll('.tmua-bank-root .question-card').forEach(c=>observer.observe(c));
-    window.addEventListener('scroll',request,true);window.addEventListener('resize',request);request();
-    return()=>{observer.disconnect();cancelAnimationFrame(raf);window.removeEventListener('scroll',request,true);window.removeEventListener('resize',request);};
-  },[questions,topic,subtopic,difficulty,status,search,page]);
   const topics=useMemo(()=>[...new Set(questions.map(q=>q.topic))],[questions]);
   const filtered=useMemo(()=>questions.filter(q=>{
     const p=progress[q.qid];
@@ -226,6 +229,27 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
   }),[questions,topic,subtopic,difficulty,status,search,progress]);
   useEffect(()=>{setPage(p=>Math.min(p,Math.max(0,Math.ceil(filtered.length/PAGE_SIZE)-1)));},[filtered.length]);
   const visible=filtered.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE);
+  const visibleKeys = visible.map(q => `${q.qid}@${q.content_version}`).join('|');
+  useEffect(()=>{
+    const root = bankRoot.current;
+    if (!root) return;
+    const cards = [...root.querySelectorAll<HTMLElement>('.question-card')];
+    const update=()=>{
+      // Include the surrounding portal header when this bank is embedded in the dashboard.
+      const headers = [...document.querySelectorAll<HTMLElement>('.portal-header, [data-tmua-bank-header]')];
+      const top = Math.max(0, ...headers.map(h => h.getBoundingClientRect().bottom), root.querySelector('.filter-panel')?.getBoundingClientRect().bottom ?? 0);
+      const bounds = cards.map(card => { const {top, bottom} = card.getBoundingClientRect(); return {card, top, bottom}; });
+      const current = focusedQuestion(bounds, top, innerHeight, bounds.find(b=>b.card.classList.contains('is-in-focus')))?.card;
+      cards.forEach(c=>c.classList.toggle('is-in-focus',c===current));
+      window.dispatchEvent(new Event('ts-bank-focus'));
+    };
+    let raf=0;const request=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(update);};
+    const observer=new ResizeObserver(request);
+    cards.forEach(c=>observer.observe(c));
+    const filters = root.querySelector('.filter-panel'); if (filters) observer.observe(filters);
+    window.addEventListener('scroll',request,{capture:true,passive:true});window.addEventListener('resize',request);request();
+    return()=>{observer.disconnect();cancelAnimationFrame(raf);window.removeEventListener('scroll',request,true);window.removeEventListener('resize',request);cards.forEach(c=>c.classList.remove('is-in-focus'));window.dispatchEvent(new Event('ts-bank-focus'));};
+  },[visibleKeys, topic, loading, error]);
   const saved=questions.filter(q=>progress[q.qid]?.flagged).length;
   function openTopic(name:string){setTopic(name);setSubtopic('all');setDifficulty('all');setStatus('all');setSearch('');setPage(0);}
   function save(q:BankQuestion,patch:Partial<QuestionProgress>){
@@ -246,7 +270,7 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
     frame.current?.contentWindow?.postMessage({type:'ts-studio-open',qid:q.qid,openId:studioOpenId.current},location.origin);
   }
   async function logout(){await supabaseBrowser().auth.signOut();location.assign('/login');}
-  return <div className={`ts-qb-preview tmua-bank-root ${embedded?'bank-embedded':''}`}>
+  return <div ref={bankRoot} className={`ts-qb-preview tmua-bank-root ${embedded?'bank-embedded':''}`}>
     {!embedded && <><a className="skip" href="#tmua-bank-main">Skip to question bank</a><header className="portal-header"><a className="portal-brand" href="/dashboard">Thriving Scholars</a><span className="portal-subtitle">TMUA STUDENT PORTAL</span><div className="portal-account"><button className="logout-btn" onClick={()=>void logout()}>Logout</button></div></header>
       <aside className="portal-sidebar" aria-label="Portal navigation"><div className="workspace-label">YOUR TMUA<br/>WORKSPACE</div><nav className="workspace-nav"><button className="workspace-link active" aria-current="page" aria-label="Question Bank" onClick={()=>openTopic('')}><span className="nav-number">1</span><span className="nav-text">Question Bank</span></button><a className="workspace-link" href="/dashboard?view=tmua&section=practice" aria-label="Practice Tests"><span className="nav-number">2</span><span className="nav-text">Practice Tests</span></a><a className="workspace-link" href="/dashboard?view=tmua&section=classes" aria-label="Classes"><span className="nav-number">3</span><span className="nav-text">Classes</span></a></nav><div className="sidebar-secondary"><a className="resource-link" href="/dashboard?view=tmua&section=resources" aria-label="Resources"><BookOpen className="icon"/><span className="nav-text">Resources</span></a></div><div className="sidebar-foot"><strong>Support</strong><a href="mailto:outreach@thrivingscholars.com">outreach@<wbr/>thrivingscholars.com</a><a href="https://wa.me/447459070019">WhatsApp: +44 7459 070019</a></div></aside></>}
     <main className="ts-questionbank" id="tmua-bank-main" aria-busy={loading}>
@@ -260,7 +284,7 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
       })}</div></section> : <section className="qb-view"><div className="practice-topline"><button className="text-link" onClick={()=>openTopic('')}><ArrowLeft className="icon small"/>All topics</button><span className="view-label">QUESTION BANK</span></div><div className="page-heading"><div><h1>{topic==='all'?'All topics':cleanTopic(topic)}</h1><p>Start with the foundations and work towards harder questions.</p></div><button className="btn" onClick={()=>setStatus(status==='saved'?'all':'saved')} aria-pressed={status==='saved'}><Bookmark className="icon small"/>Saved {saved}</button></div>
         <div className="filter-panel" aria-label="Filter questions"><div className="field"><label htmlFor="bank-topic">Topic</label><select id="bank-topic" value={topic} onChange={e=>openTopic(e.target.value)}><option value="all">All topics</option>{topics.map(t=><option key={t} value={t}>{cleanTopic(t)}</option>)}</select></div><div className="field"><label htmlFor="bank-subtopic">Subtopic</label><select id="bank-subtopic" value={subtopic} onChange={e=>setSubtopic(e.target.value)}><option value="all">All subtopics</option>{[...new Set(questions.filter(q=>topic==='all'||q.topic===topic).map(q=>q.subtopic))].map(s=><option key={s} value={s}>{cleanTopic(s)}</option>)}</select></div><div className="field"><label htmlFor="bank-level">Difficulty</label><select id="bank-level" value={difficulty} onChange={e=>setDifficulty(e.target.value)}><option value="all">All levels</option>{[1,2,3,4,5].map(l=><option key={l} value={l}>Level {l}</option>)}</select></div><div className="field"><label htmlFor="bank-progress">Progress</label><select id="bank-progress" value={status} onChange={e=>setStatus(e.target.value)}><option value="all">All questions</option><option value="unattempted">Not attempted</option><option value="attempted">Attempted</option><option value="review">Needs review</option><option value="correct">Correct</option><option value="saved">Saved</option></select></div><div className="field"><label htmlFor="bank-search">Search</label><input id="bank-search" type="search" placeholder="Search topics or skills…" value={search} onChange={e=>setSearch(e.target.value)}/></div></div>
         <div className="results-bar"><span>{filtered.length ? `${page*PAGE_SIZE+1}–${Math.min((page+1)*PAGE_SIZE,filtered.length)} of ${filtered.length}`:'No matching questions'} · Easiest to hardest</span><button className="text-link" onClick={()=>openTopic(topic)}>Clear filters</button></div>
-        {visible.map((q,i)=><QuestionCard key={q.qid} q={q} viewerId={viewer} index={page*PAGE_SIZE+i+1} state={progress[q.qid]} onSave={save} onSolution={q=>void showSolution(q)} onStudio={showStudio} getDetail={getDetail}/>)}
+        {visible.map((q,i)=><QuestionCard key={`${viewer}:${q.qid}@${q.content_version}`} q={q} viewerId={viewer} index={page*PAGE_SIZE+i+1} state={progress[q.qid]} onSave={save} onSolution={q=>void showSolution(q)} onStudio={showStudio} getDetail={getDetail} clock={questionClock(q)} timerVisible={timerVisible} onToggleTimer={toggleTimers}/>)}
         {filtered.length>PAGE_SIZE && <nav className="bank-pagination" aria-label="Question pages"><button className="btn" disabled={page===0} onClick={()=>{setPage(n=>n-1);document.getElementById('tmua-bank-main')?.scrollIntoView();}}><ArrowLeft className="icon small"/>Previous</button><span>Page {page+1} of {Math.ceil(filtered.length/PAGE_SIZE)}</span><button className="btn" disabled={(page+1)*PAGE_SIZE>=filtered.length} onClick={()=>{setPage(n=>n+1);document.getElementById('tmua-bank-main')?.scrollIntoView();}}>Next<ArrowRight className="icon small"/></button></nav>}
       </section>)}
       {!loading && <footer className="bank-past-paper-link"><PastPaperPracticeLink /></footer>}
