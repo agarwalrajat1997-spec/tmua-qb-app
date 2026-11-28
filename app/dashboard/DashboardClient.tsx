@@ -618,7 +618,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
 
   return (
     <div className={styles.page} data-ui={uiMark}>
-      <div className={styles.topbar}>
+      <div className={styles.topbar} data-tmua-bank-header>
         <div className={styles.brand}>
           <div className={styles.brandName}>Thriving Scholars</div>
           <div className={styles.brandTag}>TMUA Student Portal</div>
