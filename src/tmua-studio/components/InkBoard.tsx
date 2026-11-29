@@ -53,6 +53,8 @@ import { BoardAnnotations } from "./BoardAnnotations";
 import type { PlacedAnnotation, Annotation } from "../lib/annotations";
 import { FeedbackDetail } from "./FeedbackDetail";
 import { studentErrorMessage } from "../lib/student-content";
+import { PhotoUploadDialog } from "./PhotoUploadDialog";
+import { phonePhotoFile } from "../lib/phone-upload";
 export type BoardHandle = {
   snapshot: () => Promise<PreparedBoard>;
   freeze: () => Promise<PreparedBoard>;
@@ -62,6 +64,7 @@ export type BoardHandle = {
 };
 type Props = {
   storageKey: string;
+  phoneUploadQuestion?: { qid: string; contentVersion: string };
   feedback: Feedback | null;
   readOnly?: boolean;
   onRevision: (n: number) => void;
@@ -85,6 +88,7 @@ const InkStroke = memo(function InkStroke({ stroke: s }: { stroke: Stroke }) {
 export const InkBoard = forwardRef<BoardHandle, Props>(function InkBoard(
   {
     storageKey,
+    phoneUploadQuestion,
     feedback,
     readOnly: externalReadOnly = false,
     onRevision,
@@ -138,6 +142,7 @@ export const InkBoard = forwardRef<BoardHandle, Props>(function InkBoard(
   const pointer = useRef<number | null>(null);
   const svg = useRef<SVGSVGElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const [photoOpen, setPhotoOpen] = useState(false);
   const photoGeneration = useRef(0);
   const photoPending = useRef(false);
   const undo = useRef<Board[]>([]),
@@ -192,6 +197,7 @@ export const InkBoard = forwardRef<BoardHandle, Props>(function InkBoard(
       });
     return () => {
       ignore = true;
+      photoGeneration.current++;
     };
   }, [storageKey]);
   useEffect(() => {
@@ -566,17 +572,21 @@ export const InkBoard = forwardRef<BoardHandle, Props>(function InkBoard(
     [],
   );
   async function upload(file?: File) {
-    if (!file || locked.current) return;
+    if (!file || locked.current || !loaded) return false;
     const generation = ++photoGeneration.current;
     photoPending.current = true;
     try {
       const photo = await preparePhoto(file);
-      if (generation !== photoGeneration.current || locked.current) return;
+      if (generation !== photoGeneration.current || locked.current) return false;
       commit({ ...current.current, photo });
+      // A phone receipt is acknowledged only after the existing notebook path saves it.
+      await saveBoard(storageKey, current.current);
       setError("");
+      return true;
     } catch (e) {
       if (generation === photoGeneration.current)
         setError((e as Error).message);
+      return false;
     } finally {
       if (generation === photoGeneration.current) photoPending.current = false;
     }
@@ -672,8 +682,8 @@ export const InkBoard = forwardRef<BoardHandle, Props>(function InkBoard(
         </div>
         <button
           className="upload-tool"
-          onClick={() => input.current?.click()}
-          disabled={readOnly}
+          onClick={() => { setError(""); if (phoneUploadQuestion) setPhotoOpen(true); else input.current?.click(); }}
+          disabled={readOnly || !loaded}
         >
           <ImagePlus size={17} />
           <span>Add photo</span>
@@ -685,10 +695,16 @@ export const InkBoard = forwardRef<BoardHandle, Props>(function InkBoard(
           disabled={readOnly}
           accept="image/jpeg,image/png,image/webp"
           onChange={(e) => {
-            void upload(e.target.files?.[0]);
+            void upload(e.target.files?.[0]).then((added) => { if (added) setPhotoOpen(false); });
             e.target.value = "";
           }}
         />
+        {photoOpen && !readOnly && phoneUploadQuestion && <PhotoUploadDialog
+          padKey={storageKey} qid={phoneUploadQuestion.qid} contentVersion={phoneUploadQuestion.contentVersion}
+          hasPhoto={!!board.photo} deviceError={error}
+          onClose={() => { photoGeneration.current++; photoPending.current = false; setPhotoOpen(false); }} onChooseFile={() => input.current?.click()}
+          onPhoto={async (image) => upload(await phonePhotoFile(image))}
+        />}
         <div className="board-tools-end">
           <label className="pen-toggle">
             <input
