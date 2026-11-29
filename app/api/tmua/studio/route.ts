@@ -7,6 +7,7 @@ import { isConfigured, reviewStatus, startReview } from "@/lib/tmua-studio-serve
 import { ReviewRequest } from "@/lib/tmua-studio-server/contracts";
 import { storedSolution } from "@/lib/tmua-studio-server/solution";
 import { TutorError } from "@/lib/tmua-studio-server/tutor";
+import { createPhoneUpload, finishPhoneUpload, readPhoneUpload } from "@/lib/tmua-studio-server/phone-uploads";
 
 export const dynamic="force-dynamic";
 export const runtime="nodejs";
@@ -29,7 +30,7 @@ async function handler(request:Request){
   } else if(url.searchParams.has("expectedUserId"))assertViewer(url.searchParams.get("expectedUserId"),user.id);
   const action=String(body.action??url.searchParams.get("action")??"");
   // Preview never obtains a service client and cannot send AI calls or write real notebooks.
-  if(developmentPreview&&["notebook","review","review-status"].includes(action))throw new StudioError(503,"Cloud notebooks and AI feedback are disabled in this local preview.","not_configured");
+  if(developmentPreview&&["notebook","review","review-status","phone-create","phone-status","phone-finish","phone-cancel"].includes(action))throw new StudioError(503,"Cloud notebooks, phone uploads and AI feedback need the live portal. Device uploads still work in this preview.","not_configured");
   const db=developmentPreview?null:adminClient();
   if(request.method==="GET"&&action==="catalogue") return studioJson({viewerId:user.id,count:catalogue.length,excluded:22,questions:catalogue,configured:!developmentPreview&&isConfigured()});
   if(request.method==="GET"&&action==="notebook")return studioJson(await loadNotebook(db!,user.id,url.searchParams.get("key")));
@@ -38,6 +39,8 @@ async function handler(request:Request){
     return studioJson(await saveNotebook(db!,user,input));
   }
   if(request.method==="GET"&&action==="review-status")return studioJson(await reviewStatus(db!,user,url.searchParams.get("id")));
+  if(request.method==="GET"&&action==="phone-status")return studioJson(await readPhoneUpload(db!,user.id,url.searchParams.get("id")));
+  if(request.method==="POST"&&(action==="phone-finish"||action==="phone-cancel"))return studioJson(await finishPhoneUpload(db!,user.id,body.id,action==="phone-cancel"));
 
   const qid=qidSchema.parse(body.qid??url.searchParams.get("qid"));
   const rawVersion=body.contentVersion??url.searchParams.get("contentVersion");
@@ -49,6 +52,11 @@ async function handler(request:Request){
     const {data:live,error}=await db.from("tmua_qb_questions").select("qid").eq("qid",bankId).eq("is_active",true).maybeSingle().retry(false);
     if(error)throw new StudioError(503,"The question bank is temporarily unavailable.");
     if(!live)throw new StudioError(404,"This question is no longer available for TMUA practice.");
+  }
+
+  if(request.method==="POST"&&action==="phone-create") {
+    if(!version)throw new StudioError(400,"The question version is required.");
+    return studioJson(await createPhoneUpload(db!,user.id,body.padKey));
   }
 
   if(request.method==="GET"){

@@ -337,6 +337,7 @@ export function NotebookWorkspace({
         <InkBoard
           key={pad.id}
           storageKey={pad.storageKey}
+          phoneUploadQuestion={!isMock && question.content_version ? { qid: question.qid, contentVersion: question.content_version } : undefined}
           ref={board}
           readOnly={locked}
           feedback={isMock ? null : (pad.feedback ?? null)}
