@@ -11,10 +11,10 @@ import { startReview, reviewStatus } from "./reviews";
 import { readFileSync } from "node:fs";
 import { storedSolution } from "./solution";
 
-test("all 2178 eligible questions have unique stable identity, exact guide version/hash and easy-first order",()=>{
-  assert.equal(catalogue.length,2178);
-  assert.equal(new Set(catalogue.map(q=>q.qid)).size,2178);
-  assert.equal(new Set(catalogue.map(q=>q.display_order)).size,2178);
+test("all 2193 eligible questions have unique stable identity, exact guide version/hash and easy-first order",()=>{
+  assert.equal(catalogue.length,2193);
+  assert.equal(new Set(catalogue.map(q=>q.qid)).size,2193);
+  assert.equal(new Set(catalogue.map(q=>q.display_order)).size,2193);
   for(const [i,metadata] of catalogue.entries()){
     assert.ok(Number.isSafeInteger(metadata.display_order)&&metadata.display_order>0);
     const q=resolveQuestion(metadata.qid,metadata.content_version)!;

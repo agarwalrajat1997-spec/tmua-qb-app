@@ -59,17 +59,24 @@ assert.equal(studentErrorMessage('Device storage is unavailable. Export your wor
 const guideRoot = new URL('../../content/tmua-studio/', import.meta.url);
 const guideIndex = JSON.parse(readFileSync(new URL('guide-index.json', guideRoot), 'utf8'));
 let actualMethods = 0, actualShortcuts = 0;
-for (const file of Object.values(guideIndex)) {
+let geometryMethods = 0, geometryShortcuts = 0, geometryGuides = 0;
+for (const [version, file] of Object.entries(guideIndex)) {
   const guide = JSON.parse(gunzipSync(readFileSync(new URL(`guides/${file}`, guideRoot))).toString());
   const original = JSON.stringify(guide);
   const visible = studentMethods(guide.enrichment.shortcut_assessments);
   actualMethods += visible.length;
   actualShortcuts += visible.filter(method => method.label === 'Shortcut').length;
+  if (version.startsWith('TS-GEOM-20261128-')) {
+    geometryGuides++;
+    geometryMethods += visible.length;
+    geometryShortcuts += visible.filter(method => method.label === 'Shortcut').length;
+  }
   assert.ok(visible.every(method => !/SC\d{2}/.test(method.title + method.explanation)));
   assert.equal(JSON.stringify(guide), original, 'The original guide remains intact');
 }
-assert.equal(actualMethods, 1413, 'Only positively assessed useful methods are displayed');
-assert.equal(actualShortcuts, 5, 'Ordinary methods must not be promoted to shortcuts');
+assert.equal(geometryGuides, 15, 'Every added geometry question has a checked guide');
+assert.equal(actualMethods, 1413 + geometryMethods, 'Preserve the original useful methods and add only positively assessed geometry methods');
+assert.equal(actualShortcuts, 5 + geometryShortcuts, 'Preserve the original shortcuts; ordinary geometry methods must not be promoted to shortcuts');
 const { consumeStudioOpen } = await import('./lib/embed-session.ts');
 let history = { received: false };
 let opened = consumeStudioOpen(history, 'q1', 'opening-one', 'tmua:q1@v1');
@@ -105,8 +112,8 @@ for (const file of ['brand/thinking.png', 'fonts/kalam/kalam-400.ttf', 'fonts/ka
   assert.ok(statSync(new URL(file, publicRoot)).size > 1000, `Required Studio asset missing: ${file}`);
 }
 const manifest = JSON.parse(readFileSync(new URL('./data/tmua-eligibility.json', import.meta.url), 'utf8'));
-assert.equal(manifest.active_audit_ids.length, 2178);
-assert.equal(new Set(manifest.active_audit_ids).size, 2178);
+assert.equal(manifest.active_audit_ids.length, 2193);
+assert.equal(new Set(manifest.active_audit_ids).size, 2193);
 assert.equal(manifest.excluded_ids.length, 22);
 const { ReviewNotAcceptedError } = await import('./lib/review-status.ts');
 const calls = [];
@@ -193,4 +200,4 @@ const erased = eraseInk([stroke], [160,90,.5], [160,110,.5], 4);
 assert.deepEqual(stroke, original, 'Erasing does not modify the saved original stroke');
 assert.ok(strokeGeometry(erased[0]).length >= 2, 'Precise erasing retains both sides of a line');
 
-console.log(`Studio verification passed: student wording/filter across 2,178 guides (${actualMethods} useful methods, ${actualShortcuts} shortcuts), ${assetManifest.assets.length} complete assets, real animation containers/types, eligible-bank manifest, iframe handshake, cookie transport, identity binding, review recovery, duplicate prevention, notebook separation, saved pads, precise erasing. No live API calls.`);
+console.log(`Studio verification passed: student wording/filter across ${Object.keys(guideIndex).length.toLocaleString('en-GB')} guides (${actualMethods} useful methods, ${actualShortcuts} shortcuts), ${assetManifest.assets.length} complete assets, real animation containers/types, eligible-bank manifest, iframe handshake, cookie transport, identity binding, review recovery, duplicate prevention, notebook separation, saved pads, precise erasing. No live API calls.`);

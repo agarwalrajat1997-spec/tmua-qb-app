@@ -23,6 +23,7 @@ const read = name => JSON.parse(readFileSync(new URL(name, root), 'utf8'));
 const manifest = read('taxonomy-20261118.json');
 const eligibility = read('eligibility.json');
 const originals = read('questions.json');
+const geometryPractice = read('geometry-practice-20261130.json');
 const replacements = JSON.parse(gunzipSync(
   readFileSync(new URL('originals-20261108.json.gz', root)),
 ).toString('utf8'));
@@ -38,12 +39,13 @@ const effectiveSources = originals.map(original => {
   assert.equal(release.guide.version_id, release.question.content_version);
   assert.equal(release.guide.source_sha256, release.question.source_sha256);
   return release.question;
-});
+}).concat(geometryPractice);
 assert.equal(replacementsById.size, 447);
-assert.equal(effectiveSources.length, 2178);
+assert.equal(geometryPractice.length, 15);
+assert.equal(effectiveSources.length, 2193);
 const activeIds = new Set(eligibility.active_audit_ids.map(canonicalQid));
 const excludedIds = new Set(eligibility.excluded_ids.map(canonicalQid));
-assert.equal(activeIds.size, 2178);
+assert.equal(activeIds.size, 2193);
 assert.equal(excludedIds.size, 22);
 assert.deepEqual(new Set(effectiveSources.map(q => canonicalQid(q.qid))), activeIds);
 assert.deepEqual(new Set(catalogue.map(q => q.qid)), activeIds);

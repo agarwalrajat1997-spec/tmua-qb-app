@@ -24,7 +24,10 @@ function withStudentCopy(q: ReleasedQuestion): ReleasedQuestion {
   }} : {})};
 }
 const originalQuestions = read<ReleasedQuestion[]>("questions.json").map(withStudentCopy);
-const versions = read<ReleasedQuestion[]>("versions.json").map(withStudentCopy);
+// Additional reviewed practice is released separately; preserve the original
+// question/version archives and all identities referenced by saved progress.
+const geometryPractice = read<ReleasedQuestion[]>("geometry-practice-20261130.json").map(withStudentCopy);
+const versions = [...read<ReleasedQuestion[]>("versions.json"), ...geometryPractice].map(withStudentCopy);
 const guideFiles = read<Record<string,string>>("guide-index.json");
 const active = new Set(eligibility.active_audit_ids);
 export const canonicalQid = (qid: string) => eligibility.bank_aliases[qid] ?? qid;
@@ -46,7 +49,7 @@ const main = originalQuestions.map(old => {
       release.guide.source_sha256 !== release.question.source_sha256 ||
       release.question.app_question_id !== old.app_question_id) throw new Error("TMUA replacement identity mismatch");
   return release.question;
-});
+}).concat(geometryPractice);
 if (replacementsById.size !== 447 || main.filter(q => guidesByVersion.has(q.content_version)).length !== 447) {
   throw new Error("Incomplete TMUA replacement release");
 }
@@ -60,7 +63,7 @@ for (const [alias, qid] of Object.entries(read<Record<string,string>>("legacy-id
   if (byCanonical.has(canonical)) legacyIds.set(canonical, [...(legacyIds.get(canonical) ?? []), alias]);
 }
 const byVersion = new Map([...versions,...replacements.map(r => r.question)].map(q => [JSON.stringify([canonicalQid(q.qid), q.content_version]), q]));
-if (main.length !== 2178 || active.size !== 2178 || eligibility.excluded_ids.length !== 22 || byCanonical.size !== main.length || main.some(q => !active.has(q.qid) || (!guideFiles[q.content_version] && !guidesByVersion.has(q.content_version)))) {
+if (geometryPractice.length !== 15 || main.length !== 2193 || active.size !== 2193 || eligibility.excluded_ids.length !== 22 || byCanonical.size !== main.length || main.some(q => !active.has(q.qid) || (!guideFiles[q.content_version] && !guidesByVersion.has(q.content_version)))) {
   throw new Error("TMUA release completeness validation failed");
 }
 
