@@ -44,9 +44,15 @@ function QuestionCard({ q, progress, getDetail, save, showSolution, reportQuesti
   const [selection, setSelection] = useState('');
   const [checked, setChecked] = useState<boolean | undefined>();
   const [hint, setHint] = useState(false);
-  const [assisted, setAssisted] = useState(false);
+  const [assisted, setAssisted] = useState(!!progress?.assisted || !!progress?.solutionViewed);
   const timer = useQuestionTimer(card, clock, !!detail && checked === undefined);
   const load = useCallback(() => { setError(''); void getDetail(q).then(setDetail).catch(e => setError(message(e))); }, [q, getDetail]);
+  function markAssisted(solutionViewed = false) {
+    setAssisted(true);
+    if (!progress?.assisted || solutionViewed && !progress?.solutionViewed) {
+      save(q, { assisted: true, ...(solutionViewed ? { solutionViewed: true } : {}) });
+    }
+  }
   useEffect(() => {
     const node = card.current; if (!node) return;
     const observer = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { load(); observer.disconnect(); } }, { rootMargin: '400px' });
@@ -58,7 +64,7 @@ function QuestionCard({ q, progress, getDetail, save, showSolution, reportQuesti
     const correct = selection.toUpperCase() === detail.answer;
     setChecked(correct);
     save(q, { selected_answer: selection, status: correct ? 'correct' : 'wrong', submission_id: `esat-qid-v1|${q.qid}|${crypto.randomUUID()}`,
-      answer_elapsed_seconds: assisted ? null : Math.floor(clock.read(performance.now()).elapsedMs / 1000), answer_submitted_at: new Date().toISOString(), assisted });
+      answer_elapsed_seconds: assisted || progress?.assisted || progress?.solutionViewed ? null : Math.floor(clock.read(performance.now()).elapsedMs / 1000), answer_submitted_at: new Date().toISOString(), assisted });
   }
   const long = detail?.options.some(o => o.html.replace(/<[^>]*>/g, '').length > 65 || /<(table|img)/i.test(o.html)) || !!detail?.option_table_headers?.length;
   return <article ref={card} className="question-card" id={`question-${q.qid}`} aria-labelledby={`title-${q.qid}`} tabIndex={-1}>
@@ -74,8 +80,8 @@ function QuestionCard({ q, progress, getDetail, save, showSolution, reportQuesti
       </> : <div className="question-loading" role="status">{error ? <><p>{error}</p><button className="btn" onClick={load}>Retry question</button></> : 'Loading question…'}</div>}
     </div><aside className="question-tools" aria-label={`Tools for question ${q.display_order}`}>
       <div className="tools-top"><span className={`pill ${progress?.status === 'correct' ? 'green' : progress?.status === 'wrong' ? 'warning' : ''}`}>{progressLabel(progress)}</span><button className={`icon-btn ${progress?.flagged ? 'saved' : ''}`} aria-label={progress?.flagged ? 'Unsave question' : 'Save question'} aria-pressed={!!progress?.flagged} onClick={() => save(q, { flagged: !progress?.flagged })}><Bookmark className="icon" /></button></div>
-      <button className="tool-button solution-button" onClick={() => { setAssisted(true); showSolution(q); }}><BookOpen className="icon" />Solution</button>
-      {detail?.nice_tip_html && <button className="tool-button hint-button" aria-expanded={hint} onClick={() => { setHint(!hint); setAssisted(true); }}><Lightbulb className="icon" />{hint ? 'Hide hint' : 'Hint'}</button>}
+      <button className="tool-button solution-button" onClick={() => { markAssisted(true); showSolution(q); }}><BookOpen className="icon" />Solution</button>
+      {detail?.nice_tip_html && <button className="tool-button hint-button" aria-expanded={hint} onClick={() => { setHint(!hint); markAssisted(); }}><Lightbulb className="icon" />{hint ? 'Hide hint' : 'Hint'}</button>}
       <div className="question-timer"><button className="tool-button timer-toggle" aria-expanded={timerVisible} aria-controls={`timer-${q.qid}`} onClick={toggleTimer}><Clock3 className="icon" /><span>{timerVisible ? 'Hide timers' : 'Show timers'}</span><span className={`timer-switch ${timerVisible ? 'on' : ''}`} aria-hidden="true" /></button><div id={`timer-${q.qid}`} className={`timer-display is-${timer.phase}`} hidden={!timerVisible}><span className="timer-value" role="timer" aria-label={`Time on question ${q.display_order}`} aria-live="off">{formatQuestionTime(timer.elapsedMs)}</span><span className="timer-status">{checked !== undefined ? 'Complete' : timer.phase === 'running' ? 'Timing' : timer.phase === 'waiting' ? `Starts in ${timer.remainingSeconds}s` : 'Paused'}</span></div></div>
       <button className="text-link esat-report" onClick={() => reportQuestion(q, selection)}>Report a question</button>
     </aside></div>

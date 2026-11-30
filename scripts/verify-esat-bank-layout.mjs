@@ -19,6 +19,7 @@ const detail={...q1,prompt_html:'<p>Question</p><img src="https://example.com/a.
 assert.equal(normalizeESATDetail(detail,q1).answer,'A');
 assert.throws(()=>normalizeESATDetail({...detail,qid:q2.qid},q1),/does not match/);
 assert.deepEqual(questionMedia(detail),[{url:'https://example.com/b.png',label:'Question diagram'}]);
+assert.deepEqual(questionMedia({...detail,page_assets:['/esat-question-bank/physics/images/diagram.png','//untrusted.example/image.png']}),[{url:'/esat-question-bank/physics/images/diagram.png',label:'Question diagram'}]);
 
 const merged=mergeProgressSources(questions,{[q1.qid]:{status:'wrong',selected_answer:'B',flagged:false,updated_at:'2026-11-30T13:00:00Z'}},{parsed:{answers:{[q1.qid]:{selected:'A',checked:true,isCorrect:true,flagged:true,updated_at:'2026-11-29T13:00:00Z'},'1':{selected:'E',checked:true,isCorrect:true},'102':{selected:'E'}}}});
 assert.equal(merged[q1.qid].selected_answer,'B');
@@ -85,5 +86,12 @@ result=await loadProgress(owner,questions);
 assert.equal(result.progress[q1.qid].selected_answer,'D');assert.equal(rows[owner][q1.qid].submission_id,null,'historical compact imports do not invent attempts');
 assert.equal(compact[owner][q1.qid].flagged,true);
 const config=readFileSync(new URL('../next.config.ts',import.meta.url),'utf8');
+owner='student-e';
+await loadProgress(owner,questions);
+await saveQuestionProgress(owner,q1,{assisted:true,solutionViewed:true});
+result=await loadProgress(owner,questions);
+assert.equal(result.progress[q1.qid].assisted,true,'solution assistance survives reload');
+assert.equal(result.progress[q1.qid].solutionViewed,true);
+assert.equal(rows[owner][q1.qid].submission_id,null,'opening a solution does not create a checked attempt');
 assert(config.includes('source: "/esat-question-bank/index.html", destination: "/esat-question-bank"'));
 console.log('PASS: ESAT module/topic isolation, difficulty/search/status filters, stable identities, diagrams, two-store save/retry, offline reload, account isolation, legacy outbox recovery, and bookmark/attempt integrity.');
