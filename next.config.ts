@@ -49,6 +49,7 @@ const nextConfig: NextConfig = {
       { source: "/tmua-tests/paper1-mock-75", destination: "/dashboard", permanent: false },
       { source: "/tmua-tests/paper1-mock-75/index.html", destination: "/dashboard", permanent: false },
       { source: "/tmua-question-bank/index.html", destination: "/tmua-question-bank", permanent: false },
+      { source: "/esat-question-bank/index.html", destination: "/esat-question-bank", permanent: false },
       { source: "/question-bank-tmua", destination: "/tmua-question-bank", permanent: false },
       { source: "/question-bank-tmua/index.html", destination: "/tmua-question-bank", permanent: false },
       {

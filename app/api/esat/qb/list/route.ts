@@ -107,6 +107,7 @@ export async function GET() {
       ok: true,
       table,
       total: questions.length,
+      user_id: access.user.id,
       questions,
       items: questions,
     });

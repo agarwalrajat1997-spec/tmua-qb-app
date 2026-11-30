@@ -272,7 +272,11 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
         const unique = Array.from(new Set(ps));
         setProducts(unique);
 
-        if (unique.includes("esat-practice-tests")) setActive("practice");
+        const requestedSection = new URLSearchParams(window.location.search).get("section");
+        if (requestedSection === "resources") setActive("resources");
+        else if (requestedSection === "bank" && unique.includes("esat-question-bank")) setActive("bank");
+        else if (requestedSection === "classes" && unique.includes("esat-classes")) setActive("classes");
+        else if (unique.includes("esat-practice-tests")) setActive("practice");
         else if (unique.includes("esat-question-bank")) setActive("bank");
         else if (unique.includes("esat-classes")) setActive("classes");
         else setActive("practice");
@@ -869,10 +873,10 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
 
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10 }}>
                   {[
-                    ["1", "Choose your modules", "Use the Paper filter to select Mathematics 1, Mathematics 2, Physics, Chemistry or Biology for your ESAT pathway."],
+                    ["1", "Choose your modules", "Use the module cards to select Mathematics 1, Mathematics 2, Physics, Chemistry or Biology for your ESAT pathway."],
                     ["2", "Focus the practice", "Narrow the pool by topic, difficulty and status so each session targets a clear weakness rather than a random mix."],
                     ["3", "Set your pace", "Show the per-question timer for paced work, or hide it while you learn a method without pressure."],
-                    ["4", "Check and review", "Use hints, worked solutions, Flagged and the Navigator to revisit questions that were slow, uncertain or incorrect."],
+                    ["4", "Check and review", "Use hints, worked solutions, Saved and Needs review to revisit questions that were slow, uncertain or incorrect."],
                     ["5", "Follow your progress", "Your answered, correct and accuracy totals are saved. As practice evidence grows, your predicted ESAT module scores update."],
                   ].map(([n, title, text]) => (
                     <div key={n} style={{ border: "1px solid rgba(122,31,36,.16)", borderRadius: 14, padding: 14, background: "#FFFDF7" }}>
@@ -929,10 +933,10 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
 
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 10 }}>
                     {[
-                      { title: "Paper, topic & difficulty filters", text: "Build a pool from the exact ESAT modules, topics and difficulty levels you want to practise." },
+                      { title: "Module, topic & difficulty filters", text: "Build a pool from the exact ESAT modules, topics and difficulty levels you want to practise." },
                       { title: "Compatible with every pathway", text: "The bank includes Mathematics 1, Mathematics 2, Physics, Chemistry and Biology, so you can match the combination required for your application." },
                       { title: "Question timer", text: "Toggle the timer on for pace awareness or off for untimed learning. Each fresh re-attempt starts its own question time." },
-                      { title: "Navigator & Flagged", text: "Jump to a question, flag uncertain work and return to it without moving through the whole bank in order." },
+                      { title: "Topic cards & Saved", text: "Open a topic, save uncertain questions and return to your saved or incorrect answers from the progress filter." },
                       { title: "Hints, checks & solutions", text: "Use a hint when needed, check your response, then compare your method with the worked solution." },
                       { title: "Saved progress", text: "Answered, correct and accuracy totals sync to your login, so filters can also isolate unseen, incorrect or flagged questions." },
                       { title: "Predicted module scores", text: "As your saved Question Bank and test evidence grows, the dashboard refreshes your predicted ESAT module scores." },
