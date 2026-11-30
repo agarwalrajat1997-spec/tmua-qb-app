@@ -1,0 +1,280 @@
+'use client';
+
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { BookOpen, Bookmark, ChevronLeft, Clock3, Lightbulb, X } from 'lucide-react';
+import { MathHtml } from '@/src/tmua-studio/components/MathHtml';
+import { ESAT_MODULES, compareTopics, filterESATQuestions, hasAttempt, moduleLabel, normalizeESATDetail, progressLabel, questionMedia, topicKey, topicLabel, type ESATDetail, type ESATFilters, type ESATQuestion } from '@/lib/esat-bank';
+import { loadProgress, saveQuestionProgress, type ProgressMap, type QuestionProgress } from '@/lib/esat-bank-progress';
+import { focusedQuestion, formatQuestionTime, QuestionFocusTimer } from '@/lib/tmua-focus-timer';
+import { useQuestionTimer } from '../tmua-question-bank/useQuestionTimer';
+import '../tmua-question-bank/bank.css';
+import './esat-bank.css';
+
+const PAGE_SIZE = 15;
+const initialFilters: ESATFilters = { module: ESAT_MODULES[0], topic: 'all', subtopic: 'all', difficulty: 'all', status: 'all', search: '' };
+const message = (error: unknown) => error instanceof Error ? error.message : 'Please try again.';
+
+async function api<T>(url: string): Promise<T> {
+  const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout(20000) });
+  const data = await response.json();
+  if (!response.ok || data.ok === false) throw new Error(response.status === 401 ? 'Your session has ended. Sign in to continue.' : response.status === 403 ? 'ESAT Question Bank access is required for this account.' : data.error || 'The question bank could not load. Please retry.');
+  return data as T;
+}
+
+function Difficulty({ value }: { value: number }) {
+  return <span className={`difficulty ${value <= 2 ? 'easy' : value === 3 ? 'medium' : 'hard'}`}><span className="difficulty-bars" aria-hidden="true">{[1, 2, 3, 4, 5].map(n => <i key={n} className={n <= value ? 'on' : ''} style={{ height: 3 + n * 2 }} />)}</span>Level {value}</span>;
+}
+function QuestionContent({ q }: { q: ESATDetail }) {
+  return <><MathHtml html={q.prompt_html} className="question-stem" />{questionMedia(q).map(asset => <figure className="esat-diagram" key={asset.url}><img src={asset.url} alt={asset.label} loading="lazy" /><figcaption>{asset.label !== 'Question diagram' ? asset.label : ''}</figcaption></figure>)}</>;
+}
+function OptionHeadings({ q }: { q: ESATDetail }) {
+  if (!q.option_table_headers?.length) return null;
+  return <p className="esat-option-headings"><strong>Each option lists, in order:</strong> {q.option_table_headers.map(h => `${h.label}${h.unit ? ` (${h.unit})` : ''}`).join('; ')}.</p>;
+}
+
+function QuestionCard({ q, progress, getDetail, save, showSolution, reportQuestion, clock, timerVisible, toggleTimer }: {
+  q: ESATQuestion; progress?: QuestionProgress; getDetail: (q: ESATQuestion) => Promise<ESATDetail>;
+  save: (q: ESATQuestion, patch: QuestionProgress) => void; showSolution: (q: ESATQuestion) => void;
+  reportQuestion: (q: ESATQuestion, selected: string) => void;
+  clock: QuestionFocusTimer; timerVisible: boolean; toggleTimer: () => void;
+}) {
+  const card = useRef<HTMLElement>(null);
+  const [detail, setDetail] = useState<ESATDetail>();
+  const [error, setError] = useState('');
+  const [selection, setSelection] = useState('');
+  const [checked, setChecked] = useState<boolean | undefined>();
+  const [hint, setHint] = useState(false);
+  const [assisted, setAssisted] = useState(false);
+  const timer = useQuestionTimer(card, clock, !!detail && checked === undefined);
+  const load = useCallback(() => { setError(''); void getDetail(q).then(setDetail).catch(e => setError(message(e))); }, [q, getDetail]);
+  useEffect(() => {
+    const node = card.current; if (!node) return;
+    const observer = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { load(); observer.disconnect(); } }, { rootMargin: '400px' });
+    observer.observe(node); return () => observer.disconnect();
+  }, [load]);
+  function check() {
+    if (!detail || !selection || !detail.answer) return;
+    clock.pause(performance.now());
+    const correct = selection.toUpperCase() === detail.answer;
+    setChecked(correct);
+    save(q, { selected_answer: selection, status: correct ? 'correct' : 'wrong', submission_id: `esat-qid-v1|${q.qid}|${crypto.randomUUID()}`,
+      answer_elapsed_seconds: assisted ? null : Math.floor(clock.read(performance.now()).elapsedMs / 1000), answer_submitted_at: new Date().toISOString(), assisted });
+  }
+  const long = detail?.options.some(o => o.html.replace(/<[^>]*>/g, '').length > 65 || /<(table|img)/i.test(o.html)) || !!detail?.option_table_headers?.length;
+  return <article ref={card} className="question-card" id={`question-${q.qid}`} aria-labelledby={`title-${q.qid}`} tabIndex={-1}>
+    <div className="question-layout"><div className="question-content">
+      <div className="question-top"><div><h2 className="question-number" id={`title-${q.qid}`}>Question {q.display_order}</h2><p className="question-ref">{moduleLabel(q.paper)} · {topicLabel(q.topic)}{q.subtopic ? ` · ${topicLabel(q.subtopic)}` : ''}</p></div><Difficulty value={q.difficulty} /></div>
+      {detail ? <><QuestionContent q={detail} /><OptionHeadings q={detail} />
+        <div className={`options-grid ${long ? 'long-options' : ''}`} role="group" aria-label={`Answer options for question ${q.display_order}`}>
+          {detail.options.map(o => <button key={o.label} className={`answer-option ${selection === o.label ? 'selected' : ''} ${checked !== undefined && o.label.toUpperCase() === detail.answer ? 'correct' : ''} ${checked === false && selection === o.label ? 'incorrect' : ''}`} aria-pressed={selection === o.label} disabled={checked !== undefined} onClick={() => setSelection(o.label)}><span className="answer-letter">{o.label}</span><MathHtml html={o.html} className="option-value" /></button>)}
+        </div>
+        {hint && <div className="hint-box"><h3 className="hint-label">Hint</h3><MathHtml html={detail.nice_tip_html} /></div>}
+        <div className="check-row"><button className="btn primary" disabled={!selection || !detail.answer} onClick={() => { if (checked !== undefined) { clock.reset(); setChecked(undefined); setSelection(''); setHint(false); } else check(); }}>{checked !== undefined ? 'Try again' : 'Check answer'}</button><p className={`check-message ${checked === true ? 'success' : ''}`} role="status">{checked !== undefined ? checked ? 'Correct — well done.' : 'That answer needs another look. Review the solution or try again.' : hasAttempt(progress) ? `Previous attempt: ${progress?.selected_answer || ''} · ${progressLabel(progress)}` : ''}</p></div>
+        {!detail.answer && <p className="bank-error">Answer checking is unavailable for this question. You can still open its solution or report the issue.</p>}
+      </> : <div className="question-loading" role="status">{error ? <><p>{error}</p><button className="btn" onClick={load}>Retry question</button></> : 'Loading question…'}</div>}
+    </div><aside className="question-tools" aria-label={`Tools for question ${q.display_order}`}>
+      <div className="tools-top"><span className={`pill ${progress?.status === 'correct' ? 'green' : progress?.status === 'wrong' ? 'warning' : ''}`}>{progressLabel(progress)}</span><button className={`icon-btn ${progress?.flagged ? 'saved' : ''}`} aria-label={progress?.flagged ? 'Unsave question' : 'Save question'} aria-pressed={!!progress?.flagged} onClick={() => save(q, { flagged: !progress?.flagged })}><Bookmark className="icon" /></button></div>
+      <button className="tool-button solution-button" onClick={() => { setAssisted(true); showSolution(q); }}><BookOpen className="icon" />Solution</button>
+      {detail?.nice_tip_html && <button className="tool-button hint-button" aria-expanded={hint} onClick={() => { setHint(!hint); setAssisted(true); }}><Lightbulb className="icon" />{hint ? 'Hide hint' : 'Hint'}</button>}
+      <div className="question-timer"><button className="tool-button timer-toggle" aria-expanded={timerVisible} aria-controls={`timer-${q.qid}`} onClick={toggleTimer}><Clock3 className="icon" /><span>{timerVisible ? 'Hide timers' : 'Show timers'}</span><span className={`timer-switch ${timerVisible ? 'on' : ''}`} aria-hidden="true" /></button><div id={`timer-${q.qid}`} className={`timer-display is-${timer.phase}`} hidden={!timerVisible}><span className="timer-value" role="timer" aria-label={`Time on question ${q.display_order}`} aria-live="off">{formatQuestionTime(timer.elapsedMs)}</span><span className="timer-status">{checked !== undefined ? 'Complete' : timer.phase === 'running' ? 'Timing' : timer.phase === 'waiting' ? `Starts in ${timer.remainingSeconds}s` : 'Paused'}</span></div></div>
+      <button className="text-link esat-report" onClick={() => reportQuestion(q, selection)}>Report a question</button>
+    </aside></div>
+  </article>;
+}
+
+function Solution({ q }: { q: ESATDetail }) {
+  const [collapsed, setCollapsed] = useState(false);
+  return <div className={`solution-interior ${collapsed ? 'is-question-collapsed' : ''}`}><div className="solution-workspace">
+    <section className="solution-question-pane" aria-label="Question" hidden={collapsed} tabIndex={0}><div className="solution-question-heading"><h3>Question {q.display_order}</h3><Difficulty value={q.difficulty} /></div><QuestionContent q={q} /><OptionHeadings q={q} /><div className="solution-question-options">{q.options.map(o => <div key={o.label} className={`solution-question-option ${o.label.toUpperCase() === q.answer ? 'is-correct' : ''}`}><span className="option-letter">{o.label}</span><MathHtml html={o.html} className="option-value" /></div>)}</div></section>
+    <div className="solution-divider"><button aria-expanded={!collapsed} aria-label={collapsed ? 'Expand question pane' : 'Collapse question pane'} onClick={() => setCollapsed(!collapsed)}><ChevronLeft className="icon" /></button></div>
+    <section className="solution-answer-pane" aria-label="Worked solution" tabIndex={0}><div className="solution-header"><h3>Worked solution</h3>{q.answer && <span className="pill green">Answer {q.answer}</span>}</div>{q.solution_html ? <MathHtml html={q.solution_html} className="solution-answer" /> : <p className="esat-empty-solution">A worked solution is not available for this question yet.</p>}{q.nice_tip_html && <details className="audit-details"><summary>Helpful approach</summary><MathHtml html={q.nice_tip_html} /></details>}</section>
+  </div></div>;
+}
+
+export default function ESATQuestionBank() {
+  const root = useRef<HTMLDivElement>(null);
+  const [questions, setQuestions] = useState<ESATQuestion[]>([]);
+  const [viewer, setViewer] = useState('');
+  const [progress, setProgress] = useState<ProgressMap>({});
+  // Keep the current practice pool stable while checking an answer. Reapply
+  // progress filters only when the student deliberately changes the selection.
+  const [filterProgress, setFilterProgress] = useState<ProgressMap>({});
+  const currentProgress = useRef<ProgressMap>({});
+  const [filters, setFilters] = useState(initialFilters);
+  const [practice, setPractice] = useState(false);
+  const [page, setPage] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [sync, setSync] = useState('');
+  const [retry, setRetry] = useState(0);
+  const [timerVisible, setTimerVisible] = useState(false);
+  const [sort, setSort] = useState('difficulty');
+  const [shuffle, setShuffle] = useState<Record<string, number>>({});
+  const clocks = useRef(new Map<string, QuestionFocusTimer>());
+  const cache = useRef(new Map<string, Promise<ESATDetail>>());
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [solutionQ, setSolutionQ] = useState<ESATQuestion>();
+  const [solution, setSolution] = useState<ESATDetail>();
+  const [solutionError, setSolutionError] = useState('');
+  const generation = useRef(0);
+  const saveGeneration = useRef(0);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const reportDialog = useRef<HTMLDialogElement>(null);
+  const [report, setReport] = useState<{ question: ESATQuestion; selected: string }>();
+  const [reportComment, setReportComment] = useState('');
+  const [reportStatus, setReportStatus] = useState('');
+  const [reportSending, setReportSending] = useState(false);
+  const reportGeneration = useRef(0);
+  function reportQuestion(question: ESATQuestion, selected: string) {
+    reportGeneration.current++;
+    setReport({ question, selected }); setReportComment(''); setReportStatus(''); setReportSending(false);
+    reportDialog.current?.showModal(); window.dispatchEvent(new Event('ts-bank-focus'));
+  }
+  async function submitReport(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!report || !reportComment.trim() || reportSending) return;
+    const request = reportGeneration.current;
+    const q = report.question;
+    setReportSending(true); setReportStatus('');
+    try {
+      // Reuse the existing ESAT report service and template; capture identity
+      // from the selected card, never its position in a filtered list.
+      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({ service_id: 'service_5l4w8x2', template_id: 'template_z2l4lf8', user_id: '9jjn3yBHl6S88hITy', template_params: {
+          to_email: 'rajat.agarwal@thrivingscholars.com', email_subject: `ESAT bug report - Question ${q.display_order}`,
+          report_message: 'Report a problem in this question.', comment: reportComment.trim(), question_label: `Question ${q.display_order}`,
+          question_number: String(q.display_order), display_order: String(q.db_display_order ?? q.display_order),
+          qid: q.qid, question_id: q.id || q.qid, paper: q.paper, topic: q.topic, subtopic: q.subtopic,
+          difficulty: String(q.difficulty), selected_answer: report.selected || 'Not selected', checked_status: progressLabel(currentProgress.current[q.qid]),
+          page_url: window.location.href, submitted_at: new Date().toISOString(),
+        } }),
+      });
+      if (!response.ok) throw new Error('The report could not be submitted. Please try again.');
+      if (request === reportGeneration.current) { setReportStatus('Thank you. Your report has been submitted.'); setReportComment(''); }
+    } catch (e) { if (request === reportGeneration.current) setReportStatus(message(e)); }
+    finally { if (request === reportGeneration.current) setReportSending(false); }
+  }
+  useEffect(() => {
+    let active = true;
+    setLoading(true); setError(''); cache.current.clear(); clocks.current.clear();
+    void api<{ questions: ESATQuestion[]; user_id: string }>('/api/esat/qb/list').then(async data => {
+      if (!data.user_id) throw new Error('Could not verify your account. Please reload.');
+      const restored = await loadProgress(data.user_id, data.questions);
+      if (!active) return;
+      setViewer(data.user_id); setQuestions(data.questions); setProgress(restored.progress); setFilterProgress(restored.progress); currentProgress.current = restored.progress;
+      setSync(restored.warnings.join(' ') || (restored.syncState === 'offline' ? 'Account sync is pending. Your work is retained on this device.' : ''));
+      try { setTimerVisible(localStorage.getItem(`ts-esat-timers:v1:${data.user_id}`) === 'true'); } catch { /* Optional preference. */ }
+    }).catch(e => { if (active) setError(message(e)); }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [retry]);
+  const getDetail = useCallback((q: ESATQuestion) => {
+    const key = `${viewer}:${q.qid}`;
+    let value = cache.current.get(key);
+    if (!value) {
+      value = api<{ question: ESATDetail }>(`/api/esat/qb/question?qid=${encodeURIComponent(q.qid)}`).then(data => ({ ...normalizeESATDetail(data.question, q), display_order: q.display_order })).catch(e => { cache.current.delete(key); throw e; });
+      cache.current.set(key, value);
+    }
+    return value;
+  }, [viewer]);
+  function clock(q: ESATQuestion) {
+    const key = `ts-esat-focus-time:v1:${JSON.stringify([viewer, q.qid])}`;
+    let value = clocks.current.get(key);
+    if (!value) { value = new QuestionFocusTimer(key); clocks.current.set(key, value); }
+    return value;
+  }
+  function toggleTimer() {
+    setTimerVisible(!timerVisible);
+    try { localStorage.setItem(`ts-esat-timers:v1:${viewer}`, String(!timerVisible)); } catch { /* Optional preference. */ }
+  }
+  function save(q: ESATQuestion, patch: QuestionProgress) {
+    if (loading || !viewer) return;
+    const sequence = ++saveGeneration.current;
+    const updated = { ...currentProgress.current[q.qid], ...patch };
+    currentProgress.current = { ...currentProgress.current, [q.qid]: updated }; setProgress(currentProgress.current); setSync('Saving…');
+    void saveQuestionProgress(viewer, q, updated).then(result => {
+      if (sequence === saveGeneration.current) setSync(result.warnings.join(' ') || (result.syncState === 'synced' ? 'Progress saved.' : 'Saved on this device · account sync pending.'));
+    }).catch(e => { setSync(message(e)); if (e?.code === 'ACCOUNT_CHANGED') setError(message(e)); });
+  }
+  async function showSolution(q: ESATQuestion) {
+    const request = ++generation.current;
+    setSolutionQ(q); setSolution(undefined); setSolutionError('');
+    if (!dialog.current?.open) dialog.current?.showModal();
+    window.dispatchEvent(new Event('ts-bank-focus'));
+    try { const result = await getDetail(q); if (request === generation.current) setSolution(result); }
+    catch (e) { if (request === generation.current) setSolutionError(message(e)); }
+  }
+  const modules = useMemo(() => [...new Set([...ESAT_MODULES, ...questions.map(q => q.paper)])], [questions]);
+  const moduleQuestions = useMemo(() => questions.filter(q => filters.module === 'all' || q.paper === filters.module), [questions, filters.module]);
+  const topics = useMemo(() => {
+    const groups = new Map<string, { key: string; paper: string; topic: string; questions: ESATQuestion[] }>();
+    for (const q of moduleQuestions) { const key = topicKey(q); if (!groups.has(key)) groups.set(key, { key, paper: q.paper, topic: q.topic, questions: [] }); groups.get(key)!.questions.push(q); }
+    return [...groups.values()].sort((a, b) => modules.indexOf(a.paper) - modules.indexOf(b.paper) || compareTopics(a.topic, b.topic));
+  }, [moduleQuestions, modules]);
+  const filtered = useMemo(() => {
+    const result = filterESATQuestions(questions, filterProgress, filters);
+    return sort === 'random' ? result.sort((a, b) => (shuffle[a.qid] || 0) - (shuffle[b.qid] || 0)) : result;
+  }, [questions, filterProgress, filters, sort, shuffle]);
+  const safePage = Math.min(page, Math.max(0, Math.ceil(filtered.length / PAGE_SIZE) - 1));
+  const visible = filtered.slice(safePage * PAGE_SIZE, (safePage + 1) * PAGE_SIZE);
+  const visibleKeys = visible.map(q => q.qid).join('|');
+  useEffect(() => {
+    const bank = root.current; if (!bank || !practice || loading) return;
+    const cards = [...bank.querySelectorAll<HTMLElement>('.question-card')];
+    const update = () => {
+      const top = Math.max(0, bank.querySelector('.portal-header')?.getBoundingClientRect().bottom || 0, bank.querySelector('.filter-panel')?.getBoundingClientRect().bottom || 0);
+      const bounds = cards.map(card => ({ card, top: card.getBoundingClientRect().top, bottom: card.getBoundingClientRect().bottom }));
+      const current = focusedQuestion(bounds, top, innerHeight, bounds.find(b => b.card.classList.contains('is-in-focus')))?.card;
+      cards.forEach(card => card.classList.toggle('is-in-focus', card === current)); window.dispatchEvent(new Event('ts-bank-focus'));
+    };
+    let raf = 0; const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
+    const observer = new ResizeObserver(schedule); cards.forEach(card => observer.observe(card));
+    window.addEventListener('scroll', schedule, { capture: true, passive: true }); window.addEventListener('resize', schedule); schedule();
+    return () => { observer.disconnect(); cancelAnimationFrame(raf); window.removeEventListener('scroll', schedule, true); window.removeEventListener('resize', schedule); };
+  }, [visibleKeys, practice, loading]);
+  function changeFilters(patch: Partial<ESATFilters>) { setFilterProgress(currentProgress.current); setFilters(f => ({ ...f, ...patch })); setPage(0); }
+  function openTopic(key = 'all', status = 'all') {
+    setFilterProgress(currentProgress.current);
+    setFilters(f => ({ ...initialFilters, module: f.module, topic: key, status })); setPage(0); setPractice(true);
+    requestAnimationFrame(() => { heading.current?.focus(); heading.current?.scrollIntoView({ block: 'start' }); });
+  }
+  function selectModule(module: string) { setFilterProgress(currentProgress.current); setFilters({ ...initialFilters, module }); setPage(0); setPractice(false); }
+  const saved = moduleQuestions.filter(q => progress[q.qid]?.flagged).length;
+  const attempted = moduleQuestions.filter(q => hasAttempt(progress[q.qid])).length;
+  const correct = moduleQuestions.filter(q => progress[q.qid]?.status === 'correct').length;
+  const review = moduleQuestions.filter(q => ['wrong', 'incorrect'].includes(progress[q.qid]?.status || '')).length;
+  const selectedTopic = topics.find(t => t.key === filters.topic);
+  const subtopics = [...new Set(moduleQuestions.filter(q => filters.topic === 'all' || topicKey(q) === filters.topic).map(q => q.subtopic).filter(Boolean))].sort(compareTopics);
+  return <div ref={root} className="ts-qb-preview tmua-bank-root esat-bank-root">
+    <a className="skip" href="#esat-bank-main">Skip to question bank</a>
+    <header className="portal-header"><a className="portal-brand" href="/esat">Thriving Scholars</a><span className="portal-subtitle">ESAT STUDENT PORTAL</span><div className="portal-account"><a className="esat-dashboard-link" href="/esat">Dashboard</a><a className="logout-btn" href="/api/logout">Logout</a></div></header>
+    <aside className="portal-sidebar" aria-label="Portal navigation"><div className="workspace-label">YOUR ESAT<br />WORKSPACE</div><nav className="workspace-nav"><button className="workspace-link active" aria-current="page" onClick={() => setPractice(false)}><span className="nav-number">1</span><span className="nav-text">Question Bank</span></button><a className="workspace-link" href="/esat?section=practice"><span className="nav-number">2</span><span className="nav-text">Practice Tests</span></a><a className="workspace-link" href="/esat?section=classes"><span className="nav-number">3</span><span className="nav-text">Classes</span></a></nav><div className="sidebar-secondary"><a className="resource-link" href="/esat?section=resources"><BookOpen className="icon" /><span className="nav-text">Resources</span></a></div><div className="sidebar-foot"><strong>Support</strong><a href="mailto:outreach@thrivingscholars.com">outreach@<wbr />thrivingscholars.com</a><a href="https://wa.me/447459070019">WhatsApp: +44 7459 070019</a></div></aside>
+    <main className="ts-questionbank" id="esat-bank-main" aria-busy={loading}>
+      {loading && <section className="bank-loading" role="status"><span className="bank-loading-spinner" aria-hidden="true" /><h1>Getting your ESAT question bank ready</h1><p>Loading your modules and saved progress…</p></section>}
+      {error && <div className="bank-error" role="alert"><p>{error}</p><button className="btn" onClick={() => setRetry(n => n + 1)}>Retry loading</button><a className="btn" href="/esat-login">Sign in</a></div>}
+      {!loading && !error && <section className="qb-view">
+        <div className="practice-topline">{practice ? <button className="text-link" onClick={() => { setPractice(false); changeFilters({ search: '', topic: 'all', status: 'all' }); }}>All topics</button> : <span className="view-label">YOUR ESAT PRACTICE</span>}<span className="bank-sync" role="status">{sync}</span></div>
+        <div className="page-heading"><div><h1 ref={heading} tabIndex={-1}>{practice ? selectedTopic ? topicLabel(selectedTopic.topic) : 'All questions' : 'QUESTION BANK'}</h1><p>{practice ? `${filters.module === 'all' ? 'All ESAT modules' : moduleLabel(filters.module)} · Work at your own pace, then review your approach.` : 'Choose a module, explore its topics, and build your confidence one question at a time.'}</p></div><button className="btn" onClick={() => openTopic('all', 'saved')}><Bookmark className="icon small" />Saved {saved}</button></div>
+        <nav className="esat-modules" aria-label="ESAT modules">{modules.map(module => <button key={module} className={filters.module === module ? 'active' : ''} aria-pressed={filters.module === module} onClick={() => selectModule(module)}><span>{moduleLabel(module)}</span><small>{questions.filter(q => q.paper === module).length} questions</small></button>)}<button className={filters.module === 'all' ? 'active' : ''} aria-pressed={filters.module === 'all'} onClick={() => selectModule('all')}><span>All modules</span><small>Mixed practice</small></button></nav>
+        {!practice ? <><div className="esat-overview-summary"><div><strong>{moduleQuestions.length}</strong><span>questions</span></div><div><strong>{attempted}</strong><span>practised</span></div><div><strong>{correct}</strong><span>correct</span></div><button onClick={() => openTopic('all', 'review')}><strong>{review}</strong><span>needs review</span></button><button className="btn primary" onClick={() => openTopic()}>Browse questions</button></div><div className="esat-topic-heading"><h2>{filters.module === 'all' ? 'All module topics' : `${moduleLabel(filters.module)} topics`}</h2><p>Questions progress from Level 1 to Level 5.</p></div><div className="topic-overview-grid">{topics.map(t => {
+          const done = t.questions.filter(q => hasAttempt(progress[q.qid])).length;
+          const description = [...new Set(t.questions.map(q => q.subtopic).filter(Boolean))].slice(0, 3).map(topicLabel).join(' · ');
+          return <article className="topic-tile" key={t.key}><div className="topic-tile-head"><span className="esat-topic-module">{moduleLabel(t.paper)}</span><span className="topic-count">{t.questions.length} questions</span></div><h3><button className="topic-open" onClick={() => openTopic(t.key)}>{topicLabel(t.topic)}</button></h3><p className="topic-description">{description || 'Focused practice with worked solutions.'}</p><div className="topic-progress-meta"><span>{done} / {t.questions.length} practised</span><span>{Math.round(done / t.questions.length * 100)}%</span></div><div className="progress-track" role="progressbar" aria-label={`${moduleLabel(t.paper)} ${topicLabel(t.topic)} practised`} aria-valuemin={0} aria-valuemax={t.questions.length} aria-valuenow={done}><span style={{ width: `${done / t.questions.length * 100}%` }} /></div><div className="topic-tile-foot"><button className="topic-open" onClick={() => openTopic(t.key)}>Open topic</button></div></article>;
+        })}</div>{!topics.length && <div className="esat-empty">No questions are available for this module yet. Choose another module.</div>}</> : <>
+          <div className="filter-panel" aria-label="Filter questions"><div className="field"><label htmlFor="esat-topic">Topic</label><select id="esat-topic" value={filters.topic} onChange={e => changeFilters({ topic: e.target.value, subtopic: 'all' })}><option value="all">All topics</option>{topics.map(t => <option key={t.key} value={t.key}>{filters.module === 'all' ? `${moduleLabel(t.paper)} · ` : ''}{topicLabel(t.topic)}</option>)}</select></div><div className="field"><label htmlFor="esat-subtopic">Subtopic</label><select id="esat-subtopic" value={filters.subtopic} onChange={e => changeFilters({ subtopic: e.target.value })}><option value="all">All subtopics</option>{subtopics.map(s => <option key={s} value={s}>{topicLabel(s)}</option>)}</select></div><div className="field"><label htmlFor="esat-level">Difficulty</label><select id="esat-level" value={filters.difficulty} onChange={e => changeFilters({ difficulty: e.target.value })}><option value="all">All levels</option>{[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>Level {n}</option>)}</select></div><div className="field"><label htmlFor="esat-progress">Progress</label><select id="esat-progress" value={filters.status} onChange={e => changeFilters({ status: e.target.value })}>{[['all', 'All questions'], ['unattempted', 'Not attempted'], ['attempted', 'Attempted'], ['correct', 'Correct'], ['review', 'Needs review'], ['saved', 'Saved']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div><div className="field"><label htmlFor="esat-search">Search</label><input id="esat-search" type="search" placeholder="Topic, skill or question ID" value={filters.search} onChange={e => changeFilters({ search: e.target.value })} /></div></div>
+          <div className="results-bar"><span>{filtered.length ? `${safePage * PAGE_SIZE + 1}–${Math.min((safePage + 1) * PAGE_SIZE, filtered.length)} of ${filtered.length} questions` : 'No matching questions'}</span><div className="esat-sort"><label htmlFor="esat-sort">Order</label><select id="esat-sort" value={sort} onChange={e => { setSort(e.target.value); setPage(0); if (e.target.value === 'random') setShuffle(Object.fromEntries(questions.map(q => [q.qid, Math.random()]))); }}><option value="difficulty">Easiest to hardest</option><option value="random">Random order</option></select><button className="text-link" onClick={() => { changeFilters({ ...initialFilters, module: filters.module, topic: filters.topic }); setSort('difficulty'); }}>Clear filters</button></div></div>
+          {visible.map(q => <QuestionCard key={`${viewer}:${q.qid}`} q={q} progress={progress[q.qid]} getDetail={getDetail} save={save} showSolution={q => void showSolution(q)} reportQuestion={reportQuestion} clock={clock(q)} timerVisible={timerVisible} toggleTimer={toggleTimer} />)}
+          {!filtered.length && <div className="esat-empty"><h2>No questions match these filters</h2><p>Try another difficulty, progress status or search term.</p><button className="btn" onClick={() => openTopic()}>Show all questions in this module</button></div>}
+          {filtered.length > PAGE_SIZE && <nav className="bank-pagination" aria-label="Question pages"><button className="btn" disabled={safePage === 0} onClick={() => { setPage(safePage - 1); heading.current?.scrollIntoView(); heading.current?.focus(); }}>Previous</button><span>Page {safePage + 1} of {Math.ceil(filtered.length / PAGE_SIZE)}</span><button className="btn" disabled={(safePage + 1) * PAGE_SIZE >= filtered.length} onClick={() => { setPage(safePage + 1); heading.current?.scrollIntoView(); heading.current?.focus(); }}>Next</button></nav>}
+        </>}
+        <footer className="esat-footer"><p>Practise the modules required for your chosen course. Difficulty levels describe this question bank.</p><a href="/esat?section=resources">Formula sheets and ESAT resources</a></footer>
+      </section>}
+    </main>
+    <dialog ref={reportDialog} className="qb-modal esat-report-dialog" aria-labelledby="esat-report-title" onClose={() => { reportGeneration.current++; window.dispatchEvent(new Event('ts-bank-focus')); }}>
+      <header><h2 id="esat-report-title">Report a question</h2><button className="icon-btn" aria-label="Close report" onClick={() => reportDialog.current?.close()}><X className="icon" /></button></header>
+      <p>{report ? `Question ${report.question.display_order} · ${moduleLabel(report.question.paper)} · ${topicLabel(report.question.topic)}` : ''}</p>
+      <form onSubmit={event => void submitReport(event)}><label htmlFor="esat-report-comment">What needs correcting?</label><textarea id="esat-report-comment" required maxLength={5000} rows={5} autoFocus value={reportComment} onChange={event => setReportComment(event.target.value)} disabled={reportSending} /><button className="btn primary" disabled={reportSending || !reportComment.trim()}>{reportSending ? 'Submitting…' : 'Submit report'}</button><p role="status">{reportStatus}</p></form>
+    </dialog>
+    <dialog ref={dialog} className="qb-modal solution-modal esat-solution" aria-labelledby="esat-solution-title" onClose={() => { generation.current++; window.dispatchEvent(new Event('ts-bank-focus')); }}><header className="solution-modal-header"><div><h2 id="esat-solution-title">Worked solution</h2><p>{solutionQ ? `${moduleLabel(solutionQ.paper)} · ${topicLabel(solutionQ.topic)}` : ''}</p></div><button className="icon-btn" aria-label="Close solution" onClick={() => dialog.current?.close()}><X className="icon" /></button></header>{solution ? <Solution key={solution.qid} q={solution} /> : <div className="bank-modal-loading" role="status">{solutionError || 'Loading the solution…'}{solutionError && solutionQ && <button className="btn" onClick={() => void showSolution(solutionQ)}>Retry solution</button>}</div>}</dialog>
+  </div>;
+}
