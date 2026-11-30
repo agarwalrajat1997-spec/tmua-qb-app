@@ -5,7 +5,8 @@ import { requireIbUser } from "@/lib/ib/auth";
 import { ibHref, ibHasCourseChoice, ibCoreLevel, ibIsHumanitiesSubject, ibSyllabusSubtopics, ibCourseLevel, ibCourseLabel, ibCourseHref, ibTopicVisible } from "@/lib/ib/catalog";
 import { psychologyPaperStyles } from "@/lib/ib/psychology-catalog";
 import { getIbQuestions } from "@/lib/ib/content";
-import { ibTopicGroups, questionInTopicGroup } from "@/lib/ib/topic-groups";
+import { ibTopicGroups, ibLegacyTopicGroups, questionInTopicGroup } from "@/lib/ib/topic-groups";
+import { ibSubtopicAliases } from "@/lib/ib/syllabus-amendments";
 import { ibFilterHref, queryValues, selectedValues, singleQueryValue as single, type IbFilterQuery as Query } from "@/lib/ib/question-filters";
 import AutoFilterForm, { AutoSearchInput } from "../../components/AutoFilterForm";
 import MultiSelectFilter from "../../components/MultiSelectFilter";
@@ -41,13 +42,14 @@ export default async function QuestionBank({ params, searchParams }: { params: P
   const baseHref = ibCourseHref(pathname, collection.subject, courseLevel);
   const user = await requireIbUser(pathname + (paramsForLogin.size ? "?" + paramsForLogin : ""));
   const [all, slQuestions, hlQuestions] = await Promise.all([getIbQuestions(id, courseLevel), getIbQuestions(id, "sl"), getIbQuestions(id, "hl")]);
-  const subtopics = [...new Set(all.map(q => q.subtopic))].sort();
+  const subtopics = [...new Set(all.flatMap(ibSubtopicAliases))].sort();
   const isAA = collection.subject.startsWith("math-aa-");
   const syllabusTopics = isAA
     ? [...new Set(all.flatMap(q => q.syllabusCode ? [q.syllabusCode] : []))]
       .sort((a,b)=>a.localeCompare(b,"en",{numeric:true})).map(code=>({code,title:"Syllabus statement"}))
     : ibSyllabusSubtopics(collection.subject, collection.topicId, courseLevel);
   const groups = ibTopicGroups(collection, all, courseLevel);
+  const legacyGroups = ibLegacyTopicGroups(collection.id, all, courseLevel);
   const search = single(raw.q).trim().slice(0, 160);
   const difficulty = selectedValues(raw.difficulty, ["easy", "medium", "hard"]);
   const calculator = selectedValues(raw.calculator, science ? [] : ["yes", "no"]);
@@ -58,12 +60,13 @@ export default async function QuestionBank({ params, searchParams }: { params: P
     ...subtopics.map(title => ({ value: "subtopic:" + title, label: "Specific subtopic: " + title })),
     ...syllabusTopics.map(topic => ({ value: "syllabus:" + topic.code, label: `${topic.code} ${topic.title}` })),
   ];
-  const category = selectedValues(raw.category, [...groups.map(group => group.id), ...specificOptions.map(option => option.value)]);
+  const category = selectedValues(raw.category, [...groups.map(group => group.id), ...legacyGroups.map(group => group.id), ...specificOptions.map(option => option.value)]);
   const selectedCategories = [...new Set([...category, ...subtopic.map(title => "subtopic:" + title), ...syllabus.map(code => "syllabus:" + code)])];
-  const selectedGroups = groups.filter(group => selectedCategories.includes(group.id));
+  const selectedGroups = [...groups, ...legacyGroups].filter(group => selectedCategories.includes(group.id));
   const categoryOptions = [
-    ...groups.map(group => ({ value: group.id, label: group.title, detail: [group.syllabusCodes.join(", "), `${group.count} questions`].filter(Boolean).join(" · ") })),
-    ...specificOptions.filter(option => (selectedCategories.includes(option.value) || isAA && option.value.startsWith("syllabus:")) && !groups.some(group => group.id === option.value)),
+    ...groups.map(group => ({ value: group.id, label: group.title, detail: [group.syllabusCodes.join(", "), `${group.count} ${group.count === 1 ? "question" : "questions"}`].filter(Boolean).join(" · ") })),
+    ...legacyGroups.filter(group => selectedCategories.includes(group.id)).map(group => ({ value: group.id, label: group.title, detail: `${group.count} questions · Saved category` })),
+    ...specificOptions.filter(option => selectedCategories.includes(option.value) && !groups.some(group => group.id === option.value)),
   ];
   const allowedLevels = courseChoice ? courseLevel === "sl" ? [coreLevel] : [coreLevel, "ahl"] : [];
   const level = selectedValues(raw.level, allowedLevels);
@@ -76,7 +79,7 @@ export default async function QuestionBank({ params, searchParams }: { params: P
     if (!isScienceQuestion(q) && style.length && !style.includes(q.examStyle ?? "")) return false;
     if (calculator.length && !calculator.includes(q.calculator ? "yes" : "no")) return false;
     if (selectedCategories.length && !selectedGroups.some(group => questionInTopicGroup(q, group))
-      && !selectedCategories.includes("subtopic:" + q.subtopic) && !selectedCategories.includes("syllabus:" + q.syllabusCode)) return false;
+      && !ibSubtopicAliases(q).some(title => selectedCategories.includes("subtopic:" + title)) && !selectedCategories.includes("syllabus:" + q.syllabusCode)) return false;
     if ((isScienceQuestion(q) || isHumanitiesQuestion(q)) && ((level.length && !level.includes(q.level)) || (type.length && !type.includes(q.questionType)))) return false;
     const scienceTerms = isScienceQuestion(q) ? q.syllabusCode + " " + (q.options?.map(option => option.text).join(" ") ?? "") : q.syllabusCode ?? "";
     return !search || [q.number, q.id, q.title, q.subtopic, q.stem, q.parts.map(p => p.prompt).join(" "), scienceTerms].join(" ").toLowerCase().includes(search.toLowerCase());

@@ -2,7 +2,7 @@
 // The local fixture replaces authentication only; no live sessions or external writes.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { mkdtempSync, readFileSync, readdirSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { build } from 'esbuild';
@@ -10,8 +10,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { chromium } from 'playwright';
 import { ibHarness } from './ib-component-harness.mjs';
 const root=process.cwd(),temp=mkdtempSync(join(tmpdir(),'ib-filter-browser-'));
-const seed=ibHarness(),catalog=seed.load('lib/ib/catalog.ts');
-const questions=Object.keys(catalog.IB_COURSES).flatMap(subject=>readdirSync('content/ib/'+subject).filter(f=>f.endsWith('.json')).flatMap(f=>JSON.parse(readFileSync(`content/ib/${subject}/${f}`,'utf8'))));
+const seed=ibHarness();
+const questions=await seed.load('lib/ib/content.ts').getIbQuestions();
 const h=ibHarness({questions}),bank=h.load('app/ib/question-bank/[collection]/page.tsx').default;
 // Real filter components, with a small async router adapter in place of Next's
 // RSC transport. Requests execute the real server page. The form stays mounted;
@@ -75,6 +75,10 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin=`http://127.0.0.1:${server.address().port}`;
+if(process.argv.includes('--serve')){
+ console.log(`IB filter preview: ${origin}/ib/question-bank/geometry-trigonometry`);
+ await new Promise(()=>{});
+}
 const browser=await chromium.launch({headless:true,...(process.env.IB_BROWSER_EXECUTABLE?{executablePath:process.env.IB_BROWSER_EXECUTABLE,args:['--no-sandbox','--disable-gpu','--disable-software-rasterizer','--disable-dev-shm-usage','--no-zygote','--single-process']}:{})});
 const screenshots=resolve(process.env.IB_FILTER_SCREENSHOTS||'/tmp/ib-filter-screenshots');mkdirSync(screenshots,{recursive:true});
 try{
@@ -84,9 +88,9 @@ try{
  const boot=await page.evaluate(()=>window.__boot);
  assert.equal(await page.getByRole('button',{name:'Apply filters'}).count(),0);
  await page.getByText('Study categories',{exact:true}).locator('..').locator('summary').click();
- await page.getByRole('checkbox',{name:/Motion and relativity/}).check();await page.getByRole('checkbox',{name:/Forces, momentum and rotation/}).check();
+ await page.getByRole('checkbox',{name:/Kinematics/}).check();await page.getByRole('checkbox',{name:/Forces and momentum/}).check();
  await page.waitForFunction(()=>document.querySelector('form').getAttribute('aria-busy')==='false');
- assert.equal(await page.getByRole('checkbox',{name:/Motion and relativity/}).isChecked(),true,'menu stays open after automatic results');
+ assert.equal(await page.getByRole('checkbox',{name:/Kinematics/}).isChecked(),true,'menu stays open after automatic results');
  await page.keyboard.press('Escape');
  await page.getByText('Difficulty',{exact:true}).locator('..').locator('summary').click();await page.getByRole('checkbox',{name:'Easy',exact:true}).check();await page.getByRole('checkbox',{name:'Hard',exact:true}).check();await page.keyboard.press('Escape');
  await page.getByText('Question type',{exact:true}).locator('..').locator('summary').click();await page.getByRole('checkbox',{name:'Multiple choice',exact:true}).check();await page.getByRole('checkbox',{name:'Structured',exact:true}).check();await page.keyboard.press('Escape');
@@ -116,7 +120,7 @@ try{
  await page.goForward();await page.waitForFunction(()=>document.querySelector('[name=q]').value==='');
  await page.setViewportSize({width:390,height:844});await page.goto(origin+'/ib/question-bank/geometry-trigonometry');await page.waitForFunction(()=>window.__ready);
  const summary=page.getByText('Study categories',{exact:true}).locator('..').locator('summary');await summary.focus();await page.keyboard.press('Enter');
- const box=page.getByRole('checkbox',{name:/Algebraic trigonometric equations/});await box.focus();await page.keyboard.press('Space');assert.equal(await box.isChecked(),true);
+ const box=page.getByRole('checkbox',{name:/Trigonometric equations and inequalities/});await box.focus();await page.keyboard.press('Space');assert.equal(await box.isChecked(),true);
  await page.screenshot({path:join(screenshots,'maths-mobile.png'),fullPage:false});
  const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(e=>({tag:e.tagName,classes:e.className,width:e.getBoundingClientRect().width,right:e.getBoundingClientRect().right}))}));if(overflow.scroll>overflow.width+1)console.log(JSON.stringify(overflow));assert.ok(overflow.scroll<=overflow.width+1,'mobile dropdown fits viewport');
  await page.keyboard.press('Escape');assert.equal(await summary.evaluate(el=>el.parentElement.open),false,'Escape closes dropdown');assert.equal(await summary.evaluate(el=>document.activeElement===el),true,'Escape returns focus');
