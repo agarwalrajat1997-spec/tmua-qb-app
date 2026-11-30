@@ -19,7 +19,10 @@ const revisedCodes: Record<string,string> = {"ib-aa-sp-008":"4.10","ib-aa-sp-021
 /** Correct publication metadata without rewriting the separately frozen author/reviewer evidence. */
 export function applySyllabusAmendments(q: IbQuestion): IbQuestion {
   const amendment = subtopicAmendments[q.id];
-  if (amendment) q = { ...q, ...(amendment.subtopic ? { subtopic: amendment.subtopic } : {}), ...(amendment.syllabusCode ? { syllabusCode: amendment.syllabusCode } : {}), ...(amendment.level === "ahl" ? { level: "ahl" as const } : {}) };
+  if (amendment) {
+    q = { ...q, ...(amendment.subtopic ? { subtopic: amendment.subtopic } : {}), ...(amendment.syllabusCode ? { syllabusCode: amendment.syllabusCode } : {}) };
+    if (amendment.level === "ahl" && q.subject === "math-aa-hl") q = { ...q, level: "ahl" };
+  }
   if (q.subject === "math-aa-hl" && revisedCodes[q.id]) return {...q, syllabusCode:revisedCodes[q.id]};
   if (q.id === "ib-aihl-na-702" && q.subject === "math-ai-hl" && q.syllabusCode === "1.11") {
     // The limiting sum of the annually planted cohorts uses AHL 1.11.
