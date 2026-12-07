@@ -8,7 +8,7 @@ import { currentAttempt, mergeProgressSources } from '../lib/esat-bank-progress.
 
 const root = process.cwd();
 const manifest = JSON.parse(readFileSync('supabase/data-fixes/20261207_esat_audit.json', 'utf8'));
-assert.equal(manifest.patches.length,88);
+assert.equal(manifest.patches.length,91);
 assert.equal(Object.keys(manifest.aliases).length,6);
 const cutoff = '2026-12-07T12:00:00Z';
 const question = { qid:'canonical',id:'id',aliases:['duplicate'],attempts_invalid_before:cutoff,paper:'ESAT Mathematics 1',topic:'Algebra',subtopic:'',difficulty:1,display_order:1 };
