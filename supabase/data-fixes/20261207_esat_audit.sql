@@ -51,7 +51,7 @@ BEGIN
     END IF;
     affected:=affected+1;
   END LOOP;
-  IF affected<>88 THEN RAISE EXCEPTION 'Expected 88 reviewed records, found %',affected; END IF;
+  IF affected<>91 THEN RAISE EXCEPTION 'Expected 91 reviewed records, found %',affected; END IF;
   FOR answer_record IN SELECT key,value FROM jsonb_each_text(payload->'aliases') LOOP
     INSERT INTO public.esat_question_aliases(alias,canonical_qid,reason)
       VALUES(answer_record.key,answer_record.value,'Exact duplicate consolidated by '||fix);
