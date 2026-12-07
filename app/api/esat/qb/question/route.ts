@@ -38,6 +38,8 @@ const ESAT_QUESTION_COLUMNS = [
   "source_json",
   "is_active",
   "updated_at",
+  "content_version",
+  "attempts_invalid_before",
 ].join(",");
 
 function looksLikeUuid(value: string): boolean {
@@ -135,6 +137,15 @@ export async function GET(req: Request) {
 
   if (lastError) {
     return json({ ok: false, error: "Question service temporarily unavailable. Please retry." }, 503);
+  }
+  // Most requests already use a canonical identity. Resolve retired duplicate
+  // links only after the normal lookup, avoiding a query on every question.
+  const { data: alias, error: aliasError } = await supabase.from('esat_question_aliases').select('canonical_qid').eq('alias', identity).maybeSingle().retry(false);
+  if (aliasError) return json({ ok: false, error: 'Question identities temporarily unavailable.' }, 503);
+  if (alias) {
+    const canonical = await supabase.from(ESAT_TABLE_CANDIDATES[0]).select(ESAT_QUESTION_COLUMNS).eq('qid', alias.canonical_qid).eq('is_active', true).maybeSingle().retry(false);
+    if (canonical.error) return json({ ok: false, error: 'Question service temporarily unavailable.' }, 503);
+    if (canonical.data) return success(ESAT_TABLE_CANDIDATES[0], canonical.data, identity);
   }
   return json(
     {

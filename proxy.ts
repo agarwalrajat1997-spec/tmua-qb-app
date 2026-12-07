@@ -115,6 +115,14 @@ export async function proxy(req: NextRequest) {
   }
   let res = NextResponse.next({ request: req });
 
+  // Static diagrams contain no student data. The reports page is an empty
+  // client shell; its API verifies administrator identity independently of a
+  // paid student entitlement. Question/list/report APIs retain their own gates.
+  if (req.nextUrl.pathname === '/esat-question-bank/reports' ||
+      /^\/esat-question-bank\/diagrams\/[a-z0-9-]+\.svg$/.test(req.nextUrl.pathname)) {
+    return res;
+  }
+
   // Official TMUA solution PDFs are intentionally public.
   // Everything else under /practice-tests remains protected.
   if (

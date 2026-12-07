@@ -122,7 +122,7 @@ function aliases(questions: readonly BankQuestion[]) {
   for (const q of questions) {
     if (!q.qid) throw new Error('A stable ESAT question identifier is required.');
     // Never interpret a former list position as a question identity.
-    for (const key of [q.qid, q.id]) {
+    for (const key of [q.qid, q.id, ...(q.aliases || [])]) {
       if (!key) continue;
       const prior = map.get(key);
       if (prior && prior.qid !== q.qid) throw new Error('Conflicting ESAT question identities.');
@@ -167,7 +167,19 @@ export function mergeProgressSources(
     if (!current || (rowTime(current) > 0 && rowTime(incoming) > rowTime(current))) merged[q.qid] = { ...current, ...incoming };
     else merged[q.qid] = { ...incoming, ...current };
   }
+  for (const q of questions) if (merged[q.qid]) merged[q.qid] = currentAttempt(q, merged[q.qid]);
   return merged;
+}
+
+/** Invalid historical versions must not reappear through an offline journal. */
+export function currentAttempt(question: BankQuestion, value: QuestionProgress): QuestionProgress {
+  const cutoff = timestamp(question.attempts_invalid_before);
+  if (!cutoff || timestamp(value.answer_submitted_at) >= cutoff) return value;
+  // A new hint/solution view without an answer is still assisted practice.
+  if (!value.selected_answer && !['correct','wrong','attempted'].includes(value.status || '') && timestamp(value.updated_at) >= cutoff) return value;
+  return { ...value, status: 'seen', selected_answer: null, submission_id: null,
+    answer: undefined, answer_elapsed_seconds: null, answer_submitted_at: null,
+    assisted: false, solutionViewed: false };
 }
 
 export function getQuestionState(progress: ProgressMap, question: BankQuestion | string): QuestionProgress {
@@ -367,8 +379,19 @@ export async function loadProgress(viewerId: string, questions: readonly BankQue
   }
   for (const item of pending(viewerId)) {
     const q = known.get(item.qid);
-    if (q) progress[q.qid] = { ...progress[q.qid], ...item.progress };
+    if (q) {
+      const corrected = currentAttempt(q, item.progress);
+      if (corrected !== item.progress || item.qid !== q.qid) {
+        item.qid = q.qid; item.progress = corrected;
+        item.legacy = makeLegacy(corrected, item.legacy);
+        item.canonicalSaved = false; item.compactSaved = false;
+        item.predictionEvidence = false;
+        write(prefix(viewerId) + 'pending:' + item.id, item);
+      }
+      progress[q.qid] = { ...progress[q.qid], ...corrected };
+    }
   }
+  for (const q of questions) if (progress[q.qid]) progress[q.qid] = currentAttempt(q, progress[q.qid]);
   sessionProgress.set(viewerId, progress);
   for (const [qid, value] of Object.entries(progress)) remember(viewerId, qid, value);
   const synced = verifiedViewers.has(viewerId) ? await flushPendingProgress(viewerId) : "offline";

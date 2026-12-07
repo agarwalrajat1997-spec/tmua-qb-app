@@ -28,6 +28,12 @@ export const MathHtml = memo(function MathHtml({
 }) {
   const ref = useRef<HTMLElement>(null);
   const [error, setError] = useState(false);
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    const retryMath = () => setRetry(value => value + 1);
+    window.addEventListener('ts-retry-math', retryMath);
+    return () => window.removeEventListener('ts-retry-math', retryMath);
+  }, []);
   useEffect(() => {
     let active = true;
     const node = ref.current;
@@ -54,16 +60,17 @@ export const MathHtml = memo(function MathHtml({
         node.innerHTML = clean;
         delete node.dataset.revealPending;
         setError(true);
+        window.dispatchEvent(new Event('ts-math-error'));
       }
     });
     return () => {
       active = false;
       void queueMath((math) => math.typesetClear([node])).catch(() => {});
     };
-  }, [html, onTypeset, reveal, revealAt]);
+  }, [html, onTypeset, reveal, revealAt, retry]);
   const Tag = inline ? "span" : "div";
   return (
-    <Tag
+    <><Tag
       ref={ref as never}
       className={`math-html ${className}`}
       data-math-error={error || undefined}
@@ -72,7 +79,7 @@ export const MathHtml = memo(function MathHtml({
           ? "Math formatting could not load; original notation is shown."
           : undefined
       }
-    />
+    />{error && <span role="status" className="math-format-error">Math formatting is unavailable. Original notation is shown.</span>}</>
   );
 });
 export function MathText({
