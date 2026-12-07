@@ -1,0 +1,17 @@
+DO $fix$
+DECLARE row_before public.esat_qb_questions; payload jsonb:=$payload${"fix_key":"esat-audit-2026-12-07-blank-option","patches":[{"qid":"ESAT-P1-0774-DA91BD1C","expected_updated_at":"2026-07-21 21:48:12.490174+00","changes":{"prompt_html":"<p>Let \\(f\\) be a polynomial with real coefficients. Consider the statements:</p><p>P: \\(f(x)=0\\) for exactly three distinct real values of \\(x\\).</p><p>Q: \\(f'(x)=0\\) for exactly two distinct real values of \\(x\\).</p><p>Which is correct?</p>","options":[{"html":"P is necessary but not sufficient for Q.","label":"A"},{"html":"P is sufficient but not necessary for Q.","label":"B"},{"html":"P is necessary and sufficient for Q.","label":"C"},{"html":"P is neither necessary nor sufficient for Q.","label":"D"}],"solution_html":"<p>P is not sufficient for Q. Take \\(f(x)=x^3(x^2-1)\\). Its three distinct real zeros are \\(-1,0,1\\), while \\(f'(x)=x^2(5x^2-3)\\) has three distinct real zeros: \\(0\\) and \\(\\pm\\sqrt{3/5}\\). Thus P is true and Q is false.</p><p>P is not necessary for Q. Take \\(f(x)=x^3-3x+3\\). Its derivative \\(3(x^2-1)\\) has exactly two real zeros, \\(-1\\) and \\(1\\). The local maximum and minimum have values 5 and 1, both positive; the cubic therefore crosses the horizontal axis only once, to the left of \\(-1\\). Thus Q is true and P is false.</p><p>P is neither necessary nor sufficient for Q, so the answer is D.</p>","topic":"7_Calculus"},"reason":"Remove an empty fifth choice, define the function class and use explicit counterexamples within the Mathematics 2 syllabus.","reset_attempts":false,"classification_reviewed":true,"retired":null}]}$payload$::jsonb; patch jsonb; source jsonb;
+BEGIN
+ patch:=payload->'patches'->0;
+ SELECT * INTO row_before FROM public.esat_qb_questions WHERE qid=patch->>'qid' FOR UPDATE;
+ IF row_before.updated_at<>(patch->>'expected_updated_at')::timestamptz THEN RAISE EXCEPTION 'Question changed since review'; END IF;
+ INSERT INTO public._question_fix_backups(fix_key,table_name,qid,row_data) VALUES(payload->>'fix_key','esat_qb_questions',row_before.qid,to_jsonb(row_before));
+ source:=coalesce(row_before.source_json,'{}')||(patch->'changes')||jsonb_build_object('content_fix',payload->>'fix_key');
+ UPDATE public.esat_qb_questions SET prompt_html=patch->'changes'->>'prompt_html',options=patch->'changes'->'options',solution_html=patch->'changes'->>'solution_html',topic=patch->'changes'->>'topic',source_json=source,
+ raw_json=CASE WHEN jsonb_typeof(raw_json)='object' THEN raw_json||(patch->'changes')||jsonb_build_object('source_json',source) ELSE raw_json END,review_notes=patch->>'reason' WHERE qid=row_before.qid;
+ UPDATE public.esat_qb_questions SET review_status='targeted_review' WHERE qid=row_before.qid;
+ INSERT INTO public.esat_question_reviews(qid,content_version,scope,outcome,evidence,reviewer,fix_key)
+ SELECT qid,content_version,'blank option and explicit counterexamples','passed',patch->>'reason','Codex targeted content review',payload->>'fix_key' FROM public.esat_qb_questions WHERE qid=row_before.qid;
+ INSERT INTO public.esat_question_reviews(qid,content_version,scope,outcome,evidence,reviewer,fix_key)
+ SELECT qid,content_version,'full independent content review','needs_review','Targeted repair is not full independent approval.','Legacy evidence inventory',payload->>'fix_key' FROM public.esat_qb_questions WHERE qid=row_before.qid;
+END;
+$fix$;
