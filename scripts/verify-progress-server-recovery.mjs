@@ -236,6 +236,7 @@ const questionDb = { from(table) {
   const q = { select: () => q, eq: () => q, order: () => q, maybeSingle: () => q,
     range: () => { isList = true; return q; }, retry(value) { assert.equal(value, false); return q; },
     then(resolve, reject) {
+      if (table === 'esat_question_aliases') return Promise.resolve({ error: null, data: null }).then(resolve, reject);
       questionCalls++;
       const error = legacyTable && table === 'esat_qb_questions'
         ? { code: 'PGRST205', message: 'Table missing' } : questionError;

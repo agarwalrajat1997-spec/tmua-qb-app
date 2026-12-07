@@ -1,5 +1,7 @@
 import { adminClient, json } from '../../_server';
 import { requireESATAdmin } from '../_server';
+import { after } from 'next/server';
+import { notifyESATReport } from '@/lib/server/esat-report-notification';
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
@@ -34,5 +36,14 @@ export async function PATCH(req: Request) {
   });
   if (error) return json({ ok: false, error: 'Report update failed. Please retry.' }, 503);
   if (!data) return json({ ok: false, error: 'Another administrator changed this report. Refresh before editing.' }, 409);
+  return json({ ok: true });
+}
+
+export async function POST(req: Request) {
+  const access = await requireESATAdmin();
+  if (!access.ok) return access.response;
+  const body = await req.json().catch(() => null);
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(body?.id || '')) return json({ ok: false, error: 'Invalid report reference.' }, 400);
+  after(() => notifyESATReport(adminClient(), body.id, true));
   return json({ ok: true });
 }

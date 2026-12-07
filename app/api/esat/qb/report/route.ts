@@ -1,4 +1,6 @@
 import { adminClient, json, requireESATAccess } from '../_server';
+import { after } from 'next/server';
+import { notifyESATReport } from '@/lib/server/esat-report-notification';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -30,5 +32,6 @@ export async function POST(req: Request) {
     console.error('ESAT report persistence failed', { code: error.code });
     return json({ ok: false, error: 'Your report could not be saved. Please retry.' }, 503);
   }
+  after(() => notifyESATReport(adminClient(), data.report_id));
   return json({ ok: true, ...data });
 }

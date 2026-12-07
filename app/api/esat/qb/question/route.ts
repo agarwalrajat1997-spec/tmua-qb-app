@@ -71,7 +71,7 @@ export async function GET(req: Request) {
 
   const { searchParams } = new URL(req.url);
 
-  let identity = canonicalQuestionIdentity((
+  const identity = canonicalQuestionIdentity((
     searchParams.get("qid") ||
     searchParams.get("id") ||
     ""
@@ -90,9 +90,6 @@ export async function GET(req: Request) {
   }
 
   const supabase = adminClient();
-  const { data: alias, error: aliasError } = await supabase.from('esat_question_aliases').select('canonical_qid').eq('alias', identity).maybeSingle().retry(false);
-  if (aliasError) return json({ ok: false, error: 'Question identities temporarily unavailable.' }, 503);
-  if (alias) identity = alias.canonical_qid;
   let lastError: any = null;
 
   for (const table of ESAT_TABLE_CANDIDATES) {
@@ -140,6 +137,15 @@ export async function GET(req: Request) {
 
   if (lastError) {
     return json({ ok: false, error: "Question service temporarily unavailable. Please retry." }, 503);
+  }
+  // Most requests already use a canonical identity. Resolve retired duplicate
+  // links only after the normal lookup, avoiding a query on every question.
+  const { data: alias, error: aliasError } = await supabase.from('esat_question_aliases').select('canonical_qid').eq('alias', identity).maybeSingle().retry(false);
+  if (aliasError) return json({ ok: false, error: 'Question identities temporarily unavailable.' }, 503);
+  if (alias) {
+    const canonical = await supabase.from(ESAT_TABLE_CANDIDATES[0]).select(ESAT_QUESTION_COLUMNS).eq('qid', alias.canonical_qid).eq('is_active', true).maybeSingle().retry(false);
+    if (canonical.error) return json({ ok: false, error: 'Question service temporarily unavailable.' }, 503);
+    if (canonical.data) return success(ESAT_TABLE_CANDIDATES[0], canonical.data, identity);
   }
   return json(
     {

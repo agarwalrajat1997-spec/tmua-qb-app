@@ -7,6 +7,7 @@ import './reports.css';
 type Report = {
   id: string; qid: string; content_version: number; user_email: string; report_text: string;
   status: string; owner_email: string | null; resolution: string; created_at: string; updated_at: string;
+  notification_status: string; notification_started_at: string | null;
   question_snapshot: { prompt_html: string; options: { label: string; html: string }[]; answer: string; solution_html: string };
 };
 const statuses = ['open','investigating','resolved','dismissed'];
@@ -17,6 +18,15 @@ function ReportCard({ report, refresh }: { report: Report; refresh: () => void }
   const [resolution, setResolution] = useState(report.resolution);
   const [message, setMessage] = useState('');
   const [saving, setSaving] = useState(false);
+  async function retryNotification() {
+    setSaving(true); setMessage('');
+    try {
+      const response = await fetch('/api/esat/qb/admin/reports', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20000), body: JSON.stringify({ id: report.id }) });
+      if (!response.ok) throw Error('Could not queue email. Please retry.');
+      setMessage('Email queued. Refresh reports shortly to check delivery.');
+    } catch (error) { setMessage(error instanceof Error ? error.message : 'Email could not be queued.'); }
+    finally { setSaving(false); }
+  }
   async function save(event: FormEvent) {
     event.preventDefault(); setSaving(true); setMessage('');
     try {
@@ -32,6 +42,7 @@ function ReportCard({ report, refresh }: { report: Report; refresh: () => void }
     <h2>{report.qid} · version {report.content_version}</h2>
     <p>{report.user_email} · {new Date(report.created_at).toLocaleString()}</p>
     <p className="report-comment">{report.report_text}</p>
+    <p>Email notification: {report.notification_status}{report.notification_status !== 'sent' && (report.notification_status !== 'sending' || Date.parse(report.notification_started_at || '') < Date.now() - 600000) && <button disabled={saving} onClick={() => void retryNotification()}>Retry email notification</button>}</p>
     <p><small>Reference: {report.id}</small> · <a href={`/esat-question-bank?qid=${encodeURIComponent(report.qid)}`}>Open current question</a></p>
     <details><summary>Question as reported</summary><MathHtml html={report.question_snapshot.prompt_html} />
       {report.question_snapshot.options.map(option => <div key={option.label}><strong>{option.label}</strong> <MathHtml html={option.html} /></div>)}
