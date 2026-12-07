@@ -43,19 +43,22 @@ export function loadMathJax(): Promise<MathJaxApi> {
     const win = window as unknown as { MathJax: any };
     win.MathJax = mathJaxConfig();
     const script = document.createElement("script");
+    const fail = (error: unknown) => {
+      script.remove();
+      loading = undefined;
+      reject(error instanceof Error ? error : Error("Math renderer unavailable"));
+    };
     script.src = "/tmua-studio/vendor/mathjax/tex-svg.js";
     script.async = true;
     script.onload = () => {
       if (!win.MathJax?.startup?.promise) {
-        reject(Error("Math renderer unavailable"));
+        fail(Error("Math renderer unavailable"));
         return;
       }
-      win.MathJax.startup.promise.then(() => resolve(win.MathJax), reject);
+      win.MathJax.startup.promise.then(() => resolve(win.MathJax), fail);
     };
     script.onerror = () => {
-      script.remove();
-      loading = undefined;
-      reject(
+      fail(
         Error("Math renderer could not load. Reopen the question to retry."),
       );
     };

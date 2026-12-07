@@ -10,6 +10,9 @@ export type ESATQuestion = {
   subtopic: string;
   difficulty: number;
   tags?: string[];
+  aliases?: string[];
+  content_version?: number;
+  attempts_invalid_before?: string | null;
 };
 
 export type ESATDetail = ESATQuestion & {

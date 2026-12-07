@@ -131,8 +131,15 @@ export default function ESATQuestionBank() {
   const [reportStatus, setReportStatus] = useState('');
   const [reportSending, setReportSending] = useState(false);
   const reportGeneration = useRef(0);
+  const reportRequestId = useRef('');
+  const [mathError, setMathError] = useState(false);
+  useEffect(() => {
+    const onError = () => setMathError(true);
+    window.addEventListener('ts-math-error', onError);
+    return () => window.removeEventListener('ts-math-error', onError);
+  }, []);
   function reportQuestion(question: ESATQuestion, selected: string) {
-    reportGeneration.current++;
+    reportGeneration.current++; reportRequestId.current = crypto.randomUUID();
     setReport({ question, selected }); setReportComment(''); setReportStatus(''); setReportSending(false);
     reportDialog.current?.showModal(); window.dispatchEvent(new Event('ts-bank-focus'));
   }
@@ -140,24 +147,23 @@ export default function ESATQuestionBank() {
     event.preventDefault();
     if (!report || !reportComment.trim() || reportSending) return;
     const request = reportGeneration.current;
+    const requestId = reportRequestId.current;
     const q = report.question;
     setReportSending(true); setReportStatus('');
     try {
-      // Reuse the existing ESAT report service and template; capture identity
-      // from the selected card, never its position in a filtered list.
-      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20000),
-        body: JSON.stringify({ service_id: 'service_5l4w8x2', template_id: 'template_z2l4lf8', user_id: '9jjn3yBHl6S88hITy', template_params: {
-          to_email: 'rajat.agarwal@thrivingscholars.com', email_subject: `ESAT bug report - Question ${q.display_order}`,
-          report_message: 'Report a problem in this question.', comment: reportComment.trim(), question_label: `Question ${q.display_order}`,
-          question_number: String(q.display_order), display_order: String(q.db_display_order ?? q.display_order),
-          qid: q.qid, question_id: q.id || q.qid, paper: q.paper, topic: q.topic, subtopic: q.subtopic,
-          difficulty: String(q.difficulty), selected_answer: report.selected || 'Not selected', checked_status: progressLabel(currentProgress.current[q.qid]),
-          page_url: window.location.href, submitted_at: new Date().toISOString(),
-        } }),
+      const detail = await getDetail(q);
+      const response = await fetch('/api/esat/qb/report', {
+        method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({ request_id: requestId, qid: q.qid,
+          report_text: reportComment.trim(), content_version: detail.content_version,
+          selected_answer: report.selected, checked_status: progressLabel(currentProgress.current[q.qid]) }),
       });
-      if (!response.ok) throw new Error('The report could not be submitted. Please try again.');
-      if (request === reportGeneration.current) { setReportStatus('Thank you. Your report has been submitted.'); setReportComment(''); }
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || 'The report could not be saved. Please try again.');
+      if (request === reportGeneration.current) {
+        setReportStatus(`Thank you. Your ESAT report is saved. Reference: ${result.report_id}`);
+        setReportComment(''); reportRequestId.current = crypto.randomUUID();
+      }
     } catch (e) { if (request === reportGeneration.current) setReportStatus(message(e)); }
     finally { if (request === reportGeneration.current) setReportSending(false); }
   }
@@ -168,6 +174,9 @@ export default function ESATQuestionBank() {
       if (!data.user_id) throw new Error('Could not verify your account. Please reload.');
       const restored = await loadProgress(data.user_id, data.questions);
       if (!active) return;
+      const requested = new URLSearchParams(window.location.search).get('qid');
+      const linked = requested ? data.questions.find(q => q.qid === requested || q.id === requested || q.aliases?.includes(requested)) : undefined;
+      if (linked) { setFilters({ ...initialFilters, module: linked.paper, search: linked.qid }); setPractice(true); setPage(0); }
       setViewer(data.user_id); setQuestions(data.questions); setProgress(restored.progress); setFilterProgress(restored.progress); currentProgress.current = restored.progress;
       setSync(restored.warnings.join(' ') || (restored.syncState === 'offline' ? 'Account sync is pending. Your work is retained on this device.' : ''));
       try { setTimerVisible(localStorage.getItem(`ts-esat-timers:v1:${data.user_id}`) === 'true'); } catch { /* Optional preference. */ }
@@ -257,6 +266,7 @@ export default function ESATQuestionBank() {
     <aside className="portal-sidebar" aria-label="Portal navigation"><div className="workspace-label">YOUR ESAT<br />WORKSPACE</div><nav className="workspace-nav"><button className="workspace-link active" aria-current="page" onClick={() => setPractice(false)}><span className="nav-number">1</span><span className="nav-text">Question Bank</span></button><a className="workspace-link" href="/esat?section=practice"><span className="nav-number">2</span><span className="nav-text">Practice Tests</span></a><a className="workspace-link" href="/esat?section=classes"><span className="nav-number">3</span><span className="nav-text">Classes</span></a></nav><div className="sidebar-secondary"><a className="resource-link" href="/esat?section=resources"><BookOpen className="icon" /><span className="nav-text">Resources</span></a></div><div className="sidebar-foot"><strong>Support</strong><a href="mailto:outreach@thrivingscholars.com">outreach@<wbr />thrivingscholars.com</a><a href="https://wa.me/447459070019">WhatsApp: +44 7459 070019</a></div></aside>
     <main className="ts-questionbank" id="esat-bank-main" aria-busy={loading}>
       {loading && <section className="bank-loading" role="status"><span className="bank-loading-spinner" aria-hidden="true" /><h1>Getting your ESAT question bank ready</h1><p>Loading your modules and saved progress…</p></section>}
+      {mathError && <div className="bank-error" role="alert">Math formatting could not load. <button className="btn" onClick={() => { setMathError(false); window.dispatchEvent(new Event('ts-retry-math')); }}>Retry math formatting</button></div>}
       {error && <div className="bank-error" role="alert"><p>{error}</p><button className="btn" onClick={() => setRetry(n => n + 1)}>Retry loading</button><a className="btn" href="/esat-login">Sign in</a></div>}
       {!loading && !error && <section className="qb-view">
         <div className="practice-topline">{practice ? <button className="text-link" onClick={() => { setPractice(false); changeFilters({ search: '', topic: 'all', status: 'all' }); }}>All topics</button> : <span className="view-label">YOUR ESAT PRACTICE</span>}<span className="bank-sync" role="status">{sync}</span></div>
@@ -276,10 +286,10 @@ export default function ESATQuestionBank() {
         <footer className="esat-footer"><p>Practise the modules required for your chosen course. Difficulty levels describe this question bank.</p><a href="/esat?section=resources">Formula sheets and ESAT resources</a></footer>
       </section>}
     </main>
-    <dialog ref={reportDialog} className="qb-modal esat-report-dialog" aria-labelledby="esat-report-title" onClose={() => { reportGeneration.current++; window.dispatchEvent(new Event('ts-bank-focus')); }}>
+    <dialog ref={reportDialog} className="qb-modal esat-report-dialog" aria-labelledby="esat-report-title" onClose={() => { reportGeneration.current++; reportRequestId.current = crypto.randomUUID(); window.dispatchEvent(new Event('ts-bank-focus')); }}>
       <header><h2 id="esat-report-title">Report a question</h2><button className="icon-btn" aria-label="Close report" onClick={() => reportDialog.current?.close()}><X className="icon" /></button></header>
       <p>{report ? `Question ${report.question.display_order} · ${moduleLabel(report.question.paper)} · ${topicLabel(report.question.topic)}` : ''}</p>
-      <form onSubmit={event => void submitReport(event)}><label htmlFor="esat-report-comment">What needs correcting?</label><textarea id="esat-report-comment" required maxLength={5000} rows={5} autoFocus value={reportComment} onChange={event => setReportComment(event.target.value)} disabled={reportSending} /><button className="btn primary" disabled={reportSending || !reportComment.trim()}>{reportSending ? 'Submitting…' : 'Submit report'}</button><p role="status">{reportStatus}</p></form>
+      <form onSubmit={event => void submitReport(event)}><label htmlFor="esat-report-comment">What needs correcting?</label><textarea id="esat-report-comment" required minLength={5} maxLength={4000} rows={5} autoFocus value={reportComment} onChange={event => setReportComment(event.target.value)} disabled={reportSending} /><button className="btn primary" disabled={reportSending || !reportComment.trim()}>{reportSending ? 'Submitting…' : 'Submit report'}</button><p role="status">{reportStatus}</p></form>
     </dialog>
     <dialog ref={dialog} className="qb-modal solution-modal esat-solution" aria-labelledby="esat-solution-title" onClose={() => { generation.current++; window.dispatchEvent(new Event('ts-bank-focus')); }}><header className="solution-modal-header"><div><h2 id="esat-solution-title">Worked solution</h2><p>{solutionQ ? `${moduleLabel(solutionQ.paper)} · ${topicLabel(solutionQ.topic)}` : ''}</p></div><button className="icon-btn" aria-label="Close solution" onClick={() => dialog.current?.close()}><X className="icon" /></button></header>{solution ? <Solution key={solution.qid} q={solution} /> : <div className="bank-modal-loading" role="status">{solutionError || 'Loading the solution…'}{solutionError && solutionQ && <button className="btn" onClick={() => void showSolution(solutionQ)}>Retry solution</button>}</div>}</dialog>
   </div>;

@@ -38,6 +38,8 @@ const ESAT_QUESTION_COLUMNS = [
   "source_json",
   "is_active",
   "updated_at",
+  "content_version",
+  "attempts_invalid_before",
 ].join(",");
 
 function looksLikeUuid(value: string): boolean {
@@ -69,7 +71,7 @@ export async function GET(req: Request) {
 
   const { searchParams } = new URL(req.url);
 
-  const identity = canonicalQuestionIdentity((
+  let identity = canonicalQuestionIdentity((
     searchParams.get("qid") ||
     searchParams.get("id") ||
     ""
@@ -88,6 +90,9 @@ export async function GET(req: Request) {
   }
 
   const supabase = adminClient();
+  const { data: alias, error: aliasError } = await supabase.from('esat_question_aliases').select('canonical_qid').eq('alias', identity).maybeSingle().retry(false);
+  if (aliasError) return json({ ok: false, error: 'Question identities temporarily unavailable.' }, 503);
+  if (alias) identity = alias.canonical_qid;
   let lastError: any = null;
 
   for (const table of ESAT_TABLE_CANDIDATES) {

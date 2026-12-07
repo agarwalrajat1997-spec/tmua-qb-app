@@ -311,7 +311,7 @@ export async function POST(req: Request) {
       for (const table of ESAT_TABLE_CANDIDATES) {
         const result = await adminClient()
           .from(table)
-          .select("qid")
+          .select("qid,attempts_invalid_before")
           .in("qid", requestedQids)
           .retry(false);
 
@@ -326,6 +326,14 @@ export async function POST(req: Request) {
         canonicalQids = new Set(
           (result.data || []).map((row: any) => String(row.qid)),
         );
+        const cutoffs = new Map((result.data || []).map((q: any) => [q.qid, q.attempts_invalid_before]));
+        for (const row of rows) {
+          const cutoff = cutoffs.get(row.question_id);
+          if (cutoff && (!row.answer_submitted_at || Date.parse(row.answer_submitted_at) < Date.parse(String(cutoff)))) {
+            row.status = 'seen'; row.selected_answer = null; row.submission_id = null;
+            row.answer_submitted_at = null; row.answer_elapsed_seconds = null;
+          }
+        }
         break;
       }
 

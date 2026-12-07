@@ -20,6 +20,8 @@ const ESAT_META_COLUMNS = [
   "difficulty",
   "tags",
   "is_active",
+  "content_version",
+  "attempts_invalid_before",
 ].join(",");
 
 const PAGE_SIZE = 1000;
@@ -84,6 +86,10 @@ export async function GET() {
       continue;
     }
 
+    const { data: aliasRows, error: aliasError } = await supabase.from('esat_question_aliases').select('alias,canonical_qid').retry(false);
+    if (aliasError) return noStoreJson({ ok: false, error: 'Question identities temporarily unavailable.' }, 503);
+    const aliases = new Map<string, string[]>();
+    for (const row of aliasRows || []) aliases.set(row.canonical_qid, [...(aliases.get(row.canonical_qid) || []), row.alias]);
     const questions = (rows || []).map((row: any, index: number) => {
       const q = normaliseQuestion(row, index);
 
@@ -100,6 +106,9 @@ export async function GET() {
         difficulty: q.difficulty,
         tags: q.tags ?? [],
         kind: q.kind ?? "question",
+        aliases: aliases.get(q.qid) || [],
+        content_version: row.content_version,
+        attempts_invalid_before: row.attempts_invalid_before,
       };
     });
 
