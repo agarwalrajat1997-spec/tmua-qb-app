@@ -1,0 +1,36 @@
+{
+  "fix_key": "esat-audit-2026-12-07-blank-option",
+  "patches": [
+    {
+      "qid": "ESAT-P1-0774-DA91BD1C",
+      "expected_updated_at": "2026-07-21 21:48:12.490174+00",
+      "changes": {
+        "prompt_html": "<p>Let \\(f\\) be a polynomial with real coefficients. Consider the statements:</p><p>P: \\(f(x)=0\\) for exactly three distinct real values of \\(x\\).</p><p>Q: \\(f'(x)=0\\) for exactly two distinct real values of \\(x\\).</p><p>Which is correct?</p>",
+        "options": [
+          {
+            "html": "P is necessary but not sufficient for Q.",
+            "label": "A"
+          },
+          {
+            "html": "P is sufficient but not necessary for Q.",
+            "label": "B"
+          },
+          {
+            "html": "P is necessary and sufficient for Q.",
+            "label": "C"
+          },
+          {
+            "html": "P is neither necessary nor sufficient for Q.",
+            "label": "D"
+          }
+        ],
+        "solution_html": "<p>P is not sufficient for Q. Take \\(f(x)=x^3(x^2-1)\\). Its three distinct real zeros are \\(-1,0,1\\), while \\(f'(x)=x^2(5x^2-3)\\) has three distinct real zeros: \\(0\\) and \\(\\pm\\sqrt{3/5}\\). Thus P is true and Q is false.</p><p>P is not necessary for Q. Take \\(f(x)=x^3-3x+3\\). Its derivative \\(3(x^2-1)\\) has exactly two real zeros, \\(-1\\) and \\(1\\). The local maximum and minimum have values 5 and 1, both positive; the cubic therefore crosses the horizontal axis only once, to the left of \\(-1\\). Thus Q is true and P is false.</p><p>P is neither necessary nor sufficient for Q, so the answer is D.</p>",
+        "topic": "7_Calculus"
+      },
+      "reason": "Remove an empty fifth choice, define the function class and use explicit counterexamples within the Mathematics 2 syllabus.",
+      "reset_attempts": false,
+      "classification_reviewed": true,
+      "retired": null
+    }
+  ]
+}
