@@ -637,6 +637,45 @@ body:has(.tmua-bank-root:not(.bank-embedded)){margin:0}
 .tmua-bank-root .bank-error .btn{margin:12px 10px 0 0}
 .tmua-bank-root .question-loading{min-height:180px;color:var(--muted);display:grid;place-content:center;gap:15px}
 .tmua-bank-root .question-stem img,.qb-modal .solution-question-stem img{max-width:100%;height:auto;display:block;margin:12px auto}
+
+/* A solution pane can be narrow even on a desktop. Size diagram choices
+   against the space for the question itself, including on the ESAT portal. */
+.ts-questionbank .question-content:has(.options-grid .option-value img),
+.qb-modal.solution-modal .solution-question-pane:has(.solution-question-options .option-value img) {
+  container: diagram-options / inline-size;
+}
+.ts-questionbank .options-grid:has(.option-value img),
+.qb-modal.solution-modal .solution-question-options:has(.option-value img) {
+  grid-template-columns: minmax(0, 1fr);
+}
+@container diagram-options (min-width: 40rem) {
+  .ts-questionbank .options-grid:has(.option-value img),
+  .qb-modal.solution-modal .solution-question-options:has(.option-value img) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ts-questionbank .answer-option:has(.option-value img),
+.qb-modal.solution-modal .solution-question-option:has(.option-value img) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  align-content: start;
+  min-width: 0;
+}
+.ts-questionbank .option-value :is(p, figure):has(img),
+.qb-modal.solution-modal .option-value :is(p, figure):has(img) {
+  margin: 0;
+}
+.ts-questionbank .option-value img,
+.qb-modal.solution-modal .option-value img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 26rem;
+  margin-inline: auto;
+}
+
 .tmua-bank-root .math-html,.qb-modal .math-html{overflow-wrap:anywhere;min-width:0}
 .tmua-bank-root mjx-container[display=true],.qb-modal mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-block:5px}
 .tmua-bank-root .answer-option.selected{background:#fff4d0;border-color:#d6ab4a}
