@@ -85,6 +85,10 @@ export function questionMedia(q: ESATDetail) {
 
 export function normalizeESATDetail(q: ESATDetail, meta: ESATQuestion): ESATDetail {
   if (q.qid !== meta.qid || meta.id && q.id !== meta.id) throw new Error('This question does not match the selected question. Please reload.');
-  return { ...q, options: Array.isArray(q.options) ? q.options.map(o => ({ label: String(o.label).trim(), html: String(o.html || '') })) : [],
+  return { ...q, options: Array.isArray(q.options) ? q.options.map(o => ({
+    label: String(o.label).trim(),
+    // A legacy importer put a bare "." or "()" before some picture-only options.
+    html: String(o.html || '').replace(/^\s*(?:\.|\(\s*\))\s*(?=(?:<p>\s*)?<img\b)/i, ''),
+  })) : [],
     answer: String(q.answer || '').trim().toUpperCase(), nice_tip_html: String(q.nice_tip_html || ''), solution_html: String(q.solution_html || '') };
 }

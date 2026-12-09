@@ -17,6 +17,11 @@ assert.equal(filterESATQuestions(questions,{}, {...base,search:'  ESAT-M2-A  '})
 assert.deepEqual(['P7. Radioactivity','P2. Magnetism','P1. Electricity'].sort(compareTopics),['P1. Electricity','P2. Magnetism','P7. Radioactivity']);
 const detail={...q1,prompt_html:'<p>Question</p><img src="https://example.com/a.png">',options:[{label:'A',html:'<p>1</p>'}],answer:' a ',solution_html:'<p>Explanation</p>',nice_tip_html:'',page_assets:['https://example.com/a.png','https://example.com/b.png','https://example.com/b.png','javascript:alert(1)']};
 assert.equal(normalizeESATDetail(detail,q1).answer,'A');
+const image = '<p><img src="/diagram.png" alt="Rising line"></p>';
+const optionHtml = ['.' + image, '()' + image, 'Gradient = 0.5' + image, '(x)' + image, '<p>0.5</p>'];
+const imageDetail = {...detail, options:optionHtml.map((html,i) => ({label:String.fromCharCode(65+i),html}))};
+assert.deepEqual(normalizeESATDetail(imageDetail,q1).options.map(o => o.html),
+  [image, image, 'Gradient = 0.5' + image, '(x)' + image, '<p>0.5</p>']);
 assert.throws(()=>normalizeESATDetail({...detail,qid:q2.qid},q1),/does not match/);
 assert.deepEqual(questionMedia(detail),[{url:'https://example.com/b.png',label:'Question diagram'}]);
 assert.deepEqual(questionMedia({...detail,page_assets:['/esat-question-bank/physics/images/diagram.png','//untrusted.example/image.png']}),[{url:'/esat-question-bank/physics/images/diagram.png',label:'Question diagram'}]);
