@@ -14,12 +14,24 @@ export type ReleasedQuestion = SourceQuestion & {
 const root = join(process.cwd(), "content", "tmua-studio");
 const read = <T,>(name: string): T => JSON.parse(readFileSync(join(root, name), "utf8")) as T;
 const eligibility = read<{active_audit_ids: string[]; excluded_ids: string[]; bank_aliases: Record<string,string>}>("eligibility.json");
-const studentCopy = read<Record<string,{solutionHtml:string;steps?:string[];hints?:string[]}>>("student-copy-20261108.json");
+type StudentCopy = {
+  promptHtml?: string;
+  optionHtml?: Record<string, string>;
+  diagramDescription?: string;
+  solutionHtml: string;
+  steps?: string[];
+  hints?: string[];
+};
+const studentCopy = read<Record<string, StudentCopy>>("student-copy-20261108.json");
 function withStudentCopy(q: ReleasedQuestion): ReleasedQuestion {
   const edit = studentCopy[q.content_version];
   if (!edit) return q;
   const ref = q.audited_reference as Record<string,unknown> | undefined;
-  return {...q, solution_html:edit.solutionHtml, ...(edit.steps && ref ? {audited_reference:{
+  const optionHtml = edit.optionHtml;
+  const options = optionHtml && Array.isArray(q.options)
+    ? q.options.map(o => ({...o, html: optionHtml[o.label] ?? o.html}))
+    : q.options;
+  return {...q, prompt_html: edit.promptHtml ?? q.prompt_html, options, solution_html:edit.solutionHtml, ...(edit.steps && ref ? {audited_reference:{
     ...ref, ordinary_method:edit.steps.join(" "), concise_proof:edit.steps.join(" "),
   }} : {})};
 }
@@ -117,12 +129,16 @@ export function questionGuide(q: ReleasedQuestion) {
     guide.enrichment.hints = [{hint_id:"first-step",stage:"orient",text:hint,skill_ids:[]}];
   }
   const edit = studentCopy[q.content_version];
+  if (edit?.diagramDescription) {
+    guide.enrichment.accessibility = {...guide.enrichment.accessibility,
+      diagram_required: true, diagram_description: edit.diagramDescription};
+  }
   if (edit?.steps && edit.hints) {
     const e = guide.enrichment;
     e.ordinary_method = e.concise_proof = edit.steps.join(" ");
     e.hints = edit.hints.map((text,i)=>({hint_id:"H"+(i+1),stage:i?"method":"orient",text,skill_ids:[]}));
     e.solution_steps = edit.steps.map((explanation,i)=>({step_id:"S"+(i+1),explanation,check:"",skill_ids:[]}));
-    // Earlier annotations discuss wording no longer present in these two questions.
+    // Earlier annotations may discuss wording that has since been corrected.
     e.error_hypotheses = []; e.shortcut_assessments = []; e.teaching_note = "";
   }
   if (q.content_version === "studio-20261029-30918975bbc41ae9983d6645") {
