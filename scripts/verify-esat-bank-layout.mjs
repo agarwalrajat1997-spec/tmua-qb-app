@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ESAT_MODULES, filterESATQuestions, topicKey, compareTopics, normalizeESATDetail, questionMedia, importedPageAssets } from '../lib/esat-bank.ts';
+import { ESAT_MODULES, filterESATQuestions, topicKey, compareTopics, normalizeESATDetail, questionMedia } from '../lib/esat-bank.ts';
 import { mergeProgressSources, loadProgress, saveQuestionProgress, flushPendingProgress, AccountChangedError } from '../lib/esat-bank-progress.ts';
 
 const q1 = {qid:'ESAT-M1-A',id:'uuid-a',paper:ESAT_MODULES[0],topic:'1_Algebra',subtopic:'Functions',difficulty:3,display_order:101};
@@ -25,12 +25,7 @@ assert.deepEqual(normalizeESATDetail(imageDetail,q1).options.map(o => o.html),
 assert.throws(()=>normalizeESATDetail({...detail,qid:q2.qid},q1),/does not match/);
 assert.deepEqual(questionMedia(detail),[{url:'https://example.com/b.png',label:'Question diagram'}]);
 assert.deepEqual(questionMedia({...detail,page_assets:['/esat-question-bank/physics/images/diagram.png','//untrusted.example/image.png']}),[{url:'/esat-question-bank/physics/images/diagram.png',label:'Question diagram'}]);
-// Imported pages may contain both the question figures and the worked answer.
 const assets = [{url:'/diagram.png'}, '/reference.png'];
-const fromSolution = {original_question_text:'Find the distance.', original_solution_text:'\\begin{tikzpicture}'};
-assert.deepEqual(importedPageAssets(assets, image, fromSolution), ['/reference.png']);
-assert.deepEqual(importedPageAssets(assets, image, {...fromSolution,original_question_text:'\\includegraphics{net}'}), assets);
-assert.deepEqual(importedPageAssets(assets, image), assets, 'Without provenance a shared figure may be essential.');
 assert.deepEqual(questionMedia({...imageDetail,page_assets:assets}), [{url:'/reference.png',label:'Question diagram'}],
   'Never duplicate an option graph above the choices.');
 

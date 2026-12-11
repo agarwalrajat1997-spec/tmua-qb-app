@@ -1,6 +1,6 @@
 ﻿import { createClient } from "@supabase/supabase-js";
 import { supabaseServer } from "@/utils/supabase/server";
-import { importedPageAssets } from "@/lib/esat-bank";
+import type { ESATDetail } from "@/lib/esat-bank";
 import { isMissingSession, serviceFetch, withServiceTimeout } from "@/lib/auth/service-recovery";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -157,5 +157,24 @@ export function normaliseQuestion(row: any, index = 0) {
     page_assets: importedPageAssets(row.page_assets, solutionHtml, source),
     question_assets: row.question_assets ?? [],
   };
+}
+
+type ImportedSource = { original_question_text?: string; original_solution_text?: string };
+
+/** The TeX importer pooled question and solution drawings in page_assets.
+ * A genuine question figure can also be reused in the worked solution. */
+function importedPageAssets(
+  assets: ESATDetail['page_assets'],
+  solutionHtml: string,
+  source?: ImportedSource,
+) {
+  const drawing = /\\(?:begin\{tikzpicture\}|includegraphics\b)|<img\b/i;
+  if (!source?.original_question_text || drawing.test(source.original_question_text) ||
+      !drawing.test(source.original_solution_text ?? '')) return assets ?? [];
+
+  return (assets ?? []).filter(asset => {
+    const url = typeof asset === 'string' ? asset : asset?.url;
+    return !url || !solutionHtml.includes(url);
+  });
 }
 

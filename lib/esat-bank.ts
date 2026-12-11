@@ -72,25 +72,6 @@ export function filterESATQuestions(questions: readonly ESATQuestion[], progress
   }));
 }
 
-type ImportedSource = { original_question_text?: string; original_solution_text?: string };
-
-/** The TeX importer pooled question and solution drawings in page_assets.
- * A genuine question figure can also be reused in the worked solution. */
-export function importedPageAssets(
-  assets: ESATDetail['page_assets'],
-  solutionHtml: string,
-  source?: ImportedSource,
-) {
-  const drawing = /\\(?:begin\{tikzpicture\}|includegraphics\b)|<img\b/i;
-  if (!source?.original_question_text || drawing.test(source.original_question_text) ||
-      !drawing.test(source.original_solution_text ?? '')) return assets ?? [];
-
-  return (assets ?? []).filter(asset => {
-    const url = typeof asset === 'string' ? asset : asset?.url;
-    return url && !solutionHtml.includes(url);
-  });
-}
-
 /** Keep supplemental diagrams separate from embedded question and option images. */
 export function questionMedia(q: ESATDetail) {
   const seen = new Set<string>();
