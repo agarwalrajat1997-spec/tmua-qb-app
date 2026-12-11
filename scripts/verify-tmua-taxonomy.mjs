@@ -124,6 +124,12 @@ for (const source of effectiveSources) {
   }
   const copy = studentCopy[source.content_version];
   const expectedPrompt = copy?.promptHtml ?? source.prompt_html;
+  if (copy?.promptHtml && !copy.solutionHtml) {
+    assert.equal(selected.solution_html, source.solution_html, 'Prompt-only correction lost the solution for ' + qid);
+  }
+  if (copy?.promptHtml && /<img\b/i.test(copy.promptHtml)) {
+    assert.doesNotMatch(copy.promptHtml.split(/<img\b/i)[0], /\bshown (?:in the figure )?above\b/i, qid);
+  }
   assert.equal(payload.prompt_html, expectedPrompt, `Prompt changed: ${qid}`);
   // A pre-existing display correction fixes this one malformed English option;
   // the taxonomy overlay must preserve the established question payload.
@@ -155,6 +161,21 @@ assert.deepEqual(graphPayload.options.map(o => [o.label, imageSources(o.html)]),
 assert.ok(graphPayload.options.every(o => /alt="Straight line crossing the y-axis/.test(o.html)));
 assert.match(graph.solution_html, /g\(x\)=2x\+3/);
 assert.match(questionGuide(graph).enrichment.accessibility.diagram_description, /y-axis at 5/);
+
+const quadratic = resolveQuestion('TMUA-P1-0303-C6A87BC8');
+assert.equal(quadratic.answer, 'A');
+const plots = publicQuestion(quadratic).options;
+assert.deepEqual(plots.map(o=>o.label), ['A','B','C','D']);
+assert.equal(new Set(plots.flatMap(o=>imageSources(o.html))).size, 4);
+for (const option of plots) {
+  assert.equal(imageSources(option.html).length, 1);
+  assert.ok(imageSources(option.html)[0].endsWith('/quadratic-' + option.label.toLowerCase() + '.png'));
+  assert.match(option.html, /alt="[^"]+parabola with x-intercepts/);
+}
+const derivative = resolveQuestion('TMUA-P1-0223-09A1D4C3');
+assert.equal(derivative.answer, 'B');
+assert.match(derivative.prompt_html, /\/derivative\.png/);
+assert.doesNotMatch(derivative.prompt_html, /Diagram correction|shown above/i);
 
 // Regression cases for the observed duplicate display labels and imported
 // entities. Number prefixes belong to topics, not to mathematical subtopics.

@@ -72,12 +72,13 @@ export function filterESATQuestions(questions: readonly ESATQuestion[], progress
   }));
 }
 
-/** Preserve imported diagrams without duplicating assets already in the prompt. */
+/** Keep supplemental diagrams separate from embedded question and option images. */
 export function questionMedia(q: ESATDetail) {
   const seen = new Set<string>();
   return (q.page_assets || []).flatMap(asset => {
-    const url = typeof asset === 'string' ? asset : asset.url;
-    if (!url || !/^https?:\/\/|^\/(?!\/)/i.test(url) || q.prompt_html.includes(url) || seen.has(url)) return [];
+    const url = typeof asset === 'string' ? asset : asset?.url;
+    if (!url || !/^https?:\/\/|^\/(?!\/)/i.test(url) || seen.has(url)) return [];
+    if (q.prompt_html.includes(url) || q.options.some(o => o.html.includes(url))) return [];
     seen.add(url);
     return [{ url, label: typeof asset === 'string' ? 'Question diagram' : asset.label || 'Question diagram' }];
   });

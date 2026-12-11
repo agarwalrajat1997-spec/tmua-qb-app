@@ -25,6 +25,9 @@ assert.deepEqual(normalizeESATDetail(imageDetail,q1).options.map(o => o.html),
 assert.throws(()=>normalizeESATDetail({...detail,qid:q2.qid},q1),/does not match/);
 assert.deepEqual(questionMedia(detail),[{url:'https://example.com/b.png',label:'Question diagram'}]);
 assert.deepEqual(questionMedia({...detail,page_assets:['/esat-question-bank/physics/images/diagram.png','//untrusted.example/image.png']}),[{url:'/esat-question-bank/physics/images/diagram.png',label:'Question diagram'}]);
+const assets = [{url:'/diagram.png'}, '/reference.png'];
+assert.deepEqual(questionMedia({...imageDetail,page_assets:assets}), [{url:'/reference.png',label:'Question diagram'}],
+  'Never duplicate an option graph above the choices.');
 
 const merged=mergeProgressSources(questions,{[q1.qid]:{status:'wrong',selected_answer:'B',flagged:false,updated_at:'2026-11-30T13:00:00Z'}},{parsed:{answers:{[q1.qid]:{selected:'A',checked:true,isCorrect:true,flagged:true,updated_at:'2026-11-29T13:00:00Z'},'1':{selected:'E',checked:true,isCorrect:true},'102':{selected:'E'}}}});
 assert.equal(merged[q1.qid].selected_answer,'B');

@@ -1,5 +1,6 @@
 ﻿import { createClient } from "@supabase/supabase-js";
 import { supabaseServer } from "@/utils/supabase/server";
+import type { ESATDetail } from "@/lib/esat-bank";
 import { isMissingSession, serviceFetch, withServiceTimeout } from "@/lib/auth/service-recovery";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -131,6 +132,7 @@ export function normaliseQuestion(row: any, index = 0) {
   // Expose just the headings, never replace corrected live options with the
   // historical rows in source_json.
   const { source_json: source, ...publicRow } = row;
+  const solutionHtml = row.solution_html ?? row.explanation_html ?? row.solution ?? "";
   const headers = source?.option_table?.headers;
   const optionTableHeaders = Array.isArray(headers) ? headers
     .filter((header: any) => header && typeof header.label === "string")
@@ -150,10 +152,29 @@ export function normaliseQuestion(row: any, index = 0) {
     options: row.options ?? [],
     option_table_headers: optionTableHeaders,
     answer: row.answer ?? row.correct_answer ?? row.correct_option ?? "",
-    solution_html: row.solution_html ?? row.explanation_html ?? row.solution ?? "",
+    solution_html: solutionHtml,
     nice_tip_html: row.nice_tip_html ?? row.hint_html ?? row.tip_html ?? "",
-    page_assets: row.page_assets ?? [],
+    page_assets: importedPageAssets(row.page_assets, solutionHtml, source),
     question_assets: row.question_assets ?? [],
   };
+}
+
+type ImportedSource = { original_question_text?: string; original_solution_text?: string };
+
+/** The TeX importer pooled question and solution drawings in page_assets.
+ * A genuine question figure can also be reused in the worked solution. */
+function importedPageAssets(
+  assets: ESATDetail['page_assets'],
+  solutionHtml: string,
+  source?: ImportedSource,
+) {
+  const drawing = /\\(?:begin\{tikzpicture\}|includegraphics\b)|<img\b/i;
+  if (!source?.original_question_text || drawing.test(source.original_question_text) ||
+      !drawing.test(source.original_solution_text ?? '')) return assets ?? [];
+
+  return (assets ?? []).filter(asset => {
+    const url = typeof asset === 'string' ? asset : asset?.url;
+    return !url || !solutionHtml.includes(url);
+  });
 }
 

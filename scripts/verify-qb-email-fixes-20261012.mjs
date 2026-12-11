@@ -10,6 +10,15 @@ const ctx = vm.createContext({ exports: {} });
 vm.runInContext(ts.transpileModule(source.slice(source.indexOf('export function normaliseQuestion')), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText, ctx);
+// Imported pages may pool question diagrams with the worked answer.
+const assets = [{url:'/diagram.png'}, '/reference.png'];
+const sourceDrawing = {original_question_text:'Find the distance.', original_solution_text:'\\begin{tikzpicture}'};
+const diagrams = source_json => Array.from(ctx.exports.normaliseQuestion({
+  source_json, page_assets:assets, solution_html:'<img src="/diagram.png">',
+}).page_assets);
+assert.deepEqual(diagrams(sourceDrawing), ['/reference.png']);
+assert.deepEqual(diagrams({...sourceDrawing,original_question_text:'\\includegraphics{net}'}), assets);
+assert.deepEqual(diagrams(undefined), assets, 'Without provenance a shared figure may be essential.');
 const html = fs.readFileSync('public/esat-question-bank/index.html', 'utf8');
 assert.ok(fs.readFileSync('app/api/esat/qb/question/route.ts', 'utf8').includes('"source_json"'));
 const renderCode = html.slice(html.indexOf('  function renderOptions(meta, q)'), html.indexOf('  function renderFeedback(meta)'));
