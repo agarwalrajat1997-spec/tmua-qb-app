@@ -18,7 +18,7 @@ type StudentCopy = {
   promptHtml?: string;
   optionHtml?: Record<string, string>;
   diagramDescription?: string;
-  solutionHtml: string;
+  solutionHtml?: string;
   steps?: string[];
   hints?: string[];
 };
@@ -31,9 +31,14 @@ function withStudentCopy(q: ReleasedQuestion): ReleasedQuestion {
   const options = optionHtml && Array.isArray(q.options)
     ? q.options.map(o => ({...o, html: optionHtml[o.label] ?? o.html}))
     : q.options;
-  return {...q, prompt_html: edit.promptHtml ?? q.prompt_html, options, solution_html:edit.solutionHtml, ...(edit.steps && ref ? {audited_reference:{
-    ...ref, ordinary_method:edit.steps.join(" "), concise_proof:edit.steps.join(" "),
-  }} : {})};
+  const method = edit.steps?.join(" ");
+  return {
+    ...q,
+    prompt_html: edit.promptHtml ?? q.prompt_html,
+    options,
+    solution_html: edit.solutionHtml ?? q.solution_html,
+    ...(method && ref ? {audited_reference: {...ref, ordinary_method: method, concise_proof: method}} : {}),
+  };
 }
 const originalQuestions = read<ReleasedQuestion[]>("questions.json").map(withStudentCopy);
 // Additional reviewed practice is released separately; preserve the original

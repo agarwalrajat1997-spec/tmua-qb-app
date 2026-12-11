@@ -72,12 +72,32 @@ export function filterESATQuestions(questions: readonly ESATQuestion[], progress
   }));
 }
 
-/** Preserve imported diagrams without duplicating assets already in the prompt. */
+type ImportedSource = { original_question_text?: string; original_solution_text?: string };
+
+/** The TeX importer pooled question and solution drawings in page_assets.
+ * A genuine question figure can also be reused in the worked solution. */
+export function importedPageAssets(
+  assets: ESATDetail['page_assets'],
+  solutionHtml: string,
+  source?: ImportedSource,
+) {
+  const drawing = /\\(?:begin\{tikzpicture\}|includegraphics\b)|<img\b/i;
+  if (!source?.original_question_text || drawing.test(source.original_question_text) ||
+      !drawing.test(source.original_solution_text ?? '')) return assets ?? [];
+
+  return (assets ?? []).filter(asset => {
+    const url = typeof asset === 'string' ? asset : asset?.url;
+    return url && !solutionHtml.includes(url);
+  });
+}
+
+/** Keep supplemental diagrams separate from embedded question and option images. */
 export function questionMedia(q: ESATDetail) {
   const seen = new Set<string>();
   return (q.page_assets || []).flatMap(asset => {
-    const url = typeof asset === 'string' ? asset : asset.url;
-    if (!url || !/^https?:\/\/|^\/(?!\/)/i.test(url) || q.prompt_html.includes(url) || seen.has(url)) return [];
+    const url = typeof asset === 'string' ? asset : asset?.url;
+    if (!url || !/^https?:\/\/|^\/(?!\/)/i.test(url) || seen.has(url)) return [];
+    if (q.prompt_html.includes(url) || q.options.some(o => o.html.includes(url))) return [];
     seen.add(url);
     return [{ url, label: typeof asset === 'string' ? 'Question diagram' : asset.label || 'Question diagram' }];
   });
