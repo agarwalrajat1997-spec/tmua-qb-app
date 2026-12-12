@@ -40,7 +40,14 @@ async function prepareImages(html: string, cache: Map<string, string>) {
     if (!asset.test(src)) throw new StudioError(422, "This diagram is unavailable for feedback. Your working is saved.");
     if (!cache.has(src)) {
       try {
-        const file = join(process.cwd(), "public", src);
+        // Keep a static directory per asset family. Tracing a dynamic path
+        // under public/ would bundle every PDF and other exam in this function.
+        const name = src.slice(src.lastIndexOf("/") + 1);
+        const file = src.startsWith("/images/")
+          ? join(process.cwd(), "public/images/esat-question-bank", src.split("/")[3], name)
+          : src.startsWith("/esat-question-bank/physics/")
+            ? join(process.cwd(), "public/esat-question-bank/physics/images", name)
+            : join(process.cwd(), "public/esat-question-bank/diagrams", name);
         const png = await sharp(file, { density: 144, limitInputPixels: 16_000_000 })
           .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
           .flatten({ background: "white" }).png().toBuffer();
