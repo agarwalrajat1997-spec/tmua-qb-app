@@ -11,7 +11,14 @@ if (publicSupabase.rejectedVariables.length) {
 }
 
 const nextConfig: NextConfig = {
-  outputFileTracingIncludes: { "/api/tmua/studio": ["./content/tmua-studio/**/*"] },
+  outputFileTracingIncludes: {
+    "/api/tmua/studio": ["./content/tmua-studio/**/*"],
+    "/api/esat/studio": [
+      "./public/esat-question-bank/diagrams/*.svg",
+      "./public/esat-question-bank/physics/images/*.png",
+      "./public/images/esat-question-bank/**/*.svg",
+    ],
+  },
   async headers() {
     return [{
       source: "/auth/:path*",

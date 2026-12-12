@@ -50,6 +50,7 @@ function matchesPrefix(
 }
 
 function isEligiblePortalRoute(pathname: string) {
+  if (pathname === "/esat-question-bank/studio" || pathname === "/tmua-question-bank/studio") return false;
   return PORTAL_ROUTE_PREFIXES.some(
     (prefix) => matchesPrefix(pathname, prefix),
   );

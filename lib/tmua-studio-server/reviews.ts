@@ -2,7 +2,9 @@ import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod/v3";
 import { ReviewRequest } from "./contracts";
-import { canonicalQid, type ReleasedQuestion } from "./catalogue";
+import type { SourceQuestion } from "./question-reference";
+import type { Exam } from "./types";
+type ReviewQuestion = SourceQuestion & {exam:Exam;content_version:string};
 import { StudioError } from "./http";
 import { API_QUOTA_ERROR_MESSAGE, failureIsSafeToRetry } from "./provider-errors";
 import {
@@ -12,12 +14,12 @@ import {
 
 const table="tmua_studio_review_jobs";
 type User={id:string;email:string};
-type Job={id:string;request_id:string;status:"reserved"|"pending"|"complete"|"failed";provider_id:string|null;review_context:PendingReview["context"];result:any;model:string;created_at:string;error_code:string|null};
+type Job={id:string;qid:string;request_id:string;status:"reserved"|"pending"|"complete"|"failed";provider_id:string|null;review_context:PendingReview["context"];result:any;model:string;created_at:string;error_code:string|null};
 type ReviewState=
   | {status:"pending"|"missing";requestId:string}
   | {status:"complete";requestId:string;feedback:unknown}
   | {status:"failed";requestId:string;error:string;code:string;retryable:boolean};
-const selection="id,request_id,status,provider_id,review_context,result,model,created_at,error_code";
+const selection="id,qid,request_id,status,provider_id,review_context,result,model,created_at,error_code";
 export function isConfigured(){return !!process.env.OPENAI_API_KEY?.trim() && process.env.ENABLE_AI!=="false";}
 async function load(db:SupabaseClient,userId:string,requestId:string):Promise<Job|null>{
   const {data,error}=await db.from(table).select(selection).eq("user_id",userId).eq("request_id",requestId).maybeSingle().retry(false);
@@ -51,9 +53,9 @@ async function finish(db:SupabaseClient,userId:string,id:string,result:Awaited<R
   if(error)throw new StudioError(503,"Your review finished but could not be saved yet. Reopen this saved review later; no new paid request was sent.");
   return feedback;
 }
-export async function reviewStatus(db:SupabaseClient,user:User,id:unknown):Promise<ReviewState>{
+export async function reviewStatus(db:SupabaseClient,user:User,id:unknown,exam:Exam="tmua"):Promise<ReviewState>{
   const requestId=z.string().uuid().parse(id);const job=await load(db,user.id,requestId);
-  if(!job)return {status:"missing",requestId};
+  if(!job || !!job.qid?.startsWith("esat:") !== (exam==="esat"))return {status:"missing",requestId};
   if(job.status==="complete"||job.status==="failed")return view(job);
   if(job.status==="reserved"&&!job.provider_id){
     if(Date.now()-Date.parse(job.created_at)>120_000){
@@ -82,7 +84,8 @@ export async function reviewStatus(db:SupabaseClient,user:User,id:unknown):Promi
     throw error;
   }
 }
-export async function startReview(db:SupabaseClient,user:User,input:z.infer<typeof ReviewRequest>,question:ReleasedQuestion){
+export async function startReview(db:SupabaseClient,user:User,input:z.infer<typeof ReviewRequest>,question:ReviewQuestion,bankId=question.qid){
+  if(input.exam!==question.exam)throw new StudioError(400,"The exam does not match the question.");
   const notAccepted=(error:string,httpStatus:number)=>({httpStatus,body:{error,code:"review_not_accepted",accepted:false,requestId:input.requestId}});
   if(!isConfigured()){
     // A previously accepted request stays recoverable if the key is later removed.
@@ -91,19 +94,19 @@ export async function startReview(db:SupabaseClient,user:User,input:z.infer<type
     return notAccepted("AI feedback is not configured yet. Your working remains saved.",503);
   }
   const config=tutorConfig(process.env,question);
-  const normalized={...input,exam:"tmua" as const,qid:question.qid,contentVersion:question.content_version};
+  const normalized={...input,exam:question.exam,qid:question.qid,contentVersion:question.content_version};
   // Validate image bytes, all reference images and nonempty working before reserving any allowance.
   buildReviewPayload(normalized,question,config);
   const payloadHash=createHash("sha256").update(JSON.stringify({...normalized,requestId:undefined,revision:undefined,question,prompt:PROMPT_VERSION,model:config.model,effort:config.effort,budget:config.maxOutputTokens})).digest("hex");
   const context={revision:input.revision,regions:input.regions,groups:input.groups,model:config.model,effort:config.effort};
-  const {data:claim,error}=await db.rpc("reserve_tmua_studio_review",{p_user:user.id,p_request:input.requestId,p_hash:payloadHash,p_qid:canonicalQid(question.qid),p_version:question.content_version,p_model:config.model,p_context:context}).retry(false);
+  const {data:claim,error}=await db.rpc("reserve_tmua_studio_review",{p_user:user.id,p_request:input.requestId,p_hash:payloadHash,p_qid:question.exam==="esat"?`esat:${bankId}`:bankId,p_version:question.content_version,p_model:config.model,p_context:context}).retry(false);
   if(error)throw new StudioError(503,"The tutor allowance could not be checked. No AI request was sent.");
   if(claim.status==="complete")return {httpStatus:200,body:{...claim.result,revision:input.revision,cached:true}};
   if(claim.status==="limit")return notAccepted("Your tutor allowance is used up for now. Please try again later.",429);
   if(claim.status==="busy")return notAccepted("A review is already running or was just attempted. Reopen it before requesting another.",409);
   if(claim.status==="conflict")throw new StudioError(409,"This review identifier belongs to different working.","review_conflict");
   if(claim.status!=="claimed"){
-    const result=await reviewStatus(db,user,input.requestId);
+    const result=await reviewStatus(db,user,input.requestId,question.exam);
     return result.status==="complete"&&"feedback" in result?{httpStatus:200,body:{...(result.feedback as object),revision:input.revision,cached:true}}:{httpStatus:result.status==="failed"?409:202,body:result};
   }
   let providerAccepted=false;

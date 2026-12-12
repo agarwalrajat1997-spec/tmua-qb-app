@@ -2,7 +2,11 @@ import type { Exam, Feedback, Question, StoredSolution } from "../types";
 import type { Guide } from "./audited-content";
 import { reviewRequestError, type ReviewStatus } from "./review-status";
 
-export const STUDIO_API = "/api/tmua/studio";
+// Each studio runs in a dedicated iframe. Pin its transport for its entire lifetime,
+// including asynchronous notebook saves and phone-upload status requests.
+export const STUDIO_EXAM: Exam = typeof window !== "undefined" &&
+  /^\/esat-question-bank\/studio\/?$/.test(window.location.pathname) ? "esat" : "tmua";
+export const STUDIO_API = STUDIO_EXAM === "esat" ? "/api/esat/studio" : "/api/tmua/studio";
 let viewerId: string | undefined;
 
 export function studioViewerId() {
@@ -24,7 +28,7 @@ export function studioUrl(action: string, params: Record<string, string | undefi
 }
 
 export async function studioRead<T>(action: string, params: Record<string, string | undefined> = {}): Promise<T> {
-  const response = await fetch(studioUrl(action, { ...params, expectedUserId: viewerId }), {
+  const response = await fetch(studioUrl(action, { ...params, expectedUserId: viewerId ?? params.expectedUserId }), {
     credentials: "same-origin",
     cache: "no-store",
     signal: AbortSignal.timeout(30_000),

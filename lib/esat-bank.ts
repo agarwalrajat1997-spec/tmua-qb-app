@@ -73,7 +73,7 @@ export function filterESATQuestions(questions: readonly ESATQuestion[], progress
 }
 
 /** Keep supplemental diagrams separate from embedded question and option images. */
-export function questionMedia(q: ESATDetail) {
+export function questionMedia(q: Pick<ESATDetail, 'page_assets' | 'prompt_html' | 'options'>) {
   const seen = new Set<string>();
   return (q.page_assets || []).flatMap(asset => {
     const url = typeof asset === 'string' ? asset : asset?.url;
