@@ -938,6 +938,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
                       { title: "Question timer", text: "Toggle the timer on for pace awareness or off for untimed learning. Each fresh re-attempt starts its own question time." },
                       { title: "Topic cards & Saved", text: "Open a topic, save uncertain questions and return to your saved or incorrect answers from the progress filter." },
                       { title: "Hints, checks & solutions", text: "Use a hint when needed, check your response, then compare your method with the worked solution." },
+                      { title: "AI feedback on your working", text: "Write or type your steps, or select Add photo to upload from your device or scan a QR code with your phone. Select Submit working to get feedback." },
                       { title: "Saved progress", text: "Answered, correct and accuracy totals sync to your login, so filters can also isolate unseen, incorrect or flagged questions." },
                       { title: "Predicted module scores", text: "As your saved Question Bank and test evidence grows, the dashboard refreshes your predicted ESAT module scores." },
                       { title: "Sort for the session you need", text: "Order the pool by difficulty or use saved status to create a focused correction and re-attempt session." },

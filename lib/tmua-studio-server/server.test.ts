@@ -10,6 +10,9 @@ import { ReviewRequest } from "./contracts";
 import { startReview, reviewStatus } from "./reviews";
 import { readFileSync } from "node:fs";
 import { storedSolution } from "./solution";
+import { checkEsatPad, esatQuestion, esatReference } from "./esat";
+import { questionImages, questionReference } from "./question-reference";
+import { ESAT_MODULES } from "../esat-bank";
 
 test("all 2193 eligible questions have unique stable identity, exact guide version/hash and easy-first order",()=>{
   assert.equal(catalogue.length,2193);
@@ -95,7 +98,7 @@ function fakeReviewDb(){
       const old=rows.find(x=>x.user_id===p.p_user&&x.request_id===p.p_request);
       if(old)return Promise.resolve({error:null,data:old.payload_hash===p.p_hash?{status:old.status,id:old.id,result:old.result}:{status:"conflict"}});
       if(rows.some(x=>x.user_id===p.p_user&&["reserved","pending"].includes(x.status)))return Promise.resolve({error:null,data:{status:"busy"}});
-      const row={id:crypto.randomUUID(),user_id:p.p_user,request_id:p.p_request,payload_hash:p.p_hash,status:"reserved",model:p.p_model,review_context:p.p_context,created_at:new Date().toISOString()};rows.push(row);
+      const row={id:crypto.randomUUID(),qid:p.p_qid,user_id:p.p_user,request_id:p.p_request,payload_hash:p.p_hash,status:"reserved",model:p.p_model,review_context:p.p_context,created_at:new Date().toISOString()};rows.push(row);
       return Promise.resolve({error:null,data:{status:"claimed",id:row.id}});
     }};},
     from(table:string){assert.equal(table,"tmua_studio_review_jobs");const filters:[string,any][]=[];let update:any;
@@ -185,4 +188,78 @@ test("terminal provider failure enables only a deliberate new-request retry and 
     await assert.rejects(()=>startReview(db,user,{...input,requestId:crypto.randomUUID()},q),StudioError);
     assert.equal(posts,2);assert.equal(rows.length,2);
   }finally{globalThis.fetch=oldFetch;if(oldKey===undefined)delete process.env.OPENAI_API_KEY;else process.env.OPENAI_API_KEY=oldKey;if(oldEnable===undefined)delete process.env.ENABLE_AI;else process.env.ENABLE_AI=oldEnable;}
+});
+
+const physics = {
+  qid: "ESAT-PHYSICS-0106", display_order: 23, content_version: 4, paper: "ESAT Physics",
+  topic: "Forces", subtopic: "Moments", difficulty: 3,
+  prompt_html: "<p>Which force and distance?</p>",
+  page_assets: [{ url: "/esat-question-bank/diagrams/physics-0106-1.svg", label: "Tilted cube" }],
+  option_table_headers: [{ label: "Force", unit: "N" }, { label: "Distance", unit: "m" }],
+  options: [{ label: "A", html: "4, 2" }, { label: "B", html: "2, 4" }],
+  answer: "A", solution_html: "<p>Use moments.</p>", nice_tip_html: "Use perpendicular distance.",
+};
+
+test("ESAT uses the active bank identity, preserves units, option figures and diagrams, and hides the key", async () => {
+  for (const paper of ESAT_MODULES) {
+    const { question } = esatQuestion({ ...physics, paper }, physics.qid, "4");
+    assert.equal(question.paper, paper);
+    assert.equal(question.exam, "esat");
+    for (const field of ["answer", "solution_html", "nice_tip_html"]) assert.ok(!(field in question));
+  }
+  assert.throws(() => esatQuestion(physics, "23", "4"), StudioError);
+  assert.throws(() => esatQuestion(physics, physics.qid, "3"), StudioError);
+  const detail = esatQuestion({ ...physics, options: [{ label: "A", html:
+    '<img src="/esat-question-bank/physics/images/q001_velocity_time.png" alt="Velocity graph">' }] }, physics.qid, "4");
+  const ref = await esatReference(detail);
+  assert.match(questionReference(ref).question, /Force \(N\); Distance \(m\)/);
+  assert.equal(questionReference(ref).answer, "A");
+  const images = questionImages(ref);
+  assert.equal(images.length, 2);
+  assert.match(images[0].label, /Tilted cube/);
+  assert.match(images[1].label, /Option A: Velocity graph/);
+  assert.ok(images.every(image => image.url.startsWith("data:image/png;base64,")));
+  await assert.rejects(esatReference(esatQuestion({ ...physics, page_assets: ["/unrelated.svg"] }, physics.qid, "4")), StudioError);
+});
+
+test("ESAT QR and cloud working stay bound to the correct viewer, exam and question version", async () => {
+  const db = fakeDb(), user = { id: "alice", email: "alice@example.com" };
+  const { question } = esatQuestion(physics, physics.qid, "4");
+  const pad = `user:alice:practice:esat:${physics.qid}@4`;
+  checkEsatPad(pad, user.id, question);
+  checkEsatPad(pad + ":pad:" + crypto.randomUUID(), user.id, question);
+  for (const other of [pad.replace("alice", "bob"), pad.replace("esat", "tmua"), pad + "0", pad.replace(physics.qid, "23")])
+    assert.throws(() => checkEsatPad(other, user.id, question), StudioError);
+  const key = "board:" + pad;
+  await saveNotebook(db, user, { key, baseVersion: 0, value: "ESAT working" }, "esat");
+  assert.equal((await loadNotebook(db, user.id, key, "esat")).value, "ESAT working");
+  await assert.rejects(loadNotebook(db, user.id, key, "tmua"), StudioError);
+  await assert.rejects(loadNotebook(db, "bob", key, "esat"), StudioError);
+});
+
+test("ESAT reviews use the trusted scientific reference, shared allowance and independent recovery", async t => {
+  const oldKey = process.env.OPENAI_API_KEY, oldEnable = process.env.ENABLE_AI;
+  process.env.OPENAI_API_KEY = "local-test";
+  process.env.ENABLE_AI = "true";
+  t.after(() => {
+    if (oldKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = oldKey;
+    if (oldEnable === undefined) delete process.env.ENABLE_AI; else process.env.ENABLE_AI = oldEnable;
+  });
+  const { db } = fakeReviewDb(), user = { id: "alice", email: "alice@example.com" };
+  const ref = await esatReference(esatQuestion(physics, physics.qid, "4"));
+  const review = ReviewRequest.parse({ exam: "esat", qid: physics.qid, contentVersion: "4",
+    requestId: crypto.randomUUID(), revision: 1, note: "4 N", structure: { steps: [] } });
+  const provider = t.mock.method(globalThis, "fetch", async (_url: string, init?: RequestInit) => {
+    if (init?.method === "POST") return Response.json({ id: "resp_test", status: "queued" });
+    return Response.json({ id: "resp_test", status: "in_progress" });
+  });
+  await assert.rejects(startReview(db, user, { ...review, exam: "tmua" }, ref), StudioError);
+  assert.equal((await startReview(db, user, review, ref)).httpStatus, 202);
+  const sent = JSON.parse(String(provider.mock.calls[0].arguments[1]?.body));
+  assert.match(sent.input[0].content[0].text, /ESAT Physics/);
+  assert.equal(sent.input[0].content[2].type, "input_image");
+  assert.equal((await reviewStatus(db, user, review.requestId, "tmua")).status, "missing");
+  assert.equal((await reviewStatus(db, user, review.requestId, "esat")).status, "pending");
+  assert.equal((await startReview(db, user, review, ref)).httpStatus, 202);
+  assert.equal(provider.mock.calls.filter(c => c.arguments[1]?.method === "POST").length, 1);
 });

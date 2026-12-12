@@ -1,5 +1,5 @@
 import { get, set, keys, update } from "idb-keyval";
-import { STUDIO_API, studioUrl, studioViewerId } from "./api";
+import { STUDIO_API, STUDIO_EXAM, studioUrl, studioViewerId } from "./api";
 export type SyncState = "device" | "saving" | "synced" | "offline" | "conflict";
 type Entry = {
   version: number;
@@ -12,9 +12,13 @@ const states = new Map<string, SyncState>(),
 const timers = new Map<string, ReturnType<typeof setTimeout>>(),
   sending = new Map<string, Promise<void>>();
 const supported = () => typeof window !== "undefined" && !!studioViewerId();
-const ownedKey = (key: string) => !!studioViewerId() &&
-  /^(board|notebook|review|view|session):/.test(key) &&
-  key.split(":")[1] === "user" && key.split(":")[2] === studioViewerId();
+// The same browser may hold dirty notebooks for both banks. Each queue
+// may only replay the signed-in viewer's own exam documents.
+const ownedKey = (key: string) => {
+  const [type, owner, viewer, mode, exam] = key.split(":");
+  return !!viewer && /^(board|notebook|review|view|session)$/.test(type) &&
+    owner === "user" && viewer === studioViewerId() && mode === "practice" && exam === STUDIO_EXAM;
+};
 const storageKey = (key: string) => `ts-cloud-v1:${key}`;
 const emit = (key: string, state: SyncState) => {
   states.set(key, state);
