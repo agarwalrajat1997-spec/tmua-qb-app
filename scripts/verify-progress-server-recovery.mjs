@@ -307,6 +307,7 @@ async function dashboardScenario(failure, accessRows = [], section = '') {
     'next/navigation': { useRouter: () => ({ replace: value => redirects.push(value) }) },
     '@/utils/supabase/browser': { supabaseBrowser: () => dashboardDb },
     './dashboard.module.css': { default: {} }, './TmuaPredictionStrip': { default() {} },
+    '../_components/tour/PortalTour': { usePortalTour: () => ({ pending: false }) },
     './OneToOneSessions': { default: 'OneToOneSessions' },
     '../components/PastPaperPracticeLink': { default() {} },
     '../components/JanuaryAccessOffer': { default() {} },

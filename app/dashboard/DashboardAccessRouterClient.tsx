@@ -182,7 +182,7 @@ export default function DashboardAccessRouterClient() {
 
   if (state.mode === "loading") {
     return (
-      <div className={styles.page} data-ui="TS_DASH_SAFE_ROUTER_LOADING">
+      <div className={styles.page} data-ui="TS_DASH_SAFE_ROUTER_LOADING" data-tour-pending="">
         <div className={styles.topbar}>
           <div className={styles.brand}>
             <div className={styles.brandName}>Thriving Scholars</div>
