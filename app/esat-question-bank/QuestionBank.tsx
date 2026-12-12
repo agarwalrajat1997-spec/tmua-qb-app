@@ -98,7 +98,7 @@ function Solution({ q }: { q: ESATDetail }) {
   </div></div>;
 }
 
-export default function ESATQuestionBank() {
+export default function ESATQuestionBank({ embedded = false }: { embedded?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const [questions, setQuestions] = useState<ESATQuestion[]>([]);
   const [viewer, setViewer] = useState('');
@@ -176,7 +176,7 @@ export default function ESATQuestionBank() {
       if (!data.user_id) throw new Error('Could not verify your account. Please reload.');
       const restored = await loadProgress(data.user_id, data.questions);
       if (!active) return;
-      const requested = new URLSearchParams(window.location.search).get('qid');
+      const requested = embedded ? null : new URLSearchParams(window.location.search).get('qid');
       const linked = requested ? data.questions.find(q => q.qid === requested || q.id === requested || q.aliases?.includes(requested)) : undefined;
       if (linked) { setFilters({ ...initialFilters, module: linked.paper, search: linked.qid }); setPractice(true); setPage(0); }
       setViewer(data.user_id); setQuestions(data.questions); setProgress(restored.progress); setFilterProgress(restored.progress); currentProgress.current = restored.progress;
@@ -184,7 +184,7 @@ export default function ESATQuestionBank() {
       try { setTimerVisible(localStorage.getItem(`ts-esat-timers:v1:${data.user_id}`) === 'true'); } catch { /* Optional preference. */ }
     }).catch(e => { if (active) setError(message(e)); }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [retry]);
+  }, [retry, embedded]);
   const getDetail = useCallback((q: ESATQuestion) => {
     const key = `${viewer}:${q.qid}`;
     let value = cache.current.get(key);
@@ -262,10 +262,11 @@ export default function ESATQuestionBank() {
   const review = moduleQuestions.filter(q => ['wrong', 'incorrect'].includes(progress[q.qid]?.status || '')).length;
   const selectedTopic = topics.find(t => t.key === filters.topic);
   const subtopics = [...new Set(moduleQuestions.filter(q => filters.topic === 'all' || topicKey(q) === filters.topic).map(q => q.subtopic).filter(Boolean))].sort(compareTopics);
-  return <div ref={root} className="ts-qb-preview tmua-bank-root esat-bank-root">
-    <a className="skip" href="#esat-bank-main">Skip to question bank</a>
+  return <div ref={root} className={`ts-qb-preview tmua-bank-root esat-bank-root ${embedded ? "bank-embedded" : ""}`}>
+    {!embedded && <><a className="skip" href="#esat-bank-main">Skip to question bank</a>
     <header className="portal-header"><a className="portal-brand" href="/esat">Thriving Scholars</a><span className="portal-subtitle">ESAT STUDENT PORTAL</span><div className="portal-account"><a className="esat-dashboard-link" href="/esat">Dashboard</a><a className="logout-btn" href="/api/logout">Logout</a></div></header>
     <aside className="portal-sidebar" aria-label="Portal navigation"><div className="workspace-label">YOUR ESAT<br />WORKSPACE</div><nav className="workspace-nav"><button className="workspace-link active" aria-current="page" onClick={() => setPractice(false)}><span className="nav-number">1</span><span className="nav-text">Question Bank</span></button><a className="workspace-link" href="/esat?section=practice"><span className="nav-number">2</span><span className="nav-text">Practice Tests</span></a><a className="workspace-link" href="/esat?section=classes"><span className="nav-number">3</span><span className="nav-text">Classes</span></a></nav><div className="sidebar-secondary"><a className="resource-link" href="/esat?section=resources"><BookOpen className="icon" /><span className="nav-text">Resources</span></a></div><div className="sidebar-foot"><strong>Support</strong><a href="mailto:outreach@thrivingscholars.com">outreach@<wbr />thrivingscholars.com</a><a href="https://wa.me/447459070019">WhatsApp: +44 7459 070019</a></div></aside>
+    </>}
     <main className="ts-questionbank" id="esat-bank-main" aria-busy={loading}>
       {loading && <section className="bank-loading" role="status"><span className="bank-loading-spinner" aria-hidden="true" /><h1>Getting your ESAT question bank ready</h1><p>Loading your modules and saved progress…</p></section>}
       {mathError && <div className="bank-error" role="alert">Math formatting could not load. <button className="btn" onClick={() => { setMathError(false); window.dispatchEvent(new Event('ts-retry-math')); }}>Retry math formatting</button></div>}

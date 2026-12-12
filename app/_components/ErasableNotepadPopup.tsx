@@ -104,7 +104,7 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
       // Do not put a product announcement over another open modal. Keep
       // checking after the higher-priority modal has been closed.
       const otherModal = Array.from(
-        document.querySelectorAll("dialog[open], [aria-modal='true']"),
+        document.querySelectorAll("dialog[open], [aria-modal='true'], [data-tour-pending]"),
       ).some((modal) => modal !== dialogRef.current);
 
       if (otherModal) {
@@ -131,6 +131,10 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
         }
 
         const payload = (await result.json()) as PopupPayload;
+        if (document.querySelector("[data-tour-pending], dialog[data-portal-tour][open]")) {
+          shouldRetry = true;
+          return;
+        }
         if (!cancelled && !dismissedThisViewRef.current) {
           setVisible(payload.show === true);
         }
