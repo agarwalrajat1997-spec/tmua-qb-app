@@ -20,8 +20,8 @@ export function tourSteps(exam: Programme, bank: boolean, practice: boolean) {
     {
       title: esat ? "Your three module scores" : "Track your preparation",
       text: esat
-        ? "Your three predictions appear together once each module has enough evidence. Your rank compares you with active ESAT students. The countdown shows how long you have left."
-        : "Your predicted TMUA score and rank unlock as you practise. Rank reflects your performance, the range of questions you try and your consistency. Check the countdown to plan revision.",
+        ? "Your three predictions appear together once each module has enough evidence. Your estimated rank reflects your scores, topic coverage and consistency. Use the countdown to plan revision."
+        : "Your predicted TMUA score and estimated rank unlock as you practise. Rank reflects your scores, topic coverage and consistency. Use the countdown to plan revision.",
       target: `[aria-label="${exam.toUpperCase()} preparation overview"]`,
     },
     ...(esat ? [{
@@ -33,14 +33,14 @@ export function tourSteps(exam: Programme, bank: boolean, practice: boolean) {
       title: "Preview a practice test",
       text: esat
         ? "Check the subjects, difficulty and duration before pressing Start. After a test, return here for attempts and solutions. This preview won’t start a timer."
-        : "Build up from topic tests to full papers. Check the duration and difficulty here. You can review attempts and solutions afterwards. This preview won’t start a test.",
+        : "Build up from topic tests to full papers. Check the topics and duration here. You can review attempts and solutions afterwards. This preview won’t start a test.",
       section: "practice", target: "[data-tour-test]",
     },
     {
       title: "Keep revision materials handy",
       text: esat
         ? "Open Resources for the ESAT specification and a formula sheet for each module. Use the specification to check what your course requires."
-        : "Resources includes the formula sheet, specification, common mistakes and shortcut notebook. Start with the formula sheet, then revisit it after a practice paper.",
+        : "Open Resources for the formula sheet, specification, common mistakes and shortcut notebook. Start with the formula sheet, then revisit it after a practice paper.",
       section: "resources", target: "[data-tour-resources]",
     },
     {
@@ -57,7 +57,7 @@ export function tourSteps(exam: Programme, bank: boolean, practice: boolean) {
     },
     {
       title: "Try a question first",
-      text: "Choose an answer and check it. Use Hint for a nudge, Solution for the full method, or the bookmark to save it. Turn on timers to practise your pace.",
+      text: "Check your answer, then open Solution for the full method. Use Hint when available, bookmark questions to revisit and select Show timers to see your pace.",
       section: "bank", scene: "tools",
     },
     ...(!esat ? [{
