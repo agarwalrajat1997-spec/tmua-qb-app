@@ -62,7 +62,7 @@
   }
   function show() {
     if (modal || dismissed || !active() || !eligible()) return;
-    if (document.querySelector("dialog[open], [aria-modal='true']")) { schedule(1800); return; }
+    if (document.querySelector("dialog[open], [aria-modal='true'], [data-tour-pending]")) { schedule(1800); return; }
     if (!document.querySelector("link[data-tmua-reminder-css]")) {
       const css = document.createElement("link");
       css.rel = "stylesheet"; css.href = "/tmua-final-reminder.css";

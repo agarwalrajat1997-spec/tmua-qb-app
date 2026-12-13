@@ -27,7 +27,7 @@ export default function GoodLuckPopup({ programme }: { programme?: "tmua" | "esa
       if (programme === "tmua" && isTmuaFinalReminderActive()) return;
       if (programme === "esat" && isEsatFinalReminderActive()) return;
       // Do not put an optional message on top of another modal.
-      const otherModal = Array.from(document.querySelectorAll("dialog[open], [aria-modal='true']"))
+      const otherModal = Array.from(document.querySelectorAll("dialog[open], [aria-modal='true'], [data-tour-pending]"))
         .some((modal) => modal !== dialogRef.current);
       if (otherModal) {
         timer = setTimeout(() => { void check(); }, 1500);
@@ -44,6 +44,7 @@ export default function GoodLuckPopup({ programme }: { programme?: "tmua" | "esa
         });
         if (!result.ok) return;
         const payload = await result.json() as { show?: boolean; dismissed?: boolean };
+        if (document.querySelector("[data-tour-pending], dialog[data-portal-tour][open]")) return;
         retry = false;
         if (!cancelled && !dismissedRef.current) {
           if (payload.dismissed === true) dismissedRef.current = true;

@@ -11,6 +11,10 @@ import styles from "../dashboard/dashboard.module.css";
 import EsatPredictionStrip from "./EsatPredictionStrip";
 import GoodLuckPopup from "../_components/GoodLuckPopup";
 
+import { usePortalTour } from "../_components/tour/PortalTour";
+import dynamic from "next/dynamic";
+const BankOverview = dynamic(() => import("../esat-question-bank/QuestionBank"));
+
 type EsatProduct = "esat-practice-tests" | "esat-question-bank" | "esat-classes";
 type Section = "practice" | "bank" | "classes" | "resources";
 type ResourcePdf = {
@@ -198,7 +202,8 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
 
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(true);
-  const [active, setActive] = useState<Section>("practice");
+  const [viewer, setViewer] = useState("");
+  const [selectedSection, setActive] = useState<Section>("practice");
   const [activeTrack, setActiveTrack] = useState<TrackKey>("engineering");
   const [products, setProducts] = useState<EsatProduct[]>([]);
   const [err, setErr] = useState<string | null>(null);
@@ -236,6 +241,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
         }
 
         setEmail(user.email);
+        setViewer(user.id);
 
         const { data, error } = await supabase
           .from("student_access")
@@ -300,6 +306,8 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
   const hasPractice = products.includes("esat-practice-tests");
   const hasBank = products.includes("esat-question-bank");
   const hasClasses = products.includes("esat-classes");
+  const tour = usePortalTour("esat", viewer, hasBank, hasPractice, () => setActive("bank"));
+  const active = tour.section ?? selectedSection;
 
   useEffect(() => {
     if (loading) return;
@@ -396,7 +404,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
 
   if (loading) {
     return (
-      <div className={styles.page} data-ui={uiMark}>
+      <div className={styles.page} data-ui={uiMark} data-tour-pending="">
         <div className={styles.topbar}>
           <div className={styles.brand}>
             <div className={styles.brandName}>Thriving Scholars</div>
@@ -418,7 +426,8 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
   }
 
   return (
-    <div className={styles.page} data-ui={uiMark}>
+    <div className={styles.page} data-ui={uiMark} data-tour-pending={tour.pending || undefined} inert={tour.pending}>
+      {tour.overlay}
       {!showNoAccess && <GoodLuckPopup programme="esat" />}
       <div className={styles.topbar}>
         <div className={styles.brand}>
@@ -561,6 +570,8 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
                 ) : null}
               </div>
             </div>
+          ) : tour.demo ? tour.demo : tour.section === "bank" ? (
+            <BankOverview embedded />
           ) : active === "practice" ? (
             <>
               <div className={styles.h1}>Practice Tests</div>
@@ -576,7 +587,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
                 {attemptsErr ? <div className={styles.meta}>Attempts not connected yet</div> : null}
               </div>
 
-              <div
+              <div data-tour-tracks=""
                 style={{
                   display: "flex",
                   flexWrap: "wrap",
@@ -610,7 +621,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
               <section
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(330px, 1fr))",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(min(330px, 100%), 1fr))",
                   gap: 12,
                   maxWidth: 1120,
                 }}
@@ -662,7 +673,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
 
                   return (
                     <article
-                      key={mock.test_id}
+                      key={mock.test_id} data-tour-test=""
                       style={{
                         background: mock.isNew ? "#9C1C28" : levelBackground,
                         color: mock.isNew ? "#FFFFFF" : undefined,
@@ -985,14 +996,14 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
               <section
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(min(270px, 100%), 1fr))",
                   gap: 14,
                   maxWidth: 980,
                 }}
               >
                 {ESAT_RESOURCE_PDFS.map((pdf) => (
                   <a
-                    key={pdf.href}
+                    key={pdf.href} data-tour-resources=""
                     href={pdf.href}
                     target="_blank"
                     rel="noreferrer"

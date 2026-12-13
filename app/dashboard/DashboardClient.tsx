@@ -14,6 +14,8 @@ import type { PracticeSettings, StandardTimeEstimate } from "@/lib/practice-sett
 import { isMissingSession, withServiceTimeout, SERVICE_RETRY_MESSAGE } from "@/lib/auth/service-recovery";
 import { formatTmuaPastPaperSettings, type TmuaPastPaperSettings } from "@/lib/tmua/past-paper-settings";
 
+import { usePortalTour } from "../_components/tour/PortalTour";
+
 type PracticeTest = {
   id: string;
   test_id: string;
@@ -159,7 +161,8 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
 
   const [email, setEmail] = useState<string>("");
   const [loading, setLoading] = useState(true);
-  const [active, setActive] = useState<"practice" | "bank" | "classes" | "resources">("bank");
+  const [viewer, setViewer] = useState("");
+  const [selectedSection, setActive] = useState<"practice" | "bank" | "classes" | "resources">("bank");
   const [err, setErr] = useState<string | null>(null);
 
   const [products, setProducts] = useState<Product[]>([]);
@@ -440,6 +443,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
         }
         const userEmail = (data.session.user.email || "").toLowerCase();
         setEmail(userEmail);
+        setViewer(data.session.user.id);
         const { data: rows, error } = await supabase
           .from("student_access")
           .select("product,approved,expires_at")
@@ -469,6 +473,8 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
   const hasPractice = products.includes("practice-tests");
   const hasBank = products.includes("tmua-question-bank");
   const hasClasses = products.includes("tmua-classes");
+  const tour = usePortalTour("tmua", viewer, hasBank, hasPractice, () => setActive("bank"));
+  const active = tour.section ?? selectedSection;
 
   useEffect(() => {
     if (accessLoading) return;
@@ -588,7 +594,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
 
   if (loading) {
     return (
-      <div className={styles.page} data-ui={uiMark}>
+      <div className={styles.page} data-ui={uiMark} data-tour-pending="">
         <div className={styles.topbar}>
           <div className={styles.brand}>
             <div className={styles.brandName}>Thriving Scholars</div>
@@ -617,7 +623,8 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
   const lockStyle: React.CSSProperties = { opacity: 0.45, cursor: "not-allowed" };
 
   return (
-    <div className={styles.page} data-ui={uiMark}>
+    <div className={styles.page} data-ui={uiMark} data-tour-pending={tour.pending || undefined} inert={tour.pending}>
+      {tour.overlay}
       <div className={styles.topbar} data-tmua-bank-header>
         <div className={styles.brand}>
           <div className={styles.brandName}>Thriving Scholars</div>
@@ -769,7 +776,9 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
                 Please contact <b>outreach@thrivingscholars.com</b> (WhatsApp <b>+44 7459 070019</b>).
               </div>
             </div>
-          ) : active === "practice" ? (
+          ) : active === "bank" && (tour.pending || (tour.overlay && !tour.section)) ? (
+            <div className={styles.h1}>Question Bank</div>
+          ) : tour.demo ? tour.demo : active === "practice" ? (
             <>
               <div className={styles.h1}>Practice Tests</div>
 
@@ -824,7 +833,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
                     const sol = t.solution_url || solutionByTestId[t.test_id];
 
                     return (
-                      <div key={t.id} className={styles.test}>
+                      <div key={t.id} className={styles.test} data-tour-test="">
                         <div className={styles.testTitleRow}>
                           <div className={styles.testTitle}>{t.title}</div>
                           {t.isNew && (
@@ -1060,14 +1069,14 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
               <section
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(min(270px, 100%), 1fr))",
                   gap: 14,
                   maxWidth: 980,
                 }}
               >
                 {TMUA_RESOURCE_PDFS.map((pdf) => (
                   <a
-                    key={pdf.href}
+                    key={pdf.href} data-tour-resources=""
                     href={pdf.href}
                     target="_blank"
                     rel="noreferrer"
