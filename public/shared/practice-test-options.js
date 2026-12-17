@@ -175,3 +175,14 @@
 
   root.TS_TEST_OPTIONS = { create: create, deduction: deduction, adjustedRaw: adjustedRaw, scoreNote: scoreNote, summary: summary, humanTime: humanTime };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// These standalone exams share the settings runtime but have different result views.
+// Keep optional follow-up UI independent from assessment, grading and submission.
+(function () {
+  if (typeof document === 'undefined' || !document.head || typeof location === 'undefined'
+    || !/^\/(?:esat-)?practice-tests\/tests\//.test(location.pathname)) return;
+  var script = document.createElement('script');
+  script.src = '/shared/mock-next.js';
+  script.async = true;
+  document.head.appendChild(script);
+})();
