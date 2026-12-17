@@ -19,13 +19,14 @@
     );
   }
 
-  function render(estimate, practice) {
+  function render(estimate, practice, sectionOrder) {
     if (!estimate || !Array.isArray(estimate.modules)) {
       return unavailable();
     }
 
     var adjusted = practice && practice.settings.metadata().time_multiplier !== 1;
-    var cards = estimate.modules.map(function (item, index) {
+    // Pair each estimate with its raw score before changing presentation order.
+    var cardsByModule = estimate.modules.map(function (item, index) {
       return (
         '<article class="ts-esat-estimate__card">' +
         '<h3>' + escapeHtml(item.module) + '</h3>' +
@@ -36,7 +37,10 @@
         (adjusted ? ' · ' + Number(item.raw) + '/27 adjusted for estimate' : '') + '</p>' +
         '</article>'
       );
-    }).join("");
+    });
+    var cards = (sectionOrder ? sectionOrder.map(function (index) {
+      return cardsByModule[index];
+    }) : cardsByModule).join("");
 
     return (
       '<section class="ts-esat-estimate" data-version="' +
@@ -87,7 +91,7 @@
       var request = settings ? Object.assign({}, options, {
         rawScores: rawScores.map(function (raw) { return settings.adjustedRaw(raw, 27); })
       }) : options;
-      return render(await fetchEstimate(request), settings ? { settings: settings, rawScores: rawScores } : null);
+      return render(await fetchEstimate(request), settings ? { settings: settings, rawScores: rawScores } : null, options.sectionOrder);
     } catch (error) {
       console.error("ESAT score estimate failed:", error);
       return unavailable("The ESAT estimate could not be loaded. Your raw marks are shown below.");

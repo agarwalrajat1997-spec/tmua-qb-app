@@ -177,14 +177,14 @@ const TRACKS: Track[] = [
   },
   {
     key: "chemistry-biology",
-    label: "Chemistry + Biology",
-    subjects: "Math 1 + Chemistry + Biology",
+    label: "Biology + Chemistry",
+    subjects: "Math 1 + Biology + Chemistry",
     mocks: [
-      { test_id: "esat-october-2026-chemistry-biology", title: "ESAT October 2026 Practice Test", badge: "CHEMISTRY + BIOLOGY", duration_minutes: 120, subjects: "Mathematics 1 + Chemistry + Biology", href: "/esat-practice-tests/tests/esat-october-2026-chemistry-biology/index.html", level: 2, difficulty: "hard", solutionUrl: "/esat-practice-tests/solutions/esat-october-2026-chemistry-biology-solution-book.pdf", isNew: true },
-      { test_id: "esat-chemistry-biology-level-0", title: "Level 0 Easy", badge: "CHEMISTRY + BIOLOGY", duration_minutes: 120, subjects: "Math 1 + Chemistry + Biology", level: 0, difficulty: "easy", href: "/esat-practice-tests/tests/esat-chemistry-biology-level-0/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-chemistry-biology-level-0-solutions.pdf" },
-      { test_id: "esat-chemistry-biology-level-1", title: "Level 1 Standard", badge: "CHEMISTRY + BIOLOGY", duration_minutes: 120, subjects: "Math 1 + Chemistry + Biology", level: 1, difficulty: "standard", href: "/esat-practice-tests/tests/esat-chemistry-biology-level-1/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-chemistry-biology-level-1-solutions.pdf" },
-      { test_id: "esat-chemistry-biology-level-2", title: "Level 2 Hard", badge: "CHEMISTRY + BIOLOGY", duration_minutes: 120, subjects: "Math 1 + Chemistry + Biology", level: 2, difficulty: "hard", href: "/esat-practice-tests/tests/esat-chemistry-biology-level-2/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-chemistry-biology-level-2-solutions.pdf" },
-      { test_id: "esat-recall-2024-25-chemistry-biology", title: "ESAT 2024–25 Recall Mock", badge: "CHEMISTRY + BIOLOGY", duration_minutes: 120, subjects: "Math 1 + Chemistry + Biology", href: "/esat-practice-tests/tests/esat-recall-2024-25-chemistry-biology/index.html", level: 2, difficulty: "hard", solutionUrl: "/esat-practice-tests/solutions/esat-2024-2025-recall-mock-chemistry-biology-solutions.pdf" },
+      { test_id: "esat-october-2026-chemistry-biology", title: "ESAT October 2026 Practice Test", badge: "BIOLOGY + CHEMISTRY", duration_minutes: 120, subjects: "Mathematics 1 + Biology + Chemistry", href: "/esat-practice-tests/tests/esat-october-2026-chemistry-biology/index.html", level: 2, difficulty: "hard", solutionUrl: "/esat-practice-tests/solutions/esat-october-2026-biology-chemistry-solution-book.pdf", isNew: true },
+      { test_id: "esat-chemistry-biology-level-0", title: "Level 0 Easy", badge: "BIOLOGY + CHEMISTRY", duration_minutes: 120, subjects: "Math 1 + Biology + Chemistry", level: 0, difficulty: "easy", href: "/esat-practice-tests/tests/esat-chemistry-biology-level-0/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-biology-chemistry-level-0-solutions.pdf" },
+      { test_id: "esat-chemistry-biology-level-1", title: "Level 1 Standard", badge: "BIOLOGY + CHEMISTRY", duration_minutes: 120, subjects: "Math 1 + Biology + Chemistry", level: 1, difficulty: "standard", href: "/esat-practice-tests/tests/esat-chemistry-biology-level-1/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-biology-chemistry-level-1-solutions.pdf" },
+      { test_id: "esat-chemistry-biology-level-2", title: "Level 2 Hard", badge: "BIOLOGY + CHEMISTRY", duration_minutes: 120, subjects: "Math 1 + Biology + Chemistry", level: 2, difficulty: "hard", href: "/esat-practice-tests/tests/esat-chemistry-biology-level-2/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-biology-chemistry-level-2-solutions.pdf" },
+      { test_id: "esat-recall-2024-25-chemistry-biology", title: "ESAT 2024–25 Recall Mock", badge: "BIOLOGY + CHEMISTRY", duration_minutes: 120, subjects: "Math 1 + Biology + Chemistry", href: "/esat-practice-tests/tests/esat-recall-2024-25-chemistry-biology/index.html", level: 2, difficulty: "hard", solutionUrl: "/esat-practice-tests/solutions/esat-2024-2025-recall-mock-biology-chemistry-solutions.pdf" },
     ],
   },
 ];

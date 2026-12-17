@@ -3,15 +3,23 @@
 
   var running = false;
 
-  function rawScoresFromResult(resultRoot) {
-    return Array.prototype.slice.call(
+  function scoresFromResult(resultRoot) {
+    var rawScores = [], sectionOrder = [];
+    Array.prototype.slice.call(
       resultRoot.querySelectorAll(".result-mini div"),
       0,
       3
-    ).map(function (element) {
+    ).forEach(function (element, position) {
+      // Original mocks list cards in storage order. Reordered mocks label each
+      // card with its original index so the scoring service always gets M1/C/B.
+      var marker = element.getAttribute("data-section-index");
+      var index = marker === null ? position : Number(marker);
+      if (!Number.isInteger(index) || index < 0 || index > 2 || sectionOrder.includes(index)) return;
       var match = String(element.textContent || "").match(/\d+/);
-      return match ? Number(match[0]) : NaN;
+      sectionOrder.push(index);
+      rawScores[index] = match ? Number(match[0]) : NaN;
     });
+    return { rawScores: rawScores, sectionOrder: sectionOrder };
   }
 
   async function enhanceExistingResult() {
@@ -19,8 +27,8 @@
     var resultCard = document.querySelector(".result-card");
     if (!resultCard || resultCard.querySelector(".ts-esat-estimate")) return;
 
-    var scores = rawScoresFromResult(resultCard);
-    if (scores.length !== 3 || scores.some(function (score) { return !Number.isFinite(score); })) {
+    var result = scoresFromResult(resultCard);
+    if (result.sectionOrder.length !== 3 || result.rawScores.some(function (score) { return !Number.isFinite(score); })) {
       return;
     }
 
@@ -29,7 +37,8 @@
       var profileTestId = typeof testId === "string" ? testId : "";
       var markup = await window.TS_ESAT_SCORE_ESTIMATES.fetchAndRender({
         testId: profileTestId,
-        rawScores: scores
+        rawScores: result.rawScores,
+        sectionOrder: result.sectionOrder
       });
       var target = resultCard.querySelector(".result-grid");
       if (target && !resultCard.querySelector(".ts-esat-estimate")) {

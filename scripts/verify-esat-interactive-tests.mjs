@@ -159,7 +159,8 @@ for (const { testId, modules } of expectedTests) {
     }
   }
 
-  const expectedSolution = `/esat-practice-tests/solutions/${testId}-solutions.pdf`;
+  const solutionId = testId.replace("chemistry-biology", "biology-chemistry");
+  const expectedSolution = `/esat-practice-tests/solutions/${solutionId}-solutions.pdf`;
   if (!content.includes(`const solutionPDF = "${expectedSolution}";`)) {
     failures.push(`${testId}: solution PDF URL is incorrect.`);
   }
@@ -177,7 +178,7 @@ for (const { testId, modules } of expectedTests) {
     failures.push(`${testId}: third-section email data is incomplete.`);
   }
 
-  const pdfPath = path.join(solutionsRoot, `${testId}-solutions.pdf`);
+  const pdfPath = path.join(solutionsRoot, `${solutionId}-solutions.pdf`);
   if (!fs.existsSync(pdfPath) || fs.statSync(pdfPath).size < 100_000) {
     failures.push(`${testId}: solution PDF is missing or unexpectedly small.`);
   } else {
