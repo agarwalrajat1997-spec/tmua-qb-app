@@ -52,8 +52,8 @@ class Element {
   querySelector(selector){return this.querySelectorAll(selector)[0]||null;}
 }
 
-function environment(folder,storage=new Map()) {
-  const html=fs.readFileSync(`${root}/${folder}/index.html`,'utf8');
+function environment(folder,storage=new Map(),revised=false) {
+  const html=fs.readFileSync(`${root}/${folder}/${revised?'october-mock':'index'}.html`,'utf8');
   const october=folder.startsWith('esat-october-');
   const elements=new Map();
   for(const match of html.matchAll(/\bid="([^\"]+)"/g)){const node=new Element();node.id=match[1];elements.set(node.id,node);}
@@ -254,8 +254,8 @@ function octoberStart(h){
   h.context.FormData=class{get(key){return {studentName:'Regression Student',studentEmail:'',studentSession:'October 2026'}[key];}};
   h.elements.get('app').dispatch('submit',{target:{id:'start-form'},preventDefault(){}});action(h,'begin');
 }
-for(const folder of fs.readdirSync(root).filter(f=>f.startsWith('esat-october-2026-')))for(const multiplier of [1,1.25,1.5])for(const order of ['sequential','randomised']){
-  const h=environment(folder);select(h,order,multiplier);octoberStart(h);
+for(const folder of fs.readdirSync(root).filter(f=>f.startsWith('esat-october-2026-')))for(const revised of (fs.existsSync(`${root}/${folder}/october-mock.html`)?[false,true]:[false]))for(const multiplier of [1,1.25,1.5])for(const order of ['sequential','randomised']){
+  const h=environment(folder,new Map(),revised);select(h,order,multiplier);octoberStart(h);
   let state=h.context.ESATRuntime.getState();const metadata=state.practice_settings;assert.equal(metadata.order,order);assert.equal(metadata.time_multiplier,multiplier);
   const changed=folder==='esat-october-2026-chemistry-biology';
   const sittingOrder=changed?[0,2,1]:[0,1,2];
@@ -286,8 +286,14 @@ for(const folder of fs.readdirSync(root).filter(f=>f.startsWith('esat-october-20
   assert.deepEqual(submitted.time_spent,questions.map(q=>q.timeSpentSeconds));
   assert.deepEqual(submitted.flags,questions.map(q=>q.flagged));
   assert.deepEqual(submitted.incorrect,questions.flatMap((q,i)=>q.correct?[]:[i+1]));
+  if(revised){
+    assert.equal(submitted.mock_edition,'october-2026-r2');
+    assert.equal(report.testTitle,'ESAT October Mock Test');
+    assert.equal(h.context.TS_ESAT_PORTAL.emailParams(report,h.data.config).solution_link,
+      'https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf');
+  }
   if(changed){
-    const pdf='https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-biology-chemistry-solution-book.pdf';
+    const pdf=revised?'https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf':'https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-biology-chemistry-solution-book.pdf';
     assert.ok(h.context.ESATRuntime.getReportHTML().includes(pdf));
     assert.ok(h.elements.get('app').innerHTML.includes(pdf));
     const mail=h.context.TS_ESAT_PORTAL.emailParams(report,h.data.config);
@@ -295,7 +301,7 @@ for(const folder of fs.readdirSync(root).filter(f=>f.startsWith('esat-october-20
     action(h,'result-module',1);action(h,'open-solution',0);
     assert.ok(h.elements.get('app').innerHTML.includes(h.data.modules[2].questions[0].solutionHtml));
   }
-  const restored=environment(folder,h.storage);assert.deepEqual(clean(restored.context.ESATRuntime.getState().practice_settings),clean(metadata));assert.equal(restored.context.ESATRuntime.getReport().totalScore,3);
+  const restored=environment(folder,h.storage,revised);assert.deepEqual(clean(restored.context.ESATRuntime.getState().practice_settings),clean(metadata));assert.equal(restored.context.ESATRuntime.getReport().totalScore,3);
   assert.deepEqual(clean(restored.context.ESATRuntime.getReport().modules),clean(report.modules));
   checked++;
 }
@@ -352,4 +358,4 @@ const oldOctober=environment(octoberFolder);octoberStart(oldOctober);
 const oldKey=oldOctober.context.ESATRuntime.storageKey,oldState=JSON.parse(oldOctober.storage.get(oldKey));delete oldState.practice_settings;oldOctober.storage.set(oldKey,JSON.stringify(oldState));
 const legacyResume=environment(octoberFolder,oldOctober.storage);assert.equal(legacyResume.context.ESATRuntime.getState().practice_settings.time_multiplier,1);assert.equal(legacyResume.context.ESATRuntime.getState().practice_settings.order,'sequential');
 
-console.log(`ESAT settings flow passed: ${checked} real-controller settings scenarios across all 32 clients, plus ${deadlineChecks} late-action deadline scenarios; original/shuffled order, all allowances, canonical answers/flags/times, resume and automatic October transitions. No network writes or emails.`);
+console.log(`ESAT settings flow passed: ${checked} real-controller settings scenarios across all available editions, plus ${deadlineChecks} late-action deadline scenarios; original/shuffled order, all allowances, canonical answers/flags/times, resume and automatic October transitions. No network writes or emails.`);

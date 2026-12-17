@@ -12,7 +12,8 @@
     return String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
   };
   const answer = value => String(value || '').trim().toUpperCase();
-  const saveKey = r => 'ts-esat-october-2026:portal-save:' + r.testId + ':' + r.attemptId;
+  const revised = r => r.mock_edition === 'october-2026-r2';
+  const saveKey = r => 'ts-esat-october-2026:portal-save:' + (revised(r) ? r.mock_edition + ':' : '') + r.testId + ':' + r.attemptId;
 
   function emailParams(r, cfg) {
     const analyses = r.modules.map(m => {
@@ -99,6 +100,7 @@
     const questions = modules.flatMap(m => m.questions);
     return {
       test_id: r.testId,
+      ...(revised(r) ? {mock_edition: r.mock_edition} : {}),
       test_title: r.testTitle + ' — ' + r.pathway,
       paper: 'full',
       total_questions: 81,

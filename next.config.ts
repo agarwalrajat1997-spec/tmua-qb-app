@@ -33,6 +33,20 @@ const nextConfig: NextConfig = {
   // also work for signed-out visitors. All other AMC routes stay protected.
   async redirects() {
     return [
+      // Open the current October mock from bookmarks. The explicit archive
+      // link on the entry page still opens a saved sitting in its own edition.
+      {
+        source: "/practice-tests/tests/tmua-2026-predictive-paper/index.html",
+        destination: "/practice-tests/tests/tmua-october-2026/index.html",
+        missing: [{ type: "query" as const, key: "edition", value: "original" }],
+        permanent: false as const,
+      },
+      ...["engineering", "physics-chemistry", "physics-biology", "maths-2-chemistry", "maths-2-biology", "chemistry-biology"].map(pathway => ({
+        source: `/esat-practice-tests/tests/esat-october-2026-${pathway}/index.html`,
+        destination: `/esat-practice-tests/tests/esat-october-2026-${pathway}/october-mock.html`,
+        missing: [{ type: "query" as const, key: "edition", value: "original" }],
+        permanent: false as const,
+      })),
       // Retain previously emailed and bookmarked ESAT solution links.
       { source: "/esat-practice-tests/solutions/esat-2024-2025-recall-mock-chemistry-biology-solutions.pdf", destination: "/esat-practice-tests/solutions/esat-2024-2025-recall-mock-biology-chemistry-solutions.pdf", permanent: false },
       { source: "/esat-practice-tests/solutions/esat-chemistry-biology-level-0-solutions.pdf", destination: "/esat-practice-tests/solutions/esat-biology-chemistry-level-0-solutions.pdf", permanent: false },

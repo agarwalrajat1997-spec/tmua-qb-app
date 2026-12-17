@@ -1,0 +1,673 @@
+[
+  {
+    "module": "P1",
+    "n": 5,
+    "topic": "A maximum triangle and a parabolic segment",
+    "stem": "The line $y=2x+t$, where $0<t<6$, meets the curve $y=5+4x-x^2$ at $P$ and $Q$. The origin is $O$.\n\nThe value of $t$ is chosen to make the area of triangle $OPQ$ as large as possible.\n\nWhat is the area enclosed by the line and the curve for this value of $t$?",
+    "options": [
+      "$\\dfrac{4\\sqrt{2}}{3}$",
+      "$\\dfrac{8}{3}$",
+      "$2\\sqrt{2}$",
+      "$\\dfrac{8\\sqrt{2}}{3}$",
+      "$4\\sqrt{2}$"
+    ],
+    "answer": "D",
+    "solution": "Subtracting the line from the curve gives $6-t-(x-1)^2$. The two intersections therefore have horizontal separation $2\\sqrt{6-t}$.\n\nSince the line has gradient $2$, the length of $PQ$ is $2\\sqrt{5}\\sqrt{6-t}$. The perpendicular from $O$ has equation $y=-x/2$ and meets the line at $(-2t/5,t/5)$. The height is therefore $t/\\sqrt{5}$, giving triangle area $A=t\\sqrt{6-t}$.\n\nMaximise $A^2=t^2(6-t)$. Its derivative $3t(4-t)$ changes from positive to negative at $t=4$.\n\nThe vertical gap is then $2-(x-1)^2$. By symmetry the requested area is $2\\int_0^{\\sqrt{2}}(2-u^2)\\,du=2[2u-u^3/3]_0^{\\sqrt{2}}=8\\sqrt{2}/3$.",
+    "tip": "The triangle determines the position of the line. Its area is not the area requested."
+  },
+  {
+    "module": "P1",
+    "n": 12,
+    "topic": "A modulus graph with a prescribed number of intersections",
+    "stem": "For a positive constant $a$, let $f(x)=\\left|x^2-2a|x|+2\\right|$.\n\nThe equation $f(x)=2$ has exactly five distinct real solutions.\n\nWhich graph represents $y=f(x)$? Each grid square has side length one.",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D",
+      "Graph E"
+    ],
+    "answer": "C",
+    "solution": "Put $u=|x|$. The equation splits into $u(u-2a)=0$ and $u^2-2au+4=0$. The first gives $x=0$ and $x=\\pm 2a$.\n\nTwo further solutions require exactly one positive value of $u$ from the second quadratic. Its roots, when real, are both positive since their sum is $2a$ and their product is $4$. Neither can solve the first equation. A repeated root is therefore needed, so $4a^2-16=0$ and $a=2$.\n\nNow $f(x)=\\left|(|x|-2)^2-2\\right|$. On the right the zeros are $2-\\sqrt{2}$ and $2+\\sqrt{2}$. Between them the curve is a downward parabola with a smooth maximum at $(2,2)$. It has sharp corners at the zeros. Reflecting in the $y$-axis gives graph C.",
+    "tip": "The level $y=2$ alone does not identify the graph. Check the positions and shapes of the turning points as well.",
+    "diagram": "P112.svg"
+  },
+  {
+    "module": "P1",
+    "n": 15,
+    "topic": "Conditional counting with an arithmetic progression",
+    "stem": "Eight cards are numbered $1$ to $8$. Three cards are drawn at random without replacement. In order, the numbers drawn are $a$, $d$ and $n$.\n\nAn arithmetic progression has first term $a$ and common difference $d$. Given that the sum of the first $n$ terms is odd, what is the probability that the $n$th term is even?",
+    "options": [
+      "$\\dfrac{1}{3}$",
+      "$\\dfrac{4}{11}$",
+      "$\\dfrac{3}{8}$",
+      "$\\dfrac{2}{5}$",
+      "$\\dfrac{1}{2}$"
+    ],
+    "answer": "B",
+    "solution": "The sum is $S_n=na+\\frac{n(n-1)}2d$ and the last term is $a+(n-1)d$. Fix the card $n$ first. All ordered choices of the other two cards are equally likely.\n\nFor $n=1,5$ the sum is odd exactly when $a$ is odd. There are $3\\times6=18$ choices for each $n$, and the last term is always odd.\n\nFor $n=2,6$ the sum is odd exactly when $d$ is odd. There are $4\\times6=24$ choices for each $n$. An even last term requires $a$ odd too, giving $4\\times3=12$ choices.\n\nFor $n=3,7$ the sum is odd when $a,d$ have opposite parity. There are $2\\times4\\times3=24$ choices for each $n$. Exactly $12$ start with even $a$ and give an even last term. For $n=4,8$ the sum is always even.\n\nThe conditional probability is $\\dfrac{12+12}{18+24+24}=\\dfrac{4}{11}$, cancelling the common factor of two.",
+    "tip": "Fixing an odd value of $n$ leaves three odd cards and four even cards. The case counts change when $n$ is even."
+  },
+  {
+    "module": "P2",
+    "n": 6,
+    "topic": "Sufficiency for three terms in arithmetic progression",
+    "stem": "The positive numbers $a<b<c$ form an arithmetic progression.\n\nWhich condition is sufficient but not necessary for $a$, $b$ and $c$ to be the side lengths of a triangle of positive area?",
+    "options": [
+      "$2a+b>c$",
+      "$4ac>3b^2$",
+      "$a^2+b^2>c^2$",
+      "$\\sqrt{a}+\\sqrt{b}>\\sqrt{c}$",
+      "$c^2<3b^2$"
+    ],
+    "answer": "C",
+    "solution": "Only $a+b>c$ needs checking because $c$ is the largest length. Under C we have $(a+b)^2>a^2+b^2>c^2$, so a triangle exists. The progression $3,4,5$ forms a triangle but gives equality in C. This proves sufficiency and disproves necessity.\n\nTo check B, write $a=b-d$ and $c=b+d$ with $d>0$. Then $4ac>3b^2$ reduces to $b^2>4d^2$, or $b>2d$. This is exactly $a+b>c$, so B is also necessary.\n\nThe progression $2,5,8$ satisfies A, D and E but cannot form a triangle. For D, $(\\sqrt{2}+\\sqrt{5})^2=7+2\\sqrt{10}>8$.",
+    "tip": "Check both directions. One progression can disprove the sufficiency of several conditions at once."
+  },
+  {
+    "module": "P2",
+    "n": 17,
+    "topic": "A sharp bound for selections of coloured counters",
+    "stem": "A bag contains $n$ counters, where $n\\geq29$. Each counter is red, blue or green.\n\nEvery possible selection of $29$ counters contains at least $3$ red counters, at least $5$ blue counters and strictly more green counters than red counters.\n\nWhat is the largest possible value of $n$?",
+    "options": [
+      "$33$",
+      "$34$",
+      "$35$",
+      "$36$",
+      "$37$"
+    ],
+    "answer": "B",
+    "solution": "Write $n=29+k$. Making a selection means leaving out $k$ counters. There must be at least $k+3$ red and $k+5$ blue counters, since we could leave out as many as possible of either colour.\n\nThere must be more than $k$ green counters, otherwise a selection with no green would be possible. Leave out $k$ green counters. All the red counters remain, so the original number of green counters must be at least $k+(k+3)+1=2k+4$.\n\nAdding the three bounds gives $29+k\\geq4k+12$. Hence $3k\\leq17$, so $k\\leq5$.\n\nWith $8$ red, $10$ blue and $16$ green counters, omitting any five leaves at least $3$ red, $5$ blue and $11$ green. At most $8$ are red, so the strict comparison always holds. Thus $34$ is attainable.",
+    "tip": "Different selections can give the three worst cases. The same bag must withstand them all."
+  },
+  {
+    "module": "P2",
+    "n": 20,
+    "topic": "Ordering a proof about a recurrence of primes",
+    "stem": "The positive integer $k$ leaves remainder $1$ on division by $3$. A sequence satisfies $u_{n+1}=u_n^2-k$ for $n\\geq1$.\n\nA proof by contradiction assumes that every term is prime. Four lines of the argument are given in the wrong order.\n\nI. Applying the preceding implication with $j=1$ shows that one of the first two terms is $3$. Denote it by $u_i$.\nII. Subtracting $k$ from this square shows that if $u_j\\ne3$, the term $u_{j+1}$ is a multiple of $3$ and must equal $3$.\nIII. Now $u_{i+1}=9-k$ leaves remainder $2$ on division by $3$, so $u_{i+2}=3$.\nIV. The square of any prime other than $3$ leaves remainder $1$ on division by $3$.\n\nWhich option gives a valid order and both roots of the quadratic in $k$ obtained from $u_{i+2}=3$, before checking any restrictions on $k$?",
+    "options": [
+      "IV, II, I, III $\\quad 6,\\ 13$",
+      "IV, II, I, III $\\quad 7,\\ 12$",
+      "IV, I, II, III $\\quad 6,\\ 13$",
+      "IV, I, II, III $\\quad 7,\\ 12$",
+      "II, IV, I, III $\\quad 6,\\ 13$"
+    ],
+    "answer": "A",
+    "solution": "A prime other than $3$ has remainder $1$ or $2$, whose squares both leave remainder $1$. This proves IV. Subtracting $k$ gives a multiple of $3$, and the only prime multiple is $3$. This gives II.\n\nIf $u_1\\ne3$, then $u_2=3$, proving I. Since $9-k$ leaves remainder $2$, it is not $3$. Applying II again gives III.\n\nSubstitution yields $(9-k)^2-k=3$, or $k^2-19k+78=(k-6)(k-13)=0$. The roots are $6$ and $13$.\n\nNeither is admissible. The number $6$ has the wrong remainder, while $13$ gives $u_{i+1}=-4$. This completes the contradiction.",
+    "tip": "The roots of the quadratic are candidates. Check the remainder and positivity only after finding them."
+  },
+  {
+    "module": "maths1",
+    "n": 10,
+    "topic": "Recovering a histogram from its estimated mean",
+    "stem": "The table describes a histogram of $40$ observations, where $2<a<12$. Using the class midpoints gives an estimated mean of exactly $6.7$. What is the missing frequency density $h$?",
+    "table": [
+      [
+        "Class interval",
+        "Frequency density"
+      ],
+      [
+        "$0\\le x<2$",
+        "$4$"
+      ],
+      [
+        "$2\\le x<a$",
+        "$2$"
+      ],
+      [
+        "$a\\le x<12$",
+        "$h$"
+      ]
+    ],
+    "options": [
+      "$4$",
+      "$5$",
+      "$8$",
+      "$10$",
+      "$20$"
+    ],
+    "answer": "B",
+    "solution": "The first two frequencies are $2\\times4=8$ and $2(a-2)$. The last frequency is therefore $40-8-2(a-2)=36-2a$. The estimated total is $40\\times6.7=268$. Multiplying each midpoint by its frequency gives $268=8+(a-2)(a+2)+(18-a)(a+12)$. The squared terms cancel, leaving $268=220+6a$, so $a=8$. The last class has frequency $20$ and width $4$, giving $h=20/4=5$.",
+    "tip": "Find the last frequency by subtraction. That leaves just one unknown in the mean equation."
+  },
+  {
+    "module": "maths1",
+    "n": 16,
+    "topic": "Recovering two recurring digits",
+    "stem": "Two non-zero digits $a$ and $b$ form the decimals $x=0.ababab\\ldots$ and $y=0.abbbbb\\ldots$. In $x$ the pair of digits repeats, and in $y$ only the second digit repeats. Given that $11x$ is an integer and $x-y=\\frac{1}{198}$, what is the product of the two digits?",
+    "options": [
+      "$14$",
+      "$6$",
+      "$18$",
+      "$24$",
+      "$36$"
+    ],
+    "answer": "A",
+    "solution": "Subtracting $x$ from $100x$ gives $99x=10a+b$. Similarly, $100y-10y=9a+b$, so $y=\\frac{9a+b}{90}$. Hence $x-y=\\frac{10(10a+b)-11(9a+b)}{990}=\\frac{a-b}{990}$, giving $a-b=5$. Also $11x=\\frac{10a+b}{9}=a+\\frac{a+b}{9}$ is an integer. The sum of two distinct non-zero digits can only be a multiple of $9$ if it equals $9$. Thus $a=7$ and $b=2$, with product $14$.",
+    "tip": "Align the repeating tails before subtracting. For $y$, both copies must shift past its first digit."
+  },
+  {
+    "module": "maths1",
+    "n": 22,
+    "topic": "Overlapping events and a second draw",
+    "stem": "A bag holds $12$ counters. Five are red and the others are blue or green. Two counters are drawn at random without replacement. The probability that they are the same colour or that at least one is red, or both, is $\\frac{9}{11}$. Both counters are returned. Three counters are now drawn at random without replacement. What is the probability of drawing all three colours?",
+    "options": [
+      "$\\frac{1}{11}$",
+      "$\\frac{2}{11}$",
+      "$\\frac{3}{11}$",
+      "$\\frac{5}{22}$",
+      "$\\frac{6}{11}$"
+    ],
+    "answer": "C",
+    "solution": "The only way for neither condition to hold is to draw one blue and one green. This has probability $1-\\frac{9}{11}=\\frac{2}{11}$. In the new draw, the chance of blue and green in either order followed by red is $\\frac{2}{11}\\times\\frac{5}{10}=\\frac{1}{11}$. The red counter is equally likely to occupy any of the three positions in a draw containing all three colours. Adding the three disjoint cases gives $\\frac{3}{11}$.",
+    "tip": "The first probability already counts both orders of blue and green. Only the position of the red counter remains to be chosen."
+  },
+  {
+    "module": "maths1",
+    "n": 25,
+    "topic": "Bearings on a three-leg route",
+    "stem": "A boat travels $3\\sqrt{3}\\,\\text{km}$ from $A$ to $B$ on a bearing of $325^\\circ$, then $3\\,\\text{km}$ to $C$ on a bearing of $055^\\circ$, then $6\\,\\text{km}$ to $D$ on a bearing of $105^\\circ$. What is the bearing of $A$ from $D$?",
+    "diagram": "M1Q25.svg",
+    "options": [
+      "$050^\\circ$",
+      "$215^\\circ$",
+      "$245^\\circ$",
+      "$260^\\circ$",
+      "$230^\\circ$"
+    ],
+    "answer": "E",
+    "solution": "From $B$ the bearings of $A$ and $C$ are $145^\\circ$ and $055^\\circ$, so $\\angle ABC=90^\\circ$. Hence $AC=\\sqrt{27+9}=6$ km and $\\sin\\angle BAC=3/6$, giving $\\angle BAC=30^\\circ$. The bearing of $C$ from $A$ is $325^\\circ+30^\\circ=355^\\circ$. From $C$ the bearings of $A$ and $D$ are $175^\\circ$ and $105^\\circ$, so $\\angle ACD=70^\\circ$. Since $AC=CD$, both base angles are $55^\\circ$. The bearing from $A$ to $D$ is $355^\\circ+55^\\circ-360^\\circ=050^\\circ$. Reversing it gives $230^\\circ$.",
+    "tip": "Draw $AC$ first. It is the hypotenuse of one triangle and an equal side of another."
+  },
+  {
+    "n": 2,
+    "topic": "Conjugate surds and integer bounds",
+    "stem": "Let $N$ be the greatest integer less than $(\\sqrt3+\\sqrt2)^6$. What is the remainder when $N$ is divided by $11$?",
+    "options": [
+      "$0$",
+      "$2$",
+      "$9$",
+      "$10$",
+      "$1$"
+    ],
+    "answer": "E",
+    "solution": "Put $u=5+2\\sqrt6$ and $v=5-2\\sqrt6$. These are the squares of $\\sqrt3+\\sqrt2$ and $\\sqrt3-\\sqrt2$ respectively. Since $u+v=10$ and $uv=1$, we have $u^3+v^3=10^3-3(1)(10)=970$. Now $0<v<1$, so $969<u^3<970$. Therefore $N=969=88\\times11+1$.",
+    "tip": "Adding the conjugate produces an exact integer. Check which side of that integer the original power lies on.",
+    "module": "maths2"
+  },
+  {
+    "n": 3,
+    "topic": "Logarithms in reciprocal bases",
+    "stem": "Real numbers $x>y>1$ satisfy $xy=8$ and $\\log_x y+\\log_y x=\\frac{10}{3}$. What is $x^2+y^2$?",
+    "options": [
+      "$18\\sqrt2$",
+      "$16\\sqrt2$",
+      "$20\\sqrt2$",
+      "$32$",
+      "$36$"
+    ],
+    "answer": "A",
+    "solution": "Let $t=\\log_y x$. Then $t>1$ and $t+1/t=10/3$, so $(3t-1)(t-3)=0$. Only $t=3$ is possible. Substituting $x=y^3$ into $xy=8$ gives $y^4=8$. Thus $y^2=2\\sqrt2$ and $x^2=y^6=8y^2$. The sum is $9y^2=18\\sqrt2$.",
+    "tip": "Changing the base and argument around gives a reciprocal, not a negative.",
+    "module": "maths2"
+  },
+  {
+    "n": 4,
+    "topic": "Parallel chords and possible diagonals",
+    "stem": "In a circle of radius $5$, two parallel chords $AB$ and $CD$ have lengths $6$ and $8$ respectively. The points $A,B,C,D$ lie in that order around the circle. What is the product of the two possible lengths of $AC$?",
+    "options": [
+      "$48$",
+      "$70$",
+      "$50$",
+      "$84$",
+      "$98$"
+    ],
+    "answer": "B",
+    "solution": "The perpendicular distances from the centre to the chords are $\\sqrt{25-3^2}=4$ and $\\sqrt{25-4^2}=3$. The chords may lie on the same side of the centre or on opposite sides, so the separation is $1$ or $7$. As $AC$ is a diagonal, its component parallel to the chords has length $3+4=7$. The two lengths are $\\sqrt{50}$ and $\\sqrt{98}$, whose product is $70$.",
+    "tip": "Consider both arrangements of the chords. The cyclic order tells you which endpoints the diagonal joins.",
+    "module": "maths2"
+  },
+  {
+    "n": 5,
+    "topic": "A vanishing coefficient and parity",
+    "stem": "For an integer $n\\geq3$, the coefficient of $x^3$ in $P(x)=(1+x)^n(1-2x)$ is zero. What is the sum of the coefficients of the even powers of $x$ in $P(x)$, including the constant term?",
+    "options": [
+      "$-128$",
+      "$-256$",
+      "$-64$",
+      "$128$",
+      "$256$"
+    ],
+    "answer": "A",
+    "solution": "The coefficient condition gives $\\binom{n}{3}=2\\binom{n}{2}$. Cancelling the nonzero factor $\\binom{n}{2}$ gives $(n-2)/3=2$, so $n=8$. Adding $P(1)$ and $P(-1)$ cancels odd powers and counts even powers twice. The answer is $\\frac{1}{2}(-2^8+0)=-128$.",
+    "tip": "To isolate the even coefficients, evaluate at opposite inputs.",
+    "module": "maths2"
+  },
+  {
+    "n": 6,
+    "topic": "Two sectors rolled into cones",
+    "stem": "A circular sheet of radius $10$ cm is cut into two sectors. Each sector is rolled into a right circular cone, with the radial edges meeting without overlap. The squares of the perpendicular heights of the cones differ by $20$ cm$^2$. What is the volume of the cone with the larger base divided by the volume of the other cone?",
+    "options": [
+      "$\\frac{9}{4}$",
+      "$\\frac{3}{2}$",
+      "$\\frac{4\\sqrt{21}}{9}$",
+      "$\\frac{3\\sqrt{21}}{7}$",
+      "$\\frac{9\\sqrt{21}}{16}$"
+    ],
+    "answer": "D",
+    "solution": "Write $r>s$ for the base radii in cm. The two base circumferences together use the full arc, so $r+s=10$. Both slant heights are $10$, so the difference of the squared perpendicular heights is $r^2-s^2=20$. Thus $r-s=2$, giving $r=6$ and $s=4$. The corresponding heights are $8$ and $2\\sqrt{21}$. The volume ratio is $\\frac{36\\times8}{16\\times2\\sqrt{21}}=\\frac{3\\sqrt{21}}{7}$.",
+    "tip": "The larger base goes with the smaller perpendicular height.",
+    "module": "maths2"
+  },
+  {
+    "n": 7,
+    "topic": "Tangent intercepts and triangle area",
+    "stem": "A tangent to the circle $25x^2+25y^2=144$ crosses the coordinate axes at $(a,0)$ and $(0,b)$, where $a,b>0$. The tangent and the axes enclose a triangle of area $6$. What is $\\lvert a^2-b^2\\rvert$?",
+    "options": [
+      "$7$",
+      "$1$",
+      "$5$",
+      "$12$",
+      "$25$"
+    ],
+    "answer": "A",
+    "solution": "The legs of the right triangle give $ab=12$. The radius to the point of contact is perpendicular to the hypotenuse, giving an altitude of $12/5$. Using the area again, $\\frac12\\cdot\\frac{12}{5}\\sqrt{a^2+b^2}=6$, so $a^2+b^2=25$. Hence $(a^2-b^2)^2=25^2-4(12)^2=49$. The required absolute value is $7$.",
+    "tip": "Use the same triangle twice, first with the axes as legs and then with the tangent as base.",
+    "module": "maths2"
+  },
+  {
+    "n": 8,
+    "topic": "Logarithmic roots and their domain",
+    "stem": "For some integers $a$, the equation $\\log_2(x-a)+\\log_2(8-x)=\\log_2 x$ has two distinct real solutions. What is the sum of the squares of all such integers $a$?",
+    "options": [
+      "$5$",
+      "$6$",
+      "$14$",
+      "$30$",
+      "$55$"
+    ],
+    "answer": "C",
+    "solution": "The domain is $\\max(0,a)<x<8$. Combining logarithms gives $x^2-(8+a)x+8a+x=0$, or $x^2-(7+a)x+8a=0$. Two positive roots require $a>0$, and the domain requires $a<8$. The discriminant is $(9-a)^2-32$, positive within these integer bounds only for $a=1,2,3$. For each, the sum and product of the roots are positive, so both roots are positive. Then $(x-a)(8-x)=x>0$ forces $a<x<8$ since $a<8$. The sum of squares is $1+4+9=14$.",
+    "tip": "After checking the discriminant, show that both roots are admissible in the original logarithms.",
+    "module": "maths2"
+  },
+  {
+    "n": 10,
+    "topic": "Symmetry in a trigonometric equation",
+    "stem": "For $0<\\theta<\\frac{\\pi}{2}$, $\\frac{1}{\\sin\\theta}+\\frac{1}{\\cos\\theta}=\\frac{24}{7}$. What is $\\sin^3\\theta+\\cos^3\\theta$?",
+    "options": [
+      "$\\frac{14}{27}$",
+      "$\\frac{22}{27}$",
+      "$\\frac{7}{9}$",
+      "$\\frac{8}{9}$",
+      "$\\frac{64}{27}$"
+    ],
+    "answer": "B",
+    "solution": "Put $s=\\sin\\theta+\\cos\\theta$ and $p=\\sin\\theta\\cos\\theta$. The equation gives $p=7s/24$, and $s^2=1+2p$. Hence $12s^2-7s-12=(3s-4)(4s+3)=0$. Since $s>0$, we get $s=4/3$ and $p=7/18$. The sum of cubes is $s^3-3ps=\\frac{64}{27}-\\frac{14}{9}=\\frac{22}{27}$.",
+    "tip": "The sum and product of sine and cosine determine the expression without finding the angle.",
+    "module": "maths2"
+  },
+  {
+    "n": 12,
+    "topic": "A perpendicular in a parallelogram",
+    "stem": "In a parallelogram $ABCD$, the vertices are in order, $AB=4$ and $AD=5$. The midpoint of $AD$ is $P$, and $BP$ is perpendicular to the diagonal $AC$. What is $BD^2$?",
+    "options": [
+      "$27$",
+      "$41$",
+      "$49$",
+      "$55$",
+      "$61$"
+    ],
+    "answer": "D",
+    "solution": "Choose $A=(0,0)$ with $AC$ along the horizontal axis. Write $B=(u,v)$. Since $BP$ is vertical, $P$ also has horizontal coordinate $u$. As $P$ is the midpoint of $AD$, the horizontal coordinate of $D$ is $2u$. The diagonals bisect each other and $AC$ is horizontal, so $D=(2u,-v)$.\n\nThe side lengths give $u^2+v^2=16$ and $4u^2+v^2=25$. Subtracting gives $u^2=3$ and hence $v^2=13$. Therefore $BD^2=(2u-u)^2+(-v-v)^2=3+4(13)=55$.",
+    "tip": "Use $AC$ as an axis. The perpendicular fixes one coordinate of the midpoint, and the parallelogram fixes the other.",
+    "module": "maths2"
+  },
+  {
+    "n": 14,
+    "topic": "Extrema on a closed interval",
+    "stem": "For a real number $a$, let $m$ and $M$ be the minimum and maximum of $(x-a)^2$ on $1\\leq x\\leq5$. What is the sum of the squares of all possible values of $a$ for which $M=16m+9$?",
+    "options": [
+      "$20$",
+      "$36$",
+      "$40$",
+      "$52$",
+      "$56$"
+    ],
+    "answer": "E",
+    "solution": "If $1\\leq a\\leq5$, then $m=0$. The farther endpoint must be $3$ units from $a$, giving $a=2$ or $4$. If $a$ lies outside the interval, let $d>0$ be its distance from the nearer endpoint. Then $(d+4)^2=16d^2+9$, so $(d-1)(15d+7)=0$. Thus $d=1$, giving $a=0$ or $6$. The sum is $0^2+2^2+4^2+6^2=56$.",
+    "tip": "The minimum is zero only when the vertex lies in the specified interval.",
+    "module": "maths2"
+  },
+  {
+    "n": 15,
+    "topic": "Polynomial remainder at paired roots",
+    "stem": "When $(x+1)P(x)$ is divided by $x^2-3x+1$, the remainder is $2x+3$. Here $P$ is a polynomial. What is the remainder when $P(x)P(3-x)$ is divided by the same quadratic?",
+    "options": [
+      "$\\frac{13}{5}$",
+      "$5$",
+      "$\\frac{31}{5}$",
+      "$\\frac{31}{4}$",
+      "$31$"
+    ],
+    "answer": "C",
+    "solution": "Let the distinct roots of the divisor be $u$ and $v$. Then $u+v=3$ and $uv=1$. We have $(u+1)P(u)=2u+3$ and similarly for $v$. Multiplying gives $P(u)P(v)=\\frac{4uv+6(u+v)+9}{uv+u+v+1}=\\frac{31}{5}$. At either root, $P(x)P(3-x)$ takes this same value because $3-u=v$ and $3-v=u$. A remainder of degree at most one with equal values at two distinct points is constant.",
+    "tip": "The substitution $x\\mapsto3-x$ exchanges the roots of the divisor.",
+    "module": "maths2"
+  },
+  {
+    "n": 17,
+    "topic": "Volume and changing surface area",
+    "stem": "An open tank is an inverted square pyramid with its vertex at the bottom and its rim horizontal. Water is added to the partly filled tank. The added volume is $\\frac{19}{56}$ of the initially empty space, and the area of the horizontal water surface becomes $\\frac94$ of its initial value. What fraction of the tank height is now above the water?",
+    "options": [
+      "$\\frac18$",
+      "$\\frac{19}{64}$",
+      "$\\frac12$",
+      "$\\frac34$",
+      "$\\frac14$"
+    ],
+    "answer": "E",
+    "solution": "The linear scale factor between the two similar water pyramids is $\\sqrt{9/4}=3/2$, so their volume ratio is $27/8$. If the initial volume fraction is $v$, then $\\frac{19}{8}v=\\frac{19}{56}(1-v)$. Thus $7v=1-v$, giving $v=1/8$. Initially the water depth was half the tank height. It is now $\\frac32\\times\\frac12=\\frac34$ of that height, leaving $\\frac14$ above the surface.",
+    "tip": "The added fraction applies to the initially empty space. Use similar solids for the water volumes.",
+    "diagram": "M2Q17.svg",
+    "module": "maths2"
+  },
+  {
+    "n": 18,
+    "topic": "A folded parabola and a moving line",
+    "stem": "For certain real numbers $k$, the equation $\\lvert x^2-4\\rvert=2x+k$ has exactly three distinct real solutions. What is the sum of all such values of $k$?",
+    "options": [
+      "$0$",
+      "$4$",
+      "$9$",
+      "$5$",
+      "$10$"
+    ],
+    "answer": "C",
+    "solution": "Count intersections of $y=k$ with $g(x)=\\lvert x^2-4\\rvert-2x$. On $[-2,2]$ the graph is $5-(x+1)^2$, with endpoint heights $4$ and $-4$ and maximum $5$. To the left of $-2$ it falls to $4$ and to the right of $2$ it rises from $-4$. For $-4<k<4$ there are two roots, for $4<k<5$ there are four, and for $k>5$ there are two. At $k=-4$ there is one, and below it there are none. At $k=4$ two branches meet at $x=-2$, and at $k=5$ the inner parabola touches the line. Each gives three distinct roots. Their sum of parameter values is $4+5=9$.",
+    "tip": "Count the points at a corner or a tangency only once.",
+    "module": "maths2"
+  },
+  {
+    "n": 19,
+    "topic": "Inverse square with a fixed background",
+    "stem": "A detector reading is the sum of a constant background and a signal inversely proportional to the square of its distance from a source. At distances $r$, $kr$ and $k^2r$ the readings are $68$, $20$ and $8$ respectively, where $k>1$. What is the reading at distance $3r$?",
+    "options": [
+      "$\\frac{68}{9}$",
+      "$\\frac{32}{3}$",
+      "$\\frac{100}{9}$",
+      "$12$",
+      "$16$"
+    ],
+    "answer": "C",
+    "solution": "Each change of distance multiplies the signal by $q=1/k^2$. For initial signal $S$, the two drops are $S(1-q)=48$ and $Sq(1-q)=12$. Hence $q=1/4$ and $S=64$. The background is $68-64=4$. At $3r$ the reading is $4+64/9=100/9$.",
+    "tip": "Taking differences removes the background. The readings themselves do not form a geometric progression.",
+    "module": "maths2"
+  },
+  {
+    "n": 20,
+    "topic": "Strict positivity on a half-line",
+    "stem": "What is the full set of real values of $a$ for which $x^2+2ax+2a^2-a-6>0$ for every real $x\\geq0$?",
+    "options": [
+      "$a<-2\\ \\text{or}\\ a>3$",
+      "$a<-2\\ \\text{or}\\ a>2$",
+      "$a\\leq-2\\ \\text{or}\\ a\\geq2$",
+      "$a<-\\frac32\\ \\text{or}\\ a>2$",
+      "$-2<a<2$"
+    ],
+    "answer": "B",
+    "solution": "Complete the square to get $(x+a)^2+(a-3)(a+2)$. For $a<0$ the vertex lies in the allowed domain, so the minimum is $(a-3)(a+2)$, positive in this case only for $a<-2$. For $a\\geq0$ the minimum is at $x=0$ and equals $(2a+3)(a-2)$. This is positive in this case only for $a>2$. Both endpoints give equality and must be excluded.",
+    "tip": "The discriminant alone tests positivity over the entire real line. Here the minimum can be at the boundary.",
+    "module": "maths2"
+  },
+  {
+    "n": 22,
+    "topic": "An excluded root and a parameter",
+    "stem": "For how many distinct real values of $a$ does the equation $\\frac{x^2-9}{x-3}=ax^2+1$ have exactly one real solution?",
+    "options": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "$4$",
+      "$3$"
+    ],
+    "answer": "E",
+    "solution": "For $x\\neq3$ the equation reduces to $ax^2-x-2=0$. If $a=0$ there is one root, $-2$. Otherwise the quadratic has a repeated root when $1+8a=0$, giving $a=-1/8$ and $x=-4$. The only other possibility is that there are two distinct roots with one equal to the excluded value $3$. Substituting gives $9a-5=0$, hence $a=5/9$. The other root is $-6/5$, which is allowed. There are three parameter values.",
+    "tip": "Check the loss of the quadratic term as well as the loss of a root through cancellation.",
+    "module": "maths2"
+  },
+  {
+    "n": 24,
+    "topic": "Two circles tangent to an axis",
+    "stem": "Two different circles pass through $(0,1)$ and $(4,5)$ and are tangent to the $x$-axis. What is the sum of their radii?",
+    "options": [
+      "$12$",
+      "$10$",
+      "$11$",
+      "$20$",
+      "$22$"
+    ],
+    "answer": "A",
+    "solution": "Both centres must be above the axis. Write a centre as $(h,r)$ with radius $r$. The two points give $h^2+1=2r$ and $(h-4)^2+25=10r$. Substituting $2r=h^2+1$ yields $h^2+2h-9=0$. Its roots have sum $-2$ and product $-9$, so the sum of their squares is $4+18=22$. Both give positive radii. The radii add to $(22+2)/2=12$.",
+    "tip": "Tangency makes the vertical coordinate of the centre equal to the radius.",
+    "module": "maths2"
+  },
+  {
+    "n": 25,
+    "topic": "Relative exponential growth",
+    "stem": "Two populations are modelled by $A(t)=ap^t$ and $B(t)=bq^t$, with all constants positive and $t$ in hours. At $t=0$, population $A$ is $\\frac1{10}$ of the total. At $t=6$, it is $\\frac9{10}$ of the total. At what time is it $\\frac34$ of the total?",
+    "options": [
+      "$4$",
+      "$\\frac92$",
+      "$3$",
+      "$5$",
+      "$\\frac{21}{4}$"
+    ],
+    "answer": "B",
+    "solution": "The ratio $A/B$ equals $\\frac{a}{b}(p/q)^t$. The three shares of the total correspond to ratios $1/9$, $9$ and $3$ respectively. Over six hours the ratio increases by a factor of $81=3^4$, so $p/q=3^{2/3}$. The target requires an increase by a factor of $27=3^3$, giving $2t/3=3$ and $t=9/2$ hours.",
+    "tip": "A share of the total of $s$ corresponds to a ratio of $s/(1-s)$.",
+    "module": "maths2"
+  },
+  {
+    "module": "physics",
+    "n": 7,
+    "topic": "Reflection and refraction",
+    "stem": "A ray in air meets a flat glass surface at $34^\\circ$ to the surface. The ray entering the glass makes $30^\\circ$ with the normal. The ray reflected at the glass then strikes a plane mirror. After reflection at the mirror it travels parallel to the ray in the glass and in the same direction. What acute angle $\\alpha$ does the mirror make with the glass surface?",
+    "options": [
+      "$4^\\circ$",
+      "$13^\\circ$",
+      "$26^\\circ$",
+      "$43^\\circ$",
+      "$47^\\circ$"
+    ],
+    "answer": "B",
+    "solution": "The ray reflected from the glass travels at $34^\\circ$ above the horizontal. The ray in the glass travels at $90^\\circ-30^\\circ=60^\\circ$ below it. At the mirror the angle from the incoming direction to the mirror surface is $34^\\circ+\\alpha$. The angle from the mirror surface to the outgoing direction is $60^\\circ-\\alpha$. Reflection makes these equal, so $2\\alpha=26^\\circ$ and $\\alpha=13^\\circ$.",
+    "tip": "Express both directions relative to the same horizontal line. The mirror bisects the turn between the two directions.",
+    "diagram": "physics7.svg"
+  },
+  {
+    "module": "physics",
+    "n": 8,
+    "topic": "Work done by a changing braking force",
+    "stem": "Car A of mass $m$ brakes from speed $v$ to rest under a constant force $F$. Car B of mass $2m$ brakes from speed $2v$ under a force $3F$ until its speed reaches $v$. The force on B then falls to $F$ and stays at that value until B stops. Each car moves on a level road with no other horizontal force. What is the ratio of the distance travelled by B to that travelled by A, measured in each case from brake application until rest?",
+    "options": [
+      "$\\dfrac{8}{3}$",
+      "$3$",
+      "$\\dfrac{16}{3}$",
+      "$4$",
+      "$8$"
+    ],
+    "answer": "D",
+    "solution": "Let $E=\\tfrac12mv^2$. Car A travels $d=E/F$. Car B starts with energy $8E$ and has $2E$ left at speed $v$. The first stage therefore removes $6E$ over a distance $6E/(3F)=2d$. The remaining $2E$ is removed over a further $2E/F=2d$. The total distance for B is $4d$, giving a ratio of $4$.",
+    "tip": "Halving speed removes three quarters of the kinetic energy. Apply work done $=$ force $\\times$ distance to each stage separately."
+  },
+  {
+    "module": "physics",
+    "n": 21,
+    "topic": "Power in a switched circuit",
+    "stem": "An ideal battery maintains voltage $V$. Each resistor has resistance $R$. Switch S is initially closed. The diagram shows the circuit after S opens. What are the ratios of final power to initial power for resistor $R_1$ and for the battery output, in that order?",
+    "options": [
+      "$\\dfrac49$ and $\\dfrac43$",
+      "$\\dfrac34$ and $\\dfrac34$",
+      "$\\dfrac94$ and $\\dfrac43$",
+      "$\\dfrac32$ and $\\dfrac34$",
+      "$\\dfrac94$ and $\\dfrac34$"
+    ],
+    "answer": "E",
+    "solution": "With S closed the total resistance is $R+R/2=3R/2$. The parallel branches share a voltage of $V/3$. With S open the total resistance is $2R$ and the voltage across $R_1$ is $V/2$. Using $P=U^2/R$, the power ratio for $R_1$ is $[(V/2)/(V/3)]^2=9/4$. The battery voltage stays fixed, so its power ratio is the inverse resistance ratio $(3R/2)/(2R)=3/4$.",
+    "tip": "The voltage across the battery stays fixed. The voltage across $R_1$ changes when the current splits differently."
+  },
+  {
+    "module": "chemistry",
+    "n": 5,
+    "topic": "Combustion analysis and molecular formula",
+    "stem": "A compound contains only carbon, hydrogen and oxygen. Complete combustion of $0.900\\,\\mathrm{g}$ of the compound produces $1.32\\,\\mathrm{g}$ of carbon dioxide and $0.540\\,\\mathrm{g}$ of water. Its relative molecular mass is $90$. Use $A_{\\mathrm r}(\\mathrm C)=12$, $A_{\\mathrm r}(\\mathrm H)=1$ and $A_{\\mathrm r}(\\mathrm O)=16$. What is its molecular formula?",
+    "options": [
+      "$\\mathrm{CH_2O}$",
+      "$\\mathrm{C_2H_2O_4}$",
+      "$\\mathrm{C_4H_{10}O_2}$",
+      "$\\mathrm{C_6H_{12}O_6}$",
+      "$\\mathrm{C_3H_6O_3}$"
+    ],
+    "answer": "E",
+    "solution": "The sample contains $0.900/90=0.0100\\,\\mathrm{mol}$ of compound. The carbon dioxide accounts for $1.32/44=0.0300\\,\\mathrm{mol}$ of carbon atoms. The water accounts for $2\\times0.540/18=0.0600\\,\\mathrm{mol}$ of hydrogen atoms. Each molecule therefore has three carbon and six hydrogen atoms. Oxygen accounts for the remaining relative mass $90-3(12)-6=48$, giving $48/16=3$ oxygen atoms. The formula is $\\mathrm{C_3H_6O_3}$.",
+    "tip": "Three options have relative molecular mass $90$. Compare the moles of atoms in the products with the moles of compound burned."
+  },
+  {
+    "module": "chemistry",
+    "n": 11,
+    "topic": "Evidence from successive ion tests",
+    "stem": "A solution contains one iron salt. The anion is chloride, sulfate or nitrate. Sodium hydroxide added to one portion gives a green precipitate. A fresh portion is acidified with dilute nitric acid. Excess barium chloride solution is added and no precipitate forms. Silver nitrate solution is then added to this same portion and a white precipitate forms. Assume the standard ion tests are sensitive enough to detect any of the relevant ions present. Which list gives all the original salts consistent with these observations?",
+    "options": [
+      "$\\mathrm{FeCl_2}$ only",
+      "$\\mathrm{FeCl_2}$ and $\\mathrm{FeSO_4}$",
+      "$\\mathrm{FeCl_2}$ and $\\mathrm{Fe(NO_3)_2}$",
+      "$\\mathrm{FeSO_4}$ and $\\mathrm{Fe(NO_3)_2}$",
+      "$\\mathrm{FeCl_2}$ and $\\mathrm{FeCl_3}$"
+    ],
+    "answer": "C",
+    "solution": "The green precipitate is iron(II) hydroxide, so the cation is $\\mathrm{Fe^{2+}}$. Sulfate would form insoluble barium sulfate. Its absence leaves chloride and nitrate as possibilities. The barium chloride has already supplied $\\mathrm{Cl^-}$ ions before the silver nitrate is added. Both remaining salts therefore give a white precipitate of $\\mathrm{AgCl}$ in this sequence. A fresh portion with dilute nitric acid and silver nitrate would distinguish them.",
+    "tip": "List the ions present immediately before each test, including any introduced by earlier reagents."
+  },
+  {
+    "module": "chemistry",
+    "n": 24,
+    "topic": "Water treatment and mass fractions",
+    "stem": "A treatment plant blends $200\\,\\mathrm{L}$ of water containing $0.20\\,\\mathrm{mg}$ of fluoride ions per litre with $300\\,\\mathrm{L}$ containing $0.70\\,\\mathrm{mg}$ per litre. Pure sodium fluoride is added to bring the fluoride ion concentration to $0.88\\,\\mathrm{mg}$ per litre. The water is also chlorinated. Assume the final volume is $500\\,\\mathrm{L}$. Use $A_{\\mathrm r}(\\mathrm{Na})=23$ and $A_{\\mathrm r}(\\mathrm F)=19$. What mass of sodium fluoride is added, and which treatment is intended to reduce tooth decay?",
+    "options": [
+      "$190\\,\\mathrm{mg}$, addition of sodium fluoride",
+      "$190\\,\\mathrm{mg}$, chlorination",
+      "$420\\,\\mathrm{mg}$, addition of sodium fluoride",
+      "$420\\,\\mathrm{mg}$, chlorination",
+      "$440\\,\\mathrm{mg}$, addition of sodium fluoride"
+    ],
+    "answer": "C",
+    "solution": "The two supplies contain $200(0.20)+300(0.70)=250\\,\\mathrm{mg}$ of fluoride ions in total. The final amount needed is $500(0.88)=440\\,\\mathrm{mg}$. The extra $190\\,\\mathrm{mg}$ is the mass of fluoride ions. Fluorine accounts for $19/(23+19)=19/42$ of the mass of $\\mathrm{NaF}$, so $190\\times42/19=420\\,\\mathrm{mg}$ of sodium fluoride is required. Fluoride helps reduce tooth decay. Chlorination disinfects water.",
+    "tip": "Find the shortfall in fluoride ions before converting to the mass of the whole salt."
+  },
+  {
+    "module": "biology",
+    "n": 7,
+    "topic": "DNA base pairing and amino acid changes",
+    "stem": "A normal coding DNA strand reads $\\mathrm{GAA\\ CCT\\ TGC\\ GGT}$. The corresponding template strand of a mutant reads $\\mathrm{CTC\\ GTA\\ ACA\\ CCA}$. To obtain the mutant coding strand, replace each template base with its complementary base, keeping the order shown. Only substitutions have occurred. Using the coding DNA table, how many bases differ between the two coding strands, and which amino acid positions change?",
+    "options": [
+      "One base differs. Only position 2 changes.",
+      "Three bases differ. Only position 2 changes.",
+      "Three bases differ. Positions 1, 2 and 3 change.",
+      "Three bases differ. Only positions 1 and 3 change.",
+      "Twelve bases differ. All four positions change."
+    ],
+    "answer": "B",
+    "solution": "Pairing A with T and C with G gives the mutant coding strand $\\mathrm{GAG\\ CAT\\ TGT\\ GGT}$. One base has changed in each of the first three triplets. Both GAA and GAG specify glutamic acid, and both TGC and TGT specify cysteine. Only CCT becoming CAT changes the protein sequence, replacing proline with histidine at position 2. The final triplet is unchanged.",
+    "tip": "Compare equivalent strands first. Then use the table to decide which substitutions alter the protein.",
+    "table": [
+      [
+        "Coding DNA triplet",
+        "Amino acid"
+      ],
+      [
+        "GAA or GAG",
+        "Glutamic acid"
+      ],
+      [
+        "CCT",
+        "Proline"
+      ],
+      [
+        "CAT",
+        "Histidine"
+      ],
+      [
+        "TGC or TGT",
+        "Cysteine"
+      ],
+      [
+        "GGT",
+        "Glycine"
+      ]
+    ]
+  },
+  {
+    "module": "biology",
+    "n": 16,
+    "topic": "Insulin secretion and target cell response",
+    "stem": "Cells from groups P and Q and a healthy control group are tested under identical conditions. In one test glucose stimulates insulin release from pancreatic cells. In another test a fixed dose of insulin stimulates glucose uptake by muscle cells. The table gives rates in arbitrary units. Define the response as the increase in rate above the baseline for that sample. Compared with the controls, which groups show a reduced response in each test?",
+    "options": [
+      "P shows reduced muscle response. Q shows reduced pancreatic response.",
+      "Both groups show reduced pancreatic response only.",
+      "Both groups show reduced muscle response only.",
+      "P shows reduced responses in both tests. Q shows neither.",
+      "P shows reduced pancreatic response. Q shows reduced muscle response."
+    ],
+    "answer": "E",
+    "solution": "For insulin release, the increases are $12-2=10$ in controls, $8-4=4$ in P and $11-1=10$ in Q. Only P has a reduced pancreatic response. For glucose uptake, the increases are $13-5=8$ in controls, $10-2=8$ in P and $13-9=4$ in Q. Only Q has a reduced muscle response. Q reaches the same final uptake rate as the controls because its starting rate is higher.",
+    "tip": "Subtract the baseline in each test before comparing groups. The final rate alone can be misleading.",
+    "table": [
+      [
+        "Group",
+        "Insulin release before glucose",
+        "Insulin release after glucose",
+        "Uptake before insulin",
+        "Uptake after insulin"
+      ],
+      [
+        "Control",
+        "2",
+        "12",
+        "5",
+        "13"
+      ],
+      [
+        "P",
+        "4",
+        "8",
+        "2",
+        "10"
+      ],
+      [
+        "Q",
+        "1",
+        "11",
+        "9",
+        "13"
+      ]
+    ]
+  },
+  {
+    "module": "biology",
+    "n": 21,
+    "topic": "Identifying plant transport pathways",
+    "stem": "The diagram shows a plant and a cross-section of one vascular bundle in its stem. At the cut, tissue X is severed in every bundle. Tissue Y remains intact. The mature leaf then exports labelled sucrose. The growing shoot tip and roots both require sucrose. The roots absorb water carrying a different label. Before secondary damage occurs, which sinks can receive labelled sucrose by translocation, and can labelled water reach the mature leaf?",
+    "options": [
+      "Roots only. Water can reach the leaf.",
+      "Shoot tip only. Water can reach the leaf.",
+      "Shoot tip only. Water cannot reach the leaf.",
+      "Both sinks. Water cannot reach the leaf.",
+      "Both sinks. Water can reach the leaf."
+    ],
+    "answer": "B",
+    "solution": "The outer tissue X is phloem. It transports dissolved sucrose from the mature leaf towards growing tissues. The interruption below the leaf blocks transport to the roots, while the path to the shoot tip remains intact. Tissue Y contains the large thick-walled vessels of the xylem. These vessels remain continuous from the roots to the leaf, so labelled water can still reach it.",
+    "tip": "Trace the two sugar routes from the leaf separately. The route taken by water starts at the roots.",
+    "diagram": "biology21.svg"
+  }
+]

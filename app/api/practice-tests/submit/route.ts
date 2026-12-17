@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCanonicalEsatTest } from "@/lib/server/esat-canonical-tests";
 import { estimateEsatTestScores } from "@/lib/server/esat-score-estimates";
-import { estimateOctober2026EsatScores } from "@/lib/server/esat-october-2026-tests";
+import { ESAT_OCTOBER_2026_SEEDS, estimateOctober2026EsatScores } from "@/lib/server/esat-october-2026-tests";
 import { getCanonicalTmuaTest } from "@/lib/server/tmua-canonical-tests";
 import { TMUA_PREDICTIVE_2026_ID, TMUA_PREDICTIVE_2026_CATALOG, evaluateTmuaPredictive2026Attempt } from "@/lib/server/tmua-predictive-2026";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -697,6 +697,14 @@ export async function POST(req: Request) {
     );
   }
 
+  // Answers retain their original positions. The edition only selects the
+  // matching worked solutions in history, never a key or a score conversion.
+  const revisedOctoberMock = body?.mock_edition === "october-2026-r2" &&
+    (testId === TMUA_PREDICTIVE_2026_ID || Object.hasOwn(ESAT_OCTOBER_2026_SEEDS, testId));
+  if (revisedOctoberMock) {
+    testTitle = testId === TMUA_PREDICTIVE_2026_ID ? "TMUA October Mock Test" : "ESAT October Mock Test";
+  }
+
   const submittedAt =
     new Date().toISOString();
 
@@ -770,6 +778,7 @@ export async function POST(req: Request) {
       scoreConversionProfile,
 
     predictor_metadata: {
+      ...(revisedOctoberMock ? { mock_edition: "october-2026-r2" } : {}),
       ...(pastPaperSettings ? { tmua_past_paper_settings: pastPaperSettings } : {}),
       ...(practiceSettings && standardTimeEstimate ? {
         practice_settings: practiceSettings,

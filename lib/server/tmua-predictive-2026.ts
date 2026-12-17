@@ -23,7 +23,7 @@ export const TMUA_PREDICTIVE_2026_CANONICAL: TmuaCanonicalTest = Object.freeze({
 // owner-selected practice scale, not another historical reference prior.
 export const TMUA_PREDICTIVE_2026_CATALOG = Object.freeze({
   test_id: TMUA_PREDICTIVE_2026_ID,
-  title: "TMUA 2026 Predictive Practice Test",
+  title: "TMUA October Mock Test",
   paper: "full" as const,
   expected_questions: 40,
   score_conversion_profile: TMUA_PREDICTIVE_2026_PROFILE,
