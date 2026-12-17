@@ -31,6 +31,10 @@ for (const file of listing) {
   seen.add(file)
   console.log('PASS',file,opts.map(o=>o.text).join(' / '))
 }
-assert.equal(seen.size,19)
-assert.equal(cases,57)
+// The two archived templates remain available. Include the generated
+// October and January players when checking a built checkout as well.
+const october=Number(listing.includes('tmua-october-2026/index.html'))
+const january=Number(listing.includes('tmua-january-2027/index.html'))
+assert.equal(seen.size,19+october+january)
+assert.equal(cases,57+3*october+2*january)
 console.log('Verified',seen.size,'TMUA tests and',cases,'sitting label → report pairs')

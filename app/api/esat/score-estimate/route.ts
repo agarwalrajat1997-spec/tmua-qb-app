@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { estimateEsatTestScores } from "@/lib/server/esat-score-estimates";
-import { estimateOctober2026EsatScores } from "@/lib/server/esat-october-2026-tests";
+import { estimateProvisionalEsatScores } from "@/lib/server/esat-october-2026-tests";
 import { createStandardTimeEstimate, practiceSpec, resolvePracticeSettings } from "@/lib/server/practice-standard-time";
 
 export const runtime = "nodejs";
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     const standardTimeEstimate = settings ? createStandardTimeEstimate(testId, payload.answers as unknown[], settings) : null;
     const rawScores = standardTimeEstimate ? standardTimeEstimate.units.map(unit => unit.actual_raw) :
       Array.isArray(payload?.raw_scores) ? payload.raw_scores : [];
-    const estimate = estimateOctober2026EsatScores(testId, rawScores) ??
+    const estimate = estimateProvisionalEsatScores(testId, rawScores) ??
       estimateEsatTestScores(testId, rawScores);
 
     return NextResponse.json({

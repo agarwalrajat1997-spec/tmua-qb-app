@@ -2,7 +2,7 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { readTmuaPastPaperSettings } from "@/lib/tmua/past-paper-settings";
 import { hasStandardTimePolicy, practiceSpec, readTrustedPracticeResult, type Conversion } from "@/lib/server/practice-standard-time";
-import { TMUA_PREDICTIVE_2026_ID } from "@/lib/server/tmua-predictive-2026";
+import { isPredictiveTmua } from "@/lib/server/tmua-predictive-2026";
 import { readPredictiveAttemptId } from "@/lib/tmua/attempt-identity";
 
 export const runtime = "nodejs";
@@ -31,7 +31,7 @@ export async function GET(req: Request) {
   // similar answer array or the first 50 historical attempts. No writes occur.
   if (recoveryId !== null) {
     try {
-      if (testId !== TMUA_PREDICTIVE_2026_ID || !readPredictiveAttemptId(recoveryId)) throw new Error("Invalid predictive recovery request.");
+      if (!isPredictiveTmua(testId) || !readPredictiveAttemptId(recoveryId)) throw new Error("Invalid predictive recovery request.");
     } catch {
       return NextResponse.json({ error: "Invalid predictive recovery request." }, { status: 400 });
     }
@@ -50,7 +50,7 @@ export async function GET(req: Request) {
 
   async function conversionsFor(rows: { test_id: string; predictor_metadata: unknown }[]) {
     const result = new Map<string, Conversion>();
-    if (!rows.some(row => hasStandardTimePolicy(row.predictor_metadata) && row.test_id !== TMUA_PREDICTIVE_2026_ID &&
+    if (!rows.some(row => hasStandardTimePolicy(row.predictor_metadata) && !isPredictiveTmua(row.test_id) &&
       practiceSpec(row.test_id)?.exam === "tmua" && practiceSpec(row.test_id)?.canonical.expectedQuestions === 40)) return result;
     const [catalogue, profiles] = await Promise.all([
       supabase.from("tmua_test_catalog").select("test_id,score_conversion_profile"),

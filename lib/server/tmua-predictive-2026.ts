@@ -1,3 +1,4 @@
+import { JANUARY_TMUA } from "./january-2027-keys.ts";
 import type { TmuaCanonicalTest } from "./tmua-canonical-tests";
 import type { TmuaDatabaseTestEvaluationRow } from "./tmua-predictor-v1-evidence-adapter";
 
@@ -32,6 +33,23 @@ export const TMUA_PREDICTIVE_2026_CATALOG = Object.freeze({
   leaderboard_enabled: true,
 });
 
+// Independent January form. The same provisional practice scale is used
+// for both sittings until paired score data support a new calibration.
+export const TMUA_JANUARY_2027_ID = JANUARY_TMUA.testId;
+export const TMUA_JANUARY_2027_CATALOG = Object.freeze({
+  ...TMUA_PREDICTIVE_2026_CATALOG,
+  test_id: TMUA_JANUARY_2027_ID,
+  title: "TMUA January 2027 Predictive Mock Test",
+});
+export const TMUA_JANUARY_2027_CANONICAL: TmuaCanonicalTest = Object.freeze({
+  ...TMUA_PREDICTIVE_2026_CANONICAL,
+  ...JANUARY_TMUA,
+  answers: Object.freeze(JANUARY_TMUA.answerKey.split("")),
+});
+export function isPredictiveTmua(id: unknown): id is typeof TMUA_PREDICTIVE_2026_ID | typeof TMUA_JANUARY_2027_ID {
+  return id === TMUA_PREDICTIVE_2026_ID || id === TMUA_JANUARY_2027_ID;
+}
+
 export function scoreTmuaPredictive2026(raw: number): number {
   if (!Number.isInteger(raw) || raw < 0 || raw > 40) throw new Error("Expected an integer raw TMUA mark from 0 to 40.");
   return TMUA_PREDICTIVE_2026_SCORES[raw];
@@ -61,11 +79,12 @@ function timing(seconds: number, answered: number) {
 const round4 = (n: number) => Math.round(n * 10000) / 10000;
 
 export function evaluateTmuaPredictive2026Attempt(row: TmuaPredictive2026AttemptRow): TmuaDatabaseTestEvaluationRow | null {
-  if (row.test_id !== TMUA_PREDICTIVE_2026_ID || !String(row.id ?? "").trim() || !String(row.user_id ?? "").trim()) return null;
+  if (!isPredictiveTmua(row.test_id) || !String(row.id ?? "").trim() || !String(row.user_id ?? "").trim()) return null;
   if (!Array.isArray(row.answers) || row.answers.length !== 40 || !Array.isArray(row.time_spent) || row.time_spent.length !== 40) return null;
   const evaluatedAt = new Date(String(row.submitted_at ?? ""));
   if (!Number.isFinite(evaluatedAt.valueOf())) return null;
   if (row.predictor_metadata?.tmua_predictive_2026_complete === false) return null;
+  const canonical = row.test_id === TMUA_JANUARY_2027_ID ? TMUA_JANUARY_2027_CANONICAL : TMUA_PREDICTIVE_2026_CANONICAL;
   const answers = row.answers.map(a => a == null ? null : String(a).trim().toUpperCase() || null);
   if (answers.some(a => a !== null && !/^[A-H]$/.test(a))) return null;
   const times = row.time_spent.map(Number);
@@ -73,7 +92,7 @@ export function evaluateTmuaPredictive2026Attempt(row: TmuaPredictive2026Attempt
   const papers = [0,20].map(offset => {
     const slice = answers.slice(offset,offset + 20);
     const answered = slice.filter(a => a !== null).length;
-    const raw = slice.reduce<number>((n,a,i) => n + (a === TMUA_PREDICTIVE_2026_CANONICAL.answers[offset + i] ? 1 : 0),0);
+    const raw = slice.reduce<number>((n,a,i) => n + (a === canonical.answers[offset + i] ? 1 : 0),0);
     const elapsed = times.slice(offset,offset + 20).reduce((n,t) => n + t,0);
     const validity = completion(answered) * timing(elapsed,answered);
     return { answered, raw, validity, weight: round4(0.95 * 0.75 * validity) };
@@ -81,7 +100,7 @@ export function evaluateTmuaPredictive2026Attempt(row: TmuaPredictive2026Attempt
   const combined = papers.every(p => p.answered >= 18 && p.validity >= 0.75);
   const weight = round4(combined ? 0.95 * (papers[0].validity + papers[1].validity) / 2 : Math.max(papers[0].weight,papers[1].weight));
   return {
-    user_id: String(row.user_id), test_id: TMUA_PREDICTIVE_2026_ID, attempt_id: String(row.id),
+    user_id: String(row.user_id), test_id: row.test_id, attempt_id: String(row.id),
     attempt_number: null, evaluated_at: evaluatedAt.toISOString(), predictor_eligible: weight > 0,
     topic_breadth: "full_syllabus", combined_score_eligible: combined,
     authoritative_tmua_score9: combined ? scoreTmuaPredictive2026(papers[0].raw + papers[1].raw) : null,
@@ -95,8 +114,9 @@ export function buildTmuaPredictive2026Evaluations(rows: readonly TmuaPredictive
   evaluations.sort((a,b) => a.user_id.localeCompare(b.user_id) || Date.parse(a.evaluated_at) - Date.parse(b.evaluated_at) || a.attempt_id.localeCompare(b.attempt_id));
   const counts = new Map<string,number>();
   return evaluations.map(row => {
-    const attemptNumber = (counts.get(row.user_id) ?? 0) + 1;
-    counts.set(row.user_id,attemptNumber);
+    const series = JSON.stringify([row.user_id, row.test_id]);
+    const attemptNumber = (counts.get(series) ?? 0) + 1;
+    counts.set(series,attemptNumber);
     return { ...row, attempt_number: attemptNumber };
   });
 }

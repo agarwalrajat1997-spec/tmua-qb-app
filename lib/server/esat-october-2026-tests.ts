@@ -2,6 +2,7 @@
  * Module conversions remain provisional. Their mean is an input to the TS
  * dashboard prediction, never an official combined ESAT score.
  */
+import { JANUARY_ESAT } from "./january-2027-keys.ts";
 import type { EsatModuleName } from "./esat-score-estimates";
 
 export const ESAT_OCTOBER_2026_KEY_VERSION = "esat-october-2026-keys-20260920-v1";
@@ -25,6 +26,11 @@ export const ESAT_OCTOBER_2026_SEEDS: Readonly<Record<string, OctoberSeed>> = Ob
   "esat-october-2026-chemistry-biology": { sourceDirectory: "esat-october-2026-chemistry-biology", modules: ["Mathematics 1", "Chemistry", "Biology"], answerKey: "BDAEBCDAABCDBCEADCBECCDDECABDACEBDCEDCBEAECBDECADBCDEBCEEBDABDEACDBHCEDAEDBAFBCEA", canonicalSha256: "e9ab52400f50bdbdfa5c2565536aa027556ae78bca9bfe7215df1d06965f2c8e", keyVersion: ESAT_OCTOBER_2026_KEY_VERSION },
 });
 
+// Both series have their own papers and predictor families. Reuse the
+// provisional module curves while retaining the October calibration history.
+export const ESAT_JANUARY_2027_SEEDS: Readonly<Record<string, OctoberSeed>> = JANUARY_ESAT;
+export const ESAT_JANUARY_2027_PREDICTOR_FAMILY = "esat-january-2027-shared";
+
 const ANCHORS: Readonly<Record<EsatModuleName, readonly (readonly [number, number])[]>> = {
   "Mathematics 1": [[0,1],[13,4.5],[14,5],[17,6],[20,7],[23,8],[26,9],[27,9]],
   "Mathematics 2": [[0,1],[11,4.5],[12,5],[15,6],[18,7],[22,8],[25,9],[27,9]],
@@ -37,6 +43,7 @@ const ANCHORS: Readonly<Record<EsatModuleName, readonly (readonly [number, numbe
  * family rather than six independent full tests. Legacy families are unchanged.
  */
 export function getEsatPredictorFamilyId(testId: string): string {
+  if (Object.hasOwn(ESAT_JANUARY_2027_SEEDS, testId)) return ESAT_JANUARY_2027_PREDICTOR_FAMILY;
   return Object.hasOwn(ESAT_OCTOBER_2026_SEEDS, testId)
     ? ESAT_OCTOBER_2026_PREDICTOR_FAMILY
     : testId;
@@ -55,7 +62,14 @@ function provisionalScore(module: EsatModuleName, raw: number) {
 }
 
 export function estimateOctober2026EsatScores(testId: string, rawScores: readonly unknown[]) {
-  const profile = ESAT_OCTOBER_2026_SEEDS[testId];
+  if (!Object.hasOwn(ESAT_OCTOBER_2026_SEEDS, testId)) return null;
+  return estimateProvisionalEsatScores(testId, rawScores);
+}
+
+export function estimateProvisionalEsatScores(testId: string, rawScores: readonly unknown[]) {
+  const january = Object.hasOwn(ESAT_JANUARY_2027_SEEDS, testId);
+  const profile = january ? ESAT_JANUARY_2027_SEEDS[testId] :
+    Object.hasOwn(ESAT_OCTOBER_2026_SEEDS, testId) ? ESAT_OCTOBER_2026_SEEDS[testId] : null;
   if (!profile) return null;
   if (!Array.isArray(rawScores) || rawScores.length !== 3) {
     throw new Error("rawScores must contain exactly three module marks.");
@@ -71,7 +85,7 @@ export function estimateOctober2026EsatScores(testId: string, rawScores: readonl
     modules.reduce((sum, item) => sum + item.estimatedScore, 0) / modules.length * 10,
   ) / 10;
   return {
-    version: ESAT_OCTOBER_2026_SCORE_VERSION,
+    version: january ? "TS_ESAT_JANUARY_2027_PROVISIONAL_V1" : ESAT_OCTOBER_2026_SCORE_VERSION,
     status: "provisional_uncalibrated" as const,
     method: "owner_module_anchors_linear_interpolation_v1" as const,
     scoreLabel: "Provisional TS practice score",

@@ -6,7 +6,8 @@ import ts from 'typescript';
 const root='public/practice-tests/tests/';
 const topicFiles=['p1-mock-01-algebra-sequences-functions-geometry.html','p1-mock-02-graphs-trig-logs.html','p1-mock-03-calculus.html','p1-mock-05-all-topics.html','p2-mock-04-logic-proofs.html','p2-mock-06-all-topics.html'];
 const octoberFile='tmua-october-2026/index.html';
-const files=[...(fs.existsSync(root+octoberFile)?[octoberFile]:[]),...topicFiles,'full-mock-01-all-topics.html','full-mock-02-all-topics.html','tmua-2024-2025-challenging-mock/index.html','tmua-2026-predictive-paper/index.html'];
+const januaryFile='tmua-january-2027/index.html';
+const files=[januaryFile,...(fs.existsSync(root+octoberFile)?[octoberFile]:[]),...topicFiles,'full-mock-01-all-topics.html','full-mock-02-all-topics.html','tmua-2024-2025-challenging-mock/index.html','tmua-2026-predictive-paper/index.html'];
 const clean=value=>JSON.parse(JSON.stringify(value));
 const noop=()=>{};
 // Rendering is exercised separately in the browser and the existing official-paper DOM suite.
@@ -17,7 +18,7 @@ function visualStubs(source,names){
   for(const[a,b,text]of edits.sort((x,y)=>y[0]-x[0]))source=source.slice(0,a)+text+source.slice(b);return source;
 }
 function fixture(file,storage=new Map()){
-  const html=fs.readFileSync(root+file,'utf8'),predictive=file.includes('predictive')||file===octoberFile,topic=topicFiles.includes(file),challenge=file.includes('challenging');
+  const html=fs.readFileSync(root+file,'utf8'),predictive=file.includes('predictive')||file===octoberFile||file===januaryFile,topic=topicFiles.includes(file),challenge=file.includes('challenging');
   const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
   for(const match of scripts)if(!match[1].includes('application/json'))new vm.Script(match[2],{filename:file});
   let controller=scripts.map(m=>m[2]).find(s=>s.includes(predictive?'const defaultPack':topic?'const QUESTIONS':'const questions'));
@@ -123,6 +124,12 @@ for(const file of files)for(const multiplier of [1,1.25,1.5])for(const order of 
   let report;
   if(h.kind==='predictive')report=clean(h.context.__flow.buildReport());
   else{assert.equal(h.requests.length,1,label);report=h.requests[0].payload;}
+  if(file===januaryFile){
+    assert.equal(report.mock_edition,'january-2027');
+    assert.equal(report.test_id,'tmua-january-2027');
+    assert.equal(report.test_title,'TMUA January 2027 Predictive Mock Test');
+    assert.equal(h.context.__flow.snapshot().pack.settings.solutionBookUrl,'https://apps.thrivingscholars.com/practice-tests/solutions/tmua-january-2027-solutions.pdf');
+  }
   if(file===octoberFile){
     assert.equal(report.mock_edition,'october-2026-r2');
     assert.equal(report.test_title,'TMUA October Mock Test');
@@ -179,7 +186,7 @@ for(const file of [...topicFiles,'tmua-2024-2025-challenging-mock/index.html'])f
   if(h.kind==='challenge')verifyChallengingEmail(h,h.requests[0].payload);
 }
 // Predictive reload keeps exactly the same permutation, time allowance, canonical answer and timers.
-for(const file of files.filter(f=>f===octoberFile||f.includes('predictive')))for(const multiplier of [1,1.25,1.5]){
+for(const file of files.filter(f=>f===januaryFile||f===octoberFile||f.includes('predictive')))for(const multiplier of [1,1.25,1.5]){
   const h=fixture(file),metadata=settings(40,multiplier,'randomised');h.options().restore(metadata);h.start();
   const first=h.current();h.answer(h.keys()[first]);h.advance(7);h.next();h.context.__flow.persist();const saved=clean(h.context.__flow.snapshot().state);
   const resumed=fixture(file,h.storage);resumed.context.__flow.resume();assert.deepEqual(clean(resumed.context.__flow.snapshot().state),saved);assert.deepEqual(clean(resumed.options().metadata()),metadata);

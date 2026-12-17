@@ -332,6 +332,9 @@ const tmuaHelper = moduleAt('app/api/tmua/qb/_server.ts', {
   '@/lib/auth/service-recovery': recovery,
 });
 let reachedScoringValidation = 0, submissionExam = 'tmua';
+const predictiveRegistry = moduleAt('lib/server/tmua-predictive-2026.ts', {
+  './january-2027-keys.ts': moduleAt('lib/server/january-2027-keys.ts'),
+});
 const submission = moduleAt('app/api/practice-tests/submit/route.ts', {
   'next/server': { NextResponse: { json: Response.json } },
   '@/lib/server/esat-canonical-tests': { getCanonicalEsatTest: () =>
@@ -339,7 +342,7 @@ const submission = moduleAt('app/api/practice-tests/submit/route.ts', {
   '@/lib/server/esat-score-estimates': {}, '@/lib/server/esat-october-2026-tests': {},
   '@/lib/server/tmua-canonical-tests': { getCanonicalTmuaTest: () =>
     submissionExam === 'tmua' ? { expectedQuestions: 40 } : null },
-  '@/lib/server/tmua-predictive-2026': { TMUA_PREDICTIVE_2026_ID: 'predictive-tmua' },
+  '@/lib/server/tmua-predictive-2026': predictiveRegistry,
   '@/lib/supabase/server': { createSupabaseServerClient: async () => tmuaDb },
   '@/lib/tmua/past-paper-settings': { validateTmuaPastPaperSettings() {} },
   '@/lib/tmua/attempt-identity': moduleAt('lib/tmua/attempt-identity.ts'),
@@ -348,8 +351,8 @@ const submission = moduleAt('app/api/practice-tests/submit/route.ts', {
     throw new Error('Isolated test stops before scoring and persistence');
   } },
 });
-const submit = () => submission.POST(new Request('https://portal.invalid/api/practice-tests/submit', {
-  method: 'POST', body: JSON.stringify({ test_id: 'known-tmua' }),
+const submit = (testId = 'known-tmua') => submission.POST(new Request('https://portal.invalid/api/practice-tests/submit', {
+  method: 'POST', body: JSON.stringify({ test_id: testId }),
 }));
 for (const [row, allowed] of [
   [{ approved: true, expires_at: new Clock(now - 1).toISOString() }, false],
@@ -366,9 +369,11 @@ for (const [row, allowed] of [
   assert.equal(accessResult.ok, allowed);
   if (!allowed) assert.equal(accessResult.response.status, 403);
   const before = reachedScoringValidation;
-  const submitResult = await submit();
-  assert.equal(submitResult.status, allowed ? 400 : 403);
-  assert.equal(reachedScoringValidation - before, allowed ? 1 : 0,
+  for (const id of ['known-tmua', predictiveRegistry.TMUA_JANUARY_2027_ID]) {
+    const submitResult = await submit(id);
+    assert.equal(submitResult.status, allowed ? 400 : 403, id);
+  }
+  assert.equal(reachedScoringValidation - before, allowed ? 2 : 0,
     'Expired/unapproved access must stop before scoring and database writes');
 }
 tmuaAccessError = { message: 'Database unavailable' };
@@ -401,14 +406,13 @@ for (const exam of ['tmua', 'esat']) {
   assert.match(miniTest, /emailjs/i, 'Public mini-tests retain their independent anonymous email flow');
 }
 // Guard coverage must include every current portal test, not only full mocks:
-// six topic/paper tests, nine official/specimen papers, and four full mocks.
-const predictiveRegistry = moduleAt('lib/server/tmua-predictive-2026.ts');
+// six topic/paper tests, nine official/specimen papers, and five full mocks.
 const canonicalRegistry = moduleAt('lib/server/tmua-canonical-tests.ts', {
   './tmua-predictive-2026.ts': predictiveRegistry,
 });
 const dashboardIds = [...readFileSync('app/dashboard/DashboardClient.tsx', 'utf8')
   .matchAll(/test_id:\s*"([^"]+)"/g)].map(match => match[1]);
-assert.equal(new Set(dashboardIds).size, 19);
+assert.equal(new Set(dashboardIds).size, 20);
 for (const id of dashboardIds) {
   assert.ok(canonicalRegistry.getCanonicalTmuaTest(id), `${id}: must be covered by request-time TMUA access gate`);
 }

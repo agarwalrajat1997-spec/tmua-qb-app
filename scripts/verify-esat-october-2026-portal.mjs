@@ -30,12 +30,12 @@ const predictionNote='Completed attempts saved to the portal contribute to your 
 const runtimeNoteExpression=runtimeSource.match(/scoreNote:(.*?),modules:DATA\.modules/)[1];
 const runtimeNote=incomplete=>vm.runInNewContext('('+runtimeNoteExpression+')',{state:{incomplete}});
 
-const fixtures = pathways.map(slug => {
-  const html = fs.readFileSync(path.join(root, 'public/esat-practice-tests/tests', 'esat-october-2026-' + slug, 'index.html'), 'utf8');
+const fixtures = ['esat-october-2026-', 'esat-january-2027-'].flatMap(prefix=>pathways.map(slug => {
+  const html = fs.readFileSync(path.join(root, 'public/esat-practice-tests/tests', prefix + slug, 'index.html'), 'utf8');
   const match = html.match(/<script id="test-data" type="application\/json">([\s\S]*?)<\/script>/);
   assert.ok(match, slug + ': embedded test data exists');
-  return {slug, data: JSON.parse(match[1])};
-});
+  return {slug:prefix+slug, data: JSON.parse(match[1])};
+}));
 
 function reportFor({slug, data}) {
   const modules = data.modules.map(m => {
@@ -64,8 +64,8 @@ function reportFor({slug, data}) {
     };
   });
   return {
-    testId: 'esat-october-2026-' + slug,
-    testTitle: 'ESAT Practice Test 2026', pathway: data.pathway,
+    testId: data.id, mock_edition: data.edition,
+    testTitle: data.title, pathway: data.pathway,
     attemptId: 'mock-attempt-' + slug,
     student: {name: 'Mock student', email: 'student@example.test', session: 'October 2026'},
     startedAt: '2026-09-20T08:00:00.000Z', submittedAt: '2026-09-20T10:00:00.000Z',
@@ -307,6 +307,6 @@ assert.ok(incompleteSave.text().includes('will not be added to portal attempt hi
 assert.ok(!incompleteSave.status.children.some(child => child.dataset.tsEsatSaveRetry));
 assert.equal(incompleteSave.storage.size, 0, 'local report persistence belongs to the runtime; do not mark an incomplete attempt as sent');
 
-console.log('October 2026 portal verification passed: all six 81-row email payloads; raw marks, answers and times; authenticated persistence; render/reload deduplication; ambiguous-save reconciliation; safe manual retries; incomplete-score handling. All API responses were mocked; no emails or database writes were sent.');
+console.log('October and January portal verification passed: all twelve 81-row email payloads; raw marks, answers and times; authenticated persistence; render/reload deduplication; ambiguous-save reconciliation; safe manual retries; incomplete-score handling. All API responses were mocked; no emails or database writes were sent.');
 
 console.log('Exact per-module scoring anchors and three-module out-of-9 summaries verified; largest longest-answer email packet: '+largestEmailPacket+' bytes (limit 48000).');

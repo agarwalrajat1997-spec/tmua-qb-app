@@ -1,5 +1,5 @@
 import { getCanonicalTmuaTest } from "./tmua-canonical-tests.ts";
-import { TMUA_PREDICTIVE_2026_ID } from "./tmua-predictive-2026.ts";
+import { isPredictiveTmua } from "./tmua-predictive-2026.ts";
 import { createStandardTimeEstimate, hasStandardTimePolicy, rawDeduction, readPracticeResult, type Conversion } from "./practice-standard-time.ts";
 
 type Evaluation = {
@@ -57,7 +57,7 @@ export function applyStandardTimeTmuaEvaluations<T extends Evaluation>(
 
     const answers = attempt.answers.map(answer => String(answer ?? "").trim().toUpperCase());
     const times = attempt.time_spent.map(Number);
-    const base = Number(test.base_weight ?? (testId === TMUA_PREDICTIVE_2026_ID ? .95 : 0));
+    const base = Number(test.base_weight ?? (isPredictiveTmua(testId) ? .95 : 0));
     const partial = Number(test.minimum_partial_answered ?? 12);
     const full = Number(test.minimum_full_weight_answered ?? 18);
     const minimumAverage = Number(test.minimum_average_seconds ?? 10);

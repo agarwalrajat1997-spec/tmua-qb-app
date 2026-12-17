@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { ESAT_MODULES, ESAT_MODULE_QB_MINIMUM, normaliseEsatModule, qualifiesForEsatGuarantee, type EsatModule, type EsatModulePrediction } from "../esat-predictions.ts";
 import { getCanonicalEsatTest } from "./esat-canonical-tests.ts";
 import { estimateEsatTestScores, getEsatTestProfile } from "./esat-score-estimates.ts";
-import { estimateOctober2026EsatScores } from "./esat-october-2026-tests.ts";
+import { estimateProvisionalEsatScores } from "./esat-october-2026-tests.ts";
 import { createStandardTimeEstimate, hasStandardTimePolicy, readPracticeResult } from "./practice-standard-time.ts";
 import { calculateEsatPredictorV1, type EsatPredictorTestAttempt, type EsatPredictorQbEvent } from "./esat-predictor-v1-engine.ts";
 
@@ -19,7 +19,7 @@ export function buildEsatModuleTestEvidence(rows: EvidenceRow[], cutoff: number)
     const answers = row.answers.map(answer => String(answer ?? "").trim().toUpperCase());
     const raw = canonical.sectionRanges.map(([start, end]) => answers.slice(start, end)
       .reduce((sum, answer, index) => sum + Number(Boolean(answer) && answer === canonical.answers[start + index]), 0));
-    const estimate = estimateOctober2026EsatScores(testId, raw) ?? (getEsatTestProfile(testId) ? estimateEsatTestScores(testId, raw) : null);
+    const estimate = estimateProvisionalEsatScores(testId, raw) ?? (getEsatTestProfile(testId) ? estimateEsatTestScores(testId, raw) : null);
     if (!estimate) continue;
     const practice = readPracticeResult(testId, row.predictor_metadata, answers, raw.reduce((sum, value) => sum + value, 0));
     if (hasStandardTimePolicy(row.predictor_metadata) && !practice.practice_settings) continue;
@@ -32,7 +32,7 @@ export function buildEsatModuleTestEvidence(rows: EvidenceRow[], cutoff: number)
       if (score == null) return;
       // Recombined pathways reuse module papers. Count their shared source once,
       // even when the student sat it under several different pathway IDs.
-      const family = module.calibrationId ?? `october-2026:${module.module}`;
+      const family = module.calibrationId ?? (testId.startsWith("esat-january-2027-") ? `january-2027:${module.module}` : `october-2026:${module.module}`);
       evidence[module.module].push({
         testId: `${module.module}:${family}`, attemptId: String(row.id), attemptNumber: null,
         evaluatedAt: String(row.submitted_at), predictorEligible: true,

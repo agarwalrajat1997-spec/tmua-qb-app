@@ -1,0 +1,325 @@
+[
+  {
+    "module": "P1",
+    "n": 1,
+    "topic": "A weighted sum of coefficients",
+    "stem": "The coefficient of $x^r$ in the expansion of $(2+x)^6$ is $a_r$.\n\nWhat is the value of $2a_2+4a_4+6a_6$?",
+    "options": [
+      "$486$",
+      "$726$",
+      "$732$",
+      "$972$",
+      "$1458$"
+    ],
+    "answer": "B",
+    "solution": "The terms in $x^2$, $x^4$ and $x^6$ have coefficients $15\\times 2^4=240$, $15\\times2^2=60$ and $1$.\n\nThe weighted sum is $2(240)+4(60)+6=726$.\n\nAlternatively, if $f(x)=(2+x)^6$, then $[f'(1)-f'(-1)]/2$ selects precisely these weighted coefficients.",
+    "tip": "The power of $2$ is the number of factors from which you did not select $x$."
+  },
+  {
+    "module": "P1",
+    "n": 2,
+    "topic": "Two squares in a semicircle",
+    "stem": "Two squares stand side by side on the diameter $AB$ of a semicircle. Their bases meet at $T$. The two outer upper corners $P$ and $Q$ lie on the semicircle, as shown. The centre $O$ lies between the two outer ends of the bases.\n\nThe sum of the areas of the squares is $40$. What is the length of $AB$?",
+    "options": [
+      "$2\\sqrt{10}$",
+      "$4\\sqrt{5}$",
+      "$10$",
+      "$4\\sqrt{10}$",
+      "$8\\sqrt{5}$"
+    ],
+    "answer": "D",
+    "solution": "Let the left and right side lengths be $a,b$. Let the horizontal distances from $O$ to the vertical sides through $P,Q$ be $u,v$, respectively. Then $u+v=a+b$.\n\nWith radius $R$, Pythagoras gives $u^2+a^2=v^2+b^2=R^2$. Thus $(u-v)(u+v)=(b-a)(b+a)$, giving $u-v=b-a$.\n\nSolving gives $u=b$ and $v=a$. Hence $R^2=b^2+a^2=40$ and $AB=4\\sqrt{10}$.",
+    "tip": "Both outer corners are the same distance from the centre. Subtract the two squared distances.",
+    "diagram": "P1Q2.svg"
+  },
+  {
+    "module": "P1",
+    "n": 3,
+    "topic": "Lengths of logarithmic solution intervals",
+    "stem": "The real values of $x$ satisfying $\\log_x(4-x)>-1$ form two disjoint intervals.\n\nWhat is the sum of their lengths?",
+    "options": [
+      "$3$",
+      "$2\\sqrt{3}-1$",
+      "$1+\\sqrt{3}$",
+      "$2\\sqrt{3}$",
+      "$4-\\sqrt{3}$"
+    ],
+    "answer": "A",
+    "solution": "The domain is $0<x<4$, excluding $1$. Compare $\\log_x(4-x)$ with $\\log_x(1/x)$.\n\nFor $0<x<1$ the logarithm decreases, so $x(4-x)<1$. For $1<x<4$ it increases, so $x(4-x)>1$.\n\nThe boundary roots are $2\\pm\\sqrt{3}$. The intervals are $(0,2-\\sqrt{3})$ and $(1,2+\\sqrt{3})$. Their lengths sum to $(2-\\sqrt{3})+(1+\\sqrt{3})=3$.",
+    "tip": "The base varies. Split the domain at $1$ before comparing the arguments."
+  },
+  {
+    "module": "P1",
+    "n": 4,
+    "topic": "A trigonometric equation over three half-turns",
+    "stem": "What is the sum of all distinct solutions of $(1+\\sin x)^2=3\\cos^2 x$ in the interval $-\\pi<x<2\\pi$?",
+    "options": [
+      "$\\dfrac{\\pi}{2}$",
+      "$\\pi$",
+      "$\\dfrac{3\\pi}{2}$",
+      "$\\dfrac{5\\pi}{2}$",
+      "$2\\pi$"
+    ],
+    "answer": "E",
+    "solution": "Replacing $\\cos^2x$ by $(1-\\sin x)(1+\\sin x)$ gives $(1+\\sin x)(4\\sin x-2)=0$.\n\nFor $\\sin x=-1$ the solutions are $-\\pi/2$ and $3\\pi/2$. For $\\sin x=1/2$ they are $\\pi/6$ and $5\\pi/6$. Each pair sums to $\\pi$, giving $2\\pi$.",
+    "tip": "Cancelling $1+\\sin x$ would remove two solutions."
+  },
+  {
+    "module": "P1",
+    "n": 5,
+    "topic": "Consecutive integers removed from a list",
+    "stem": "Two consecutive integers are deleted from the list $1,2,\\ldots,n$, where $n>2$.\n\nThe arithmetic mean of the remaining integers is $\\dfrac{46}{3}$.\n\nWhat is the smaller of the two deleted integers?",
+    "options": [
+      "$7$",
+      "$9$",
+      "$10$",
+      "$11$",
+      "$13$"
+    ],
+    "answer": "C",
+    "solution": "Deleting the two largest integers gives the least possible mean, $(n-1)/2$. Deleting the two smallest gives the greatest, $(n+3)/2$.\n\nSo $(n-1)/2\\leq46/3\\leq(n+3)/2$ and $28\\leq n\\leq31$. The remaining sum $46(n-2)/3$ must be an integer. Only $n=29$ works.\n\nThe deleted sum is $29\\times15-27\\times46/3=21$. The consecutive integers are $10$ and $11$.",
+    "tip": "First bound the length of the original list. The denominator of the mean then fixes it."
+  },
+  {
+    "module": "P1",
+    "n": 6,
+    "topic": "A tangent cutting a cubic",
+    "stem": "The tangent to $y=x^3-5x+2$ at the point where $x=2$ meets the curve again at $P$.\n\nWhat is the area enclosed by this tangent and the curve?",
+    "options": [
+      "$36$",
+      "$72$",
+      "$108$",
+      "$144$",
+      "$216$"
+    ],
+    "answer": "C",
+    "solution": "The gradient at $x=2$ is $3(2)^2-5=7$ and the point is $(2,0)$. The tangent is $y=7x-14$.\n\nCurve minus line is $x^3-12x+16=(x-2)^2(x+4)$. Thus $P$ has $x=-4$ and the curve lies above the line between the contacts.\n\nThe area is $[x^4/4-6x^2+16x]_{-4}^{2}=12-(-96)=108$.",
+    "tip": "The tangent contact gives a repeated factor in the difference of the two equations."
+  },
+  {
+    "module": "P1",
+    "n": 7,
+    "topic": "A pair of nested radicals",
+    "stem": "A positive real number $x$ satisfies $x=\\sqrt{5+\\sqrt{5-x}}$.\n\nWhat is the value of $x+\\sqrt{5-x}$?",
+    "options": [
+      "$\\sqrt{13}$",
+      "$\\sqrt{17}$",
+      "$4$",
+      "$1+\\sqrt{17}$",
+      "$\\sqrt{21}$"
+    ],
+    "answer": "B",
+    "solution": "Set $y=\\sqrt{5-x}$. Then $x^2=5+y$ and $y^2=5-x$. Subtraction gives $(x-y)(x+y)=x+y$.\n\nSince $x+y>0$, this implies $x-y=1$. Substituting $y=x-1$ yields $x^2-x-4=0$ and $x=(1+\\sqrt{17})/2$. Both $x$ and $y$ are positive, so the square roots have the required signs.\n\nThe requested sum is $2x-1=\\sqrt{17}$.",
+    "tip": "Treat the inner square root as a second unknown before squaring again."
+  },
+  {
+    "module": "P1",
+    "n": 8,
+    "topic": "Acute triangles in a regular polygon",
+    "stem": "Three distinct vertices of a regular nine-sided polygon are chosen at random. All sets of three vertices are equally likely.\n\nWhat is the probability that the triangle formed is acute-angled?",
+    "options": [
+      "$\\dfrac{3}{14}$",
+      "$\\dfrac{2}{7}$",
+      "$\\dfrac{3}{7}$",
+      "$\\dfrac{5}{7}$",
+      "$\\dfrac{5}{14}$"
+    ],
+    "answer": "E",
+    "solution": "There are $\\binom{9}{3}=84$ triangles. None is right-angled because no two vertices are diametrically opposite.\n\nAn obtuse triangle has one gap of at least five polygon sides between consecutive chosen vertices around the circle. This follows because the angle subtending that empty arc is half the central angle, so it exceeds $90^\\circ$. There can be only one such gap.\n\nStart just after that gap. There are nine choices of start and both remaining vertices must be among the next four clockwise. This counts $9\\binom{4}{2}=54$ obtuse triangles once each. The acute probability is $(84-54)/84=5/14$.",
+    "tip": "A long empty arc singles out a unique starting vertex. Counting the complement avoids rotational overcounting."
+  },
+  {
+    "module": "P1",
+    "n": 9,
+    "topic": "A modulus and two quadratic expressions",
+    "stem": "Which graph represents $y=|x^2-4|-(x-1)^2$?\n\nEach horizontal grid interval is one unit and each vertical grid interval is two units.",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D",
+      "Graph E"
+    ],
+    "answer": "A",
+    "solution": "For $|x|\\geq2$ the equation simplifies to $y=2x-5$. These two outer pieces have the same positive gradient. The joins are $(-2,-9)$ and $(2,-1)$.\n\nBetween the joins, $y=4-x^2-(x-1)^2=-2(x-1/2)^2+7/2$. The middle piece is a downward parabola with its vertex just to the right of the vertical axis.\n\nOnly graph A has both the indicated outer line and the correct central arc.",
+    "tip": "Only the first quadratic changes sign at the joins. The second square is subtracted throughout.",
+    "diagram": "P1Q9.svg"
+  },
+  {
+    "module": "P1",
+    "n": 10,
+    "topic": "An infinite staircase of squares",
+    "stem": "A right-angled triangle has perpendicular sides of lengths $12$ and $9$. The largest square with two sides along these perpendicular sides is drawn inside the triangle.\n\nThe same construction is repeated in the smaller triangle remaining to the right of the square, and then indefinitely in each new triangle on the right, as shown.\n\nWhat fraction of the original triangle is covered by the squares?",
+    "options": [
+      "$\\dfrac{4}{7}$",
+      "$\\dfrac{7}{11}$",
+      "$\\dfrac{2}{3}$",
+      "$\\dfrac{8}{11}$",
+      "$\\dfrac{6}{7}$"
+    ],
+    "answer": "D",
+    "solution": "Let $s$ be the side of the first square. The triangle on its right is similar to the original, so $s/(12-s)=9/12$ and $s=36/7$.\n\nThe horizontal scale factor for each new triangle is $(12-s)/12=4/7$. Hence the square areas have ratio $16/49$.\n\nTheir total is $(36/7)^2/(1-16/49)=1296/33$. The original area is $54$, giving a fraction $1296/(33\\times54)=8/11$.",
+    "tip": "Only the triangles on the right continue the construction. Square the scale factor before summing areas.",
+    "diagram": "P1Q10.svg"
+  },
+  {
+    "module": "P1",
+    "n": 11,
+    "topic": "A high power and a quadratic divisor",
+    "stem": "What is the remainder when $x^{2027}+(x+1)^{2026}$ is divided by $x^2+x+1$?",
+    "options": [
+      "$0$",
+      "$2x$",
+      "$x-1$",
+      "$-x-2$",
+      "$-2x-2$"
+    ],
+    "answer": "E",
+    "solution": "Since $x^3-1=(x-1)(x^2+x+1)$, replacing $x^3$ by $1$ preserves the remainder. Also $x+1$ can be replaced by $-x^2$.\n\nThe expression therefore reduces to $x^{2027}+x^{4052}$. Both exponents leave remainder $2$ on division by $3$, so we get $2x^2$.\n\nFinally $x^2$ has remainder $-x-1$, giving $-2x-2$.",
+    "tip": "The final remainder must have degree less than two."
+  },
+  {
+    "module": "P1",
+    "n": 12,
+    "topic": "The longest chord with a fixed horizontal span",
+    "stem": "The points $P$ and $Q$ lie on the part of the curve $y=x(6-x)^2$ for which $1\\leq x\\leq6$. Their $x$-coordinates differ by $2$.\n\nWhat is the greatest possible length of $PQ$?",
+    "options": [
+      "$2\\sqrt{101}$",
+      "$22$",
+      "$2\\sqrt{122}$",
+      "$2\\sqrt{145}$",
+      "$24$"
+    ],
+    "answer": "C",
+    "solution": "Write the coordinates as $t$ and $t+2$, where $1\\leq t\\leq4$. With $f(t)=t^3-12t^2+36t$, the signed vertical change is $f(t+2)-f(t)=6t^2-36t+32=6(t-3)^2-22$.\n\nOn this interval the change ranges from $-22$ at $t=3$ to $2$ at $t=1$. The greatest vertical separation is therefore $22$.\n\nThe horizontal separation is fixed, so the greatest length is $\\sqrt{22^2+2^2}=2\\sqrt{122}$.",
+    "tip": "The largest absolute change can come from the smallest signed change."
+  },
+  {
+    "module": "P1",
+    "n": 13,
+    "topic": "The ambiguous triangle",
+    "stem": "Two non-congruent triangles $ABC$ have $AB=6$, $AC=4$ and $\\angle ABC=30^\\circ$.\n\nWhat is the positive difference between their areas?",
+    "options": [
+      "$\\dfrac{3\\sqrt{7}}{2}$",
+      "$2\\sqrt{7}$",
+      "$6\\sqrt{3}$",
+      "$3\\sqrt{7}$",
+      "$9\\sqrt{3}$"
+    ],
+    "answer": "D",
+    "solution": "Let $D$ be the foot of the perpendicular from $A$ to the line $BC$. Then $AD=3$ and $BD=3\\sqrt{3}$.\n\nThe distance $DC$ is $\\sqrt{4^2-3^2}=\\sqrt{7}$. As $BD>DC$, both positions of $C$ are on the ray from $B$ through $D$.\n\nTheir bases differ by $2\\sqrt{7}$ and share height $3$. The area difference is $3\\sqrt{7}$.",
+    "tip": "Draw the two possible positions of $C$ on the same ray."
+  },
+  {
+    "module": "P1",
+    "n": 14,
+    "topic": "A finite sum of exponentials",
+    "stem": "Let $f(x)=\\dfrac{5^{2x}}{5^{2x}+5}$.\n\nWhat is the value of $\\displaystyle\\sum_{r=0}^{20} f\\left(\\dfrac{r}{21}\\right)$?",
+    "options": [
+      "$10$",
+      "$\\dfrac{61}{6}$",
+      "$\\dfrac{21}{2}$",
+      "$\\dfrac{65}{6}$",
+      "$11$"
+    ],
+    "answer": "B",
+    "solution": "Divide numerator and denominator by $5^{2x}$ to write $f(x)=1/(1+5^{1-2x})$. Replacing $x$ by $1-x$ reverses the sign of this exponent. Thus $f(x)+f(1-x)=1$.\n\nThe terms with $r=1$ to $20$ pair as $r$ and $21-r$, giving ten pairs. The unpaired term is $f(0)=1/6$. The total is $61/6$.",
+    "tip": "Check which index is left over before multiplying by the number of pairs."
+  },
+  {
+    "module": "P1",
+    "n": 15,
+    "topic": "A changing sample space",
+    "stem": "A bag initially contains two red and four blue counters. A counter is picked at random and replaced by a new counter of the opposite colour. This procedure is carried out three times.\n\nGiven that the bag then contains three red counters, what is the probability that the second counter picked was red?",
+    "options": [
+      "$\\dfrac{6}{17}$",
+      "$\\dfrac{5}{17}$",
+      "$\\dfrac13$",
+      "$\\dfrac25$",
+      "$\\dfrac12$"
+    ],
+    "answer": "A",
+    "solution": "A blue pick increases the red count by one. A red pick decreases it by one. The net increase of one requires two blue picks and one red pick.\n\nAll order probabilities have denominator $6^3$. For the orders RBB, BRB and BBR, their numerators are respectively $2\\times5\\times4=40$, $4\\times3\\times4=48$ and $4\\times3\\times4=48$.\n\nOnly BRB has red second, giving $48/(40+48+48)=6/17$.",
+    "tip": "The possible colour orders have different probabilities because each pick changes the bag."
+  },
+  {
+    "module": "P1",
+    "n": 16,
+    "topic": "Recovering an exact integral",
+    "stem": "For a quadratic polynomial $f$, the trapezium rule on $0\\leq x\\leq2$ gives $14$ using one strip and $10$ using two equal strips.\n\nWhat is $\\displaystyle\\int_0^2 f(x)\\,dx$?",
+    "options": [
+      "$8$",
+      "$\\dfrac{26}{3}$",
+      "$9$",
+      "$\\dfrac{28}{3}$",
+      "$12$"
+    ],
+    "answer": "B",
+    "solution": "Write $f(x)=a(x-1)^2+b(x-1)+c$. The one-strip estimate is $f(0)+f(2)=2a+2c=14$.\n\nThe two-strip estimate is $[f(0)+2f(1)+f(2)]/2=7+c=10$, giving $c=3$ and $a=4$.\n\nThe linear term integrates to zero by symmetry. The integral is $4\\int_{-1}^1 u^2\\,du+6=8/3+6=26/3$.",
+    "tip": "Centre the quadratic at the middle sample point. The unknown linear coefficient then cancels."
+  },
+  {
+    "module": "P1",
+    "n": 17,
+    "topic": "The distance to a space diagonal",
+    "stem": "A cuboid has mutually perpendicular edges $OA$, $OB$ and $OC$ of lengths $2$, $3$ and $6$, respectively. The corner opposite $O$ is $V$. The point $M$ is the midpoint of $AB$.\n\nWhat is the shortest distance from $M$ to the line segment $OV$?",
+    "options": [
+      "$\\dfrac{3\\sqrt{13}}7$",
+      "$\\dfrac{6}{7}$",
+      "$\\dfrac{\\sqrt{13}}{2}$",
+      "$\\dfrac{3\\sqrt{61}}{14}$",
+      "$\\dfrac{\\sqrt{61}}7$"
+    ],
+    "answer": "A",
+    "solution": "Take $O=(0,0,0)$, $M=(1,3/2,0)$ and $V=(2,3,6)$. A point on the diagonal is $(2t,3t,6t)$ for $0\\leq t\\leq1$.\n\nThe squared distance is $(2t-1)^2+(3t-3/2)^2+36t^2=49t^2-13t+13/4$.\n\nThe minimum occurs at $t=13/98$, inside the segment. Its value is $13/4-169/196=468/196$, so the distance is $3\\sqrt{13}/7$.",
+    "tip": "Minimise the squared distance and check that the minimising point lies on the segment."
+  },
+  {
+    "module": "P1",
+    "n": 18,
+    "topic": "Counting differences of squares",
+    "stem": "How many ordered pairs $(x,y)$ of positive integers satisfy $x^2-y^2=2025$ with $x$ divisible by $3$?",
+    "options": [
+      "$2$",
+      "$3$",
+      "$5$",
+      "$4$",
+      "$7$"
+    ],
+    "answer": "D",
+    "solution": "If $3$ divides $x$, it also divides $y$, since $3$ divides $y^2$. Write $x=3u$ and $y=3v$. Then $(u-v)(u+v)=225=3^2\\times5^2$.\n\nThere are $3\\times3=9$ positive divisors, giving four unequal factor pairs and the equal pair $(15,15)$. The equal pair gives $v=0$ and is excluded.\n\nBoth factors in each remaining pair are odd, so their half-sum and half-difference recover positive integers $u,v$. There are four pairs.",
+    "tip": "Use the divisibility condition before listing factors, and exclude a zero second coordinate."
+  },
+  {
+    "module": "P1",
+    "n": 19,
+    "topic": "Counting trigonometric solutions",
+    "stem": "How many distinct values of $x$ in $0\\leq x<2\\pi$ satisfy $\\sin^4x+\\cos^4x=\\sin x\\cos x+\\dfrac14$?",
+    "options": [
+      "$0$",
+      "$2$",
+      "$4$",
+      "$6$",
+      "$8$"
+    ],
+    "answer": "C",
+    "solution": "Put $p=\\sin x\\cos x$. Since $\\sin^4x+\\cos^4x=1-2p^2$, the equation becomes $8p^2+4p-3=0$. Its roots are $(-1\\pm\\sqrt{7})/4$.\n\nThe negative root is below $-1/2$ and is impossible because $(\\sin x+\\cos x)^2\\geq0$. The positive root lies strictly between $0$ and $1/2$.\n\nFor this root, $\\sin^2 x$ and $\\cos^2 x$ have sum $1$ and product $p^2<1/4$, so they are distinct and positive. There are two ways to assign them, each giving one angle in the first quadrant and one in the third. The total is four.",
+    "tip": "Check the range of the product, then count both orders of the two squared values."
+  },
+  {
+    "module": "P1",
+    "n": 20,
+    "topic": "Four roots of a folded parabola",
+    "stem": "Which option gives the full set of positive real values of $m$ for which $|x^2-4x+3|=m(x-\\tfrac12)$ has four distinct real solutions?",
+    "options": [
+      "$0<m<4-2\\sqrt{3}$",
+      "$0<m\\leq3-\\sqrt{5}$",
+      "$0<m<3-\\sqrt{5}\\ \\text{or}\\ m>3+\\sqrt{5}$",
+      "$0<m<1$",
+      "$0<m<3-\\sqrt{5}$"
+    ],
+    "answer": "E",
+    "solution": "We require $x\\geq1/2$. Outside the interval $[1,3]$ use $x^2-4x+3-m(x-1/2)=0$. Its left side is positive at $1/2$, negative at $1$ and $3$, and tends to positive infinity. This gives exactly two roots, one on each side of $[1,3]$.\n\nInside $[1,3]$ use $x^2+(m-4)x+3-m/2=0$. This quadratic is positive at $1$ and $3$. For two roots inside, its vertex $2-m/2$ must be interior and its discriminant $m^2-6m+4$ must be positive.\n\nThe vertex condition gives $0<m<2$. The discriminant then reduces this to $0<m<3-\\sqrt{5}$. Equality at the upper end gives just one inner root.",
+    "tip": "A positive discriminant is only useful if the roots belong to the branch being solved."
+  }
+]
