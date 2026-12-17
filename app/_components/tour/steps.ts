@@ -26,14 +26,14 @@ export function tourSteps(exam: Programme, bank: boolean, practice: boolean) {
     },
     ...(esat ? [{
       title: "Find your subject combination",
-      text: "Choose your subject combination once. The portal remembers it and recommends your next mock.",
+      text: "Choose your subject combination to see all matching tests. The portal remembers your choice.",
       section: "practice" as const, target: "[data-tour-tracks]",
     }] : []),
     {
       title: "Preview a practice test",
       text: esat
         ? "Check the subjects, difficulty and duration before pressing Start. After a test, return here for attempts and solutions. This preview won’t start a timer."
-        : "Build up from topic tests to full papers. Check the topics and duration here. You can review attempts and solutions afterwards. This preview won’t start a test.",
+        : "Pick a topic test, a full mock or an official past paper. Check the topics and duration here. You can review attempts and solutions afterwards. This preview won’t start a test.",
       section: "practice", target: "[data-tour-test]",
     },
     {

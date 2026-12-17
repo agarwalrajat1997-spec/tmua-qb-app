@@ -83,25 +83,25 @@ export function usePracticeSession<T extends Item>(
   return { goTo, next, recordAnswer, resume: recent && index >= 0 ? { set: recent, index } : undefined };
 }
 
-export function PracticeStart<T extends Item>({ resume, start, subject, changeModule, browse }: {
+export function PracticeStart<T extends Item>({ resume, start, subject, cancel }: {
   resume?: { set: PracticeSet<T>; index: number };
   start: (set?: PracticeSet<T>) => void;
-  subject?: string; changeModule?: () => void; browse: () => void;
+  subject?: string;
+  cancel?: () => void;
 }) {
-  return <div className="practice-launch">
-    <div>
-      <h1>{resume?.set.label || subject || 'TMUA practice'}</h1>
-      <p>{resume
-        ? 'Question ' + (resume.index + 1) + ' of ' + resume.set.questions.length
-        : subject ? 'Five questions with worked solutions.' : 'Five questions from Paper 1 and Paper 2.'}</p>
-    </div>
-    <div className="practice-choices">
-      <button type="button" className="btn primary" onClick={() => start(resume?.set)}>
-        {resume ? 'Continue where you left off' : 'Start 5 questions'}
-      </button>
-      {changeModule && <button type="button" className="text-link" onClick={changeModule}>Change module</button>}
-      <button type="button" className="text-link" onClick={browse}>Browse topics</button>
-    </div>
+  return <div className="practice-launch practice-quick">
+    {cancel ? <button type="button" className="btn" onClick={cancel}>Cancel</button> : <>
+      {resume && <button type="button" className="btn primary" onClick={() => start(resume.set)}
+        title={resume.set.label}
+        aria-label={`Continue where you left off · ${resume.set.label} · Question ${resume.index + 1} of ${resume.set.questions.length}`}>
+        Continue · {resume.index + 1}/{resume.set.questions.length}
+      </button>}
+      {(!resume || subject !== undefined) &&
+        <button type="button" className={resume ? 'btn' : 'btn primary'} onClick={() => start()}
+          aria-label={subject ? `Start 5 questions · ${subject}` : 'Start 5 questions'}>
+          Start 5 questions
+        </button>}
+    </>}
   </div>;
 }
 

@@ -1,8 +1,7 @@
 "use client";
 
 import ErasableNotepadPopup from "../_components/ErasableNotepadPopup";
-import { initialSection, RecommendedTest, StudyNavigation } from "../dashboard/StudyNavigation";
-import NotepadBanner from "../_components/NotepadBanner";
+import { initialSection, StudyNavigation } from "../dashboard/StudyNavigation";
 import React, { useEffect, useMemo, useState } from "react";
 import { supabaseBrowser } from "@/utils/supabase/browser";
 import { isMissingSession, withServiceTimeout, SERVICE_RETRY_MESSAGE } from "@/lib/auth/service-recovery";
@@ -218,7 +217,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
   const [loading, setLoading] = useState(true);
   const [viewer, setViewer] = useState("");
   const [selectedSection, setActive] = useState<Section>("practice");
-  const [activeTrack, setActiveTrack] = useState<TrackKey | null>(null);
+  const [activeTrack, setActiveTrack] = useState<TrackKey>("engineering");
   const [products, setProducts] = useState<EsatProduct[]>([]);
   const [err, setErr] = useState<string | null>(null);
   const [retryAttempt, setRetryAttempt] = useState(0);
@@ -299,7 +298,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
         }));
         let savedTrack: string | null = null;
         try { savedTrack = localStorage.getItem("ts:esat:pathway:v1:" + user.id); } catch {}
-        setActiveTrack(TRACKS.find(track => track.key === savedTrack)?.key ?? null);
+        setActiveTrack(TRACKS.find(track => track.key === savedTrack)?.key ?? "engineering");
         setLoading(false);
       } catch (e: unknown) {
         if (cancelled) return;
@@ -367,12 +366,9 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
   }, [loading, hasPractice]);
 
   const showNoAccess = !loading && !hasPractice && !hasBank && !hasClasses;
-  // A preview during the tour never saves a pathway on the student's behalf.
-  const currentTrack = TRACKS.find(t => t.key === activeTrack) ?? (tour.section === "practice" ? TRACKS[0] : undefined);
-  const visibleMocks = currentTrack?.mocks ?? [];
-  const nextRecommended = visibleMocks
-    .filter(mock => mock.available !== false && mock.href && !latestByTestId[mock.test_id])
-    .sort((a, b) => a.level - b.level)[0];
+  // Only a student's explicit selection saves a pathway, never the default or a tour preview.
+  const currentTrack = TRACKS.find(t => t.key === activeTrack) ?? TRACKS[0];
+  const visibleMocks = currentTrack.mocks;
 
   function chooseTrack(value: string) {
     const track = TRACKS.find(item => item.key === value);
@@ -459,7 +455,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
   }
 
   return (
-    <div className={`${styles.page} ${styles.study}`} data-ui={uiMark} data-portal-section={active}>
+    <div className={styles.page} data-ui={uiMark} data-portal-section={active}>
       {tour.overlay}
       <div className={styles.topbar} data-tmua-bank-header>
         <div className={styles.brand}>
@@ -469,8 +465,8 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
 
         <div className={styles.right}>
           <div className={styles.pill}>Signed in as {email || "student"}</div>
-          {tour.start && <button type="button" onClick={tour.start}>Take a tour</button>}
-          <button type="button" className={styles.btn}
+          {tour.start && <button type="button" className={styles.btn} onClick={tour.start}>Take a tour</button>}
+          <button type="button" className={`${styles.btn} ${styles.btnPrimary}`}
             onClick={() => (window.location.href = "/api/logout")}
           >
             Logout
@@ -492,6 +488,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
         </aside>
 
         <div className={styles.main} role={active === "bank" && !tour.demo && !showNoAccess ? undefined : "main"}>
+          {!showNoAccess && <EsatPredictionStrip />}
           {showNoAccess ? (
             <div className={styles.card}>
               <div className={styles.cardTitle}>No ESAT products enabled</div>
@@ -507,54 +504,294 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
             </div>
           ) : tour.demo ? tour.demo : active === "practice" ? (
             <>
-              <h1 className={styles.h1}>Practice tests</h1>
-              <div className={styles.studyTrack} data-tour-tracks="">
-                <label htmlFor="esat-track">Your ESAT modules</label>
-                <select id="esat-track" value={currentTrack?.key ?? ""} onChange={event => chooseTrack(event.target.value)}>
-                  <option value="" disabled>Choose your modules</option>
-                  {TRACKS.map(track => <option key={track.key} value={track.key}>{track.subjects}</option>)}
-                </select>
+              <h1 className={styles.h1}>Practice Tests</h1>
+
+              <div className={styles.metaRow}>
+                <div className={styles.meta}>
+                  <span className={styles.dot} /> {currentTrack.subjects}
+                </div>
+                <div className={styles.meta}>
+                  {visibleMocks.length} full mock test{visibleMocks.length === 1 ? "" : "s"}
+                </div>
+                {attemptsLoading ? <div className={styles.meta}>Loading attempts...</div> : null}
+                {attemptsErr ? <div className={styles.meta}>Attempt history unavailable</div> : null}
               </div>
-              {currentTrack && <>
-                <RecommendedTest
-                  loading={attemptsLoading}
-                  failed={!!attemptsErr}
-                  title={nextRecommended?.title}
-                  detail={nextRecommended ? `${nextRecommended.duration_minutes} min · Level ${nextRecommended.level} · ${nextRecommended.difficulty}` : ""}
-                  onStart={() => nextRecommended && openTest(nextRecommended)}
-                />
-                <details key={currentTrack.key} className={styles.studyChoices} open={!!tour.overlay || !!attemptsErr || !nextRecommended}>
-                  <summary>Browse all {visibleMocks.length} tests</summary>
-                  <div className={styles.testGrid}>
-                    {visibleMocks.map(mock => {
-                      const latest = latestByTestId[mock.test_id];
-                      const previous = latest && mock.previousSolutionUrl && latest.mock_edition !== "october-2026-r2";
-                      const date = fmtDate(latest?.submitted_at);
-                      const unavailable = mock.available === false || !mock.href;
-                      return (
-                        <article key={mock.test_id} className={styles.test} data-tour-test="">
-                          <div className={styles.testTitleRow}>
-                            <h2 className={styles.testTitle}>{mock.title}</h2>
-                            {mock.isNew && <span className={styles.newBadge}>New</span>}
-                          </div>
-                          <p className={styles.muted}>{mock.duration_minutes} min · Level {mock.level} · {mock.difficulty}</p>
-                          {latest && <p className={styles.muted}>
-                            Latest score {latest.score ?? "—"}/{latest.total_questions || 81}{date && " · " + date}{previous ? " · Original edition" : ""}
-                          </p>}
-                          <PracticeAttemptSettings settings={latest?.practice_settings} estimate={latest?.standard_time_estimate} programme="ESAT" />
-                          <div className={styles.studyActions}>
-                            {unavailable ? <span className={styles.muted}>Coming soon</span> : <>
-                              <button type="button" className={styles.btn} onClick={() => openTest(mock)}>{previous ? "Start revised mock" : latest ? "Retake" : "Start"}</button>
-                              {latest && <button type="button" className={styles.btn} onClick={() => openAttempts(mock)}>View attempts</button>}
-                              {mock.solutionUrl && <button type="button" className={styles.btn} onClick={() => openSolutions(mock)}>{previous ? "Original solutions" : "Solutions"}</button>}
-                            </>}
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                </details>
-              </>}
+
+              <div data-tour-tracks="" role="group" aria-label="Your ESAT modules"
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 10,
+                  margin: "0 0 18px",
+                }}
+              >
+                {TRACKS.map((track) => (
+                  <button
+                    key={track.key}
+                    type="button"
+                    onClick={() => chooseTrack(track.key)}
+                    aria-pressed={activeTrack === track.key}
+                    style={{
+                      border: activeTrack === track.key ? "2px solid #7A1F24" : "2px solid rgba(0,0,0,.14)",
+                      background: activeTrack === track.key ? "#FFF3D1" : "#ffffff",
+                      color: "#141414",
+                      borderRadius: 999,
+                      padding: "10px 14px",
+                      fontWeight: 950,
+                      cursor: "pointer",
+                      fontSize: 13,
+                      letterSpacing: ".02em",
+                    }}
+                  >
+                    {track.label}
+                  </button>
+                ))}
+              </div>
+
+              <section aria-label="All practice tests"
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(min(330px, 100%), 1fr))",
+                  gap: 12,
+                  maxWidth: 1120,
+                }}
+              >
+                {visibleMocks.map((mock) => {
+                  const latest = latestByTestId[mock.test_id];
+                  const attempted = !!latest;
+                  const previous = latest && mock.previousSolutionUrl && latest.mock_edition !== "october-2026-r2";
+                  const date = fmtDate(latest?.submitted_at);
+
+                  const level = mock.level;
+                  const unavailable = mock.available === false || !mock.href;
+                  const levelTag = `LEVEL ${level}`;
+                  const levelDescription =
+                    mock.difficulty === "easy"
+                      ? "Easy"
+                      : mock.difficulty === "standard"
+                        ? "Standard"
+                        : "Hard";
+
+                  const levelColor =
+                    mock.difficulty === "easy"
+                      ? "#2F7D4A"
+                      : mock.difficulty === "standard"
+                        ? "#D97706"
+                        : "#B4232C";
+
+                  const levelBackground =
+                    mock.difficulty === "easy"
+                      ? "#F7FCF8"
+                      : mock.difficulty === "standard"
+                        ? "#FFFBF2"
+                        : "#FFF8F8";
+
+                  const levelBorder =
+                    mock.difficulty === "easy"
+                      ? "#B9DDC3"
+                      : mock.difficulty === "standard"
+                        ? "#F2C56B"
+                        : "#E7BABC";
+
+                  const levelPillBackground =
+                    mock.difficulty === "easy"
+                      ? "#E4F4E8"
+                      : mock.difficulty === "standard"
+                        ? "#FFF1CC"
+                        : "#FBE7E8";
+
+                  return (
+                    <article
+                      key={mock.test_id} data-tour-test=""
+                      style={{
+                        background: mock.isNew ? "#9C1C28" : levelBackground,
+                        color: mock.isNew ? "#FFFFFF" : undefined,
+                        border: `1px solid ${mock.isNew ? "#7A1620" : levelBorder}`,
+                        borderTop: `4px solid ${mock.isNew ? "#FEC94F" : levelColor}`,
+                        borderRadius: 16,
+                        padding: 14,
+                        minHeight: 185,
+                        boxShadow: "0 1px 0 rgba(0,0,0,.04)",
+                      }}
+                    >
+                      <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 10 }}>
+                        <h3
+                          style={{
+                            margin: 0,
+                            flex: 1,
+                            fontSize: 17,
+                            lineHeight: 1.25,
+                            fontWeight: 950,
+                            letterSpacing: "-.01em",
+                          }}
+                        >
+                          {mock.title}
+                        </h3>
+                        {mock.isNew ? (
+                          <span
+                            style={{
+                              flexShrink: 0,
+                              padding: "7px 10px",
+                              background: "#FEC94F",
+                              color: "#60131B",
+                              borderRadius: 8,
+                              fontSize: 14,
+                              lineHeight: 1,
+                              fontWeight: 950,
+                              letterSpacing: ".06em",
+                            }}
+                          >
+                            NEW
+                          </span>
+                        ) : null}
+                      </div>
+
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          flexWrap: "wrap",
+                          gap: 7,
+                          marginBottom: 10,
+                        }}
+                      >
+                        <span
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            padding: "5px 9px",
+                            borderRadius: 999,
+                            background: levelPillBackground,
+                            color: levelColor,
+                            border: `1px solid ${levelBorder}`,
+                            fontSize: 11,
+                            lineHeight: 1,
+                            fontWeight: 950,
+                            letterSpacing: ".035em",
+                          }}
+                        >
+                          {levelTag}
+                        </span>
+
+                        <span
+                          style={{
+                            color: mock.isNew ? "#FFFFFF" : levelColor,
+                            fontSize: 11,
+                            fontWeight: 850,
+                          }}
+                        >
+                          {levelDescription}
+                        </span>
+                      </div>
+
+                      <div
+                        style={{
+                          fontSize: 12,
+                          fontWeight: 950,
+                          color: mock.isNew ? "#FFFFFF" : "#4B5563",
+                          textTransform: "uppercase",
+                          letterSpacing: ".03em",
+                          marginBottom: 10,
+                        }}
+                      >
+                        {mock.badge} · {mock.duration_minutes} min
+                      </div>
+
+                      <div
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          border: "1px solid #E5E7EB",
+                          borderRadius: 999,
+                          padding: "7px 10px",
+                          fontSize: 12,
+                          fontWeight: 950,
+                          marginBottom: 12,
+                          background: "#fff",
+                          color: mock.isNew ? "#7A1620" : undefined,
+                        }}
+                      >
+                        {mock.subjects}
+                      </div>
+
+                      <div
+                        style={{
+                          fontSize: 12,
+                          fontWeight: 900,
+                          color: mock.isNew ? "#FFFFFF" : "#5E5E5E",
+                          marginBottom: 16,
+                          minHeight: 18,
+                        }}
+                      >
+                        {unavailable
+                          ? "Test content coming soon"
+                          : attempted
+                          ? `Latest score ${latest.score ?? "—"}/${latest.total_questions || 81}${date ? ` · ${date}` : ""}${previous ? " · Original edition" : ""}`
+                          : attemptsLoading ? "Loading attempts..." : attemptsErr ? "Attempts unavailable" : "Not attempted yet"}
+                        <PracticeAttemptSettings settings={latest?.practice_settings} estimate={latest?.standard_time_estimate} programme="ESAT" />
+                      </div>
+
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                        <button
+                          type="button"
+                          onClick={() => openTest(mock)}
+                          disabled={unavailable}
+                          style={{
+                            border: 0,
+                            background: unavailable ? "#E5E7EB" : "#FEC94F",
+                            color: unavailable ? "#6B7280" : "#141414",
+                            borderRadius: 12,
+                            padding: "11px 13px",
+                            fontSize: 13,
+                            fontWeight: 950,
+                            cursor: unavailable ? "not-allowed" : "pointer",
+                          }}
+                        >
+                          {unavailable ? "Coming soon" : previous ? "Start revised mock" : attempted ? "Retake →" : "Start →"}
+                        </button>
+
+                        {!unavailable ? (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => openAttempts(mock)}
+                              style={{
+                                border: "1px solid #E5E7EB",
+                                background: "#ffffff",
+                                color: "#141414",
+                                borderRadius: 12,
+                                padding: "11px 13px",
+                                fontSize: 13,
+                                fontWeight: 950,
+                                cursor: "pointer",
+                              }}
+                            >
+                              View attempts
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => openSolutions(mock)}
+                              style={{
+                                border: "1px solid #E5E7EB",
+                                background: "#ffffff",
+                                color: "#141414",
+                                borderRadius: 12,
+                                padding: "11px 13px",
+                                fontSize: 13,
+                                fontWeight: 950,
+                                cursor: "pointer",
+                              }}
+                            >
+                              {previous ? "Original solutions" : "Solutions"}
+                            </button>
+                          </>
+                        ) : null}
+                      </div>
+                    </article>
+                  );
+                })}
+              </section>
             </>
           ) : active === "bank" ? (
             <>
@@ -740,17 +977,11 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
               </div>
             </>
           )}
-          {!showNoAccess && (
-            <div className={styles.studyFooter}>
-              <EsatPredictionStrip />
-              <NotepadBanner />
-              {active === "resources" && !tour.overlay && (
-                <>
-                  <GoodLuckPopup programme="esat" />
-                  <ErasableNotepadPopup forcePortal />
-                </>
-              )}
-            </div>
+          {!showNoAccess && active === "resources" && !tour.overlay && (
+            <>
+              <GoodLuckPopup programme="esat" />
+              <ErasableNotepadPopup forcePortal />
+            </>
           )}
         </div>
       </div>

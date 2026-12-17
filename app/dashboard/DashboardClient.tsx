@@ -2,8 +2,7 @@
 
 import GoodLuckPopup from "../_components/GoodLuckPopup";
 import ErasableNotepadPopup from "../_components/ErasableNotepadPopup";
-import { initialSection, RecommendedTest, StudyNavigation } from "./StudyNavigation";
-import NotepadBanner from "../_components/NotepadBanner";
+import { initialSection, StudyNavigation } from "./StudyNavigation";
 import React, { useEffect, useMemo, useState } from "react";
 import OneToOneSessions from './OneToOneSessions';
 import { useRouter } from "next/navigation";
@@ -555,7 +554,6 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
   const officialPastPapers = useMemo(() => TESTS.filter((t) => t.section === "official"), [TESTS]);
 
   const doneCount = useMemo(() => TESTS.filter((t) => !!latestByTestId[t.test_id]).length, [TESTS, latestByTestId]);
-  const nextRecommended = TESTS.find(t => !latestByTestId[t.test_id]);
 
   function openTest(t: PracticeTest) {
     window.location.href = `/practice-tests/tests/${t.file}`;
@@ -627,7 +625,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
   const showNoAccess = !accessLoading && !hasPractice && !hasBank && !hasClasses;
 
   return (
-    <div className={`${styles.page} ${styles.study}`} data-ui={uiMark} data-portal-section={active}>
+    <div className={styles.page} data-ui={uiMark} data-portal-section={active}>
       {tour.overlay}
       <div className={styles.topbar} data-tmua-bank-header>
         <div className={styles.brand}>
@@ -638,8 +636,8 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
           <div className={styles.pill}>
             <b>Signed in:</b> {email || "—"}
           </div>
-          {tour.start && <button type="button" onClick={tour.start}>Take a tour</button>}
-          <button type="button" className={styles.btn} onClick={logout}>
+          {tour.start && <button type="button" className={styles.btn} onClick={tour.start}>Take a tour</button>}
+          <button type="button" className={`${styles.btn} ${styles.btnPrimary}`} onClick={logout}>
             Logout
           </button>
         </div>
@@ -659,6 +657,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
         </aside>
 
         <div className={styles.main} role={active === "bank" && !tour.demo && !showNoAccess ? undefined : "main"}>
+          {!showNoAccess && <TmuaPredictionStrip />}
           {accessLoading ? (
             <div className={styles.card}>
               <div className={styles.cardTitle}>Loading access...</div>
@@ -675,17 +674,30 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
             </div>
           ) : tour.demo ? tour.demo : active === "practice" ? (
             <>
-              <h1 className={styles.h1}>Practice tests</h1>
-              <RecommendedTest
-                loading={attemptsLoading}
-                failed={!!attemptsErr}
-                title={nextRecommended?.title}
-                detail={nextRecommended ? `${nextRecommended.duration_minutes} min · ${nextRecommended.topics.join(" · ")}` : ""}
-                onStart={() => nextRecommended && openTest(nextRecommended)}
-              />
-              <details className={styles.studyChoices} open={!!tour.overlay || !!attemptsErr || !nextRecommended}>
-                <summary>Browse all {TESTS.length} tests{!attemptsLoading && !attemptsErr && ` · ${doneCount} complete`}</summary>
+              <h1 className={styles.h1}>Practice Tests</h1>
+              <div className={styles.metaRow}>
+                {attemptsLoading ? <div role="status" className={styles.meta}>Loading attempts…</div>
+                  : attemptsErr ? <div role="status" className={styles.meta}>Attempt history unavailable</div>
+                  : <>
+                    <div className={styles.meta}><span className={styles.dot} /> Done {doneCount}/{TESTS.length}</div>
+                    <div className={styles.meta}>Left {TESTS.length - doneCount}</div>
+                  </>}
+                <div className={styles.meta}>TMUA 2026–27</div>
+              </div>
+
               <div className={styles.card}>
+                <div className={styles.cardTitle}>Roadmap</div>
+                <nav aria-label="Test sections" className={styles.roadmap}>
+                  <a href="#topic-tests">Topic Tests</a>
+                  <span aria-hidden="true">{ARROW}</span>
+                  <a href="#thriving-tests">Full-Length Tests by Thriving Scholars</a>
+                  <span aria-hidden="true">{ARROW}</span>
+                  <a href="#official-papers">Official Past Papers</a>
+                </nav>
+                {solutionsLoading && <div role="status" className={styles.muted}>Loading solution links…</div>}
+              </div>
+
+              <div className={styles.card} id="topic-tests">
                 <div className={styles.cardTitle}>Topic tests</div>
                 <div className={styles.tmuaTestGrid}>
                   {topicTests.map((t) => {
@@ -765,7 +777,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
                 </div>
               </div>
 
-              <div className={styles.card}>
+              <div className={styles.card} id="thriving-tests">
                 <div className={styles.cardTitle}>Full-length tests by Thriving Scholars</div>
                 <div className={styles.tmuaTestGrid}>
                   {thrivingFullTests.map((t) => {
@@ -846,7 +858,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
                 </div>
               </div>
 
-              <div className={styles.card}>
+              <div className={styles.card} id="official-papers">
                 <div className={styles.cardTitle}>Official TMUA past papers</div>
                 <div className={styles.tmuaTestGrid}>
                   {officialPastPapers.map((t) => {
@@ -922,7 +934,6 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
                   })}
                 </div>
               </div>
-              </details>
             </>
           ) : active === "bank" ? (
             <QuestionBank embedded />
@@ -1073,17 +1084,11 @@ src="/tmua-classes/index.html"
               </div>}
             </>
           )}
-          {!showNoAccess && (
-            <div className={styles.studyFooter}>
-              <TmuaPredictionStrip />
-              <NotepadBanner />
-              {active === "resources" && !tour.overlay && (
-                <>
-                  <GoodLuckPopup programme="tmua" />
-                  <ErasableNotepadPopup forcePortal />
-                </>
-              )}
-            </div>
+          {!showNoAccess && active === "resources" && !tour.overlay && (
+            <>
+              <GoodLuckPopup programme="tmua" />
+              <ErasableNotepadPopup forcePortal />
+            </>
           )}
         </div>
       </div>
