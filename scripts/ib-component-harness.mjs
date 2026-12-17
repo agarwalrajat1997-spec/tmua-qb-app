@@ -33,6 +33,8 @@ export function ibHarness({ questions=[], user={email:'review@example.invalid'},
         if(name.endsWith('.css'))return {__esModule:true,default:new Proxy({},{get:(_t,p)=>String(p)})};
         if(name.startsWith('@/') && name.endsWith('.json')) {
           if(useContentModule && name==='@/content/ib/content-index.json')return load('lib/ib/build-content-index.ts').buildIbContentIndex(questions);
+          // Synthetic fixture IDs overlap archived real items. The production-loader test uses the actual register.
+          if(useContentModule && name==='@/content/ib/chemistry-retired.json')return {};
           // Fixture questions are supplied by the ordinary bank mock below.
           if(useContentModule && /^@\/content\/ib\/(?:math|chemistry|biology)-2026-expansion\/by-collection\//.test(name))return [];
           const bank=name.match(/^@\/content\/ib\/([^/]+)\/([^/]+)\.json$/);
