@@ -260,6 +260,18 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
         solution_url: "https://apps.thrivingscholars.com/tmua-solutions/tmua-mock-test-6-paper-2-solutions.pdf",
       },
       {
+        id: "tmua-january-2027",
+        test_id: "tmua-january-2027",
+        title: "TMUA January 2027 Predictive Mock Test",
+        section: "thriving",
+        badge: "FULL",
+        duration_minutes: 150,
+        topics: ["All Topics", "January 2027", "Paper 1 + Paper 2"],
+        file: "tmua-january-2027/index.html",
+        solution_url: "https://apps.thrivingscholars.com/practice-tests/solutions/tmua-january-2027-solutions.pdf",
+        isNew: true,
+      },
+      {
         id: "tmua-2026-predictive-paper",
         test_id: "tmua-2026-predictive-paper",
         title: "TMUA October Mock Test",
@@ -270,7 +282,6 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
         file: "tmua-october-2026/index.html",
         solution_url: "https://apps.thrivingscholars.com/practice-tests/solutions/tmua-october-2026-solutions.pdf",
         previous_solution_url: "https://apps.thrivingscholars.com/practice-tests/solutions/2026-11-r1/predictive-paper-worked.pdf",
-        isNew: true,
       },
       {
         id: "full-mock-01",

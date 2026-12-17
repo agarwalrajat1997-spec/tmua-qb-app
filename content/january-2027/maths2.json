@@ -1,0 +1,438 @@
+[
+  {
+    "module": "maths2",
+    "n": 1,
+    "topic": "Rational powers",
+    "stem": "For $u>0$, $u^{1/3}-u^{-1/3}=2$. What is $u-\\frac1u$?",
+    "options": [
+      "$2$",
+      "$6$",
+      "$8$",
+      "$14$",
+      "$20$"
+    ],
+    "answer": "D",
+    "solution": "Put $a=u^{1/3}$ and $b=u^{-1/3}$. Then $a-b=2$ and $ab=1$. Expanding the cube gives $(a-b)^3=a^3-b^3-3ab(a-b)$. Therefore $u-1/u=2^3+3(1)(2)=14$.",
+    "tip": "The cross terms in a cube of a difference do not vanish."
+  },
+  {
+    "module": "maths2",
+    "n": 2,
+    "topic": "A decreasing arithmetic progression",
+    "stem": "The first $5$ terms of an arithmetic progression sum to $70$, and its first $12$ terms sum to $84$. What is the smallest positive integer $n$ for which the sum of the first $n$ terms is negative?",
+    "options": [
+      "$10$",
+      "$11$",
+      "$18$",
+      "$20$",
+      "$19$"
+    ],
+    "answer": "D",
+    "solution": "Let $a$ be the first term and $d$ the common difference. The two means give $a+2d=14$ and $a+\\frac{11}{2}d=7$. Subtracting gives $d=-2$, so $a=18$. The sum is $\\frac n2[36-2(n-1)]=n(19-n)$. This is zero at $n=19$ and first becomes negative at $n=20$.",
+    "tip": "The running total can remain positive after the individual terms become negative."
+  },
+  {
+    "module": "maths2",
+    "n": 3,
+    "topic": "The chord shared by two circles",
+    "stem": "The circles $x^2+y^2=25$ and $x^2+y^2-4x-8y-5=0$ intersect at $P$ and $Q$. What is the length of $PQ$?",
+    "options": [
+      "$2\\sqrt5$",
+      "$4\\sqrt5$",
+      "$4\\sqrt6$",
+      "$8$",
+      "$10$"
+    ],
+    "answer": "B",
+    "solution": "Subtract the circle equations to obtain the common chord line $x+2y=5$. The perpendicular to this line through the origin is $y=2x$. These lines meet at $(1,2)$, the midpoint of the chord. Its distance from the origin is $\\sqrt5$, so the half-chord has length $\\sqrt{25-5}=2\\sqrt5$. Doubling gives $4\\sqrt5$.",
+    "tip": "Subtraction removes both squared terms. The perpendicular from the centre bisects the chord."
+  },
+  {
+    "module": "maths2",
+    "n": 4,
+    "topic": "Reading a quadratic through a transformation",
+    "stem": "The diagram shows $y=f(3-2x)$, where $f$ is quadratic. The maximum is at $(1,8)$ and the intercepts on the horizontal axis are $(-1,0)$ and $(3,0)$. What is the gradient of $y=f(x)$ at $x=5$?",
+    "options": [
+      "$-4$",
+      "$-16$",
+      "$-8$",
+      "$4$",
+      "$8$"
+    ],
+    "answer": "A",
+    "solution": "Write $g(x)=f(3-2x)$. Its vertex gives $g(x)=8+c(x-1)^2$. Substituting $x=3$ gives $c=-2$. To recover $f$, replace the input of $g$ by $(3-x)/2$. Thus $f(x)=8-\\frac12(x-1)^2$, so $f^{\\prime}(x)=1-x$ and $f^{\\prime}(5)=-4$.",
+    "tip": "Find the equation of the displayed curve before undoing its horizontal transformation.",
+    "diagram": "M2Q4.svg"
+  },
+  {
+    "module": "maths2",
+    "n": 5,
+    "topic": "A shifted cosine equation",
+    "stem": "What is the sum of all solutions of $\\cos(2x+\\frac{\\pi}{3})=\\frac12$ in the interval $-\\frac{\\pi}{2}\\leq x<\\pi$?",
+    "options": [
+      "$0$",
+      "$\\frac{2\\pi}{3}$",
+      "$\\frac{\\pi}{3}$",
+      "$\\pi$",
+      "$\\frac{4\\pi}{3}$"
+    ],
+    "answer": "C",
+    "solution": "The angle $2x+\\pi/3$ must be $2j\\pi\\pm\\pi/3$ for an integer $j$. Hence $x=j\\pi$ or $x=j\\pi-\\pi/3$. The allowed values are $-\\pi/3$, $0$ and $2\\pi/3$, giving sum $\\pi/3$.",
+    "tip": "The upper endpoint is excluded. Check negative solutions as well."
+  },
+  {
+    "module": "maths2",
+    "n": 6,
+    "topic": "Logarithms in progression",
+    "stem": "The numbers $\\log_2(x-1)$, $\\log_2(x+1)$ and $\\log_2(3x+1)$ are consecutive terms of an arithmetic progression in the order given. What is $x$?",
+    "options": [
+      "$\\sqrt2-1$",
+      "$2$",
+      "$1+\\sqrt3$",
+      "$3$",
+      "$1+\\sqrt2$"
+    ],
+    "answer": "E",
+    "solution": "Twice the middle logarithm equals the sum of the other two. Combining logarithms gives $(x+1)^2=(x-1)(3x+1)$. Expansion gives $x^2-2x-1=0$, so $x=1\\pm\\sqrt2$. The logarithms require $x>1$, leaving $1+\\sqrt2$.",
+    "tip": "The arguments of three equally spaced logarithms form a geometric progression."
+  },
+  {
+    "module": "maths2",
+    "n": 7,
+    "topic": "A taut band around overlapping discs",
+    "stem": "Two discs of radius $4$ have centres $A$ and $B$ with $AB=4\\sqrt3$. Their boundaries meet at $P$ and $Q$. Let $L$ be the perimeter of their union, following the two outer arcs. A taut band around both discs has length $T$, following two straight common tangents and two circular arcs. What is $L/T$?",
+    "options": [
+      "$\\dfrac{5\\pi}{3(\\pi+\\sqrt3)}$",
+      "$\\dfrac{\\pi}{\\pi+\\sqrt3}$",
+      "$\\dfrac{3(\\pi+\\sqrt3)}{5\\pi}$",
+      "$\\dfrac{4\\pi}{3(\\pi+\\sqrt3)}$",
+      "$\\dfrac{5\\pi}{3\\pi+2\\sqrt3}$"
+    ],
+    "answer": "A",
+    "solution": "Let $M$ be the midpoint of $AB$. Symmetry gives $PM\\perp AB$ and $\\cos\\angle PAM=2\\sqrt3/4=\\sqrt3/2$, so $\\angle PAQ=\\pi/3$. The outer arc of each disc subtends $2\\pi-\\pi/3=5\\pi/3$. Thus $L=2\\cdot4\\cdot5\\pi/3=40\\pi/3$.\n\nThe straight portions of the band are parallel to $AB$ and each has length $4\\sqrt3$. The two remaining arcs are semicircles, so $T=8\\sqrt3+8\\pi$. Therefore $L/T=5\\pi/[3(\\pi+\\sqrt3)]$.",
+    "tip": "The outer arcs of the union are longer than semicircles. The band bridges the two inward corners.",
+    "diagram": "M2Q7.svg"
+  },
+  {
+    "module": "maths2",
+    "n": 8,
+    "topic": "A constant term from two contributions",
+    "stem": "For $x\\ne0$, the expression $\\left(x-\\frac1x\\right)\\left(x+\\frac2x\\right)^5$ is expanded in powers of $x$. What is the constant term?",
+    "options": [
+      "$-40$",
+      "$40$",
+      "$20$",
+      "$80$",
+      "$120$"
+    ],
+    "answer": "B",
+    "solution": "The term using $r$ factors of $2/x$ from the fifth power is $\\binom5r2^r x^{5-2r}$. Multiplication by $x$ needs $r=3$, giving $80$. Multiplication by $-1/x$ needs $r=2$, giving $-40$. Adding gives $40$.",
+    "tip": "Look for exponents $-1$ and $1$ before multiplying by the first bracket."
+  },
+  {
+    "module": "maths2",
+    "n": 9,
+    "topic": "A cubic and its stationary values",
+    "stem": "The cubic $f(x)=x^3+ax^2+bx+c$ has stationary points at $x=1$ and $x=5$. What is the positive difference between their $y$-coordinates?",
+    "options": [
+      "$8$",
+      "$32$",
+      "$16$",
+      "$24$",
+      "$64$"
+    ],
+    "answer": "B",
+    "solution": "The derivative has leading coefficient $3$ and roots $1$ and $5$, so $f^{\\prime}(x)=3(x-1)(x-5)=3x^2-18x+15$. Hence $f(x)=x^3-9x^2+15x+c$. The stationary values are $7+c$ and $-25+c$. Their positive difference is $32$.",
+    "tip": "Use the two zeros of the derivative to recover its factorisation. The constant cancels."
+  },
+  {
+    "module": "maths2",
+    "n": 10,
+    "topic": "Shortest route via a line",
+    "stem": "The points $A=(3,3)$ and $B=(7,5)$ are fixed. Point $P$ lies on the line $x+y=2$. When $AP+PB$ is as small as possible, what is the $x$-coordinate of $P$?",
+    "options": [
+      "$\\frac57$",
+      "$1$",
+      "$\\frac97$",
+      "$\\frac87$",
+      "$\\frac43$"
+    ],
+    "answer": "C",
+    "solution": "Reflect $A$ in the line. The foot of its perpendicular is $(1,1)$, so the image is $A^{\\prime}=(-1,-1)$. Since $AP=A^{\\prime}P$, the shortest route follows the straight segment from $A^{\\prime}$ to $B$, which crosses the given line. Its equation is $y+1=\\frac34(x+1)$. Substituting $y=2-x$ gives $12-4x=3x+3$ and $x=9/7$.",
+    "tip": "Reflection replaces the broken route by a straight route of equal minimum length."
+  },
+  {
+    "module": "maths2",
+    "n": 11,
+    "topic": "Combining signals on a logarithmic scale",
+    "stem": "A meter displays $L=10\\log_{10}(I/I_0)$ for positive intensity $I$, where $I_0$ is a fixed reference value. Intensities add. The reading is $70$ with two sources on and $60$ with only the first on. With no other sources present, what is the reading with only the second on?",
+    "options": [
+      "$60+10\\log_{10}9$",
+      "$10$",
+      "$60+10\\log_{10}11$",
+      "$70-10\\log_{10}9$",
+      "$60+\\log_{10}9$"
+    ],
+    "answer": "A",
+    "solution": "The total intensity is $10^7 I_0$ and the first source supplies $10^6 I_0$. Subtracting gives $9\\times10^6 I_0$ for the second source. Its reading is $10\\log_{10}(9\\times10^6)=60+10\\log_{10}9$.",
+    "tip": "Subtract intensities before converting the result back to the logarithmic scale."
+  },
+  {
+    "module": "maths2",
+    "n": 12,
+    "topic": "A recurring rational sequence",
+    "stem": "A sequence has $u_1=1$ and $u_{n+1}=\\frac4{2-u_n}$ for positive integers $n$. What is the sum of its first $2027$ terms?",
+    "options": [
+      "$2023$",
+      "$2030$",
+      "$2025$",
+      "$2026$",
+      "$2027$"
+    ],
+    "answer": "B",
+    "solution": "The next terms are $4,-2,1$. Returning to the starting value means the block $1,4,-2$ repeats. Each complete block sums to $3$. Since $2027=675\\times3+2$, the sum is $675\\times3+1+4=2030$.",
+    "tip": "Keep the final incomplete block separate from the repeating blocks."
+  },
+  {
+    "module": "maths2",
+    "n": 13,
+    "topic": "Range of an accumulated integral",
+    "stem": "The graph of $y=f(x)$ consists of straight segments joining the marked points in order. Let $F(x)=\\int_0^x f(t)\\,dt$ for $0\\le x\\le8$. What is the difference between the greatest and least values of $F$?",
+    "options": [
+      "$\\frac{7}{2}$",
+      "$\\frac92$",
+      "$\\frac{27}{4}$",
+      "$7$",
+      "$\\frac{19}{2}$"
+    ],
+    "answer": "C",
+    "solution": "The zeros of $f$ are $3/2$, $6$ and $8$. The integral increases up to $3/2$, decreases to $6$ and then increases. The first positive triangle gives $F(3/2)=9/4$. The two negative triangles have total area $\\frac12(3/2+3)3=27/4$, so $F(6)=-9/2$. The last positive triangle has area $1$, giving $F(8)=-7/2$. Comparing with $F(0)=0$, the required difference is $9/4+9/2=27/4$.",
+    "tip": "Use the sign of $f$ to find where $F$ changes direction. Check both endpoints.",
+    "diagram": "M2Q13.svg"
+  },
+  {
+    "module": "maths2",
+    "n": 14,
+    "topic": "Transforming two roots",
+    "stem": "The roots of $x^2-5x+3=0$ are $p$ and $q$. What is $(p^2+q)(q^2+p)$?",
+    "options": [
+      "$56$",
+      "$68$",
+      "$92$",
+      "$80$",
+      "$104$"
+    ],
+    "answer": "C",
+    "solution": "The roots satisfy $p+q=5$ and $pq=3$. Also $p^2=5p-3$, so $p^2+q=4p+2$. Similarly $q^2+p=4q+2$. The product is $16pq+8(p+q)+4=48+40+4=92$.",
+    "tip": "Use the quadratic equation to reduce the squared terms before multiplying."
+  },
+  {
+    "module": "maths2",
+    "n": 15,
+    "topic": "A cyclic quadrilateral",
+    "stem": "The vertices $A,B,C,D$ of a convex quadrilateral lie in that order on a circle. The side lengths are $AB=4$, $BC=5$, $CD=7$ and $DA=10$. What is the area of the quadrilateral?",
+    "options": [
+      "$27$",
+      "$30$",
+      "$40$",
+      "$45$",
+      "$36$"
+    ],
+    "answer": "E",
+    "solution": "Put $\\theta=\\angle ABC$. The opposite angle is $\\pi-\\theta$. The cosine rule on either side of $AC$ gives $AC^2=41-40\\cos\\theta=149+140\\cos\\theta$. Thus $\\cos\\theta=-3/5$ and $\\sin\\theta=4/5$. Both included angles have this same sine, giving total area $\\frac12(4\\cdot5+7\\cdot10)\\frac45=36$.",
+    "tip": "Supplementary angles have equal sines but opposite cosines."
+  },
+  {
+    "module": "maths2",
+    "n": 16,
+    "topic": "An exponential inequality",
+    "stem": "What is the total length of the intervals of real $x$ satisfying $2^{2x^2-2}-10\\left(2^{x^2-1}\\right)+16<0$?",
+    "options": [
+      "$4-2\\sqrt2$",
+      "$2-\\sqrt2$",
+      "$2\\sqrt2$",
+      "$2$",
+      "$4-\\sqrt2$"
+    ],
+    "answer": "A",
+    "solution": "Put $t=2^{x^2-1}$. The inequality becomes $(t-2)(t-8)<0$, giving $2<t<8$. Since powers of $2$ increase with the exponent, $1<x^2-1<3$. Thus $\\sqrt2<|x|<2$. There are two intervals, each of length $2-\\sqrt2$, so the total is $4-2\\sqrt2$.",
+    "tip": "The exponent is even in $x$, so every positive solution has a negative partner."
+  },
+  {
+    "module": "maths2",
+    "n": 17,
+    "topic": "A sharp upper bound",
+    "stem": "For $x\\geq0$, what is the greatest possible value of $\\dfrac{\\sqrt{x}-1}{x+3}$?",
+    "options": [
+      "$\\frac19$",
+      "$\\frac18$",
+      "$\\frac15$",
+      "$\\frac13$",
+      "$\\frac16$"
+    ],
+    "answer": "E",
+    "solution": "Write $t=\\sqrt{x}\\geq0$. The inequality $(t-3)^2\\geq0$ rearranges to $t^2+3\\geq6(t-1)$. Dividing by the positive $6(t^2+3)$ gives $\\frac{t-1}{t^2+3}\\leq1/6$. Equality occurs at $t=3$, or $x=9$, so the bound is attained.",
+    "tip": "Try a proposed bound by multiplying through by the positive denominator and completing a square."
+  },
+  {
+    "module": "maths2",
+    "n": 18,
+    "topic": "Two equal remainders",
+    "stem": "The polynomial $P(x)=x^3+ax+b$ leaves remainder $5$ on division by $x-2$ and also on division by $x+3$. What is $P(0)$?",
+    "options": [
+      "$-6$",
+      "$-1$",
+      "$5$",
+      "$6$",
+      "$11$"
+    ],
+    "answer": "E",
+    "solution": "The polynomial $P(x)-5$ has roots $2$ and $-3$. It is monic, so write $P(x)-5=(x-2)(x+3)(x+k)$. Its $x^2$ coefficient is $1+k=0$, giving $k=-1$. Substituting $x=0$ gives $P(0)-5=6$, hence $P(0)=11$.",
+    "tip": "Subtract the common remainder before using the factor theorem."
+  },
+  {
+    "module": "maths2",
+    "n": 19,
+    "topic": "Taking every third term",
+    "stem": "A geometric progression of positive terms has sum to infinity $57$. The first, fourth, seventh and every subsequent third term have sum to infinity $27$. What is the first term?",
+    "options": [
+      "$9$",
+      "$18$",
+      "$27$",
+      "$19$",
+      "$38$"
+    ],
+    "answer": "D",
+    "solution": "Let the first term be $a$ and the ratio $0<r<1$. Then $a/(1-r)=57$ and $a/(1-r^3)=27$. Dividing gives $1+r+r^2=57/27=19/9$. Hence $(3r-2)(3r+5)=0$, so $r=2/3$. Therefore $a=57(1-2/3)=19$.",
+    "tip": "Moving forward by three positions multiplies a term by $r^3$."
+  },
+  {
+    "module": "maths2",
+    "n": 20,
+    "topic": "An unknown linear map",
+    "stem": "A function $f(x)=ax+b$, where $a,b$ are real, satisfies $f(f(x))=9x+8$ for all real $x$. What is the product of all possible values of $f(3)$?",
+    "options": [
+      "$-117$",
+      "$-77$",
+      "$77$",
+      "$-143$",
+      "$143$"
+    ],
+    "answer": "D",
+    "solution": "Expansion gives $f(f(x))=a^2x+(a+1)b$. Thus $a^2=9$ and $(a+1)b=8$. The pair $(a,b)=(3,2)$ gives $f(3)=11$. The other pair $(-3,-4)$ gives $f(3)=-13$. The product is $-143$.",
+    "tip": "The coefficient of $x$ in the composition determines $a^2$, leaving two possible signs."
+  },
+  {
+    "module": "maths2",
+    "n": 21,
+    "topic": "Recovering a curve from its gradient",
+    "stem": "A curve defined for $x>0$ passes through $(1,0)$ and has $\\dfrac{dy}{dx}=\\dfrac{7-3x}{\\sqrt{x}}$. At what other value of $x$ does the curve cross the horizontal axis?",
+    "options": [
+      "$2$",
+      "$\\frac73$",
+      "$4$",
+      "$7$",
+      "$9$"
+    ],
+    "answer": "C",
+    "solution": "Integrating $7x^{-1/2}-3x^{1/2}$ gives $y=14\\sqrt{x}-2x^{3/2}+C$. At $x=1$ this is zero, so $C=-12$. Set $t=\\sqrt{x}>0$. Then $y=0$ gives $t^3-7t+6=(t-1)(t-2)(t+3)=0$. The other positive value is $t=2$, giving $x=4$.",
+    "tip": "The positive root of the auxiliary cubic must be squared to obtain the requested coordinate."
+  },
+  {
+    "module": "maths2",
+    "n": 22,
+    "topic": "Nested square roots",
+    "stem": "How many integers $x$ satisfy $\\sqrt{x+\\sqrt{10x-25}}+\\sqrt{x-\\sqrt{10x-25}}=\\sqrt{10}$?",
+    "options": [
+      "$1$",
+      "$3$",
+      "$2$",
+      "$4$",
+      "$5$"
+    ],
+    "answer": "B",
+    "solution": "The inner square root requires $x\\geq5/2$. In this range $x\\geq\\sqrt{10x-25}$ since $x^2-(10x-25)=(x-5)^2\\geq0$. Both outer roots are therefore defined. Squaring the equation gives $2x+2|x-5|=10$. This holds for every $x$ from $5/2$ to $5$ inclusive and for no larger value. Both sides of the original equation are nonnegative, so $3,4,5$ all work.",
+    "tip": "The square root of a square is an absolute value. Check the inner root as well."
+  },
+  {
+    "module": "maths2",
+    "n": 23,
+    "topic": "An angle inside a cube",
+    "stem": "In the cube shown, $ABCD$ and $EFGH$ are opposite faces, with $E,F,G,H$ directly above $A,B,C,D$ respectively. Point $M$ is the midpoint of $EF$. What is $\\cos\\angle BMH$?",
+    "options": [
+      "$-\\frac35$",
+      "$-\\frac14$",
+      "$\\frac15$",
+      "$-\\frac15$",
+      "$\\frac35$"
+    ],
+    "answer": "D",
+    "solution": "Choose side length $2$. In the front face, $BM^2=2^2+1^2=5$. In the top face, $HM^2=2^2+1^2=5$. Since $BH$ is a space diagonal, $BH^2=2^2+2^2+2^2=12$. Applying the cosine rule gives $\\cos\\angle BMH=(5+5-12)/(2\\sqrt5\\sqrt5)=-1/5$.",
+    "tip": "Distinguish the two lengths on the faces from the full space diagonal.",
+    "diagram": "M2Q23.svg"
+  },
+  {
+    "module": "maths2",
+    "n": 24,
+    "topic": "Two possible angles",
+    "stem": "For $\\frac{\\pi}{2}<\\theta<\\pi$, the equation $\\sin\\theta-2\\cos\\theta=\\frac{11}{5}$ has two solutions. What is the sum of the two corresponding values of $\\tan\\theta$?",
+    "options": [
+      "$-\\frac{25}{12}$",
+      "$-\\frac{11}{10}$",
+      "$-\\frac{11}{24}$",
+      "$-\\frac{25}{24}$",
+      "$\\frac{25}{24}$"
+    ],
+    "answer": "D",
+    "solution": "Write $c=\\cos\\theta$. Then $(2c+11/5)^2+c^2=1$, so $125c^2+220c+96=(5c+4)(25c+24)=0$. The pairs $(\\cos\\theta,\\sin\\theta)$ are $(-4/5,3/5)$ and $(-24/25,7/25)$. Both are in the required quadrant. The tangents sum to $-3/4-7/24=-25/24$.",
+    "tip": "Use the original linear equation to recover each sine before dividing by its cosine."
+  },
+  {
+    "module": "maths2",
+    "n": 25,
+    "topic": "An exact trapezium error",
+    "stem": "Let $I=\\int_1^{49}\\sqrt{x}\\,dx$. Let $T$ be its trapezium rule estimate using two strips of equal width. What is $I-T$?",
+    "options": [
+      "$-24$",
+      "$-12$",
+      "$6$",
+      "$24$",
+      "$12$"
+    ],
+    "answer": "E",
+    "solution": "The strip width is $(49-1)/2=24$. The heights are $1,5,7$, so $T=12(1+2\\cdot5+7)=216$. The exact integral is $I=\\frac23(49^{3/2}-1)=\\frac23(343-1)=228$. Therefore $I-T=12$.",
+    "tip": "The graph bends downwards, so the chords beneath it should give an underestimate."
+  },
+  {
+    "module": "maths2",
+    "n": 26,
+    "topic": "A product hidden in logarithms",
+    "stem": "For $n=1,2,\\ldots,8$, let $a_n=\\log_3\\left(\\dfrac{(n+1)^2}{n(n+2)}\\right)$. What is $a_1+a_2+\\cdots+a_8$?",
+    "options": [
+      "$2-\\log_3 5$",
+      "$2-\\log_3 10$",
+      "$\\log_3 5-2$",
+      "$1+\\log_3 2$",
+      "$2+\\log_3 5$"
+    ],
+    "answer": "A",
+    "solution": "Combine the logarithms into the logarithm of a product. Each factor is $\\frac{n+1}{n}\\cdot\\frac{n+1}{n+2}$. The first fractions multiply to $\\frac21\\cdot\\frac32\\cdots\\frac98=9$, and the second to $\\frac23\\cdot\\frac34\\cdots\\frac9{10}=1/5$. The result is $\\log_3(9/5)=2-\\log_3 5$.",
+    "tip": "Treat the two copies of $n+1$ separately to expose the cancellations."
+  },
+  {
+    "module": "maths2",
+    "n": 27,
+    "topic": "Range of gradients through a disc",
+    "stem": "For real $m$, the line $y=mx$ meets the closed disc $(x-4)^2+(y-3)^2\\leq4$ for a range of gradients. What is the difference between the largest and the smallest such $m$?",
+    "options": [
+      "$\\frac{\\sqrt{21}}{6}$",
+      "$\\frac{\\sqrt{21}}{3}$",
+      "$\\frac{\\sqrt{21}}{4}$",
+      "$\\frac{5}{12}$",
+      "$2$"
+    ],
+    "answer": "B",
+    "solution": "Substitution gives $(1+m^2)x^2-(8+6m)x+21\\leq0$. The leading coefficient is positive, so some $x$ works exactly when $(8+6m)^2-84(1+m^2)\\geq0$. Simplifying gives $12m^2-24m+5\\leq0$, or $12(m-1)^2\\leq7$. The endpoints are $1\\pm\\sqrt{7/12}$. Their difference is $2\\sqrt{7/12}=\\sqrt{21}/3$.",
+    "tip": "The limiting lines touch the circle. The question asks for the width of the gradient interval."
+  }
+]

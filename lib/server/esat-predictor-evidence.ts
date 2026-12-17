@@ -1,6 +1,6 @@
 import { getCanonicalEsatTest } from "./esat-canonical-tests.ts";
 import {
-  estimateOctober2026EsatScores,
+  estimateProvisionalEsatScores,
   getEsatPredictorFamilyId,
 } from "./esat-october-2026-tests.ts";
 import type { EsatPredictorTestAttempt } from "./esat-predictor-v1-engine.ts";
@@ -39,7 +39,7 @@ export function buildEsatTestEvidence(rows: readonly StoredEsatAttempt[]): EsatP
       }
       return correct;
     });
-    const estimate = estimateOctober2026EsatScores(testId, sectionScores) ??
+    const estimate = estimateProvisionalEsatScores(testId, sectionScores) ??
       (getEsatTestProfile(testId) ? estimateEsatTestScores(testId, sectionScores) : null);
     if (!estimate) return [];
 

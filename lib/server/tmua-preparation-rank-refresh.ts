@@ -5,7 +5,7 @@ import { adaptTmuaConversionProfiles, adaptTmuaQbEvent, adaptTmuaTestEvaluation 
 import { calculateTmuaPredictorV1 } from "@/lib/server/tmua-predictor-v1-engine";
 import { applyTmuaHighScoreEvidenceGate } from "@/lib/server/tmua-predictor-v1_1-policy";
 import { applyStandardTimeTmuaEvaluations } from "@/lib/server/practice-predictor-overlay";
-import { TMUA_PREDICTIVE_2026_ID, TMUA_PREDICTIVE_2026_CATALOG, buildTmuaPredictive2026Evaluations } from "@/lib/server/tmua-predictive-2026";
+import { TMUA_PREDICTIVE_2026_ID, TMUA_PREDICTIVE_2026_CATALOG, TMUA_JANUARY_2027_CATALOG, TMUA_JANUARY_2027_ID, isPredictiveTmua, buildTmuaPredictive2026Evaluations } from "@/lib/server/tmua-predictive-2026";
 import { buildTmuaPredictionSnapshotInsert } from "@/lib/server/tmua-predictor-v1-snapshot";
 import { withServiceTimeout } from "@/lib/auth/service-recovery";
 
@@ -492,17 +492,17 @@ export async function refreshTmuaPreparationRank(admin: any) {
         "Preparation Rank 2026 predictive attempts",
         (from, to) => admin.from("practice_test_attempts")
           .select("id,user_id,test_id,submitted_at,answers,time_spent,predictor_metadata")
-          .or(`test_id.eq.${TMUA_PREDICTIVE_2026_ID},predictor_metadata->standard_time_estimate->>policy_version.eq.ts-standard-time-equivalent-v1`)
+          .or(`test_id.eq.${TMUA_PREDICTIVE_2026_ID},test_id.eq.${TMUA_JANUARY_2027_ID},predictor_metadata->standard_time_estimate->>policy_version.eq.ts-standard-time-equivalent-v1`)
           .order("submitted_at", { ascending: true })
           .order("id", { ascending: true }).range(from, to),
       ),
     ]);
 
   // Code-owned custom scale; the twelve historical priors remain unchanged.
-  catalogRows.push(TMUA_PREDICTIVE_2026_CATALOG);
+  catalogRows.push(TMUA_PREDICTIVE_2026_CATALOG, TMUA_JANUARY_2027_CATALOG);
   const predictiveEvaluations = buildTmuaPredictive2026Evaluations(predictiveAttemptRows);
   evaluationRows.splice(0, evaluationRows.length,
-    ...evaluationRows.filter(row => row.test_id !== TMUA_PREDICTIVE_2026_ID),
+    ...evaluationRows.filter(row => !isPredictiveTmua(row.test_id)),
     ...predictiveEvaluations);
   evaluationRows.splice(0, evaluationRows.length,
     ...applyStandardTimeTmuaEvaluations(evaluationRows, predictiveAttemptRows, conversionRows, catalogRows));

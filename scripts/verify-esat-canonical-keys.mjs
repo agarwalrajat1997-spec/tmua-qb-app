@@ -12,7 +12,7 @@ import {
   ESAT_TEST_PROFILES,
 } from "../lib/server/esat-score-estimates.ts";
 import {
-  ESAT_OCTOBER_2026_SEEDS,
+  ESAT_OCTOBER_2026_SEEDS, ESAT_JANUARY_2027_SEEDS,
   ESAT_OCTOBER_2026_KEY_VERSION,
   estimateOctober2026EsatScores,
 } from "../lib/server/esat-october-2026-tests.ts";
@@ -21,9 +21,9 @@ assert.equal(
   ESAT_CANONICAL_KEY_VERSION,
   "esat-canonical-keys-20260819-v1",
 );
-assert.equal(Object.keys(ESAT_CANONICAL_TESTS).length, 32);
+assert.equal(Object.keys(ESAT_CANONICAL_TESTS).length, 38);
 assert.deepEqual(
-  Object.keys(ESAT_CANONICAL_TESTS).filter((id) => !ESAT_OCTOBER_2026_SEEDS[id]).sort(),
+  Object.keys(ESAT_CANONICAL_TESTS).filter((id) => !ESAT_OCTOBER_2026_SEEDS[id] && !ESAT_JANUARY_2027_SEEDS[id]).sort(),
   Object.keys(ESAT_TEST_PROFILES).sort(),
   "Existing calibrated ESAT profiles must retain exactly their original canonical coverage.",
 );
@@ -32,7 +32,7 @@ for (const [testId, canonical] of Object.entries(ESAT_CANONICAL_TESTS)) {
   assert.equal(canonical.testId, testId);
   assert.equal(canonical.expectedQuestions, 81);
   assert.equal(canonical.answers.length, 81);
-  const profile = ESAT_TEST_PROFILES[testId] ?? ESAT_OCTOBER_2026_SEEDS[testId];
+  const profile = ESAT_TEST_PROFILES[testId] ?? ESAT_OCTOBER_2026_SEEDS[testId] ?? ESAT_JANUARY_2027_SEEDS[testId];
   assert.deepEqual(canonical.modules, profile.modules);
   assert.ok(canonical.answers.every((answer) => /^[A-H]$/.test(answer)));
 
@@ -97,5 +97,5 @@ for (const [testId, seed] of Object.entries(ESAT_OCTOBER_2026_SEEDS)) {
 assert.equal(estimateOctober2026EsatScores("esat-mock-01", [1,2,3]), null);
 
 console.log(
-  "ESAT canonical-key verification passed: 32 full papers and 2,592 source answers match; the six October papers retain separate provisional module scores and contribute their mean to the dashboard without changing legacy calibration.",
+  "ESAT canonical-key verification passed: 38 full papers and 3,078 source answers match; the six October papers retain separate provisional module scores and contribute their mean to the dashboard without changing legacy calibration.",
 );

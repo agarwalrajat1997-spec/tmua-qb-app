@@ -4,8 +4,8 @@ export type { StandardTimeUnit, StandardTimeEstimate } from "../practice-setting
 import { getCanonicalTmuaTest } from "./tmua-canonical-tests.ts";
 import { getCanonicalEsatTest } from "./esat-canonical-tests.ts";
 import { estimateEsatTestScores } from "./esat-score-estimates.ts";
-import { estimateOctober2026EsatScores } from "./esat-october-2026-tests.ts";
-import { TMUA_PREDICTIVE_2026_ID, TMUA_PREDICTIVE_2026_SCORES } from "./tmua-predictive-2026.ts";
+import { estimateProvisionalEsatScores } from "./esat-october-2026-tests.ts";
+import { isPredictiveTmua, TMUA_PREDICTIVE_2026_SCORES } from "./tmua-predictive-2026.ts";
 import type { TmuaPastPaperSettings } from "../tmua/past-paper-settings.ts";
 import { estimateTmuaTopicScore } from "./tmua-topic-score-estimates.ts";
 
@@ -67,7 +67,7 @@ export function createStandardTimeEstimate(testId: string, answers: readonly unk
   let conversionVersion: string | null = null;
   if (spec.exam === "esat") {
     const marks = units.map(unit => unit.adjusted_raw);
-    const estimate = estimateOctober2026EsatScores(testId, marks) ?? estimateEsatTestScores(testId, marks);
+    const estimate = estimateProvisionalEsatScores(testId, marks) ?? estimateEsatTestScores(testId, marks);
     units.forEach((unit, index) => { unit.estimated_score = estimate.modules[index].estimatedScore; });
     estimatedScore = estimate.predictedCombinedPracticeScore;
     conversionVersion = estimate.version;
@@ -78,7 +78,7 @@ export function createStandardTimeEstimate(testId: string, answers: readonly unk
     conversionProfile = topic.profile;
     conversionVersion = topic.profile;
   } else if (selected.length === 40) {
-    const scores = testId === TMUA_PREDICTIVE_2026_ID ? TMUA_PREDICTIVE_2026_SCORES : conversion?.score_values;
+    const scores = isPredictiveTmua(testId) ? TMUA_PREDICTIVE_2026_SCORES : conversion?.score_values;
     const validScores = Array.isArray(scores) && scores.length === 41 && !scores.some((score, index) =>
       !Number.isFinite(Number(score)) || Number(score) < 1 || Number(score) > 9 || (index > 0 && Number(score) < Number(scores[index - 1])));
     if (!validScores) {
@@ -87,8 +87,8 @@ export function createStandardTimeEstimate(testId: string, answers: readonly unk
       estimatedScore = Number(scores![units[0].adjusted_raw]);
       units[0].estimated_score = estimatedScore;
     }
-    conversionProfile = testId === TMUA_PREDICTIVE_2026_ID ? "ts-tmua-strict-24-33-v1-20260919" : conversion?.profile ?? null;
-    conversionVersion = testId === TMUA_PREDICTIVE_2026_ID ? conversionProfile : conversion?.conversion_version ?? null;
+    conversionProfile = isPredictiveTmua(testId) ? "ts-tmua-strict-24-33-v1-20260919" : conversion?.profile ?? null;
+    conversionVersion = isPredictiveTmua(testId) ? conversionProfile : conversion?.conversion_version ?? null;
   }
   const deductionPer40 = settings.time_multiplier === 1.25 ? 3 : settings.time_multiplier === 1.5 ? 5 : 0;
   return {

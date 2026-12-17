@@ -85,7 +85,7 @@
   }
 
   function submission(r) {
-    if (!r || !r.attemptId || !/^esat-october-2026-(engineering|physics-chemistry|physics-biology|maths-2-chemistry|maths-2-biology|chemistry-biology)$/.test(r.testId) ||
+    if (!r || !r.attemptId || !/^esat-(?:october-2026|january-2027)-(engineering|physics-chemistry|physics-biology|maths-2-chemistry|maths-2-biology|chemistry-biology)$/.test(r.testId) ||
         !Array.isArray(r.modules) || r.modules.length !== 3 || r.modules.some(m => !Array.isArray(m.questions) || m.questions.length !== 27) ||
         !Number.isFinite(Date.parse(r.startedAt)) || !Number.isInteger(r.totalScore) || r.totalScore < 0 || r.totalScore > 81) {
       throw new Error('The completed report could not be validated. Download your report before leaving this page.');
@@ -100,7 +100,7 @@
     const questions = modules.flatMap(m => m.questions);
     return {
       test_id: r.testId,
-      ...(revised(r) ? {mock_edition: r.mock_edition} : {}),
+      ...(revised(r) || r.mock_edition === 'january-2027' ? {mock_edition: r.mock_edition} : {}),
       test_title: r.testTitle + ' — ' + r.pathway,
       paper: 'full',
       total_questions: 81,

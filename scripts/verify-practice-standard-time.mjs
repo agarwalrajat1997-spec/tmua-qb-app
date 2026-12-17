@@ -6,7 +6,7 @@ import vm from "node:vm";
 import { validatePracticeSettings } from "../lib/practice-settings.ts";
 import { TMUA_CANONICAL_TESTS, getCanonicalTmuaTest } from "../lib/server/tmua-canonical-tests.ts";
 import { ESAT_CANONICAL_TESTS } from "../lib/server/esat-canonical-tests.ts";
-import { TMUA_PREDICTIVE_2026_ID, TMUA_PREDICTIVE_2026_SCORES } from "../lib/server/tmua-predictive-2026.ts";
+import { isPredictiveTmua, TMUA_JANUARY_2027_ID, TMUA_PREDICTIVE_2026_ID, TMUA_PREDICTIVE_2026_SCORES } from "../lib/server/tmua-predictive-2026.ts";
 import { createStandardTimeEstimate, practiceSpec, readPracticeResult, readTrustedPracticeResult, resolvePracticeSettings } from "../lib/server/practice-standard-time.ts";
 import { applyStandardTimeTmuaEvaluations } from "../lib/server/practice-predictor-overlay.ts";
 import { buildEsatTestEvidence } from "../lib/server/esat-predictor-evidence.ts";
@@ -14,7 +14,7 @@ import { TMUA_TOPIC_SCORE_PROFILES } from "../lib/server/tmua-topic-score-estima
 
 const copy = value => JSON.parse(JSON.stringify(value));
 const conversion = { profile: "qa-linear", conversion_version: "qa-v1", score_values: Array.from({ length: 41 }, (_, raw) => 1 + raw / 5) };
-const ids = [...Object.keys(TMUA_CANONICAL_TESTS), TMUA_PREDICTIVE_2026_ID, ...Object.keys(ESAT_CANONICAL_TESTS)];
+const ids = [...Object.keys(TMUA_CANONICAL_TESTS), TMUA_PREDICTIVE_2026_ID, TMUA_JANUARY_2027_ID, ...Object.keys(ESAT_CANONICAL_TESTS)];
 function settings(testId, multiplier = 1, order = "sequential") {
   const spec = practiceSpec(testId);
   let offset = 0;
@@ -44,7 +44,7 @@ for (const id of ids) for (const multiplier of [1, 1.25, 1.5]) for (const order 
   assert.equal(result.provisional, true); assert.equal(result.official, false);
   assert.match(result.note, /not validated.*not an official result.*raw marks are unchanged/);
   if (spec.exam === "tmua") {
-    const table = id === TMUA_PREDICTIVE_2026_ID ? TMUA_PREDICTIVE_2026_SCORES : selected.length === 20 ? TMUA_TOPIC_SCORE_PROFILES[id].scores : conversion.score_values;
+    const table = isPredictiveTmua(id) ? TMUA_PREDICTIVE_2026_SCORES : selected.length === 20 ? TMUA_TOPIC_SCORE_PROFILES[id].scores : conversion.score_values;
     assert.equal(result.estimated_score, table[result.adjusted_raw]);
   }
   const stored = { practice_settings: input, standard_time_estimate: result };

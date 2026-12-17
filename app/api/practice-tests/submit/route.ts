@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { getCanonicalEsatTest } from "@/lib/server/esat-canonical-tests";
 import { estimateEsatTestScores } from "@/lib/server/esat-score-estimates";
-import { ESAT_OCTOBER_2026_SEEDS, estimateOctober2026EsatScores } from "@/lib/server/esat-october-2026-tests";
+import { ESAT_OCTOBER_2026_SEEDS, estimateProvisionalEsatScores } from "@/lib/server/esat-october-2026-tests";
 import { getCanonicalTmuaTest } from "@/lib/server/tmua-canonical-tests";
-import { TMUA_PREDICTIVE_2026_ID, TMUA_PREDICTIVE_2026_CATALOG, evaluateTmuaPredictive2026Attempt } from "@/lib/server/tmua-predictive-2026";
+import { TMUA_PREDICTIVE_2026_ID, TMUA_PREDICTIVE_2026_CATALOG, TMUA_JANUARY_2027_CATALOG, TMUA_JANUARY_2027_ID, isPredictiveTmua, evaluateTmuaPredictive2026Attempt } from "@/lib/server/tmua-predictive-2026";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { validateTmuaPastPaperSettings } from "@/lib/tmua/past-paper-settings";
 import { createStandardTimeEstimate, resolvePracticeSettings, type Conversion } from "@/lib/server/practice-standard-time";
@@ -301,7 +301,7 @@ export async function POST(req: Request) {
 
   let predictiveAttemptId: string | null = null;
   try {
-    if (testId === TMUA_PREDICTIVE_2026_ID) predictiveAttemptId = readPredictiveAttemptId(body?.attemptId);
+    if (isPredictiveTmua(testId)) predictiveAttemptId = readPredictiveAttemptId(body?.attemptId);
   } catch (error) {
     return badRequest(error instanceof Error ? error.message : "Invalid predictive attempt identifier.");
   }
@@ -335,7 +335,8 @@ export async function POST(req: Request) {
   }
 
   const catalog =
-    (testId === TMUA_PREDICTIVE_2026_ID ? TMUA_PREDICTIVE_2026_CATALOG : catalogData) as CatalogRow | null;
+    (testId === TMUA_PREDICTIVE_2026_ID ? TMUA_PREDICTIVE_2026_CATALOG :
+      testId === TMUA_JANUARY_2027_ID ? TMUA_JANUARY_2027_CATALOG : catalogData) as CatalogRow | null;
 
   const canonicalTmuaTest =
     getCanonicalTmuaTest(testId);
@@ -482,7 +483,7 @@ export async function POST(req: Request) {
 
   let esatScoreEstimate:
     ReturnType<typeof estimateEsatTestScores> |
-    ReturnType<typeof estimateOctober2026EsatScores> = null;
+    ReturnType<typeof estimateProvisionalEsatScores> = null;
 
   if (catalog && canonicalTmuaTest) {
     const canonicalPaper =
@@ -677,7 +678,7 @@ export async function POST(req: Request) {
     paper1Score = sectionScores[0];
     paper2Score = sectionScores[1];
 
-    esatScoreEstimate = estimateOctober2026EsatScores(
+    esatScoreEstimate = estimateProvisionalEsatScores(
       testId,
       sectionScores,
     ) ?? estimateEsatTestScores(
@@ -713,7 +714,7 @@ export async function POST(req: Request) {
   let standardTimeEstimate = null;
   if (practiceSettings) {
     let conversion: Conversion | null = null;
-    if (canonicalTmuaTest?.expectedQuestions === 40 && scoreConversionProfile && testId !== TMUA_PREDICTIVE_2026_ID) {
+    if (canonicalTmuaTest?.expectedQuestions === 40 && scoreConversionProfile && !isPredictiveTmua(testId)) {
       const { data, error } = await supabase.from("tmua_score_conversion_profiles")
         .select("profile,conversion_version,score_values")
         .eq("profile", scoreConversionProfile).maybeSingle();
@@ -760,7 +761,7 @@ export async function POST(req: Request) {
 
     attempt_number: null,
     started_at:
-      safeIsoDate(body?.started_at ?? (testId === TMUA_PREDICTIVE_2026_ID ? body?.startedAt : null)),
+      safeIsoDate(body?.started_at ?? (isPredictiveTmua(testId) ? body?.startedAt : null)),
 
     paper_1_score: paper1Score,
     paper_2_score: paper2Score,
@@ -769,7 +770,7 @@ export async function POST(req: Request) {
 
     // Historical tests retain DB finalisation. This code-owned practice
     // scale has no DB catalogue row and is scored only from canonical keys.
-    ...(testId === TMUA_PREDICTIVE_2026_ID ? {
+    ...(isPredictiveTmua(testId) ? {
       tmua_score9: predictive2026Evaluation?.authoritative_tmua_score9 ?? null,
       is_full_timed_attempt: predictive2026Evaluation?.combined_score_eligible ?? false,
     } : {}),
@@ -778,13 +779,14 @@ export async function POST(req: Request) {
       scoreConversionProfile,
 
     predictor_metadata: {
+      ...(testId === TMUA_JANUARY_2027_ID || testId.startsWith("esat-january-2027-") && recognisedEsatTest ? { mock_edition: "january-2027" } : {}),
       ...(revisedOctoberMock ? { mock_edition: "october-2026-r2" } : {}),
       ...(pastPaperSettings ? { tmua_past_paper_settings: pastPaperSettings } : {}),
       ...(practiceSettings && standardTimeEstimate ? {
         practice_settings: practiceSettings,
         standard_time_estimate: standardTimeEstimate,
       } : {}),
-      ...(testId === TMUA_PREDICTIVE_2026_ID ? {
+      ...(isPredictiveTmua(testId) ? {
         ...(predictiveAttemptId ? { tmua_predictive_client_attempt_id: predictiveAttemptId } : {}),
         tmua_predictive_2026_complete: body?.complete !== false,
         tmua_predictive_2026_scale: TMUA_PREDICTIVE_2026_CATALOG.score_conversion_profile,

@@ -1,0 +1,323 @@
+[
+  {
+    "module": "P2",
+    "n": 1,
+    "topic": "Negating a statement about lines and circles",
+    "stem": "A collection of circles and a point $O$ are given. Consider the statement\n\n“Every straight line through $O$ meets at least one of the circles at two distinct points.”\n\nWhich is its negation?",
+    "options": [
+      "Some line through $O$ misses every circle.",
+      "Every line through $O$ meets some circle at most once.",
+      "Some line through $O$ meets each circle at most once.",
+      "There is a circle which every line through $O$ meets at most once.",
+      "Some line through $O$ is tangent to every circle."
+    ],
+    "answer": "C",
+    "solution": "For the statement to fail we need a single line through $O$ for which no circle gives two distinct intersections.\n\nA straight line can meet a circle at zero, one or two points. Thus on that one line each circle must give at most one point. Individual circles may be missed or touched, so requiring all to be missed or all to be touched is too strong.",
+    "tip": "Keep the same exceptional line when considering every circle."
+  },
+  {
+    "module": "P2",
+    "n": 2,
+    "topic": "A necessary condition for a bound",
+    "stem": "Real numbers $x$ and $y$ satisfy $x+y=1$.\n\nWhich condition is necessary but not sufficient for $x^2+y^2<\\dfrac34$?",
+    "options": [
+      "$xy>\\dfrac18$",
+      "$xy>\\dfrac15$",
+      "$|x-y|<\\dfrac12$",
+      "$x=y$",
+      "$xy>0$"
+    ],
+    "answer": "E",
+    "solution": "Since $x^2+y^2=1-2xy$, the target is equivalent to $xy>1/8$. This implies $xy>0$, but $x=1/10$, $y=9/10$ give a positive product below $1/8$.\n\nThe bound $xy>1/5$ is stronger than required. So is $|x-y|<1/2$, since $(x-y)^2=1-4xy$ gives $xy>3/16$. Equality of $x,y$ is sufficient too. For example, $x=1/4$, $y=3/4$ satisfy the target without satisfying any of these stronger conditions.",
+    "tip": "Translate each condition into a bound on one quantity before comparing the implications."
+  },
+  {
+    "module": "P2",
+    "n": 3,
+    "topic": "The first invalid deduction",
+    "stem": "Suppose $a,b$ are non-zero real numbers with $a<b$. A student attempts to prove that $1/a>1/b$.\n\nI. $b-a>0$.\nII. $(b-a)^2>0$.\nIII. $\\dfrac{(b-a)^2}{a^2b^2}>0$.\nIV. $\\dfrac{b-a}{ab}>0$.\nV. $\\dfrac1a>\\dfrac1b$.\n\nWhich is the first step that does not follow?",
+    "options": [
+      "IV",
+      "I",
+      "II",
+      "III",
+      "V"
+    ],
+    "answer": "A",
+    "solution": "I follows by subtraction. II squares a positive quantity, and III divides by a strictly positive quantity.\n\nIII shows that $(b-a)/(ab)$ is non-zero. Its sign has not been established. For $a=-1$ and $b=1$ the quotient is $-2$. Thus IV is the first invalid step. The rewrite from IV to V is algebraically correct.",
+    "tip": "The positive square root of $z^2$ is $|z|$."
+  },
+  {
+    "module": "P2",
+    "n": 4,
+    "topic": "Information from a derivative graph",
+    "stem": "The graph of the derivative of a polynomial $f$ consists of the parabola shown, with vertex $(2,-1)$ and zeros $1$ and $3$. Also $f(0)=0$.\n\nWhich statements are true?\n\nI. $f(1)>f(4)$.\nII. $f(3)=0$.\nIII. The equation $f(x)=1$ has three distinct real solutions.",
+    "options": [
+      "I only",
+      "II and III only",
+      "II only",
+      "III only",
+      "I, II and III"
+    ],
+    "answer": "B",
+    "solution": "The graph gives $f'(x)=(x-2)^2-1=x^2-4x+3$. Integrating and using $f(0)=0$ gives $f(x)=x^3/3-2x^2+3x=x(x-3)^2/3$.\n\nNow $f(1)=4/3=f(4)$, so I is false. Also $f(3)=0$, proving II.\n\nThe function increases to $4/3$ at $1$, decreases to $0$ at $3$ and then increases again. It takes the value $1$ exactly once on each of these three intervals, proving III.",
+    "tip": "The zero heights on the diagram refer to the derivative. Use the given function value to fix the integration constant.",
+    "diagram": "P2Q4.svg"
+  },
+  {
+    "module": "P2",
+    "n": 5,
+    "topic": "A remainder cycle",
+    "stem": "The positive integers $u_1,u_2,\\ldots$ satisfy $u_{n+1}=2u_n+1$.\n\nWhich statements are true for every choice of $u_1$?\n\nI. If $7$ divides $u_n$, then $7$ divides $u_{n+3}$.\nII. At least one of $u_1,u_2,u_3$ is divisible by $7$.\nIII. If $7$ divides $u_{n+3}$, then $7$ divides $u_n$.",
+    "options": [
+      "I only",
+      "II only",
+      "I and II only",
+      "I and III only",
+      "I, II and III"
+    ],
+    "answer": "D",
+    "solution": "Three applications of the rule give $u_{n+3}=8u_n+7$. The difference $u_{n+3}-u_n=7(u_n+1)$ is divisible by $7$, so the two terms have the same remainder. This proves I and III.\n\nFor $u_1=2$ the first three terms are $2,5,11$, so II fails.",
+    "tip": "Returning to the initial remainder does not guarantee that the cycle visits zero."
+  },
+  {
+    "module": "P2",
+    "n": 6,
+    "topic": "Disproving a statement about means",
+    "stem": "A student makes the following claim.\n\n“If two lists of five distinct positive integers have the same mean and the same range, then adding the same sixth integer to each list gives lists with the same median.”\n\nThe first list is $1,3,5,7,9$. Append $6$ to each list, even if it already occurs. Which second list gives a counterexample?",
+    "options": [
+      "$1,2,4,8,9$",
+      "$1,2,6,7,9$",
+      "$2,3,4,7,9$",
+      "$1,2,5,8,9$",
+      "$1,3,4,8,10$"
+    ],
+    "answer": "B",
+    "solution": "The required starting sum is $25$ and the range must be $8$. The first list becomes $1,3,5,6,7,9$ with median $11/2$.\n\nThe list $1,2,6,7,9$ has sum $25$ and range $8$. After insertion its middle pair is $6,6$, giving median $6$.\n\nThe other list meeting both starting conditions is $1,2,5,8,9$. Its new median is still $11/2$, so it does not refute the claim.",
+    "tip": "Check both hypotheses before using a different median to disprove the conclusion."
+  },
+  {
+    "module": "P2",
+    "n": 7,
+    "topic": "A right angle and the midpoint of a side",
+    "stem": "In triangle $ABC$, the point $M$ is the midpoint of $BC$.\n\nConsider the following three statements.\n\nP. $AM=BM$.\nQ. $\\angle BAC=90^\\circ$.\nR. $AB=AC$.\n\nWhich statement about P, Q and R is correct?",
+    "options": [
+      "P implies Q, but Q does not imply P.",
+      "Q implies P, but P does not imply Q.",
+      "P and R are equivalent.",
+      "Any two of P, Q and R imply the third.",
+      "P and Q are equivalent. Neither implies R."
+    ],
+    "answer": "E",
+    "solution": "Since $BM=CM$, condition P puts all three vertices on a circle with diameter $BC$. The angle in a semicircle gives Q. Conversely, under Q the circumcircle has diameter $BC$, so its centre $M$ is equidistant from all three vertices. This gives P.\n\nA triangle with side lengths $3,4,5$ and hypotenuse $BC$ satisfies both P and Q but fails R. An equilateral triangle satisfies R without P.",
+    "tip": "Test the two directions separately, then try a scalene right-angled triangle."
+  },
+  {
+    "module": "P2",
+    "n": 8,
+    "topic": "Reconstructing a proof of irrationality",
+    "stem": "Let $r=\\sqrt{5+2\\sqrt{3}}+\\sqrt{5-2\\sqrt{3}}$. You may use the fact that $\\sqrt{13}$ is irrational.\n\nA student begins a proof by assuming $r$ is rational. Four further lines are given.\n\nI. Hence the number $s=(r^2-10)/2$ is rational.\nII. Squaring the defining expression for $r$ gives $r^2=10+2\\sqrt{25-12}$.\nIII. Thus a rational number equals $\\sqrt{13}$, a contradiction.\nIV. Substitution of this value of $r^2$ in the definition of $s$ gives $s=\\sqrt{13}$.\n\nWhich ordering justifies each line from the preceding argument?",
+    "options": [
+      "I, IV, II, III",
+      "II, IV, I, III",
+      "I, II, IV, III",
+      "II, I, III, IV",
+      "IV, II, I, III"
+    ],
+    "answer": "C",
+    "solution": "The rationality assumption makes $(r^2-10)/2$ rational, so I defines a rational $s$. In II the cross term is twice the square root of $(5+2\\sqrt{3})(5-2\\sqrt{3})=13$.\n\nIV needs both the definition of $s$ and the expression for $r^2$. It identifies $s$ with $\\sqrt{13}$, and III states the contradiction. Only I, II, IV, III among the options meets both dependencies.",
+    "tip": "Find the line that needs two earlier results. A proof can have more than one valid order, so test the options given."
+  },
+  {
+    "module": "P2",
+    "n": 9,
+    "topic": "Independence under conditioning",
+    "stem": "Two fair six-sided dice, one red and one blue, are thrown independently.\n\nP is the event that the red score is even. Q is the event that the sum is even. R is the event that the product is even.\n\nWhich pairs of events are independent?",
+    "options": [
+      "P and R only",
+      "Q and R only",
+      "All three pairs",
+      "P and Q only",
+      "No pair"
+    ],
+    "answer": "D",
+    "solution": "The four ordered parity patterns are equally likely. Thus $P$ and $Q$ each have probability $1/2$ and $R$ has probability $3/4$.\n\nBoth $P$ and $Q$ occur only for even-even, with probability $1/4=(1/2)(1/2)$. They are independent.\n\nBoth $P$ and $R$ occur with probability $1/2$, and both $Q$ and $R$ occur with probability $1/4$. Neither equals $(1/2)(3/4)=3/8$.",
+    "tip": "The four parity patterns retain all the information needed here."
+  },
+  {
+    "module": "P2",
+    "n": 10,
+    "topic": "A line that meets every parabola",
+    "stem": "For each real number $t$, let $C_t$ be the curve $y=(x-t)^2+t$.\n\nWhich straight line meets every $C_t$ in exactly two distinct points?",
+    "options": [
+      "$y=x$",
+      "$y=x-\\dfrac14$",
+      "$y=-x+1$",
+      "$y=2x+1$",
+      "$y=1$"
+    ],
+    "answer": "A",
+    "solution": "For a line $y=mx+c$, set $u=x-t$. The intersection equation becomes $u^2-mu+(1-m)t-c=0$.\n\nIts discriminant is $m^2+4c+4(m-1)t$. This can stay positive for every real $t$ only if $m=1$, since otherwise one direction of $t$ makes it negative.\n\nFor $m=1$ we need $1+4c>0$. The line $y=x$ works, while $y=x-1/4$ gives tangency.",
+    "tip": "A non-constant linear expression in an unrestricted real parameter cannot always be positive."
+  },
+  {
+    "module": "P2",
+    "n": 11,
+    "topic": "Reversing a composition",
+    "stem": "A function $f$ from the real numbers to the real numbers satisfies $f(f(x))=x$ for all $x$.\n\nWhich statements must be true?\n\nI. Every real number is a value of $f$.\nII. If $f$ is strictly increasing, then $f(x)=x$ for every $x$.\nIII. If $f$ has two distinct fixed points, then $f(x)=x$ for every $x$. A fixed point is a number $a$ such that $f(a)=a$.",
+    "options": [
+      "I only",
+      "II only",
+      "I and II only",
+      "I and III only",
+      "I, II and III"
+    ],
+    "answer": "C",
+    "solution": "For any real $y$, using input $f(y)$ gives output $y$, proving I.\n\nIf $f$ is strictly increasing and $f(x)>x$, applying $f$ gives $x>f(x)$, a contradiction. The case $f(x)<x$ similarly gives $x<f(x)$. This proves II.\n\nFor III, exchange $0$ and $1$ and leave every other number unchanged. This function is its own inverse and fixes both $2$ and $3$, yet it is not the identity.",
+    "tip": "No continuity is assumed. A function can exchange two numbers and fix all the others."
+  },
+  {
+    "module": "P2",
+    "n": 12,
+    "topic": "Choosing one integer for two bounds",
+    "stem": "Which option gives the full set of real values of $a$ for which the following statement is true?\n\nFor every real $x$ there is an integer $n$ such that both $|x-2n|<a$ and $|x-(2n+1)|<a$.",
+    "options": [
+      "$a>\\dfrac32$",
+      "$a>\\dfrac12$",
+      "$a\\geq1$",
+      "$a\\geq\\dfrac32$",
+      "$a>2$"
+    ],
+    "answer": "A",
+    "solution": "For a fixed $n$ both inequalities hold on $(2n+1-a,2n+a)$, if that interval is nonempty.\n\nThe next interval starts at $2n+3-a$. To cover every real number, adjacent open intervals have to overlap. Thus $2n+a>2n+3-a$, or $a>3/2$.\n\nThis makes every successive pair overlap and the intervals extend indefinitely in both directions. At equality the point $x=3/2$, for instance, is missed.",
+    "tip": "The same integer has to work twice. Intersect the intervals before considering different integers."
+  },
+  {
+    "module": "P2",
+    "n": 13,
+    "topic": "Divisibility of a product of three integers",
+    "stem": "Let $n$ be a positive integer. Consider the statements\n\nP. $24$ divides $n(n+1)(n+2)$.\nQ. $n$ is even or $8$ divides $n+1$.\n\nWhich option is correct?",
+    "options": [
+      "P is sufficient but not necessary for Q.",
+      "Q is sufficient but not necessary for P.",
+      "Neither implies the other, but both can hold.",
+      "P and Q cannot both hold.",
+      "P and Q are equivalent."
+    ],
+    "answer": "E",
+    "solution": "A multiple of $3$ always occurs. It remains to account for the factor $8$.\n\nFor even $n$, the two even numbers $n$ and $n+2$ include one multiple of four, so the product is divisible by eight. For odd $n$ all factors of two must come from $n+1$, so divisibility by eight is equivalent to $8$ dividing $n+1$.\n\nThese cases prove both directions of the equivalence.",
+    "tip": "Separate the automatic factor of three from the three factors of two."
+  },
+  {
+    "module": "P2",
+    "n": 14,
+    "topic": "An argument about logarithms",
+    "stem": "A student argues that if $0<a<b$ and $a,b\\ne 1$, then $\\log_a b+\\log_b a\\geq2$.\n\nI. Put $t=\\log_a b$. Then $t\\ne0$.\nII. $\\log_b a=1/t$.\nIII. $(t-1)^2\\geq0$, so $t^2+1\\geq2t$.\nIV. Hence $t+1/t\\geq2$.\n\nWhich is the first invalid step, or is the argument valid?",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV",
+      "The argument is valid."
+    ],
+    "answer": "D",
+    "solution": "I holds since $b\\ne1$. Since $a^t=b$ and $t\\ne0$, raising both sides to $1/t$ gives $a=b^{1/t}$, proving II. III is valid for all real $t$.\n\nStep IV divides by $t$ without determining its sign. For $a=1/2$ and $b=2$, $t=-1$ and the proposed sum is $-2$.\n\nThe claim would hold if the bases were both on the same side of $1$, which would ensure $t>0$.",
+    "tip": "An ordered pair of positive bases can give a negative logarithm."
+  },
+  {
+    "module": "P2",
+    "n": 15,
+    "topic": "Exactly one true claim",
+    "stem": "An integer $n$ satisfies $1\\leq n\\leq100$. Exactly one of the following statements is true.\n\nI. $n$ is a multiple of $4$.\nII. $n$ is a multiple of $6$.\nIII. $n$ is not a multiple of $9$.\n\nHow many values of $n$ are possible?",
+    "options": [
+      "$59$",
+      "$64$",
+      "$61$",
+      "$66$",
+      "$69$"
+    ],
+    "answer": "B",
+    "solution": "If III alone is true, $n$ is divisible by none of $4,6,9$. The number divisible by at least one is $25+16+11-8-2-5+2=39$, using pairwise least common multiples $12,36,18$ and the triple least common multiple $36$. This gives $61$ values.\n\nIf III is false then $9$ divides $n$. A multiple of both $9$ and $4$ is also a multiple of $6$, so I cannot be the only true statement. For II alone count multiples of $18$ which are not multiples of $36$. There are $5-2=3$.\n\nThe total is $61+3=64$.",
+    "tip": "Separate the cases according to the negative statement before counting multiples."
+  },
+  {
+    "module": "P2",
+    "n": 16,
+    "topic": "Which information determines a polynomial?",
+    "stem": "A polynomial $p$ has degree at most three and satisfies $p(0)=0$, $p(1)=1$. Which additional condition is sufficient to conclude that $p(x)=x$ for all real $x$?",
+    "options": [
+      "$p(2)=2$",
+      "$p'(0)=p'(1)=1$",
+      "$p'(0)=p'(1)$",
+      "$p(1-x)=1-p(x)$ for every $x$",
+      "$\\displaystyle\\int_0^1p(x)\\,dx=\\dfrac12$"
+    ],
+    "answer": "B",
+    "solution": "Put $q(x)=p(x)-x$. It has zeros at $0$ and $1$. Under $p'(0)=p'(1)=1$, each is a repeated zero of $q$. A non-zero polynomial of degree at most three cannot have those four factors, so $q$ vanishes identically.\n\nThe choice $q(x)=x(x-1)(x-2)$ disproves the condition at $2$.\n\nFor all the other distractors take $q(x)=x(x-1)(x-1/2)$. Its endpoint derivatives are equal. Also $q(1-x)=-q(x)$, so its integral on $[0,1]$ is zero. Adding $x$ gives the required counterexample.",
+    "tip": "Subtract the proposed identity. An equality of values and an equality of derivatives at one point give a double root."
+  },
+  {
+    "module": "P2",
+    "n": 17,
+    "topic": "A process that joins two numbers",
+    "stem": "A board initially shows $1,2,3,4,5$. At each move, two displayed numbers $a,b$ are erased and replaced by $a+b+ab$. After four moves one number remains.\n\nWhich statement is correct?",
+    "options": [
+      "The final number is always $120$.",
+      "The final number is always $720$.",
+      "The final number depends on the choices but is always odd.",
+      "Both odd and even final numbers are possible.",
+      "The final number is always $719$."
+    ],
+    "answer": "E",
+    "solution": "Adding one to the new entry gives $a+b+ab+1=(a+1)(b+1)$.\n\nConsequently the product obtained by increasing every displayed number by one is unchanged at each move. At the start it is $2\\times3\\times4\\times5\\times6=720$.\n\nWhen only $N$ remains, the product is $N+1$, so $N=719$ for every sequence of moves.",
+    "tip": "Look for a product which replaces two factors by a single factor of the same value."
+  },
+  {
+    "module": "P2",
+    "n": 18,
+    "topic": "Tests for the number of intersections",
+    "stem": "The function $f$ is defined by $f(x)=x^3-3x$. A straight line $y=mx+c$ meets the graph of $f$ at three distinct points.\n\nWhich of the following must be true?\n\nI. $m>-3$.\nII. $|c|<2$.\nIII. At least one intersection lies on each side of the $y$-axis.",
+    "options": [
+      "I only",
+      "II only",
+      "I and II only",
+      "I and III only",
+      "I, II and III"
+    ],
+    "answer": "D",
+    "solution": "The intersection polynomial is $g(x)=x^3-(m+3)x-c$. If $m\\leq-3$, then $x^3$ plus a non-decreasing linear term is strictly increasing, ruling out three roots. So I holds.\n\nTake roots $-3,1,2$. Their product expansion is $(x+3)(x-1)(x-2)=x^3-7x+6$. This corresponds to $m=4$ and $c=-6$, disproving II.\n\nThe coefficient of $x^2$ is zero, so expanding the three linear factors shows the roots sum to zero. Three distinct real numbers with zero sum include both signs. This proves III.",
+    "tip": "To refute a bound, build three roots whose sum is zero and expand their factors."
+  },
+  {
+    "module": "P2",
+    "n": 19,
+    "topic": "A condition on every pair of consecutive terms",
+    "stem": "A sequence of real numbers satisfies $u_{n+1}=2u_n-1$ for every positive integer $n$.\n\nConsider the following conditions.\n\nP. There is a positive integer $N$ such that $u_nu_{n+1}<0$ for all $n\\geq N$.\nQ. There is a positive integer $N$ such that $u_nu_{n+1}>0$ for all $n\\geq N$.\n\nWhich statement is correct?",
+    "options": [
+      "Q holds for every starting value.",
+      "P holds precisely when $u_1<0$.",
+      "Q holds precisely when $u_1>1$.",
+      "Neither P nor Q holds when $u_1=1/2$.",
+      "Both P and Q are possible for different starting values."
+    ],
+    "answer": "A",
+    "solution": "Subtracting one gives $u_{n+1}-1=2(u_n-1)$, so $u_n=1+2^{n-1}(u_1-1)$.\n\nIf $u_1\\geq1$, all terms are positive. If $u_1<1$, then $2^{n-1}(1-u_1)$ eventually exceeds one and stays above it. From then on all terms are negative.\n\nIn either case all sufficiently late adjacent products are positive. A term equal to zero earlier in the sequence is irrelevant.",
+    "tip": "The phrase “there is a positive integer $N$” allows any finite number of initial exceptions."
+  },
+  {
+    "module": "P2",
+    "n": 20,
+    "topic": "Overlapping groups around a circle",
+    "stem": "There are $23$ tiles in a circle, each coloured black or white. No two black tiles are adjacent. Every group of five consecutive tiles contains at least two black tiles.\n\nWhich option gives all the possible numbers of black tiles?",
+    "options": [
+      "$9$ or $10$ only",
+      "$10$ only",
+      "$10$ or $11$ only",
+      "$11$ only",
+      "$9$, $10$ or $11$ only"
+    ],
+    "answer": "C",
+    "solution": "Let $b$ be the number of black tiles. Count black tiles in all $23$ groups of five. Each black tile is counted five times, so $5b\\geq46$. Thus $b\\geq10$. Each black tile needs a different white tile immediately after it, giving $2b\\leq23$. Hence $b\\leq11$.\n\nTo show both bounds work, specify the numbers of white tiles between successive black tiles, including the last gap back to the start.\n\nFor ten black tiles use $2,1,2,1,2,1,1,1,1,1$. For eleven use one gap of two and ten gaps of one.\n\nBoth arrangements have $23$ tiles. In either, a run containing just one black can contain at most three whites because no two neighbouring gaps both have size two. A run containing no black has length at most two. This verifies the five-tile condition.",
+    "tip": "Counting overlapping groups gives a necessary lower bound. Test its attainability by prescribing the gaps."
+  }
+]
