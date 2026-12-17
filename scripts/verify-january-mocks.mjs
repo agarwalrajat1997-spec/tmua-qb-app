@@ -31,7 +31,7 @@ function check(id, subjects) {
   const dashboard = read(isT ? 'app/dashboard/DashboardClient.tsx' : 'app/esat/ESATDashboardClient.tsx');
   const link = 'https://apps.thrivingscholars.com' + root + '/solutions/' + id + '-solutions.pdf';
   const tile = dashboard.split('test_id: "' + id + '"')[1]?.split('}')[0] || '';
-  assert.ok(tile.includes(id + '/index.html') && tile.includes(link),id + ' dashboard links');
+  assert.ok(tile.includes(id + '/reviewed.html') && tile.includes(link) && tile.includes(link.replace('/solutions/','/solutions/v20261217/')),id + ' dashboard links');
   const spec = practiceSpec(id);
   const key = isT ? getCanonicalTmuaTest(id) : getCanonicalEsatTest(id);
   assert.equal(key.sourceFile,'public'+root+'/tests/'+id+'/index.html');

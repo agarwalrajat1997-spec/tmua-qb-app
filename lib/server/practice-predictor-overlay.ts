@@ -1,3 +1,4 @@
+import { storedMockEdition } from "./reviewed-mocks.ts";
 import { getCanonicalTmuaTest } from "./tmua-canonical-tests.ts";
 import { isPredictiveTmua } from "./tmua-predictive-2026.ts";
 import { createStandardTimeEstimate, hasStandardTimePolicy, rawDeduction, readPracticeResult, type Conversion } from "./practice-standard-time.ts";
@@ -39,7 +40,8 @@ export function applyStandardTimeTmuaEvaluations<T extends Evaluation>(
     const attempt = byAttempt.get(String(evaluation.attempt_id));
     if (!attempt || attempt.test_id !== evaluation.test_id) return evaluation;
     const testId = String(attempt.test_id);
-    const canonical = getCanonicalTmuaTest(testId);
+    const edition = storedMockEdition(attempt.predictor_metadata);
+    const canonical = getCanonicalTmuaTest(testId, edition);
     const practice = readPracticeResult(testId, attempt.predictor_metadata, attempt.answers);
     const exclude = () => ({ ...evaluation, predictor_eligible: false, combined_score_eligible: false, effective_weight: 0,
       paper_1_effective_weight: 0, paper_2_effective_weight: 0, authoritative_tmua_score9: null });
@@ -51,7 +53,7 @@ export function applyStandardTimeTmuaEvaluations<T extends Evaluation>(
     if (!test) return exclude();
     const conversion = profiles.find(profile => profile.profile === test.score_conversion_profile);
     let estimate;
-    try { estimate = createStandardTimeEstimate(testId, attempt.answers, practice.practice_settings, conversion); }
+    try { estimate = createStandardTimeEstimate(testId, attempt.answers, practice.practice_settings, conversion, false, edition); }
     catch { return { ...evaluation, predictor_eligible: false, combined_score_eligible: false, effective_weight: 0,
       paper_1_effective_weight: 0, paper_2_effective_weight: 0, authoritative_tmua_score9: null }; }
 

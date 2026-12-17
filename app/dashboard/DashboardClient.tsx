@@ -30,6 +30,8 @@ type PracticeTest = {
   file: string;
   solution_url?: string;
   previous_solution_url?: string;
+  prior_solution_url?: string;
+  edition?: string;
   isNew?: boolean;
 };
 
@@ -102,6 +104,12 @@ type AttemptRow = {
   practice_settings?: PracticeSettings | null;
   standard_time_estimate?: StandardTimeEstimate | null;
 };
+
+function solutionForAttempt(test: PracticeTest, edition?: string) {
+  if (!test.edition || edition === test.edition) return test.solution_url;
+  if (test.previous_solution_url && edition !== "october-2026-r2") return test.previous_solution_url;
+  return test.prior_solution_url;
+}
 
 function getSupabase() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -266,8 +274,10 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
         badge: "FULL",
         duration_minutes: 150,
         topics: ["All Topics", "January 2027", "Paper 1 + Paper 2"],
-        file: "tmua-january-2027/index.html",
-        solution_url: "https://apps.thrivingscholars.com/practice-tests/solutions/tmua-january-2027-solutions.pdf",
+        file: "tmua-january-2027/reviewed.html",
+        edition: "january-2027-r2",
+        solution_url: "https://apps.thrivingscholars.com/practice-tests/solutions/v20261217/tmua-january-2027-solutions.pdf",
+        prior_solution_url: "https://apps.thrivingscholars.com/practice-tests/solutions/tmua-january-2027-solutions.pdf",
         isNew: true,
       },
       {
@@ -278,8 +288,10 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
         badge: "FULL",
         duration_minutes: 150,
         topics: ["All Topics", "October 2026", "Paper 1 + Paper 2"],
-        file: "tmua-october-2026/index.html",
-        solution_url: "https://apps.thrivingscholars.com/practice-tests/solutions/tmua-october-2026-solutions.pdf",
+        file: "tmua-october-2026/reviewed.html",
+        edition: "october-2026-r3",
+        solution_url: "https://apps.thrivingscholars.com/practice-tests/solutions/v20261217/tmua-october-2026-solutions.pdf",
+        prior_solution_url: "https://apps.thrivingscholars.com/practice-tests/solutions/tmua-october-2026-solutions.pdf",
         previous_solution_url: "https://apps.thrivingscholars.com/practice-tests/solutions/2026-11-r1/predictive-paper-worked.pdf",
       },
       {
@@ -560,10 +572,11 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
   }
 
   function openSolutionEmbed(t: PracticeTest) {
-    const previous = t.previous_solution_url && latestByTestId[t.test_id]?.mock_edition !== "october-2026-r2";
-    const url = previous ? t.previous_solution_url : t.solution_url || solutionByTestId[t.test_id];
+    const latest = latestByTestId[t.test_id];
+    const previous = latest && t.edition && latest.mock_edition !== t.edition;
+    const url = (latest && solutionForAttempt(t,latest.mock_edition)) || t.solution_url || solutionByTestId[t.test_id];
     if (!url) return;
-    setSolTitle(`${t.title} — ${previous ? "Original solutions" : "Solutions"}`);
+    setSolTitle(`${t.title} — ${previous ? "Earlier solutions" : "Solutions"}`);
     setSolUrl(url);
     setSolOpen(true);
   }
@@ -783,7 +796,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
                   {thrivingFullTests.map((t) => {
                     const latest = latestByTestId[t.test_id];
                     const attempted = !!latest;
-                    const previous = attempted && t.previous_solution_url && latest.mock_edition !== "october-2026-r2";
+                    const previous = attempted && t.edition && latest.mock_edition !== t.edition;
                     const wrong = uniqNums((latest as any)?.incorrect);
 
                     const status = attempted
@@ -819,7 +832,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
                           ))}
                         </div>
 
-                        <div className={styles.muted}>{status}{previous ? " · Original edition" : ""}</div>
+                        <div className={styles.muted}>{status}{previous ? " · Earlier edition" : ""}</div>
 
                         <PracticeAttemptSettings settings={latest?.practice_settings} estimate={latest?.standard_time_estimate} />
 
@@ -842,7 +855,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
 
                           {attempted && sol && (
                             <button className={styles.btn} type="button" onClick={() => openSolutionEmbed(t)}>
-                              {previous ? "Original solutions" : "Solutions"}
+                              {previous ? "Earlier solutions" : "Solutions"}
                             </button>
                           )}
 
@@ -1151,14 +1164,10 @@ src="/tmua-classes/index.html"
                         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
                           <div>
                             <b>Attempt {a.attempt_no}</b>
-                            {modalTest.test_id === "tmua-january-2027" && modalTest.solution_url && (
-                              <> · <a href={modalTest.solution_url} target="_blank" rel="noopener noreferrer">Worked solutions</a></>
-                            )}
-                            {modalTest.previous_solution_url && (
-                              <> · <a
-                                href={a.mock_edition === "october-2026-r2" ? modalTest.solution_url : modalTest.previous_solution_url}
-                                target="_blank" rel="noopener noreferrer"
-                              >{a.mock_edition === "october-2026-r2" ? "Revised solutions" : "Original solutions"}</a></>
+                            {modalTest.edition && (
+                              <> · <a href={solutionForAttempt(modalTest,a.mock_edition)} target="_blank" rel="noopener noreferrer">
+                                {modalTest.edition === a.mock_edition ? "Worked solutions" : "Earlier solutions"}
+                              </a></>
                             )}
                             <div className={styles.muted} style={{ marginTop: 4 }}>
                               Score: <b>{a.score}</b> / {a.total_questions}

@@ -40,8 +40,8 @@ for (const text of [
   'file: "tmua-2024-2025-challenging-mock/index.html"',
   'solution_url: "https://apps.thrivingscholars.com/practice-tests/solutions/2026-11-r1/challenging-mock-worked.pdf"',
   'test_id: "tmua-2026-predictive-paper"',
-  'file: "tmua-october-2026/index.html"',
-  'solution_url: "https://apps.thrivingscholars.com/practice-tests/solutions/tmua-october-2026-solutions.pdf"',
+  'file: "tmua-october-2026/reviewed.html"',
+  'solution_url: "https://apps.thrivingscholars.com/practice-tests/solutions/v20261217/tmua-october-2026-solutions.pdf"',
   "isNew: true",
   "styles.newBadge",
   "t.solution_url || (await fetchSolutionPdfForFile(t.file))"

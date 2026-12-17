@@ -33,8 +33,8 @@ for (const file of listing) {
 }
 // The two archived templates remain available. Include the generated
 // October and January players when checking a built checkout as well.
-const october=Number(listing.includes('tmua-october-2026/index.html'))
-const january=Number(listing.includes('tmua-january-2027/index.html'))
+const october=['index','reviewed'].filter(page=>listing.includes('tmua-october-2026/'+page+'.html')).length
+const january=['index','reviewed'].filter(page=>listing.includes('tmua-january-2027/'+page+'.html')).length
 assert.equal(seen.size,19+october+january)
 assert.equal(cases,57+3*october+2*january)
 console.log('Verified',seen.size,'TMUA tests and',cases,'sitting label → report pairs')

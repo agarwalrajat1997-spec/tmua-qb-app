@@ -19,6 +19,7 @@ export async function POST(request: Request) {
 
   const payload = body as {
     test_id?: unknown;
+    mock_edition?: unknown;
     raw_scores?: unknown;
     answers?: unknown;
     practice_settings?: unknown;
@@ -33,11 +34,15 @@ export async function POST(request: Request) {
   }
 
   try {
+    const edition = payload.mock_edition;
+    if (edition !== undefined && (typeof edition !== "string" || practiceSpec(testId, edition)?.exam !== "esat")) {
+      throw new Error("Invalid mock edition for this test.");
+    }
     const settings = resolvePracticeSettings(testId, payload?.practice_settings);
-    if (settings && (practiceSpec(testId)?.exam !== "esat" || !Array.isArray(payload.answers))) {
+    if (settings && (practiceSpec(testId, edition)?.exam !== "esat" || !Array.isArray(payload.answers))) {
       throw new Error("Canonical ESAT answers are required when practice settings are supplied.");
     }
-    const standardTimeEstimate = settings ? createStandardTimeEstimate(testId, payload.answers as unknown[], settings) : null;
+    const standardTimeEstimate = settings ? createStandardTimeEstimate(testId, payload.answers as unknown[], settings, undefined, false, edition) : null;
     const rawScores = standardTimeEstimate ? standardTimeEstimate.units.map(unit => unit.actual_raw) :
       Array.isArray(payload?.raw_scores) ? payload.raw_scores : [];
     const estimate = estimateProvisionalEsatScores(testId, rawScores) ??

@@ -6,7 +6,7 @@ import { getCanonicalTmuaTest } from "@/lib/server/tmua-canonical-tests";
 import { TMUA_PREDICTIVE_2026_ID, TMUA_PREDICTIVE_2026_CATALOG, TMUA_JANUARY_2027_CATALOG, TMUA_JANUARY_2027_ID, isPredictiveTmua, evaluateTmuaPredictive2026Attempt } from "@/lib/server/tmua-predictive-2026";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { validateTmuaPastPaperSettings } from "@/lib/tmua/past-paper-settings";
-import { createStandardTimeEstimate, resolvePracticeSettings, type Conversion } from "@/lib/server/practice-standard-time";
+import { createStandardTimeEstimate, resolvePracticeSettings, validMockAnswers, type Conversion } from "@/lib/server/practice-standard-time";
 import { readPredictiveAttemptId } from "@/lib/tmua/attempt-identity";
 
 export const runtime = "nodejs";
@@ -339,16 +339,28 @@ export async function POST(req: Request) {
       testId === TMUA_JANUARY_2027_ID ? TMUA_JANUARY_2027_CATALOG : catalogData) as CatalogRow | null;
 
   const canonicalTmuaTest =
-    getCanonicalTmuaTest(testId);
+    getCanonicalTmuaTest(testId, body?.mock_edition);
 
   const recognisedTmuaTest =
     canonicalTmuaTest != null;
 
   const canonicalEsatTest =
-    getCanonicalEsatTest(testId);
+    body?.mock_edition === undefined
+      ? getCanonicalEsatTest(testId)
+      : getCanonicalEsatTest(testId, body.mock_edition);
 
   const recognisedEsatTest =
     canonicalEsatTest != null;
+
+  // A bad tag must not route a recognised test through generic client scoring.
+  if (body?.mock_edition !== undefined && (typeof body.mock_edition !== "string" ||
+      (!recognisedTmuaTest && !recognisedEsatTest))) {
+    return badRequest("Invalid mock edition for this test.");
+  }
+  const optionCounts = canonicalTmuaTest?.optionCounts ?? canonicalEsatTest?.optionCounts;
+  if (optionCounts && !validMockAnswers(body?.answers, optionCounts)) {
+    return badRequest("Expected one answer or blank per question, using only the available choices.");
+  }
 
   // The page gate is not sufficient for a test left open past trial expiry.
   // Keep historical-result reads unchanged, but require current TMUA access
@@ -698,9 +710,11 @@ export async function POST(req: Request) {
     );
   }
 
-  // Answers retain their original positions. The edition only selects the
-  // matching worked solutions in history, never a key or a score conversion.
-  const revisedOctoberMock = body?.mock_edition === "october-2026-r2" &&
+  // Editions select both a server-owned key and the matching worked solutions.
+  // Untagged January clients predate the reviewed form.
+  const mockEdition = body?.mock_edition ?? (testId === TMUA_JANUARY_2027_ID ||
+    (testId.startsWith("esat-january-2027-") && recognisedEsatTest) ? "january-2027" : undefined);
+  const revisedOctoberMock = (mockEdition === "october-2026-r2" || mockEdition === "october-2026-r3") &&
     (testId === TMUA_PREDICTIVE_2026_ID || Object.hasOwn(ESAT_OCTOBER_2026_SEEDS, testId));
   if (revisedOctoberMock) {
     testTitle = testId === TMUA_PREDICTIVE_2026_ID ? "TMUA October Mock Test" : "ESAT October Mock Test";
@@ -723,7 +737,7 @@ export async function POST(req: Request) {
       conversion = !error && data ? data as Conversion : { profile: scoreConversionProfile, score_values: [] };
     }
     try {
-      standardTimeEstimate = createStandardTimeEstimate(testId, answers, practiceSettings, conversion, true);
+      standardTimeEstimate = createStandardTimeEstimate(testId, answers, practiceSettings, conversion, true, mockEdition);
     } catch (error) {
       return internalError(error instanceof Error ? error.message : "The standard-time estimate could not be calculated.");
     }
@@ -732,7 +746,7 @@ export async function POST(req: Request) {
   const predictive2026Evaluation = evaluateTmuaPredictive2026Attempt({
     id: "pending-submission", user_id: user.id, test_id: testId, submitted_at: submittedAt,
     answers, time_spent: timeSpent,
-    predictor_metadata: { tmua_predictive_2026_complete: body?.complete !== false },
+    predictor_metadata: { mock_edition: mockEdition, tmua_predictive_2026_complete: body?.complete !== false },
   });
 
   const payload = {
@@ -779,8 +793,7 @@ export async function POST(req: Request) {
       scoreConversionProfile,
 
     predictor_metadata: {
-      ...(testId === TMUA_JANUARY_2027_ID || testId.startsWith("esat-january-2027-") && recognisedEsatTest ? { mock_edition: "january-2027" } : {}),
-      ...(revisedOctoberMock ? { mock_edition: "october-2026-r2" } : {}),
+      ...(mockEdition ? { mock_edition: mockEdition } : {}),
       ...(pastPaperSettings ? { tmua_past_paper_settings: pastPaperSettings } : {}),
       ...(practiceSettings && standardTimeEstimate ? {
         practice_settings: practiceSettings,

@@ -1,3 +1,4 @@
+import { withMockEdition, validStoredMock } from "./reviewed-mocks.ts";
 import { JANUARY_TMUA } from "./january-2027-keys.ts";
 import type { TmuaCanonicalTest } from "./tmua-canonical-tests";
 import type { TmuaDatabaseTestEvaluationRow } from "./tmua-predictor-v1-evidence-adapter";
@@ -50,6 +51,12 @@ export function isPredictiveTmua(id: unknown): id is typeof TMUA_PREDICTIVE_2026
   return id === TMUA_PREDICTIVE_2026_ID || id === TMUA_JANUARY_2027_ID;
 }
 
+export function getPredictiveTmuaTest(id: string, edition?: unknown) {
+  if (!isPredictiveTmua(id)) return null;
+  const base = id === TMUA_JANUARY_2027_ID ? TMUA_JANUARY_2027_CANONICAL : TMUA_PREDICTIVE_2026_CANONICAL;
+  return withMockEdition(base, edition);
+}
+
 export function scoreTmuaPredictive2026(raw: number): number {
   if (!Number.isInteger(raw) || raw < 0 || raw > 40) throw new Error("Expected an integer raw TMUA mark from 0 to 40.");
   return TMUA_PREDICTIVE_2026_SCORES[raw];
@@ -84,7 +91,8 @@ export function evaluateTmuaPredictive2026Attempt(row: TmuaPredictive2026Attempt
   const evaluatedAt = new Date(String(row.submitted_at ?? ""));
   if (!Number.isFinite(evaluatedAt.valueOf())) return null;
   if (row.predictor_metadata?.tmua_predictive_2026_complete === false) return null;
-  const canonical = row.test_id === TMUA_JANUARY_2027_ID ? TMUA_JANUARY_2027_CANONICAL : TMUA_PREDICTIVE_2026_CANONICAL;
+  const canonical = getPredictiveTmuaTest(row.test_id, row.predictor_metadata?.mock_edition);
+  if (!canonical || !validStoredMock(canonical, row.answers, row.predictor_metadata)) return null;
   const answers = row.answers.map(a => a == null ? null : String(a).trim().toUpperCase() || null);
   if (answers.some(a => a !== null && !/^[A-H]$/.test(a))) return null;
   const times = row.time_spent.map(Number);

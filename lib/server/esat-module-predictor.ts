@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { ESAT_MODULES, ESAT_MODULE_QB_MINIMUM, normaliseEsatModule, qualifiesForEsatGuarantee, type EsatModule, type EsatModulePrediction } from "../esat-predictions.ts";
+import { storedMockEdition, validStoredMock } from "./reviewed-mocks.ts";
 import { getCanonicalEsatTest } from "./esat-canonical-tests.ts";
 import { estimateEsatTestScores, getEsatTestProfile } from "./esat-score-estimates.ts";
 import { estimateProvisionalEsatScores } from "./esat-october-2026-tests.ts";
@@ -14,8 +15,9 @@ export function buildEsatModuleTestEvidence(rows: EvidenceRow[], cutoff: number)
   const evidence: Record<EsatModule, EsatPredictorTestAttempt[]> = { "Mathematics 1": [], "Mathematics 2": [], Physics: [], Chemistry: [], Biology: [] };
   for (const row of rows) {
     const testId = String(row.test_id ?? "");
-    const canonical = getCanonicalEsatTest(testId);
-    if (!canonical || !Array.isArray(row.answers) || row.answers.length !== canonical.expectedQuestions || !before(row.submitted_at, cutoff)) continue;
+    const edition = storedMockEdition(row.predictor_metadata);
+    const canonical = getCanonicalEsatTest(testId, edition);
+    if (!canonical || !validStoredMock(canonical, row.answers, row.predictor_metadata) || !Array.isArray(row.answers) || row.answers.length !== canonical.expectedQuestions || !before(row.submitted_at, cutoff)) continue;
     const answers = row.answers.map(answer => String(answer ?? "").trim().toUpperCase());
     const raw = canonical.sectionRanges.map(([start, end]) => answers.slice(start, end)
       .reduce((sum, answer, index) => sum + Number(Boolean(answer) && answer === canonical.answers[start + index]), 0));
@@ -23,7 +25,7 @@ export function buildEsatModuleTestEvidence(rows: EvidenceRow[], cutoff: number)
     if (!estimate) continue;
     const practice = readPracticeResult(testId, row.predictor_metadata, answers, raw.reduce((sum, value) => sum + value, 0));
     if (hasStandardTimePolicy(row.predictor_metadata) && !practice.practice_settings) continue;
-    const standard = practice.practice_settings ? createStandardTimeEstimate(testId, answers, practice.practice_settings) : null;
+    const standard = practice.practice_settings ? createStandardTimeEstimate(testId, answers, practice.practice_settings, undefined, false, edition) : null;
     estimate.modules.forEach((module, index) => {
       const [start, end] = canonical.sectionRanges[index];
       // A blank section is not evidence that the student is taking that module.

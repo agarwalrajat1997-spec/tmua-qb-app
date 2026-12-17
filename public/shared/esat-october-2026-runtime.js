@@ -74,15 +74,18 @@
   }
   const DATA = JSON.parse(document.getElementById('test-data').textContent);
   const CFG = DATA.config || {};
-  const revised = DATA.edition === 'october-2026-r2';
-  const january = DATA.edition === 'january-2027';
+  const reviewed = DATA.edition === 'october-2026-r3' || DATA.edition === 'january-2027-r2';
+  const revised = DATA.edition === 'october-2026-r2' || DATA.edition === 'october-2026-r3';
+  const january = DATA.edition === 'january-2027' || DATA.edition === 'january-2027-r2';
   const testTitle = january ? 'ESAT January 2027 Predictive Mock Test' : revised ? 'ESAT October Mock Test' : 'ESAT Practice Test 2026';
   const introduction = january
     ? '<p>Original questions based on the ESAT specification and recent student feedback. This independent mock models the pace and reasoning of the January sitting. The exact questions and score boundaries are unknown.</p>'
     : revised
     ? '<p>Inspired by recollections shared by students who sat the October 2026 ESAT. These original questions are designed to closely reflect the reasoning, pace and difficulty of the exam.</p>'
     : '';
-  const earlierVersion = revised
+  const earlierVersion = reviewed
+    ? '<p class="small-note"><a href="' + (january ? 'index.html' : 'october-mock.html') + '?edition=prior">Resume or review the previous edition</a></p>'
+    : revised
     ? '<p class="small-note"><a href="index.html?edition=original">Resume or review the earlier version</a></p>'
     : '';
   const biologyChemistry = DATA.id === 'esat-october-2026-chemistry-biology';
@@ -101,8 +104,8 @@
   function moduleOrder(mi) { return practiceSettings.sequence().slice(mi*27,(mi+1)*27).map(index=>index-mi*27); }
   function questionReference(mi,index) { return practiceSettings.metadata().order==='randomised'?'Original Q'+(index+1)+' (shown as Q'+(displayPosition(mi,index)+1)+')':'Q'+(index+1); }
   function updatePracticeTiming() { document.querySelectorAll('[data-esat-duration]').forEach(el=>{el.textContent=String(practiceSettings.durationSeconds()/60*(el.dataset.esatDuration==='total'?3:1))+' minutes';}); }
-  // The two editions deliberately share answer letters. Their progress must stay separate.
-  const KEY = 'ts-esat-2026-v3:' + (revised ? DATA.edition + ':' : '') + DATA.id;
+  // Separate saved papers even when two editions use the same test ID.
+  const KEY = 'ts-esat-2026-v3:' + (revised || reviewed ? DATA.edition + ':' : '') + DATA.id;
   const isAttentive=()=>!resumePending&&document.visibilityState!=='hidden'&&(typeof document.hasFocus!=='function'||document.hasFocus());
   const totalQuestions = DATA.modules.reduce((n,m) => n + m.questions.length, 0);
   const fingerprint = JSON.stringify(DATA.modules.map(m => [m.id,m.sourceSha256||'',m.questions.map(q => [q.number,q.correctAnswer,q.options.map(o => o.label)])]));
@@ -297,8 +300,8 @@
   function pdfLinks() {
     if(!CFG.solutionPdfUrl || !/^https:\/\//i.test(CFG.solutionPdfUrl))return '';
     const questionBook = january && /^esat-january-2027-[a-z0-9-]+$/.test(DATA.id)
-      ? `<p class="small-note">Use the original question numbers if you shuffled the test.</p><p><a class="pdf-open-link" href="/esat-practice-tests/papers/${esc(DATA.id)}-questions.pdf" target="_blank" rel="noopener noreferrer">Download the question paper (PDF)</a></p>` : '';
-    return `<details class="pdf-area" id="solution-pdf"><summary>View the complete ${revised ? 'October Mock Test' : esc(pathwayName())} solution book (PDF)</summary>${questionBook}${revised ? '<p class="small-note">The book covers all five modules. Choose your three modules from the contents page. For shuffled attempts, use the original question numbers.</p><p><a class="pdf-open-link" href="/esat-practice-tests/papers/esat-october-2026-questions.pdf" target="_blank" rel="noopener noreferrer">Download the question paper (PDF)</a></p>' : ''}<iframe class="pdf-preview" data-pdf-url="${esc(CFG.solutionPdfUrl)}" title="${esc(pathwayName())} solution book"></iframe><a class="pdf-open-link" href="${esc(CFG.solutionPdfUrl)}" target="_blank" rel="noopener noreferrer">Open solution book in a new tab</a></details>`;
+      ? `<p class="small-note">Use the original question numbers if you shuffled the test.</p><p><a class="pdf-open-link" href="${reviewed ? esc(CFG.questionPdfPath) : '/esat-practice-tests/papers/'+esc(DATA.id)+'-questions.pdf'}" target="_blank" rel="noopener noreferrer">Download the question paper (PDF)</a></p>` : '';
+    return `<details class="pdf-area" id="solution-pdf"><summary>View the complete ${revised ? 'October Mock Test' : esc(pathwayName())} solution book (PDF)</summary>${questionBook}${revised ? '<p class="small-note">The book covers all five modules. Choose your three modules from the contents page. For shuffled attempts, use the original question numbers.</p><p><a class="pdf-open-link" href="' + (reviewed ? esc(CFG.questionPdfPath) : '/esat-practice-tests/papers/esat-october-2026-questions.pdf') + '" target="_blank" rel="noopener noreferrer">Download the question paper (PDF)</a></p>' : ''}<iframe class="pdf-preview" data-pdf-url="${esc(CFG.solutionPdfUrl)}" title="${esc(pathwayName())} solution book"></iframe><a class="pdf-open-link" href="${esc(CFG.solutionPdfUrl)}" target="_blank" rel="noopener noreferrer">Open solution book in a new tab</a></details>`;
   }
   function solutionMarkup(mi) {
     const index=state.presentationOrder ? state.presentationOrder[mi] : mi;

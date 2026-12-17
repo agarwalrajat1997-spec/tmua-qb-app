@@ -53,7 +53,7 @@ class Element {
 }
 
 function environment(folder,storage=new Map(),revised=false) {
-  const html=fs.readFileSync(`${root}/${folder}/${revised?'october-mock':'index'}.html`,'utf8');
+  const html=fs.readFileSync(`${root}/${folder}/${revised==='reviewed'?'reviewed':revised?'october-mock':'index'}.html`,'utf8');
   const october=/^esat-(?:october-2026|january-2027)-/.test(folder);
   const elements=new Map();
   for(const match of html.matchAll(/\bid="([^\"]+)"/g)){const node=new Element();node.id=match[1];elements.set(node.id,node);}
@@ -254,7 +254,7 @@ function octoberStart(h){
   h.context.FormData=class{get(key){return {studentName:'Regression Student',studentEmail:'',studentSession:'October 2026'}[key];}};
   h.elements.get('app').dispatch('submit',{target:{id:'start-form'},preventDefault(){}});action(h,'begin');
 }
-for(const folder of fs.readdirSync(root).filter(f=>/^esat-(?:october-2026|january-2027)-/.test(f)))for(const revised of (fs.existsSync(`${root}/${folder}/october-mock.html`)?[false,true]:[false]))for(const multiplier of [1,1.25,1.5])for(const order of ['sequential','randomised']){
+for(const folder of fs.readdirSync(root).filter(f=>/^esat-(?:october-2026|january-2027)-/.test(f)))for(const revised of (fs.existsSync(`${root}/${folder}/october-mock.html`)?[false,true,'reviewed']:[false,'reviewed']))for(const multiplier of [1,1.25,1.5])for(const order of ['sequential','randomised']){
   const h=environment(folder,new Map(),revised);select(h,order,multiplier);octoberStart(h);
   let state=h.context.ESATRuntime.getState();const metadata=state.practice_settings;assert.equal(metadata.order,order);assert.equal(metadata.time_multiplier,multiplier);
   const changed=folder==='esat-october-2026-chemistry-biology';
@@ -286,7 +286,21 @@ for(const folder of fs.readdirSync(root).filter(f=>/^esat-(?:october-2026|januar
   assert.deepEqual(submitted.time_spent,questions.map(q=>q.timeSpentSeconds));
   assert.deepEqual(submitted.flags,questions.map(q=>q.flagged));
   assert.deepEqual(submitted.incorrect,questions.flatMap((q,i)=>q.correct?[]:[i+1]));
-  if(folder.startsWith('esat-january-2027-')){
+  if(revised==='reviewed'){
+    const jan=folder.startsWith('esat-january-2027-');
+    const book=jan?folder:'esat-october-2026';
+    const pdf=`https://apps.thrivingscholars.com/esat-practice-tests/solutions/v20261217/${book}-solutions.pdf`;
+    assert.equal(submitted.mock_edition,jan?'january-2027-r2':'october-2026-r3');
+    assert.equal(submitted.test_id,folder);
+    assert.ok(h.elements.get('app').innerHTML.includes(`/esat-practice-tests/papers/v20261217/${book}-questions.pdf`));
+    assert.ok(h.context.ESATRuntime.getReportHTML().includes(pdf));
+    assert.ok(h.elements.get('app').innerHTML.includes(pdf));
+    assert.equal(h.context.TS_ESAT_PORTAL.emailParams(report,h.data.config).solution_link,pdf);
+    if(!changed){
+      action(h,'result-module',1);action(h,'open-solution',0);
+      assert.ok(h.elements.get('app').innerHTML.includes(h.data.modules[1].questions[0].solutionHtml));
+    }
+  }else if(folder.startsWith('esat-january-2027-')){
     const pdf=`https://apps.thrivingscholars.com/esat-practice-tests/solutions/${folder}-solutions.pdf`;
     assert.equal(submitted.mock_edition,'january-2027');
     assert.equal(submitted.test_id,folder);
@@ -301,7 +315,7 @@ for(const folder of fs.readdirSync(root).filter(f=>/^esat-(?:october-2026|januar
     action(h,'result-module',1);action(h,'open-solution',0);
     assert.ok(h.elements.get('app').innerHTML.includes(h.data.modules[1].questions[0].solutionHtml));
   }
-  if(revised){
+  if(revised===true){
     assert.equal(submitted.mock_edition,'october-2026-r2');
     assert.ok(h.elements.get('app').innerHTML.includes('/esat-practice-tests/papers/esat-october-2026-questions.pdf'));
     assert.equal(report.testTitle,'ESAT October Mock Test');
@@ -309,7 +323,7 @@ for(const folder of fs.readdirSync(root).filter(f=>/^esat-(?:october-2026|januar
       'https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf');
   }
   if(changed){
-    const pdf=revised?'https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf':'https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-biology-chemistry-solution-book.pdf';
+    const pdf=revised==='reviewed'?'https://apps.thrivingscholars.com/esat-practice-tests/solutions/v20261217/esat-october-2026-solutions.pdf':revised?'https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf':'https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-biology-chemistry-solution-book.pdf';
     assert.ok(h.context.ESATRuntime.getReportHTML().includes(pdf));
     assert.ok(h.elements.get('app').innerHTML.includes(pdf));
     const mail=h.context.TS_ESAT_PORTAL.emailParams(report,h.data.config);

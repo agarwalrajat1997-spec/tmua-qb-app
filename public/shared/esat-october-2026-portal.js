@@ -12,7 +12,8 @@
     return String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
   };
   const answer = value => String(value || '').trim().toUpperCase();
-  const revised = r => r.mock_edition === 'october-2026-r2';
+  const reviewed = r => r.mock_edition === 'october-2026-r3' || r.mock_edition === 'january-2027-r2';
+  const revised = r => reviewed(r) || r.mock_edition === 'october-2026-r2';
   const saveKey = r => 'ts-esat-october-2026:portal-save:' + (revised(r) ? r.mock_edition + ':' : '') + r.testId + ':' + r.attemptId;
 
   function emailParams(r, cfg) {
@@ -179,6 +180,7 @@
     const body = await request('/api/practice-tests/attempts?test_id=' + encodeURIComponent(payload.test_id), {method: 'GET'});
     if (!Array.isArray(body.attempts)) throw new Error('Attempt history could not be checked. Nothing has been sent again; please retry later.');
     const matching = body.attempts.find(row => row && row.id && row.test_id === payload.test_id &&
+      (!reviewed(payload) || row.mock_edition === payload.mock_edition) &&
       Number(row.total_questions) === 81 && Number(row.score) === payload.score &&
       Date.parse(row.submitted_at) >= Date.parse(entry.report.startedAt) &&
       sameArray(row.answers, payload.answers, answer) &&

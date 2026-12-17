@@ -81,6 +81,8 @@ type MockTile = {
   available?: boolean;
   solutionUrl?: string | null;
   previousSolutionUrl?: string;
+  priorSolutionUrl?: string;
+  edition?: string;
   isNew?: boolean;
 };
 
@@ -120,8 +122,8 @@ const TRACKS: Track[] = [
     label: "Engineering",
     subjects: "Math 1 + Physics + Math 2",
     mocks: [
-      { test_id: "esat-january-2027-engineering", title: "ESAT January 2027 Predictive Mock Test", badge: "ENGINEERING", duration_minutes: 120, subjects: "Mathematics 1 + Mathematics 2 + Physics", href: "/esat-practice-tests/tests/esat-january-2027-engineering/index.html", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-january-2027-engineering-solutions.pdf", isNew: true },
-      { test_id: "esat-october-2026-engineering", title: "ESAT October Mock Test", badge: "ENGINEERING", duration_minutes: 120, subjects: "Mathematics 1 + Mathematics 2 + Physics", href: "/esat-practice-tests/tests/esat-october-2026-engineering/october-mock.html", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf", previousSolutionUrl: "/esat-practice-tests/solutions/esat-october-2026-engineering-solution-book.pdf" },
+      { test_id: "esat-january-2027-engineering", title: "ESAT January 2027 Predictive Mock Test", badge: "ENGINEERING", duration_minutes: 120, subjects: "Mathematics 1 + Mathematics 2 + Physics", href: "/esat-practice-tests/tests/esat-january-2027-engineering/reviewed.html", edition: "january-2027-r2", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/v20261217/esat-january-2027-engineering-solutions.pdf", priorSolutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-january-2027-engineering-solutions.pdf", isNew: true },
+      { test_id: "esat-october-2026-engineering", title: "ESAT October Mock Test", badge: "ENGINEERING", duration_minutes: 120, subjects: "Mathematics 1 + Mathematics 2 + Physics", href: "/esat-practice-tests/tests/esat-october-2026-engineering/reviewed.html", edition: "october-2026-r3", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/v20261217/esat-october-2026-solutions.pdf", priorSolutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf", previousSolutionUrl: "/esat-practice-tests/solutions/esat-october-2026-engineering-solution-book.pdf" },
       { test_id: "esat-mock-01", title: "ESAT Mock Test 1", badge: "ENGINEERING", duration_minutes: 120, subjects: "Math 1 + Physics + Math 2", href: "/esat-practice-tests/tests/esat-mock-01/index.html", level: 0, difficulty: "easy", solutionUrl: "https://www.thrivingscholars.com/_files/ugd/98f2c5_c93aaad4b62f4ad88b94adc4c190aaec.pdf" },
       { test_id: "esat-mock-02", title: "ESAT Test 2", badge: "ENGINEERING", duration_minutes: 120, subjects: "Math 1 + Physics + Math 2", href: "/esat-practice-tests/tests/esat-mock-02/index.html", level: 1, difficulty: "standard", solutionUrl: "https://www.thrivingscholars.com/_files/ugd/98f2c5_c0a40b1e8699422eb30c2c72f7e29b6c.pdf" },
       { test_id: "esat-mock-03", title: "ESAT Mock Test 3", badge: "ENGINEERING", duration_minutes: 120, subjects: "Math 1 + Physics + Math 2", href: "/esat-practice-tests/tests/esat-mock-03/index.html", level: 1, difficulty: "standard", solutionUrl: "https://www.thrivingscholars.com/_files/ugd/98f2c5_3d9e1cd4a1df423183eed281e2afd28b.pdf" },
@@ -135,8 +137,8 @@ const TRACKS: Track[] = [
     label: "Physics + Chemistry",
     subjects: "Math 1 + Physics + Chemistry",
     mocks: [
-      { test_id: "esat-january-2027-physics-chemistry", title: "ESAT January 2027 Predictive Mock Test", badge: "PHYSICS + CHEMISTRY", duration_minutes: 120, subjects: "Mathematics 1 + Physics + Chemistry", href: "/esat-practice-tests/tests/esat-january-2027-physics-chemistry/index.html", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-january-2027-physics-chemistry-solutions.pdf", isNew: true },
-      { test_id: "esat-october-2026-physics-chemistry", title: "ESAT October Mock Test", badge: "PHYSICS + CHEMISTRY", duration_minutes: 120, subjects: "Mathematics 1 + Physics + Chemistry", href: "/esat-practice-tests/tests/esat-october-2026-physics-chemistry/october-mock.html", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf", previousSolutionUrl: "/esat-practice-tests/solutions/esat-october-2026-physics-chemistry-solution-book.pdf" },
+      { test_id: "esat-january-2027-physics-chemistry", title: "ESAT January 2027 Predictive Mock Test", badge: "PHYSICS + CHEMISTRY", duration_minutes: 120, subjects: "Mathematics 1 + Physics + Chemistry", href: "/esat-practice-tests/tests/esat-january-2027-physics-chemistry/reviewed.html", edition: "january-2027-r2", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/v20261217/esat-january-2027-physics-chemistry-solutions.pdf", priorSolutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-january-2027-physics-chemistry-solutions.pdf", isNew: true },
+      { test_id: "esat-october-2026-physics-chemistry", title: "ESAT October Mock Test", badge: "PHYSICS + CHEMISTRY", duration_minutes: 120, subjects: "Mathematics 1 + Physics + Chemistry", href: "/esat-practice-tests/tests/esat-october-2026-physics-chemistry/reviewed.html", edition: "october-2026-r3", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/v20261217/esat-october-2026-solutions.pdf", priorSolutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf", previousSolutionUrl: "/esat-practice-tests/solutions/esat-october-2026-physics-chemistry-solution-book.pdf" },
       { test_id: "esat-physics-chemistry-level-0", title: "Level 0 Easy", badge: "PHYSICS + CHEMISTRY", duration_minutes: 120, subjects: "Math 1 + Physics + Chemistry", level: 0, difficulty: "easy", href: "/esat-practice-tests/tests/esat-physics-chemistry-level-0/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-physics-chemistry-level-0-solutions.pdf" },
       { test_id: "esat-physics-chemistry-level-1", title: "Level 1 Standard", badge: "PHYSICS + CHEMISTRY", duration_minutes: 120, subjects: "Math 1 + Physics + Chemistry", level: 1, difficulty: "standard", href: "/esat-practice-tests/tests/esat-physics-chemistry-level-1/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-physics-chemistry-level-1-solutions.pdf" },
       { test_id: "esat-physics-chemistry-level-2", title: "Level 2 Hard", badge: "PHYSICS + CHEMISTRY", duration_minutes: 120, subjects: "Math 1 + Physics + Chemistry", level: 2, difficulty: "hard", href: "/esat-practice-tests/tests/esat-physics-chemistry-level-2/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-physics-chemistry-level-2-solutions.pdf" },
@@ -148,8 +150,8 @@ const TRACKS: Track[] = [
     label: "Physics + Biology",
     subjects: "Math 1 + Physics + Biology",
     mocks: [
-      { test_id: "esat-january-2027-physics-biology", title: "ESAT January 2027 Predictive Mock Test", badge: "PHYSICS + BIOLOGY", duration_minutes: 120, subjects: "Mathematics 1 + Physics + Biology", href: "/esat-practice-tests/tests/esat-january-2027-physics-biology/index.html", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-january-2027-physics-biology-solutions.pdf", isNew: true },
-      { test_id: "esat-october-2026-physics-biology", title: "ESAT October Mock Test", badge: "PHYSICS + BIOLOGY", duration_minutes: 120, subjects: "Mathematics 1 + Physics + Biology", href: "/esat-practice-tests/tests/esat-october-2026-physics-biology/october-mock.html", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf", previousSolutionUrl: "/esat-practice-tests/solutions/esat-october-2026-physics-biology-solution-book.pdf" },
+      { test_id: "esat-january-2027-physics-biology", title: "ESAT January 2027 Predictive Mock Test", badge: "PHYSICS + BIOLOGY", duration_minutes: 120, subjects: "Mathematics 1 + Physics + Biology", href: "/esat-practice-tests/tests/esat-january-2027-physics-biology/reviewed.html", edition: "january-2027-r2", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/v20261217/esat-january-2027-physics-biology-solutions.pdf", priorSolutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-january-2027-physics-biology-solutions.pdf", isNew: true },
+      { test_id: "esat-october-2026-physics-biology", title: "ESAT October Mock Test", badge: "PHYSICS + BIOLOGY", duration_minutes: 120, subjects: "Mathematics 1 + Physics + Biology", href: "/esat-practice-tests/tests/esat-october-2026-physics-biology/reviewed.html", edition: "october-2026-r3", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/v20261217/esat-october-2026-solutions.pdf", priorSolutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf", previousSolutionUrl: "/esat-practice-tests/solutions/esat-october-2026-physics-biology-solution-book.pdf" },
       { test_id: "esat-physics-biology-level-0", title: "Level 0 Easy", badge: "PHYSICS + BIOLOGY", duration_minutes: 120, subjects: "Math 1 + Physics + Biology", level: 0, difficulty: "easy", href: "/esat-practice-tests/tests/esat-physics-biology-level-0/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-physics-biology-level-0-solutions.pdf" },
       { test_id: "esat-physics-biology-level-1", title: "Level 1 Standard", badge: "PHYSICS + BIOLOGY", duration_minutes: 120, subjects: "Math 1 + Physics + Biology", level: 1, difficulty: "standard", href: "/esat-practice-tests/tests/esat-physics-biology-level-1/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-physics-biology-level-1-solutions.pdf" },
       { test_id: "esat-physics-biology-level-2", title: "Level 2 Hard", badge: "PHYSICS + BIOLOGY", duration_minutes: 120, subjects: "Math 1 + Physics + Biology", level: 2, difficulty: "hard", href: "/esat-practice-tests/tests/esat-physics-biology-level-2/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-physics-biology-level-2-solutions.pdf" },
@@ -161,8 +163,8 @@ const TRACKS: Track[] = [
     label: "Maths 2 + Chemistry",
     subjects: "Math 1 + Math 2 + Chemistry",
     mocks: [
-      { test_id: "esat-january-2027-maths-2-chemistry", title: "ESAT January 2027 Predictive Mock Test", badge: "MATHS 2 + CHEMISTRY", duration_minutes: 120, subjects: "Mathematics 1 + Mathematics 2 + Chemistry", href: "/esat-practice-tests/tests/esat-january-2027-maths-2-chemistry/index.html", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-january-2027-maths-2-chemistry-solutions.pdf", isNew: true },
-      { test_id: "esat-october-2026-maths-2-chemistry", title: "ESAT October Mock Test", badge: "MATHS 2 + CHEMISTRY", duration_minutes: 120, subjects: "Mathematics 1 + Mathematics 2 + Chemistry", href: "/esat-practice-tests/tests/esat-october-2026-maths-2-chemistry/october-mock.html", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf", previousSolutionUrl: "/esat-practice-tests/solutions/esat-october-2026-maths-2-chemistry-solution-book.pdf" },
+      { test_id: "esat-january-2027-maths-2-chemistry", title: "ESAT January 2027 Predictive Mock Test", badge: "MATHS 2 + CHEMISTRY", duration_minutes: 120, subjects: "Mathematics 1 + Mathematics 2 + Chemistry", href: "/esat-practice-tests/tests/esat-january-2027-maths-2-chemistry/reviewed.html", edition: "january-2027-r2", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/v20261217/esat-january-2027-maths-2-chemistry-solutions.pdf", priorSolutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-january-2027-maths-2-chemistry-solutions.pdf", isNew: true },
+      { test_id: "esat-october-2026-maths-2-chemistry", title: "ESAT October Mock Test", badge: "MATHS 2 + CHEMISTRY", duration_minutes: 120, subjects: "Mathematics 1 + Mathematics 2 + Chemistry", href: "/esat-practice-tests/tests/esat-october-2026-maths-2-chemistry/reviewed.html", edition: "october-2026-r3", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/v20261217/esat-october-2026-solutions.pdf", priorSolutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf", previousSolutionUrl: "/esat-practice-tests/solutions/esat-october-2026-maths-2-chemistry-solution-book.pdf" },
       { test_id: "esat-maths2-chemistry-level-0", title: "Level 0 Easy", badge: "MATHS 2 + CHEMISTRY", duration_minutes: 120, subjects: "Math 1 + Math 2 + Chemistry", level: 0, difficulty: "easy", href: "/esat-practice-tests/tests/esat-maths2-chemistry-level-0/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-maths2-chemistry-level-0-solutions.pdf" },
       { test_id: "esat-maths2-chemistry-level-1", title: "Level 1 Standard", badge: "MATHS 2 + CHEMISTRY", duration_minutes: 120, subjects: "Math 1 + Math 2 + Chemistry", level: 1, difficulty: "standard", href: "/esat-practice-tests/tests/esat-maths2-chemistry-level-1/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-maths2-chemistry-level-1-solutions.pdf" },
       { test_id: "esat-maths2-chemistry-level-2", title: "Level 2 Hard", badge: "MATHS 2 + CHEMISTRY", duration_minutes: 120, subjects: "Math 1 + Math 2 + Chemistry", level: 2, difficulty: "hard", href: "/esat-practice-tests/tests/esat-maths2-chemistry-level-2/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-maths2-chemistry-level-2-solutions.pdf" },
@@ -174,8 +176,8 @@ const TRACKS: Track[] = [
     label: "Maths 2 + Biology",
     subjects: "Math 1 + Math 2 + Biology",
     mocks: [
-      { test_id: "esat-january-2027-maths-2-biology", title: "ESAT January 2027 Predictive Mock Test", badge: "MATHS 2 + BIOLOGY", duration_minutes: 120, subjects: "Mathematics 1 + Mathematics 2 + Biology", href: "/esat-practice-tests/tests/esat-january-2027-maths-2-biology/index.html", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-january-2027-maths-2-biology-solutions.pdf", isNew: true },
-      { test_id: "esat-october-2026-maths-2-biology", title: "ESAT October Mock Test", badge: "MATHS 2 + BIOLOGY", duration_minutes: 120, subjects: "Mathematics 1 + Mathematics 2 + Biology", href: "/esat-practice-tests/tests/esat-october-2026-maths-2-biology/october-mock.html", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf", previousSolutionUrl: "/esat-practice-tests/solutions/esat-october-2026-maths-2-biology-solution-book.pdf" },
+      { test_id: "esat-january-2027-maths-2-biology", title: "ESAT January 2027 Predictive Mock Test", badge: "MATHS 2 + BIOLOGY", duration_minutes: 120, subjects: "Mathematics 1 + Mathematics 2 + Biology", href: "/esat-practice-tests/tests/esat-january-2027-maths-2-biology/reviewed.html", edition: "january-2027-r2", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/v20261217/esat-january-2027-maths-2-biology-solutions.pdf", priorSolutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-january-2027-maths-2-biology-solutions.pdf", isNew: true },
+      { test_id: "esat-october-2026-maths-2-biology", title: "ESAT October Mock Test", badge: "MATHS 2 + BIOLOGY", duration_minutes: 120, subjects: "Mathematics 1 + Mathematics 2 + Biology", href: "/esat-practice-tests/tests/esat-october-2026-maths-2-biology/reviewed.html", edition: "october-2026-r3", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/v20261217/esat-october-2026-solutions.pdf", priorSolutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf", previousSolutionUrl: "/esat-practice-tests/solutions/esat-october-2026-maths-2-biology-solution-book.pdf" },
       { test_id: "esat-maths2-biology-level-0", title: "Level 0 Easy", badge: "MATHS 2 + BIOLOGY", duration_minutes: 120, subjects: "Math 1 + Math 2 + Biology", level: 0, difficulty: "easy", href: "/esat-practice-tests/tests/esat-maths2-biology-level-0/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-maths2-biology-level-0-solutions.pdf" },
       { test_id: "esat-maths2-biology-level-1", title: "Level 1 Standard", badge: "MATHS 2 + BIOLOGY", duration_minutes: 120, subjects: "Math 1 + Math 2 + Biology", level: 1, difficulty: "standard", href: "/esat-practice-tests/tests/esat-maths2-biology-level-1/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-maths2-biology-level-1-solutions.pdf" },
       { test_id: "esat-maths2-biology-level-2", title: "Level 2 Hard", badge: "MATHS 2 + BIOLOGY", duration_minutes: 120, subjects: "Math 1 + Math 2 + Biology", level: 2, difficulty: "hard", href: "/esat-practice-tests/tests/esat-maths2-biology-level-2/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-maths2-biology-level-2-solutions.pdf" },
@@ -187,8 +189,8 @@ const TRACKS: Track[] = [
     label: "Biology + Chemistry",
     subjects: "Math 1 + Biology + Chemistry",
     mocks: [
-      { test_id: "esat-january-2027-chemistry-biology", title: "ESAT January 2027 Predictive Mock Test", badge: "BIOLOGY + CHEMISTRY", duration_minutes: 120, subjects: "Mathematics 1 + Biology + Chemistry", href: "/esat-practice-tests/tests/esat-january-2027-chemistry-biology/index.html", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-january-2027-chemistry-biology-solutions.pdf", isNew: true },
-      { test_id: "esat-october-2026-chemistry-biology", title: "ESAT October Mock Test", badge: "BIOLOGY + CHEMISTRY", duration_minutes: 120, subjects: "Mathematics 1 + Biology + Chemistry", href: "/esat-practice-tests/tests/esat-october-2026-chemistry-biology/october-mock.html", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf", previousSolutionUrl: "/esat-practice-tests/solutions/esat-october-2026-biology-chemistry-solution-book.pdf" },
+      { test_id: "esat-january-2027-chemistry-biology", title: "ESAT January 2027 Predictive Mock Test", badge: "BIOLOGY + CHEMISTRY", duration_minutes: 120, subjects: "Mathematics 1 + Biology + Chemistry", href: "/esat-practice-tests/tests/esat-january-2027-chemistry-biology/reviewed.html", edition: "january-2027-r2", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/v20261217/esat-january-2027-chemistry-biology-solutions.pdf", priorSolutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-january-2027-chemistry-biology-solutions.pdf", isNew: true },
+      { test_id: "esat-october-2026-chemistry-biology", title: "ESAT October Mock Test", badge: "BIOLOGY + CHEMISTRY", duration_minutes: 120, subjects: "Mathematics 1 + Biology + Chemistry", href: "/esat-practice-tests/tests/esat-october-2026-chemistry-biology/reviewed.html", edition: "october-2026-r3", level: 2, difficulty: "hard", solutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/v20261217/esat-october-2026-solutions.pdf", priorSolutionUrl: "https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf", previousSolutionUrl: "/esat-practice-tests/solutions/esat-october-2026-biology-chemistry-solution-book.pdf" },
       { test_id: "esat-chemistry-biology-level-0", title: "Level 0 Easy", badge: "BIOLOGY + CHEMISTRY", duration_minutes: 120, subjects: "Math 1 + Biology + Chemistry", level: 0, difficulty: "easy", href: "/esat-practice-tests/tests/esat-chemistry-biology-level-0/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-biology-chemistry-level-0-solutions.pdf" },
       { test_id: "esat-chemistry-biology-level-1", title: "Level 1 Standard", badge: "BIOLOGY + CHEMISTRY", duration_minutes: 120, subjects: "Math 1 + Biology + Chemistry", level: 1, difficulty: "standard", href: "/esat-practice-tests/tests/esat-chemistry-biology-level-1/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-biology-chemistry-level-1-solutions.pdf" },
       { test_id: "esat-chemistry-biology-level-2", title: "Level 2 Hard", badge: "BIOLOGY + CHEMISTRY", duration_minutes: 120, subjects: "Math 1 + Biology + Chemistry", level: 2, difficulty: "hard", href: "/esat-practice-tests/tests/esat-chemistry-biology-level-2/index.html", solutionUrl: "/esat-practice-tests/solutions/esat-biology-chemistry-level-2-solutions.pdf" },
@@ -407,23 +409,25 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
     }
   }
 
+  function solutionForAttempt(mock: MockTile, attempt?: AttemptSummary) {
+    if (!attempt || !mock.edition || mock.edition === attempt.mock_edition) return mock.solutionUrl;
+    if (mock.previousSolutionUrl && attempt.mock_edition !== "october-2026-r2") return mock.previousSolutionUrl;
+    return mock.priorSolutionUrl;
+  }
+
   function attemptSolutionLink(attempt: AttemptSummary) {
     const mock = visibleMocks.find(item => item.test_id === attempt.test_id);
-    if (mock?.solutionUrl && mock.test_id.startsWith("esat-january-2027-")) {
-      return <> · <a href={mock.solutionUrl} target="_blank" rel="noopener noreferrer">Worked solutions</a></>;
-    }
-    if (!mock?.previousSolutionUrl || !mock.solutionUrl) return null;
-    const revised = attempt.mock_edition === "october-2026-r2";
-    return <> · <a href={revised ? mock.solutionUrl : mock.previousSolutionUrl} target="_blank" rel="noopener noreferrer">
-      {revised ? "Revised solutions" : "Original solutions"}
+    if (!mock?.edition) return null;
+    return <> · <a href={solutionForAttempt(mock,attempt) ?? undefined} target="_blank" rel="noopener noreferrer">
+      {mock.edition === attempt.mock_edition ? "Worked solutions" : "Earlier solutions"}
     </a></>;
   }
 
   function openSolutions(t: MockTile) {
     const latest = latestByTestId[t.test_id];
-    const previous = latest && t.previousSolutionUrl && latest.mock_edition !== "october-2026-r2";
-    setSolTitle(`${t.title} · ${previous ? "Original solutions" : "Solutions"}`);
-    setSolUrl((previous ? t.previousSolutionUrl : t.solutionUrl) || null);
+    const previous = latest && t.edition && latest.mock_edition !== t.edition;
+    setSolTitle(`${t.title} · ${previous ? "Earlier solutions" : "Solutions"}`);
+    setSolUrl(solutionForAttempt(t, latest) || null);
     setSolOpen(true);
   }
 
@@ -559,7 +563,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
                 {visibleMocks.map((mock) => {
                   const latest = latestByTestId[mock.test_id];
                   const attempted = !!latest;
-                  const previous = latest && mock.previousSolutionUrl && latest.mock_edition !== "october-2026-r2";
+                  const previous = latest && mock.edition && latest.mock_edition !== mock.edition;
                   const date = fmtDate(latest?.submitted_at);
 
                   const level = mock.level;
@@ -726,7 +730,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
                         {unavailable
                           ? "Test content coming soon"
                           : attempted
-                          ? `Latest score ${latest.score ?? "—"}/${latest.total_questions || 81}${date ? ` · ${date}` : ""}${previous ? " · Original edition" : ""}`
+                          ? `Latest score ${latest.score ?? "—"}/${latest.total_questions || 81}${date ? ` · ${date}` : ""}${previous ? " · Earlier edition" : ""}`
                           : attemptsLoading ? "Loading attempts..." : attemptsErr ? "Attempts unavailable" : "Not attempted yet"}
                         <PracticeAttemptSettings settings={latest?.practice_settings} estimate={latest?.standard_time_estimate} programme="ESAT" />
                       </div>
@@ -783,7 +787,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
                                 cursor: "pointer",
                               }}
                             >
-                              {previous ? "Original solutions" : "Solutions"}
+                              {previous ? "Earlier solutions" : "Solutions"}
                             </button>
                           </>
                         ) : null}

@@ -8,7 +8,7 @@
  * Do not import this module from client components.
  */
 
-import { TMUA_JANUARY_2027_CANONICAL, TMUA_PREDICTIVE_2026_CANONICAL } from "./tmua-predictive-2026.ts";
+import { getPredictiveTmuaTest } from "./tmua-predictive-2026.ts";
 
 export const TMUA_CANONICAL_KEY_VERSION =
   "tmua-canonical-keys-20260809-v1" as const;
@@ -27,6 +27,7 @@ export type TmuaCanonicalTest = {
   readonly paper2Range: readonly [number, number] | null;
   readonly canonicalSha256: string;
   readonly answers: readonly string[];
+  readonly optionCounts?: readonly number[];
 };
 
 /* TMUA_CANONICAL_JSON_START */
@@ -961,6 +962,7 @@ export const TMUA_CANONICAL_TESTS =
 
 export function getCanonicalTmuaTest(
   testId: string,
+  edition?: unknown,
 ): TmuaCanonicalTest | null {
   const key = String(testId || "").trim();
 
@@ -968,6 +970,6 @@ export function getCanonicalTmuaTest(
     TMUA_CANONICAL_TESTS as unknown as
       Readonly<Record<string, TmuaCanonicalTest>>;
 
-  if (key === TMUA_JANUARY_2027_CANONICAL.testId) return TMUA_JANUARY_2027_CANONICAL;
-  return registry[key] ?? (key === TMUA_PREDICTIVE_2026_CANONICAL.testId ? TMUA_PREDICTIVE_2026_CANONICAL : null);
+  if (Object.hasOwn(registry, key)) return edition == null ? registry[key] : null;
+  return getPredictiveTmuaTest(key, edition);
 }

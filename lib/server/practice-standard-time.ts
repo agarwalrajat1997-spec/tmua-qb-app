@@ -1,3 +1,5 @@
+import { storedMockEdition, validMockAnswers, validStoredMock } from "./reviewed-mocks.ts";
+export { validMockAnswers } from "./reviewed-mocks.ts";
 import { createHash } from "node:crypto";
 import { validatePracticeSettings, type PracticeSettings, type StandardTimeUnit, type StandardTimeEstimate } from "../practice-settings.ts";
 export type { StandardTimeUnit, StandardTimeEstimate } from "../practice-settings.ts";
@@ -13,10 +15,10 @@ export const STANDARD_TIME_POLICY_VERSION = "ts-standard-time-equivalent-v1";
 export const STANDARD_TIME_LABEL = "Estimated standard-time equivalent";
 export type Conversion = { profile: string; conversion_version?: string; score_values: readonly (number | string)[] };
 
-export function practiceSpec(testId: string) {
-  const tmua = getCanonicalTmuaTest(testId);
+export function practiceSpec(testId: string, edition?: unknown) {
+  const tmua = getCanonicalTmuaTest(testId, edition);
   if (tmua && [20, 40].includes(tmua.expectedQuestions) && Array.isArray(tmua.answers)) return { exam: "tmua" as const, canonical: tmua, sections: tmua.expectedQuestions === 40 ? [20, 20] : [20], seconds: 4500 };
-  const esat = getCanonicalEsatTest(testId);
+  const esat = getCanonicalEsatTest(testId, edition);
   return esat?.expectedQuestions === 81 && Array.isArray(esat.answers) ? { exam: "esat" as const, canonical: esat, sections: [27, 27, 27], seconds: 2400 } : null;
 }
 
@@ -46,9 +48,12 @@ export function hasStandardTimePolicy(metadata: unknown): boolean {
     (stored as Record<string, unknown>).policy_version === STANDARD_TIME_POLICY_VERSION);
 }
 
-export function createStandardTimeEstimate(testId: string, answers: readonly unknown[], settings: PracticeSettings, conversion?: Conversion | null, allowMissingConversion = false): StandardTimeEstimate {
-  const spec = practiceSpec(testId);
+export function createStandardTimeEstimate(testId: string, answers: readonly unknown[], settings: PracticeSettings, conversion?: Conversion | null, allowMissingConversion = false, edition?: unknown): StandardTimeEstimate {
+  const spec = practiceSpec(testId, edition);
   if (!spec || answers.length !== spec.canonical.expectedQuestions) throw new Error("Canonical answers are required for the standard-time estimate.");
+  if (spec.canonical.optionCounts && !validMockAnswers(answers, spec.canonical.optionCounts)) {
+    throw new Error("An answer is outside the available choices for this mock.");
+  }
   validatePracticeSettings(settings, spec.sections, spec.seconds);
   const selected = normaliseAnswers(answers);
   const count = (start: number, size: number) => selected.slice(start, start + size)
@@ -59,7 +64,7 @@ export function createStandardTimeEstimate(testId: string, answers: readonly unk
   const units: StandardTimeUnit[] = sizes.map((size, index) => {
     const actual = count(offset, size); offset += size;
     const deduction = rawDeduction(settings.time_multiplier, size);
-    return { label: spec.exam === "esat" ? getCanonicalEsatTest(testId)!.modules[index] : size === 40 ? "Full test" : "Paper",
+    return { label: spec.exam === "esat" ? spec.canonical.modules[index] : size === 40 ? "Full test" : "Paper",
       actual_raw: actual, total_questions: size, deduction, adjusted_raw: Math.max(0, actual - deduction), estimated_score: null };
   });
   let estimatedScore: number | null = null;
@@ -111,13 +116,13 @@ export function readPracticeResult(testId: string, metadata: unknown, answers?: 
   if (!stored || stored.policy_version !== STANDARD_TIME_POLICY_VERSION || stored.test_id !== testId) return empty;
   try {
     const settings = resolvePracticeSettings(testId, source.practice_settings);
-    const spec = practiceSpec(testId);
+    const spec = practiceSpec(testId, source.mock_edition);
     if (!settings || !spec || stored.canonical_key_sha256 !== spec.canonical.canonicalSha256 ||
         stored.time_multiplier !== settings.time_multiplier || stored.total_questions !== spec.canonical.expectedQuestions ||
         stored.deduction_per_40 !== rawDeduction(settings.time_multiplier, 40) ||
         stored.provisional !== true || stored.official !== false || stored.label !== STANDARD_TIME_LABEL ||
         !Array.isArray(stored.units) || (actualRaw !== undefined && Number(actualRaw) !== stored.actual_raw)) return empty;
-    if (answers !== undefined && (!Array.isArray(answers) || answers.length !== spec.canonical.expectedQuestions || stored.answers_sha256 !== answersHash(answers))) return empty;
+    if (answers !== undefined && (!validStoredMock(spec.canonical, answers, metadata) || !Array.isArray(answers) || answers.length !== spec.canonical.expectedQuestions || stored.answers_sha256 !== answersHash(answers))) return empty;
     const sizes = spec.exam === "tmua" ? [spec.canonical.expectedQuestions] : spec.sections;
     if (stored.units.length !== sizes.length || stored.units.some((unit, index) =>
       unit.total_questions !== sizes[index] || !Number.isInteger(unit.actual_raw) || unit.actual_raw < 0 || unit.actual_raw > sizes[index] ||
@@ -150,6 +155,6 @@ export function readTrustedPracticeResult(testId: string, metadata: unknown, ans
   if (!result.practice_settings || !Array.isArray(answers)) return { practice_settings: null, standard_time_estimate: null };
   try {
     return { practice_settings: result.practice_settings,
-      standard_time_estimate: createStandardTimeEstimate(testId, answers, result.practice_settings, conversion, true) };
+      standard_time_estimate: createStandardTimeEstimate(testId, answers, result.practice_settings, conversion, true, storedMockEdition(metadata)) };
   } catch { return { practice_settings: result.practice_settings, standard_time_estimate: null }; }
 }
