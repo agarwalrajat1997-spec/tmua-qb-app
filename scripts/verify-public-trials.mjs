@@ -333,6 +333,7 @@ const tmuaHelper = moduleAt('app/api/tmua/qb/_server.ts', {
 });
 let reachedScoringValidation = 0, submissionExam = 'tmua';
 const predictiveRegistry = moduleAt('lib/server/tmua-predictive-2026.ts', {
+  './reviewed-mocks.ts': moduleAt('lib/server/reviewed-mocks.ts', { './reviewed-mock-keys.ts': moduleAt('lib/server/reviewed-mock-keys.ts') }),
   './january-2027-keys.ts': moduleAt('lib/server/january-2027-keys.ts'),
 });
 const submission = moduleAt('app/api/practice-tests/submit/route.ts', {

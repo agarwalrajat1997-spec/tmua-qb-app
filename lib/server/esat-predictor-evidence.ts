@@ -1,3 +1,4 @@
+import { storedMockEdition, validStoredMock } from "./reviewed-mocks.ts";
 import { getCanonicalEsatTest } from "./esat-canonical-tests.ts";
 import {
   estimateProvisionalEsatScores,
@@ -22,11 +23,12 @@ type StoredEsatAttempt = {
 export function buildEsatTestEvidence(rows: readonly StoredEsatAttempt[]): EsatPredictorTestAttempt[] {
   return rows.flatMap((row) => {
     const testId = String(row.test_id ?? "").trim();
-    const canonical = getCanonicalEsatTest(testId);
+    const edition = storedMockEdition(row.predictor_metadata);
+    const canonical = getCanonicalEsatTest(testId, edition);
     const submitted = Array.isArray(row.answers) ? row.answers : [];
     const evaluatedAt = new Date(String(row.submitted_at ?? ""));
 
-    if (!canonical || submitted.length !== canonical.expectedQuestions ||
+    if (!canonical || !validStoredMock(canonical, row.answers, row.predictor_metadata) || submitted.length !== canonical.expectedQuestions ||
         !Number.isFinite(evaluatedAt.valueOf())) {
       return [];
     }
@@ -48,7 +50,7 @@ export function buildEsatTestEvidence(rows: readonly StoredEsatAttempt[]): EsatP
     // Recompute from canonical answers and trusted module curves; a persisted
     // or browser-supplied adjusted numeric score is never predictor authority.
     const standardTime = practice.practice_settings
-      ? createStandardTimeEstimate(testId, submitted, practice.practice_settings) : null;
+      ? createStandardTimeEstimate(testId, submitted, practice.practice_settings, undefined, false, edition) : null;
 
     const familyId = getEsatPredictorFamilyId(testId);
     return [{

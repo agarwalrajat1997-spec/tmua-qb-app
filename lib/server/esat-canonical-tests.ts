@@ -11,6 +11,8 @@ import type {
 } from "./esat-score-estimates";
 import { ESAT_JANUARY_2027_SEEDS, ESAT_OCTOBER_2026_SEEDS } from "./esat-october-2026-tests.ts";
 
+import { withMockEdition } from "./reviewed-mocks.ts";
+
 export const ESAT_CANONICAL_KEY_VERSION =
   "esat-canonical-keys-20260819-v1" as const;
 
@@ -39,6 +41,7 @@ export type EsatCanonicalTest = {
   readonly modules: CanonicalSeed["modules"];
   readonly canonicalSha256: string;
   readonly answers: readonly string[];
+  readonly optionCounts?: readonly number[];
 };
 
 const ENGINEERING_MODULES = [
@@ -128,6 +131,8 @@ export const ESAT_CANONICAL_TESTS: Readonly<
 
 export function getCanonicalEsatTest(
   testId: string,
+  edition?: unknown,
 ): EsatCanonicalTest | null {
-  return ESAT_CANONICAL_TESTS[testId] ?? null;
+  if (!Object.hasOwn(ESAT_CANONICAL_TESTS, testId)) return null;
+  return withMockEdition(ESAT_CANONICAL_TESTS[testId], edition);
 }

@@ -1,0 +1,1140 @@
+{
+  "order": {
+    "P1": [
+      1,
+      4,
+      16,
+      2,
+      10,
+      6,
+      7,
+      8,
+      9,
+      3,
+      11,
+      12,
+      13,
+      14,
+      5,
+      17,
+      18,
+      19,
+      15,
+      20
+    ],
+    "maths2": [
+      1,
+      9,
+      3,
+      4,
+      21,
+      6,
+      7,
+      8,
+      2,
+      10,
+      11,
+      12,
+      13,
+      14,
+      25,
+      16,
+      17,
+      18,
+      19,
+      20,
+      5,
+      22,
+      23,
+      24,
+      15,
+      26,
+      27
+    ]
+  },
+  "changes": [
+    {
+      "module": "P1",
+      "n": 1,
+      "topic": "Circle tangents and coordinate area",
+      "stem": "The circles $x^2+y^2=25$ and $(x-6)^2+y^2=25$ intersect at $P$, which lies above the $x$-axis.\n\nThe tangents to the two circles at $P$ meet the $x$-axis at $A$ and $B$.\n\nWhat is the area of triangle $PAB$?",
+      "options": [
+        "$\\frac{64}{3}$",
+        "$16$",
+        "$\\frac{100}{3}$",
+        "$12$",
+        "$\\frac{128}{3}$",
+        "$25$",
+        "$\\frac{32}{3}$"
+      ],
+      "answer": "A",
+      "solution": "Subtracting the circle equations gives $x=3$, so $P=(3,4)$. A tangent is perpendicular to the radius. The two tangent equations are $3x+4y=25$ and $-3x+4y=7$.\n\nTheir $x$-intercepts are $25/3$ and $-7/3$. Thus $AB=32/3$ and the perpendicular height from $P$ is $4$. The area is $\\frac12\\times\\frac{32}{3}\\times4=\\frac{64}{3}$.\n\nCheck: the gradients of the radii are $4/3$ and $-4/3$; those of the tangents are $-3/4$ and $3/4$. Both tangents pass through $(3,4)$.",
+      "tip": "Find both signed intercepts. The centres are not the points where the tangents meet the axis.",
+      "diagram": "ORIGINAL",
+      "alt": "Two intersecting circles with tangents through their upper intersection P meeting the horizontal axis at A and B."
+    },
+    {
+      "module": "P1",
+      "n": 2,
+      "topic": "Radicals and parameter root counts",
+      "stem": "For which real values of $a$ does the equation\n\n$\\sqrt{x+a}=x-1$\n\nhave exactly one real solution, with that solution strictly between $1$ and $3$?",
+      "options": [
+        "$-1<a<1$",
+        "$-\\frac54<a\\leq-1$",
+        "$a=-\\frac54$ or $-1<a\\leq1$",
+        "$-1\\leq a<1$",
+        "$-\\frac54\\leq a<1$",
+        "$a=-\\frac54$ or $-1\\leq a\\leq1$",
+        "$a=-\\frac54$ or $-1<a<1$"
+      ],
+      "answer": "G",
+      "solution": "The original equation requires $x\\geq1$. Squaring gives $x^2-3x+1-a=0$, with roots $x=(3\\pm\\sqrt{5+4a})/2$. Every root of this quadratic with $x\\geq1$ satisfies the original equation, since then $x+a=(x-1)^2$.\n\nAt $a=-5/4$ there is one distinct root, $x=3/2$. If $-5/4<a\\leq-1$, both roots are admissible, including $x=1$ at $a=-1$. If $a>-1$, only the larger root is admissible. It is less than $3$ exactly when $a<1$.\n\nHence the answer is the isolated value $a=-5/4$, together with $-1<a<1$. The endpoints $a=-1$ and $a=1$ fail for different reasons: two solutions, and a solution equal to $3$, respectively.",
+      "tip": "Common error. Forgetting the repeated-root case or accepting squared roots below 1."
+    },
+    {
+      "module": "P1",
+      "n": 3,
+      "topic": "A disguised telescoping product",
+      "stem": "A sequence is defined by $u_1=3$ and\n\n$u_{n+1}=\\frac{3u_n-1}{u_n+1}$ for every positive integer $n$.\n\nWhat is $u_1u_2\\cdots u_{20}$?",
+      "options": [
+        "$21$",
+        "$22$",
+        "$210$",
+        "$220$",
+        "$231$",
+        "$420$",
+        "$462$"
+      ],
+      "answer": "E",
+      "solution": "The first terms are $3,2,5/3,3/2$. They suggest $u_n=(n+2)/n$. Substitution verifies this: $(3(n+2)-n)/((n+2)+n)=(n+3)/(n+1)$, and the initial term is correct. All denominators are positive.\n\nTherefore the product is $\\frac31\\frac42\\frac53\\cdots\\frac{22}{20}=\\frac{21\\times22}{2}=231$.\n\nA second route is to put $v_n=1/(u_n-1)$. Then $v_{n+1}=v_n+1/2$, so $v_n=n/2$ and the same formula follows. The recurrence preserves $u_n>1$, justifying this substitution.",
+      "tip": "Common error. Calculating twenty terms instead of identifying the invariant form."
+    },
+    {
+      "module": "P1",
+      "n": 4,
+      "topic": "Trigonometric equation with an excluded denominator",
+      "stem": "For $0\\leq x\\leq2\\pi$, consider the equation\n\n$\\frac{\\sin^2x}{1-\\cos x}=2\\sin x$\n\nWhat is the sum of $\\cos x$ over all its distinct real solutions in this interval?",
+      "options": [
+        "$\\frac15$",
+        "$-\\frac25$",
+        "$-1$",
+        "$-\\frac35$",
+        "$0$",
+        "$\\frac85$",
+        "$\\frac35$"
+      ],
+      "answer": "B",
+      "solution": "The denominator excludes $x=0$ and $x=2\\pi$. At every other point the equation is $1+\\cos x=2\\sin x$. Write $s=\\sin x$, so that $\\cos x=2s-1$.\n\nUsing $s^2+(2s-1)^2=1$ gives $s(5s-4)=0$. The case $s=0$ requires $\\cos x=-1$, hence $x=\\pi$. The other case has $s=4/5$ and $\\cos x=3/5$, giving exactly one point in the first quadrant. The required sum is $-1+3/5=-2/5$.\n\nBoth candidate points satisfy the original equation. Dividing by $\\sin x$ would lose the solution $x=\\pi$.",
+      "tip": "Common error. Cancelling a zero factor or counting both angles with a given sine."
+    },
+    {
+      "module": "P1",
+      "n": 5,
+      "topic": "A maximum triangle and a parabolic segment",
+      "stem": "The line $y=2x+t$, where $0<t<6$, meets the curve $y=5+4x-x^2$ at $P$ and $Q$. The origin is $O$.\n\nThe value of $t$ is chosen to make the area of triangle $OPQ$ as large as possible.\n\nWhat is the area enclosed by the line and the curve for this value of $t$?",
+      "options": [
+        "$\\dfrac{4\\sqrt{2}}{3}$",
+        "$2\\sqrt{2}$",
+        "$\\dfrac{8}{3}$",
+        "$\\dfrac{8\\sqrt{2}}{3}$",
+        "$4\\sqrt{2}$",
+        "$\\dfrac{16\\sqrt{2}}{3}$"
+      ],
+      "answer": "D",
+      "solution": "Subtracting the line from the curve gives $6-t-(x-1)^2$. The two intersections therefore have horizontal separation $2\\sqrt{6-t}$.\n\nSince the line has gradient $2$, the length of $PQ$ is $2\\sqrt{5}\\sqrt{6-t}$. The perpendicular from $O$ has equation $y=-x/2$ and meets the line at $(-2t/5,t/5)$. The height is therefore $t/\\sqrt{5}$, giving triangle area $A=t\\sqrt{6-t}$.\n\nMaximise $A^2=t^2(6-t)$. Its derivative $3t(4-t)$ changes from positive to negative at $t=4$.\n\nThe vertical gap is then $2-(x-1)^2$. By symmetry the requested area is $2\\int_0^{\\sqrt{2}}(2-u^2)\\,du=2[2u-u^3/3]_0^{\\sqrt{2}}=8\\sqrt{2}/3$.",
+      "tip": "The triangle determines the position of the line. Its area is not the area requested."
+    },
+    {
+      "module": "P1",
+      "n": 7,
+      "topic": "Binomial coefficients after structural factorisation",
+      "stem": "The positive integer $n$ is such that the coefficient of $x^4$ in\n\n$(1-x)^n(1+x)^{n+2}$\n\nis $27$. What is the coefficient of $x^6$ in the same expression?",
+      "options": [
+        "$84$",
+        "$120$",
+        "$48$",
+        "$-36$",
+        "$-84$",
+        "$36$",
+        "$-120$",
+        "$-48$"
+      ],
+      "answer": "H",
+      "solution": "Rewrite the expression as $(1-x^2)^n(1+x)^2$. The coefficient of $x^4$ is $\\binom n2-n=n(n-3)/2$. Thus $n^2-3n-54=0$, so $n=9$ since $n$ is positive.\n\nThe coefficient of $x^6$ is $-\\binom93+\\binom92=-84+36=-48$. The term $2x$ cannot contribute to an even power because $(1-x^2)^9$ contains only even powers.\n\nCheck: direct expansion for $n=9$ gives coefficients $27$ at $x^4$ and $-48$ at $x^6$. The other algebraic value, $n=-6$, is outside the question.",
+      "tip": "Common error. Expanding two large powers, or missing the contribution from x squared."
+    },
+    {
+      "module": "P1",
+      "n": 8,
+      "topic": "Logarithmic domains and circle arcs",
+      "stem": "What is the total length of the locus of points $(x,y)$ satisfying\n\n$\\log_2(5-y)+\\log_2(y+1)=2\\log_2(|x|-2)$",
+      "options": [
+        "$4\\pi$",
+        "$8\\pi$",
+        "$3\\pi$",
+        "$18\\pi$",
+        "$9\\pi$",
+        "$6\\pi$",
+        "$12\\pi$"
+      ],
+      "answer": "F",
+      "solution": "The logarithms require $-1<y<5$ and $|x|>2$. Combining them and exponentiating gives $(5-y)(y+1)=(|x|-2)^2$, or $(|x|-2)^2+(y-2)^2=9$.\n\nFor $x>2$, this is the right-hand semicircle of the circle centred at $(2,2)$ with radius $3$. For $x<-2$, it is the left-hand semicircle of the circle centred at $(-2,2)$ with radius $3$.\n\nEach arc has length $3\\pi$. The four excluded endpoints have zero length. The total is $6\\pi$. The other semicircles violate $|x|>2$.",
+      "tip": "Common error. Converting to circles but retaining forbidden halves."
+    },
+    {
+      "module": "P1",
+      "n": 9,
+      "topic": "Moving points and minimisation",
+      "stem": "In triangle $ABC$, the vertices are $A=(0,0)$, $B=(6,0)$ and $C=(0,8)$.\n\nAt time $t=0$, $P$ starts at $A$ and moves along $AB$ at $3$ units per second. At the same time, $Q$ starts at $B$ and moves along $BC$ at $5$ units per second. Each stops on reaching the end of its segment.\n\nWhat is the least distance between $P$ and $Q$ during $0\\leq t\\leq2$?",
+      "options": [
+        "$\\frac{12\\sqrt{13}}{13}$",
+        "$\\frac{24\\sqrt{13}}{13}$",
+        "$4$",
+        "$\\frac{12}{5}$",
+        "$3$",
+        "$\\frac{6\\sqrt{13}}{13}$"
+      ],
+      "answer": "A",
+      "solution": "The length of $BC$ is $10$, so both journeys last $2$ seconds. At time $t$, $P=(3t,0)$ and $Q=(6-3t,4t)$.\n\nTheir squared distance is $(6-6t)^2+(4t)^2=52t^2-72t+36=52(t-9/13)^2+144/13$.\n\nThe minimum occurs at $t=9/13$, which is inside the allowed interval. Thus the least distance is $12/\\sqrt{13}=12\\sqrt{13}/13$. Checking the endpoints gives distances $6$ and $10$, both larger.",
+      "tip": "Common error. Confusing speed along a sloping segment with a coordinate speed."
+    },
+    {
+      "module": "P1",
+      "n": 11,
+      "topic": "Counting intersections from a derivative graph",
+      "stem": "A function $f$ is differentiable on the real line and $f(0)=0$. The graph of $y=f'(x)$ for $0\\leq x\\leq8$ consists of the straight line segments shown.\n\nFor which values of $k$ does $f(x)=k$ have exactly four distinct solutions in $0\\leq x\\leq8$?",
+      "options": [
+        "$-2<k<-1$",
+        "$-2<k\\leq0$",
+        "$-1\\leq k<0$",
+        "$-1<k<0$",
+        "$-1<k\\leq0$",
+        "$-1\\leq k\\leq0$",
+        "$0<k<1$"
+      ],
+      "answer": "E",
+      "solution": "The derivative changes sign at $1$, $3$ and $6$, so there are four strictly monotone pieces. The signed triangular areas on these pieces are $-1$, $2$, $-3$ and $2$. Starting at $f(0)=0$, we obtain $f(1)=-1$, $f(3)=1$, $f(6)=-2$ and $f(8)=0$.\n\nA horizontal line must meet all four pieces. The four ranges overlap on $[-1,0]$. For $-1<k<0$ there is a separate intersection on each piece.\n\nAt $k=-1$ the first two pieces share the point at $x=1$, giving only three distinct solutions. At $k=0$ the two endpoints are different solutions, along with two interior ones. Hence $-1<k\\leq0$.",
+      "tip": "Use the signed area under the derivative to find the heights of the turning points. Count a shared turning point only once.",
+      "diagram": "revTderivative.svg",
+      "alt": "Graph of the derivative. The line segments join (0,−2), (2,2), (4,−2) and (8,2), in that order."
+    },
+    {
+      "module": "P1",
+      "n": 13,
+      "topic": "Number properties and structured counting",
+      "stem": "How many unordered pairs of distinct integers from $1,2,\\ldots,30$ have a product that is a perfect square?",
+      "options": [
+        "$38$",
+        "$16$",
+        "$49$",
+        "$24$",
+        "$20$",
+        "$10$",
+        "$19$",
+        "$18$"
+      ],
+      "answer": "G",
+      "solution": "Two positive integers have a square product exactly when the primes appearing to odd powers in their factorisations are the same. Group the integers by that common remaining factor after square factors are removed.\n\nThe groups with at least two members are $\\{1,4,9,16,25\\}$, $\\{2,8,18\\}$, $\\{3,12,27\\}$, $\\{5,20\\}$, $\\{6,24\\}$ and $\\{7,28\\}$. All other groups are singletons.\n\nThe count is $\\binom52+\\binom32+\\binom32+1+1+1=10+3+3+3=19$. Direct enumeration of all $\\binom{30}{2}=435$ pairs gives the same count.",
+      "tip": "Common error. Counting ordered pairs, equal entries, or only pairs of squares."
+    },
+    {
+      "module": "P1",
+      "n": 14,
+      "topic": "Trigonometry and geometric-series convergence",
+      "stem": "For $0<x<\\pi/2$, the infinite series\n\n$\\sin^2x+\\sin^4x+\\sin^6x+\\cdots$\n\nhas sum $3\\cos^2x$. What is $\\tan^2x$?",
+      "options": [
+        "$\\frac{7-\\sqrt{13}}{6}$",
+        "$\\frac{\\sqrt{13}-1}{6}$",
+        "$\\frac{\\sqrt{13}-1}{2}$",
+        "$\\frac32$",
+        "$\\frac{\\sqrt{13}+1}{2}$",
+        "$3$"
+      ],
+      "answer": "C",
+      "solution": "The common ratio is $\\sin^2x$, which lies strictly between $0$ and $1$. The sum is $\\sin^2x/(1-\\sin^2x)=\\tan^2x$.\n\nPut $u=\\tan^2x>0$. Since $\\cos^2x=1/(1+u)$, the condition becomes $u=3/(1+u)$. Therefore $u^2+u-3=0$, and the positive root is $(\\sqrt{13}-1)/2$.\n\nThe other quadratic root is negative and cannot be a squared tangent. Conversely every positive value of $u$ corresponds to exactly one angle in the specified interval.",
+      "tip": "Common error. Using sine rather than sine squared as the common ratio."
+    },
+    {
+      "module": "P1",
+      "n": 15,
+      "topic": "Conditional counting with an arithmetic progression",
+      "stem": "Eight cards are numbered $1$ to $8$. Three cards are drawn at random without replacement. In order, the numbers drawn are $a$, $d$ and $n$.\n\nAn arithmetic progression has first term $a$ and common difference $d$. Given that the sum of the first $n$ terms is odd, what is the probability that the $n$th term is even?",
+      "options": [
+        "$\\dfrac{1}{7}$",
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{4}{11}$",
+        "$\\dfrac{3}{8}$",
+        "$\\dfrac{2}{5}$",
+        "$\\dfrac{1}{2}$"
+      ],
+      "answer": "C",
+      "solution": "The sum is $S_n=na+\\frac{n(n-1)}2d$ and the last term is $a+(n-1)d$. Fix the card $n$ first. All ordered choices of the other two cards are equally likely.\n\nFor $n=1,5$ the sum is odd exactly when $a$ is odd. There are $3\\times6=18$ choices for each $n$, and the last term is always odd.\n\nFor $n=2,6$ the sum is odd exactly when $d$ is odd. There are $4\\times6=24$ choices for each $n$. An even last term requires $a$ odd too, giving $4\\times3=12$ choices.\n\nFor $n=3,7$ the sum is odd when $a,d$ have opposite parity. There are $2\\times4\\times3=24$ choices for each $n$. Exactly $12$ start with even $a$ and give an even last term. For $n=4,8$ the sum is always even.\n\nThe conditional probability is $\\dfrac{12+12}{18+24+24}=\\dfrac{4}{11}$, cancelling the common factor of two.",
+      "tip": "Fixing an odd value of $n$ leaves three odd cards and four even cards. The case counts change when $n$ is even."
+    },
+    {
+      "module": "P1",
+      "n": 16,
+      "topic": "Exponentials and relations between roots",
+      "stem": "The equation\n\n$3^{2x}-a3^x+9=0$\n\nhas distinct real roots $u$ and $v$ satisfying $u^2+v^2=10$. What is $a$?",
+      "options": [
+        "$\\frac{28}{3}$",
+        "$26$",
+        "$\\frac{80}{3}$",
+        "$\\frac{244}{9}$",
+        "$\\frac{82}{3}$",
+        "$28$",
+        "$30$"
+      ],
+      "answer": "E",
+      "solution": "The quadratic in $3^x$ has roots $3^u$ and $3^v$, whose product is $9$. Thus $u+v=2$. From $u^2+v^2=(u+v)^2-2uv=10$, we obtain $uv=-3$.\n\nConsequently $u,v$ are $-1,3$. The sum of the corresponding positive exponential roots is $a=3^{-1}+3^3=1/3+27=82/3$.\n\nThese two values are distinct and satisfy the original equation. Vieta's product applies to $3^u$ and $3^v$, not directly to $u$ and $v$.",
+      "tip": "Common error. Applying the quadratic root sum to the exponents themselves."
+    },
+    {
+      "module": "P1",
+      "n": 17,
+      "topic": "Circle geometry through a coordinate model",
+      "stem": "Triangle $ABC$ has $AB=AC=5$ and $BC=6$, and is inscribed in a circle.\n\nThe tangents to the circle at $B$ and $C$ meet at $T$, on the opposite side of $BC$ from $A$.\n\nWhat is $AT$?",
+      "options": [
+        "$\\frac{50}{7}$",
+        "$\\frac{125}{7}$",
+        "$\\frac{72}{7}$",
+        "$\\frac{44}{7}$",
+        "$20$",
+        "$\\frac{100}{7}$"
+      ],
+      "answer": "F",
+      "solution": "Choose coordinates $B=(-3,0)$, $C=(3,0)$ and $A=(0,4)$. By symmetry the centre is $(0,h)$. Equating its squared distances from $A$ and $B$ gives $(4-h)^2=9+h^2$, so $h=7/8$.\n\nThe radius to $B$ has gradient $7/24$, so the tangent at $B$ has gradient $-24/7$. Its intersection with the symmetry axis $x=0$ is $T=(0,-72/7)$.\n\nHence $AT=4+72/7=100/7$. Check: the radius is $25/8$, and the second tangent gives the same intersection. The location of $T$ satisfies the stipulated side condition.",
+      "tip": "Common error. Confusing the circumcentre with the midpoint of the altitude."
+    },
+    {
+      "module": "P1",
+      "n": 19,
+      "topic": "Polynomial remainders, symmetry and a bound",
+      "stem": "A monic polynomial $P$ of degree $4$ has remainder $2x+1$ when divided by $x^2-1$, and remainder $x+7$ when divided by $x^2-4$.\n\nWhat is the least value of $P(x)+P(-x)$ for real $x$?",
+      "options": [
+        "$\\frac34$",
+        "$\\frac32$",
+        "$3$",
+        "$\\frac92$",
+        "$6$",
+        "$12$"
+      ],
+      "answer": "B",
+      "solution": "Write $P(x)=x^4+bx^3+cx^2+dx+e$. Reducing modulo $x^2-1$ gives $c+e=0$ and $b+d=2$. Reducing modulo $x^2-4$ gives $4c+e=-9$ and $4b+d=1$.\n\nThus $c=-3$ and $e=3$. The odd terms disappear in $P(x)+P(-x)=2(x^4-3x^2+3)=2(x^2-3/2)^2+3/2$.\n\nThe least value is $3/2$, attained at $x=\\pm\\sqrt{3/2}$. The unused equations give $b=-1/3$, $d=7/3$, confirming that the specified polynomial exists.",
+      "tip": "Common error. Solving for every coefficient, or minimising in x squared without checking its domain."
+    },
+    {
+      "module": "P1",
+      "n": 20,
+      "topic": "Exponential substitution and roots in an interval",
+      "stem": "For which real values of $a$ does\n\n$4^x-2a\\,2^x+a+3=0$\n\nhave two distinct real solutions, both strictly between $0$ and $2$?",
+      "options": [
+        "$\\frac{1+\\sqrt{13}}2<a<\\frac{19}{7}$",
+        "$\\frac{1+\\sqrt{13}}2\\leq a<\\frac{19}{7}$",
+        "$1<a<\\frac{19}{7}$",
+        "$\\frac{1+\\sqrt{13}}2<a\\leq\\frac{19}{7}$",
+        "$\\frac{1+\\sqrt{13}}2<a<4$",
+        "$\\frac{1+\\sqrt{13}}2\\leq a\\leq\\frac{19}{7}$"
+      ],
+      "answer": "A",
+      "solution": "Put $t=2^x$. The required roots must lie in $1<t<4$. The quadratic is $q(t)=t^2-2at+a+3$, with vertex at $t=a$.\n\nFor two distinct roots in $(1,4)$, the vertex must lie inside, its value must be negative, and both endpoint values must be positive. These conditions are $1<a<4$, $a^2-a-3>0$, $q(1)=4-a>0$ and $q(4)=19-7a>0$. They are also sufficient for an upward-opening quadratic.\n\nCombining gives $(1+\\sqrt{13})/2<a<19/7$. At the lower boundary the roots merge; at the upper boundary one root is $t=4$, corresponding to the forbidden endpoint $x=2$.",
+      "tip": "Common error. Checking only the discriminant, or treating a boundary root as interior."
+    },
+    {
+      "module": "P2",
+      "n": 2,
+      "topic": "Auditing a valid inequality proof",
+      "stem": "A student attempts to prove that, for all real $a,b$,\n\n$\\sqrt{a^2+1}+\\sqrt{b^2+1}\\geq\\sqrt{(a+b)^2+4}$\n\nThe steps are:\n\nI. $(a-b)^2\\geq0$.\n\nII. Therefore $(a^2+1)(b^2+1)\\geq(ab+1)^2$.\n\nIII. Therefore $\\sqrt{(a^2+1)(b^2+1)}\\geq ab+1$.\n\nIV. Therefore $(\\sqrt{a^2+1}+\\sqrt{b^2+1})^2\\geq(a+b)^2+4$.\n\nV. Taking nonnegative square roots gives the claimed inequality.\n\nWhich is the first unjustified step, or is the proof valid?",
+      "options": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "The proof is valid."
+      ],
+      "answer": "F",
+      "solution": "Step II is equivalent to step I, because $(a^2+1)(b^2+1)-(ab+1)^2=(a-b)^2$. Taking square roots gives a quantity at least $|ab+1|$, and $|ab+1|\\geq ab+1$. Thus step III is valid even when $ab+1$ is negative.\n\nOn expanding the square in IV and using III, its left side is at least $a^2+b^2+2+2ab+2=(a+b)^2+4$. Both sides in the final comparison are nonnegative, so V is valid.\n\nThere is no error. As a check, equality holds when $a=b$. A proof-analysis question need not contain a flaw.",
+      "tip": "Common error. Rejecting a valid weaker inequality merely because a square root initially gives an absolute value."
+    },
+    {
+      "module": "P2",
+      "n": 4,
+      "topic": "Counterexamples and local versus global information",
+      "stem": "Consider the claim:\n\n\"Every real polynomial $f$ with $f(0)<0$, $f(2)>0$ and $f'(0)>0$ has exactly one zero in $(0,2)$.\"\n\nWhich of the following polynomials is a counterexample?",
+      "options": [
+        "$f(x)=4x^3-12x^2+11x-3$",
+        "$f(x)=x^3-x-1$",
+        "$f(x)=-4x^3+12x^2-11x+3$",
+        "$f(x)=4x^3-12x^2+8x$",
+        "$f(x)=x^3+x-1$",
+        "$f(x)=x^3-3x^2+3x-1$"
+      ],
+      "answer": "A",
+      "solution": "The polynomial $4x^3-12x^2+11x-3=(2x-1)(x-1)(2x-3)$ has three distinct zeros $1/2,1,3/2$ in $(0,2)$. Also $f(0)=-3$, $f(2)=3$ and $f'(0)=11$, so it satisfies every hypothesis and contradicts the conclusion.\n\nThe polynomial $x^3-x-1$ fails the derivative hypothesis. The polynomial $x^3+x-1$ is strictly increasing, since its derivative is $3x^2+1>0$, and has exactly one zero in the interval. The polynomial $4x^3-12x^2+8x$ has $f(0)=f(2)=0$. The polynomial $-4x^3+12x^2-11x+3$ has $f(0)=3>0$.\n\nA valid counterexample must satisfy all assumptions. A positive derivative at one endpoint gives no global monotonicity guarantee. The cubic $x^3-3x^2+3x-1=(x-1)^3$ has just one distinct zero.",
+      "tip": "Common error. Selecting a polynomial that violates the claim but also violates one of its hypotheses."
+    },
+    {
+      "module": "P2",
+      "n": 5,
+      "topic": "Prime powers and a biconditional",
+      "stem": "Let $n$ be a positive integer. Which condition is necessary and sufficient for $n^3$ to be divisible by $72$ while $n^2$ is not divisible by $72$?",
+      "options": [
+        "$n$ is divisible by $6$.",
+        "$n=24k+6$ for some integer $k\\geq0$.",
+        "$n$ is divisible by $12$.",
+        "$n=24k+12$ for some integer $k\\geq0$.",
+        "$n=6k+3$ for some integer $k\\geq0$.",
+        "$n$ is divisible by $18$.",
+        "$n=12k+6$ for some integer $k\\geq0$."
+      ],
+      "answer": "G",
+      "solution": "Since $72=2^3\\cdot3^2$, divisibility of $n^3$ requires at least one factor of $2$ and at least one factor of $3$ in $n$. Thus $n$ must be divisible by $6$.\n\nIts square already has at least two factors of $3$. To fail divisibility by $72$, it must have fewer than three factors of $2$. Therefore $n$ must contain exactly one factor of $2$: it is divisible by $6$ but not by $12$.\n\nThis is exactly $n=12k+6$ with $k\\geq0$. It is sufficient as well as necessary. For example, $n=6$ works, whereas $n=12$ shows that merely requiring divisibility by $6$ is insufficient. Also $n=18$ works, so restricting $n$ to $24k+6$ would miss a case.",
+      "tip": "Common error. Testing a few multiples instead of tracking prime exponents in both powers."
+    },
+    {
+      "module": "P2",
+      "n": 6,
+      "topic": "Sufficiency for three terms in arithmetic progression",
+      "stem": "The positive numbers $a<b<c$ form an arithmetic progression.\n\nWhich condition is sufficient but not necessary for $a$, $b$ and $c$ to be the side lengths of a triangle of positive area?",
+      "options": [
+        "$2a+b>c$",
+        "$4ac>3b^2$",
+        "$a^2+b^2>c^2$",
+        "$\\sqrt{a}+\\sqrt{b}>\\sqrt{c}$",
+        "$c^2<3b^2$"
+      ],
+      "answer": "C",
+      "solution": "Only $a+b>c$ needs checking because $c$ is the largest length. If $a^2+b^2>c^2$, then $(a+b)^2>a^2+b^2>c^2$, so a triangle exists. The progression $3,4,5$ forms a triangle but gives $a^2+b^2=c^2$. Hence the strict inequality is sufficient but not necessary.\n\nWrite $a=b-d$ and $c=b+d$ with $d>0$. Then $4ac>3b^2$ reduces to $b^2>4d^2$, or $b>2d$. This is exactly $a+b>c$, so this condition is also necessary.\n\nThe progression $2,5,8$ cannot form a triangle, yet $2a+b=9>8$, $c^2=64<75=3b^2$ and $(\\sqrt{2}+\\sqrt{5})^2=7+2\\sqrt{10}>8$. This rules out the three remaining conditions.",
+      "tip": "Check both directions. One progression can disprove the sufficiency of several conditions at once."
+    },
+    {
+      "module": "P2",
+      "n": 7,
+      "topic": "Integral bounds and a counterexample",
+      "stem": "A polynomial $f$ satisfies $0\\leq f(x)\\leq1$ for $0\\leq x\\leq1$, and $\\int_0^1 f(x)\\,dx=1/2$.\n\nConsider the statements:\n\nI. $\\int_0^1[f(x)]^2\\,dx\\leq1/2$.\n\nII. There is a number $c$ in $0\\leq c\\leq1/2$ with $f(c)=1/2$.\n\nIII. $\\int_0^1 x f(x)\\,dx\\geq1/4$.\n\nWhich must be true?",
+      "options": [
+        "None of them",
+        "I only",
+        "II only",
+        "III only",
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "answer": "B",
+      "solution": "Since $0\\leq f(x)\\leq1$, we have $[f(x)]^2\\leq f(x)$ throughout the interval. Integrating proves I.\n\nThe constant polynomial $f(x)=1/2$ satisfies II, but the same average need not be reached in the first half. For $f(x)=1/3+x^2/2$ the values lie between $1/3$ and $5/6$, and the integral is $1/3+1/6=1/2$. On $[0,1/2]$ its largest value is $1/3+1/8=11/24<1/2$. Hence II need not hold.\n\nFor III, take $f(x)=1-x$. Its integral is $1/2$, but $\\int_0^1 x(1-x)\\,dx=1/6<1/4$. Only I must hold.",
+      "tip": "Each claim must hold for every permitted polynomial. Different examples may disprove different claims."
+    },
+    {
+      "module": "P2",
+      "n": 8,
+      "topic": "A derivative sign condition on a restricted substitution",
+      "stem": "For which real values of $a$ does the polynomial\n\n$f(x)=x^5-5ax^3+5x$\n\nsatisfy $f'(x)>0$ for every real $x$?",
+      "options": [
+        "$|a|\\leq\\frac23$",
+        "$a\\neq\\pm\\frac23$",
+        "$a>-\\frac23$",
+        "$a\\leq\\frac23$",
+        "$|a|<\\frac23$",
+        "$a<\\frac23$",
+        "$0<a<\\frac23$"
+      ],
+      "answer": "F",
+      "solution": "The derivative is $5(x^4-3ax^2+1)$. Put $t=x^2\\geq0$ and consider $g(t)=t^2-3at+1$.\n\nIf $a\\leq0$, every term except possibly the zero linear term is nonnegative and $g(t)\\geq1$. If $a>0$, the minimum on $t\\geq0$ is at $t=3a/2$ and equals $1-9a^2/4$. It is strictly positive exactly when $a<2/3$.\n\nThus the full answer is $a<2/3$. At $a=2/3$, the derivative is $5(x^2-1)^2$ and vanishes at $x=\\pm1$, so the boundary is excluded. A negative discriminant is not necessary when $t$ is restricted to nonnegative values.",
+      "tip": "Common error. Treating x squared as an arbitrary real number, or replacing positive by nonnegative."
+    },
+    {
+      "module": "P2",
+      "n": 10,
+      "topic": "Grouped data, quantifiers and endpoint bounds",
+      "stem": "Two histograms, $A$ and $B$, each describe eight real observations. The table gives their class intervals and frequency densities.\n\nThe median of eight observations is the mean of the fourth and fifth observations in increasing order.\n\nConsider the statements:\n\nI. The mean in $A$ is greater than the mean in $B$.\n\nII. The median in $A$ is greater than the median in $B$.\n\nIII. The maximum in $A$ is at least the maximum in $B$.\n\nWhich must be true?",
+      "options": [
+        "None of them",
+        "I only",
+        "II only",
+        "III only",
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "answer": "C",
+      "solution": "The frequencies are $2,2,4$ for $A$ and $4,2,2$ for $B$. In $A$, the fourth observation is at least $2$ and the fifth at least $4$, so the median is at least $3$. In $B$, the fourth is strictly below $2$ and the fifth strictly below $4$, so the median is strictly below $3$. Thus II must hold.\n\nFor the other statements, take $A=(0,0,2,2,4,4,4,4)$ and $B=(1,1,1,1,3,3,8,8)$. These fit the histograms. Their means are $5/2$ and $13/4$, and their maxima are $4$ and $8$. Thus I and III both fail.\n\nExact data values are unknown within their intervals. Nevertheless the strict class endpoints force the median comparison.",
+      "tip": "Common error. Using midpoint estimates to assert an exact mean ordering.",
+      "table": [
+        [
+          "Class interval",
+          "$[0,2)$",
+          "$[2,4)$",
+          "$[4,8]$"
+        ],
+        [
+          "Density in A",
+          "$1$",
+          "$1$",
+          "$1$"
+        ],
+        [
+          "Density in B",
+          "$2$",
+          "$1$",
+          "$1/2$"
+        ]
+      ]
+    },
+    {
+      "module": "P2",
+      "n": 11,
+      "topic": "Stationary roots, multiplicity and global graph shape",
+      "stem": "A real polynomial $f$ of degree exactly $4$ has exactly three distinct stationary points, at $x=a,b,c$ where $a<b<c$.\n\nIt satisfies $f(a)=f(c)=0$ and $f(b)>0$.\n\nConsider the statements:\n\nI. $b=(a+c)/2$.\n\nII. $f(x)\\geq0$ for every real $x$.\n\nIII. For every real $d>0$, the equation $f(x)=d$ has exactly four distinct real solutions.\n\nWhich must be true?",
+      "options": [
+        "None of them",
+        "I only",
+        "II only",
+        "III only",
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "answer": "E",
+      "solution": "Since $f(a)=f'(a)=0$, the factor $(x-a)^2$ divides $f$; likewise $(x-c)^2$ divides it. As its degree is exactly four, $f(x)=K(x-a)^2(x-c)^2$ for some nonzero $K$. The condition $f(b)>0$ forces $K>0$, proving II.\n\nThe expression is symmetric about $x=(a+c)/2$, where its derivative vanishes. This point is strictly between $a$ and $c$ and must therefore be $b$, proving I.\n\nBetween the two zero minima, the height is at most $f(b)$. For $d>f(b)$ there are just two real intersections, one outside each minimum. At $d=f(b)$ there are three distinct intersections. Thus III is false. The example $f=x^2(x-2)^2$ confirms these counts.",
+      "tip": "Common error. Counting repeated intersections as distinct, or extending a low-level root count to all positive heights."
+    },
+    {
+      "module": "P2",
+      "n": 12,
+      "topic": "Quantifier order and minimax geometry",
+      "stem": "For a real parameter $a$, consider:\n\nP: For every $x\\in[0,1]$, there is a $y\\in[0,1]$ such that $(x-y)^2<a$.\n\nQ: There is a $y\\in[0,1]$ such that, for every $x\\in[0,1]$, $(x-y)^2<a$.\n\nFor which values of $a$ is P true and Q false?",
+      "options": [
+        "$0<a<\\frac14$",
+        "$0<a\\leq\\frac14$",
+        "$a\\leq0$",
+        "$a>0$",
+        "$a\\geq\\frac14$",
+        "$a>\\frac14$",
+        "$0\\leq a\\leq\\frac14$"
+      ],
+      "answer": "B",
+      "solution": "P is true exactly when $a>0$: choose $y=x$. For $a\\leq0$, a nonnegative square can never be strictly smaller than $a$.\n\nFor a fixed $y$, the largest value of $(x-y)^2$ on $[0,1]$ is $\\max(y^2,(1-y)^2)$. Its least possible value over $y\\in[0,1]$ is $1/4$, attained at $y=1/2$.\n\nBecause the required comparison is strict and the endpoints are included, Q is true exactly when $a>1/4$. Therefore P is true and Q false exactly for $0<a\\leq1/4$.",
+      "tip": "Common error. Allowing y to depend on x in Q, or mishandling the strict inequality at one quarter."
+    },
+    {
+      "module": "P2",
+      "n": 13,
+      "topic": "Logarithm bases and conditional inequalities",
+      "stem": "Suppose $a>0$, $a\\ne1$, $b>0$, $c>0$ and\n\n$\\log_a b>\\log_a c>0$\n\nConsider the statements:\n\nI. $(a-1)(b-c)>0$.\n\nII. $0<\\log_b c<1$.\n\nIII. $b+c>2$.\n\nWhich must be true?",
+      "options": [
+        "None of them",
+        "I only",
+        "II only",
+        "III only",
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "answer": "E",
+      "solution": "If $a>1$, then $b>c>1$. Both factors in I are positive. Since $1<c<b$, the exponent to which $b$ must be raised to give $c$ lies between $0$ and $1$, proving II in this case.\n\nIf $0<a<1$, then $0<b<c<1$. Both factors in I are negative. As $b^0=1$ and $b^1=b<c<1$, and powers of this base decrease with the exponent, again $0<\\log_b c<1$. The base $b$ is never $1$, so the logarithm is defined.\n\nIII fails, for example with $a=1/2$, $b=1/4$, $c=1/2$, which give logarithms $2>1>0$ but $b+c=3/4$. Thus precisely I and II must hold.",
+      "tip": "Common error. Assuming every logarithm base is greater than one."
+    },
+    {
+      "module": "P2",
+      "n": 14,
+      "topic": "Zero integral of a square and a polynomial identity",
+      "stem": "A real polynomial $f$ satisfies\n\n$\\int_0^1[f(x)]^2\\,dx=2\\int_0^1x f(x)\\,dx-\\frac13$\n\nWhat is $f(-2)$?",
+      "options": [
+        "$-2$",
+        "$-1$",
+        "$0$",
+        "$1$",
+        "$2$",
+        "$4$",
+        "It cannot be determined."
+      ],
+      "answer": "A",
+      "solution": "Since $\\int_0^1x^2\\,dx=1/3$, the given equality is equivalent to $\\int_0^1(f(x)-x)^2\\,dx=0$. The integrand is continuous and nonnegative.\n\nIf it were positive at any point of $[0,1]$, continuity would make its integral positive on a small interval. Hence $f(x)=x$ throughout $[0,1]$.\n\nThe polynomial $f(x)-x$ therefore has infinitely many zeros and must be identically zero. So $f(-2)=-2$. The polynomial assumption is essential for extending the conclusion outside the integration interval.",
+      "tip": "Common error. Assuming interval information automatically determines a general function outside the interval."
+    },
+    {
+      "module": "P2",
+      "n": 15,
+      "topic": "Circle existence and strict containment",
+      "stem": "For real $a,b,c$, consider\n\n$x^2+y^2+2ax+2by+c=0$\n\nWhich condition is necessary and sufficient for this equation to describe a nondegenerate circle whose entire circumference lies in the open first quadrant $x>0$, $y>0$?",
+      "options": [
+        "$a<0$, $b<0$, and $\\min(a^2,b^2)<c<a^2+b^2$",
+        "$a>0$, $b>0$, and $\\max(a^2,b^2)<c<a^2+b^2$",
+        "$a<0$, $b<0$, and $\\max(a^2,b^2)\\leq c<a^2+b^2$",
+        "$a<0$, $b<0$, and $0<c<a^2+b^2$",
+        "$a<0$, $b<0$, and $\\max(a^2,b^2)<c<a^2+b^2$",
+        "$a<0$, $b<0$, and $c>a^2+b^2$"
+      ],
+      "answer": "E",
+      "solution": "Completing the square gives centre $(-a,-b)$ and squared radius $R^2=a^2+b^2-c$. A nondegenerate circle requires $R>0$. Its circumference lies strictly in the first quadrant exactly when $-a>R$ and $-b>R$.\n\nThus $a<0$, $b<0$, $0<R^2<a^2$ and $0<R^2<b^2$. Substituting for $R^2$ gives $c>b^2$, $c>a^2$ and $c<a^2+b^2$, which combine to the stated condition.\n\nEquality at the lower bound permits tangency to an axis, which the open quadrant excludes. Equality at the upper bound gives a point rather than a nondegenerate circle. A larger value gives no real circle.",
+      "tip": "Common error. Checking only that the centre is in the first quadrant, or allowing an axis tangent."
+    },
+    {
+      "module": "P2",
+      "n": 16,
+      "topic": "Signed, squared and absolute geometric series",
+      "stem": "A geometric progression has first term $a>0$ and real common ratio $r$.\n\nBoth infinite series below converge, and\n\n$\\sum_{n=1}^{\\infty}ar^{n-1}=2$, while $\\sum_{n=1}^{\\infty}(ar^{n-1})^2=12$.\n\nWhat is $\\sum_{n=1}^{\\infty}|ar^{n-1}|$?",
+      "options": [
+        "$4$",
+        "$3$",
+        "$8$",
+        "$2\\sqrt3$",
+        "$2$",
+        "$12$",
+        "$6$"
+      ],
+      "answer": "G",
+      "solution": "Since $a>0$ and the series converge, $|r|<1$. We have $a/(1-r)=2$ and $a^2/(1-r^2)=12$. Substituting $a=2(1-r)$ gives $4(1-r)/(1+r)=12$.\n\nThus $r=-1/2$ and $a=3$. The absolute values form a geometric progression with first term $3$ and ratio $1/2$, so their sum is $3/(1-1/2)=6$.\n\nCheck: the original signed sum is $3/(3/2)=2$ and the sum of squares is $9/(3/4)=12$. Assuming a positive ratio would rule out the actual solution.",
+      "tip": "Common error. Confusing the square of a sum with the sum of squares, or silently imposing r positive."
+    },
+    {
+      "module": "P2",
+      "n": 17,
+      "topic": "A sharp bound for selections of coloured counters",
+      "stem": "A bag contains $n$ counters, where $n\\geq29$. Each counter is red, blue or green.\n\nEvery possible selection of $29$ counters contains at least $3$ red counters, at least $5$ blue counters and strictly more green counters than red counters.\n\nWhat is the largest possible value of $n$?",
+      "options": [
+        "$36$",
+        "$32$",
+        "$38$",
+        "$34$",
+        "$35$",
+        "$37$",
+        "$33$"
+      ],
+      "answer": "D",
+      "solution": "Write $n=29+k$. Making a selection means leaving out $k$ counters. There must be at least $k+3$ red and $k+5$ blue counters, since we could leave out as many as possible of either colour.\n\nThere must be more than $k$ green counters, otherwise a selection with no green would be possible. Leave out $k$ green counters. All the red counters remain, so the original number of green counters must be at least $k+(k+3)+1=2k+4$.\n\nAdding the three bounds gives $29+k\\geq4k+12$. Hence $3k\\leq17$, so $k\\leq5$.\n\nWith $8$ red, $10$ blue and $16$ green counters, omitting any five leaves at least $3$ red, $5$ blue and $11$ green. At most $8$ are red, so the strict comparison always holds. Thus $34$ is attainable.",
+      "tip": "Different selections can give the three worst cases. The same bag must withstand them all."
+    },
+    {
+      "module": "P2",
+      "n": 18,
+      "topic": "A new definition, closure and impossibility",
+      "stem": "A nonempty finite set $S$ consists of real numbers other than $0$ and $1$.\n\nFor every $x\\in S$, both $1-x$ and $1/x$ also belong to $S$.\n\nWhat is the least possible number of elements of $S$?",
+      "options": [
+        "$3$",
+        "$1$",
+        "$4$",
+        "$6$",
+        "$2$",
+        "$5$"
+      ],
+      "answer": "A",
+      "solution": "The set $\\{-1,1/2,2\\}$ satisfies both closure conditions, so three elements are possible. A one-element set would require simultaneously $x=1-x$ and $x=1/x$, which is impossible.\n\nSuppose there were two distinct elements $x,y$. The map $z\\mapsto1-z$ must permute them. It cannot fix both, since its only fixed point is $1/2$, so it swaps them and $x+y=1$.\n\nLikewise $z\\mapsto1/z$ must permute the set. Its only allowed real fixed point is $-1$; it cannot fix both distinct elements, so it must swap them and $xy=1$. But two real numbers with sum $1$ and product $1$ would solve $t^2-t+1=0$, whose discriminant is negative. Thus two are impossible and the minimum is three.",
+      "tip": "Common error. Finding a closed set without ruling out smaller ones, or checking only one transformation."
+    },
+    {
+      "module": "P2",
+      "n": 19,
+      "topic": "A functional identity, cancellation and endpoint logic",
+      "stem": "A continuous function $f$ is defined on the real line and satisfies $f(x+1)=-f(x)$ for every real $x$.\n\nConsider the statements:\n\nI. $\\int_a^{a+2}f(x)\\,dx=0$ for every real $a$.\n\nII. Every open interval $(a,a+1)$ contains a zero of $f$.\n\nIII. $[f(x+1)]^2=[f(x)]^2$ for every real $x$.\n\nWhich must be true?",
+      "options": [
+        "None of them",
+        "I only",
+        "II only",
+        "III only",
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "answer": "F",
+      "solution": "The integral over $[a+1,a+2]$ is the negative of that over $[a,a+1]$, by shifting the variable by one and using the given identity. Their sum is zero, proving I. Squaring the identity proves III.\n\nII is false. For example, $f(x)=\\sin(\\pi x)$ has the required relation but is positive on the open interval $(0,1)$ and has zeros only at its endpoints there. The identity for this example follows directly from the unit-circle interpretation of sine.\n\nContinuity guarantees a zero in the closed interval $[a,a+1]$, because endpoint values are opposite or both zero. It does not guarantee a zero in the open interval.",
+      "tip": "Common error. Invoking a sign-change argument when the only zeros may be the endpoints."
+    },
+    {
+      "module": "P2",
+      "n": 20,
+      "topic": "Completing a contradiction about prime terms",
+      "stem": "A positive integer $k$ leaves remainder $1$ when divided by $3$. A sequence satisfies $u_{n+1}=u_n^2-k$ for $n\\geq1$.\n\nSuppose, for a contradiction, that every term is prime. If $u_j\\ne3$, its square leaves remainder $1$ when divided by $3$. Thus $u_{j+1}$ is divisible by $3$ and must be $3$.\n\nHence one of the first two terms is $3$. Write $u_i=3$. Then $u_{i+1}=9-k$ leaves remainder $2$ when divided by $3$, so $u_{i+2}=3$.\n\nThe equation $u_{i+2}=3$ gives two candidate values of $k$. Which pair gives these values in the following order?\n\nFirst, the value that fails the remainder condition on $k$.\nSecond, the value that satisfies this condition but makes $u_{i+1}$ non-prime.",
+      "options": [
+        "$3,\\ 16$",
+        "$6,\\ 13$",
+        "$9,\\ 10$",
+        "$10,\\ 9$",
+        "$13,\\ 6$",
+        "$16,\\ 3$"
+      ],
+      "answer": "B",
+      "solution": "Substituting $u_{i+1}=9-k$ gives $(9-k)^2-k=3$, so $k^2-19k+78=0$. Factorising gives $(k-6)(k-13)=0$.\n\nFor $k=6$ the remainder on division by $3$ is $0$, so this candidate fails the original condition.\n\nFor $k=13$ the remainder is $1$, but $u_{i+1}=9-13=-4$ cannot be prime. These are the only candidates, completing the contradiction. The requested order is $6,13$.",
+      "tip": "The quadratic is necessary. Each root must also pass the original arithmetic conditions."
+    },
+    {
+      "module": "biology",
+      "n": 1,
+      "topic": "Finding the concentration for zero net water movement",
+      "stem": "Potato cylinders were placed in sucrose solutions for $2$ hours. The table and graph show the mean percentage change in mass.\n\nAssume a linear relationship between the two concentrations on either side of zero change. Which value is the closest estimate of the concentration, in $\\mathrm{mol\\,dm^{-3}}$, giving zero mean change in mass?",
+      "options": [
+        "$0.20$",
+        "$0.27$",
+        "$0.33$",
+        "$0.45$",
+        "$0.60$"
+      ],
+      "answer": "C",
+      "solution": "Between $0.2$ and $0.4\\,\\mathrm{mol\\,dm^{-3}}$ the change in mass falls by $11$ percentage points. A fall of $7$ points reaches zero. The concentration is therefore $0.2+(7/11)\\times0.2=0.32727\\ldots\\,\\mathrm{mol\\,dm^{-3}}$. The closest estimate is $0.33\\,\\mathrm{mol\\,dm^{-3}}$.",
+      "tip": "Use the fraction of the vertical change needed to reach zero to find the same fraction of the horizontal interval.",
+      "diagram": "revSB01.svg",
+      "alt": "Mean mass changes at sucrose concentrations of 0, 0.2, 0.4 and 0.6 moles per cubic decimetre are +18, +7, −4 and −15 percent respectively.",
+      "table": [
+        [
+          "Sucrose ($\\mathrm{mol\\,dm^{-3}}$)",
+          "0.0",
+          "0.2",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "Change in mass ($\\%$)",
+          "$+18$",
+          "$+7$",
+          "$-4$",
+          "$-15$"
+        ]
+      ]
+    },
+    {
+      "module": "biology",
+      "n": 14,
+      "topic": "Changing gas gradients",
+      "stem": "In a model of gas exchange, the air in an alveolus changes from mixture P to mixture Q. The incoming blood and exchange surface remain unchanged. A gas diffuses from higher to lower partial pressure. Which statements are correct at the point where blood enters the capillary?\n\n1. Oxygen enters the blood with either mixture.\n2. Changing to Q reverses the direction of net carbon dioxide diffusion.\n3. The magnitude of the carbon dioxide pressure difference is greater with Q than with P.",
+      "options": [
+        "None of them",
+        "1 only",
+        "2 only",
+        "3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": "E",
+      "solution": "The oxygen pressure is higher in both air mixtures than in the incoming blood, so statement 1 is true. With P, carbon dioxide moves from blood to air, down a difference of $6.1-5.3=0.8\\,\\mathrm{kPa}$. With Q it moves from air to blood, down a difference of $6.5-6.1=0.4\\,\\mathrm{kPa}$. The direction reverses but the difference is smaller. Statement 2 is true and 3 is false.",
+      "tip": "For each gas, establish direction first. Then compare the absolute sizes of the differences.",
+      "table": [
+        [
+          "Location",
+          "Oxygen (kPa)",
+          "Carbon dioxide (kPa)"
+        ],
+        [
+          "Incoming blood",
+          "5.3",
+          "6.1"
+        ],
+        [
+          "Alveolar air P",
+          "13.3",
+          "5.3"
+        ],
+        [
+          "Alveolar air Q",
+          "10.0",
+          "6.5"
+        ]
+      ]
+    },
+    {
+      "module": "biology",
+      "n": 18,
+      "topic": "Antibody response to repeated exposure",
+      "stem": "A person receives the same dose of antigen X on days 0 and 28. The graph shows the concentration of antibodies against X.\n\nWhat is the ratio of the second peak to the first, and which mechanism best explains the stronger second response?",
+      "options": [
+        "$4:1$. Antigen-specific memory lymphocytes respond.",
+        "$2:1$. Remaining antibody molecules reproduce.",
+        "$2:1$. Antigen-specific memory lymphocytes respond.",
+        "$4:1$. Existing antibodies change their specificity.",
+        "$4:1$. Phagocytes produce antibodies.",
+        "$2:1$. Phagocytes produce antibodies."
+      ],
+      "answer": "A",
+      "solution": "The peaks are $20$ and $80$ units, giving a ratio of $80:20=4:1$. The first exposure forms memory lymphocytes specific to X. When these cells encounter X again, they produce a faster and larger response. Existing antibody molecules retain their specificity and cannot reproduce. Plasma cells secrete antibodies. Phagocytes engulf particles.",
+      "tip": "Read both heights from the same scale before evaluating the mechanism.",
+      "diagram": "revSB18.svg",
+      "alt": "Same antigen given on days 0 and 28. Days 0 to 70 run horizontally. The antibody concentration first peaks at 20 units on day 12, returning to zero on day 26. It peaks again at 80 on day 36, then declines."
+    },
+    {
+      "module": "chemistry",
+      "n": 10,
+      "topic": "Resolving overlapping spots",
+      "stem": "Pure dyes 1, 2, 3 and 4 and a sample M are analysed by paper chromatography in two solvents. M contains only dyes from this set. Every dye present gives a visible spot at the same height as its standard in each run. Spots at the same height in one lane appear as a single spot.\n\nWhich dyes are present in M?",
+      "options": [
+        "2 only",
+        "3 only",
+        "1 and 3 only",
+        "2 and 4 only",
+        "2 and 3 only",
+        "1, 2 and 3 only",
+        "2, 3 and 4 only"
+      ],
+      "answer": "E",
+      "solution": "In solvent Y the single spot for M coincides with the spots of 2 and 3. Dye 1 would give an extra low spot and dye 4 would give an extra middle spot. In solvent X the two spots for M require at least two dyes. Since X separates 2 and 3, both must be present.",
+      "tip": "Use a missing spot to rule out dyes before counting how many remain possible.",
+      "diagram": "revSC10.svg",
+      "alt": "Two chromatograms with five lanes labelled 1, 2, 3, 4 and M. In solvent X, 1 and 2 have equal high spots, 3 and 4 equal low spots, and M has both spots. In solvent Y, 1 is low, 2 and 3 are at the same high level, 4 is in the middle, and M has one high spot."
+    },
+    {
+      "module": "chemistry",
+      "n": 19,
+      "topic": "Copper balance with two anodes",
+      "stem": "A cell contains $250\\,\\mathrm{cm^3}$ of $0.80\\,\\mathrm{mol\\,dm^{-3}}$ copper(II) sulfate solution. Two anodes are connected to the same positive terminal. One is copper and the other is inert graphite. The copper anode releases $\\mathrm{Cu^{2+}}$ ions. The cathode gains $6.40\\,\\mathrm{g}$ of copper. No other process adds or removes copper ions.\n\nThe final solution, still $250\\,\\mathrm{cm^3}$, is mixed thoroughly. A $25.0\\,\\mathrm{cm^3}$ sample contains $0.0160\\,\\mathrm{mol}$ of $\\mathrm{Cu^{2+}}$ ions. What mass did the copper anode lose? Use $A_{\\mathrm r}(\\mathrm{Cu})=64$.",
+      "options": [
+        "$1.024\\,\\mathrm{g}$",
+        "$2.56\\,\\mathrm{g}$",
+        "$3.84\\,\\mathrm{g}$",
+        "$6.40\\,\\mathrm{g}$",
+        "$8.96\\,\\mathrm{g}$",
+        "$10.24\\,\\mathrm{g}$"
+      ],
+      "answer": "C",
+      "solution": "The initial solution contains $0.250\\times0.80=0.200\\,\\mathrm{mol}$ of copper ions. The final solution contains $10\\times0.0160=0.160\\,\\mathrm{mol}$. The cathode removed $6.40/64=0.100\\,\\mathrm{mol}$, but the net loss was only $0.040\\,\\mathrm{mol}$. The copper anode supplied $0.100-0.040=0.060\\,\\mathrm{mol}$, equivalent to $0.060\\times64=3.84\\,\\mathrm{g}$.",
+      "tip": "Balance the copper in the whole cell. The fall in the amount dissolved is only part of the cathode gain."
+    },
+    {
+      "module": "chemistry",
+      "n": 25,
+      "topic": "Identifying a salt from successive tests",
+      "stem": "A solution contains one of five salts. The possibilities are copper(II) chloride, copper(II) bromide, copper(II) sulfate, iron(II) chloride and sodium bromide.\n\nSodium hydroxide produces a blue precipitate. A second portion, acidified with dilute nitric acid, gives no precipitate with barium nitrate.\n\nWhich test on a fresh portion would distinguish the two remaining salts, and which observation would identify the bromide? Use dilute nitric acid for acidification and standard test concentrations.",
+      "options": [
+        "Acidified silver nitrate gives a yellow precipitate.",
+        "Acidified barium chloride gives a white precipitate.",
+        "Excess sodium hydroxide dissolves the blue precipitate.",
+        "A flame test gives a blue-green flame.",
+        "Acidified silver nitrate gives a white precipitate.",
+        "Acidified silver nitrate gives a cream precipitate."
+      ],
+      "answer": "F",
+      "solution": "The blue precipitate identifies copper(II) ions. The negative barium test excludes sulfate, leaving copper(II) chloride and copper(II) bromide. Adding dilute nitric acid and then silver nitrate gives white silver chloride or cream silver bromide. A blue-green flame would detect copper in either salt.",
+      "tip": "Track which ion is common to both surviving salts. Only a test for the other ion can separate them."
+    },
+    {
+      "module": "maths1",
+      "n": 1,
+      "topic": "Bounds on a ratio",
+      "stem": "A rectangular card has length $12$ cm and width $8$ cm, both measured to the nearest centimetre. What is the least upper bound for the ratio of its actual length to its actual width?",
+      "solution": "The actual length $L$ and width $W$ in centimetres satisfy $11.5\\le L<12.5$ and $7.5\\le W<8.5$. The ratio increases as $L$ increases or $W$ decreases. Thus $L/W<12.5/7.5=5/3$. Taking $W=7.5$ and $L$ arbitrarily close to $12.5$ shows that no smaller upper bound works.",
+      "tip": "Use the lower bound of the denominator when looking for the upper bound of a positive ratio.",
+      "options": [
+        "$\\frac{23}{17}$",
+        "$\\frac{25}{17}$",
+        "$\\frac32$",
+        "$\\frac{23}{15}$",
+        "$\\frac{25}{16}$",
+        "$\\frac53$"
+      ],
+      "answer": "F"
+    },
+    {
+      "module": "maths1",
+      "n": 9,
+      "topic": "Trigonometry in a trapezium",
+      "stem": "In the trapezium $PQRS$, $PS\\parallel QR$ and the angles at $R$ and $S$ are right angles. Given that $RS=21$, $\\angle QPS=30^\\circ$ and $\\tan\\theta=\\frac43$, where $\\theta=\\angle RSQ$, what is the length of $PS$?",
+      "solution": "In triangle $QRS$, $QR=RS\\tan\\theta=21\\times\\frac43=28$. Drop a perpendicular from $Q$ to $PS$ at $H$. The rectangle $HQRS$ gives $HS=28$ and $QH=21$. Then $PH=21/\\tan30^\\circ=21\\sqrt3$, so $PS=28+21\\sqrt3$.",
+      "tip": "For the angle at $S$ the vertical side is adjacent. For the angle at $P$ the vertical distance is opposite.",
+      "options": [
+        "$21+7\\sqrt3$",
+        "$28+7\\sqrt3$",
+        "$\\frac{63}{4}+21\\sqrt3$",
+        "$21+21\\sqrt3$",
+        "$28+21\\sqrt3$",
+        "$21+28\\sqrt3$"
+      ],
+      "answer": "E",
+      "diagram": "revMtrap.svg",
+      "alt": "PS and QR are horizontal, with QR the shorter side. RS is vertical on the right. SQ is the diagonal. The 30 degree angle lies at P. The angle marked theta is between SR and SQ."
+    },
+    {
+      "module": "maths1",
+      "n": 13,
+      "topic": "Intersections with horizontal lines",
+      "stem": "The graph of $y=g(x)$ consists of the straight line segments shown, including both endpoints. Each grid square has side length $1$. For which value of $k$ do the two lines $y=k$ and $y=-k$ meet the graph at a total of five distinct points?",
+      "solution": "At height $2$ there is one crossing on the left and one point at the right endpoint. At height $-2$ there are two crossings near the first minimum and a single point at the second minimum. This gives $2+3=5$. Below $k=2$ the lower line meets all four segments separately and the upper line meets at least two. Above $k=2$ only the first two segments can contribute, giving at most three points.",
+      "tip": "Count a meeting at a shared vertex once, even though two segments reach it.",
+      "options": [
+        "$\\frac12$",
+        "$1$",
+        "$\\frac32$",
+        "$2$",
+        "$\\frac52$",
+        "$3$"
+      ],
+      "answer": "D",
+      "diagram": "revMlevels.svg",
+      "alt": "Straight segments join the points (−4, 3), (−1, −3), (2, 1), (5, −2) and (7, 2), including both endpoints."
+    },
+    {
+      "module": "maths1",
+      "n": 19,
+      "topic": "Vectors in a parallelogram",
+      "stem": "The vertices of a parallelogram are $O,A,C,B$ in order, with $\\overrightarrow{OA}=\\mathbf a$ and $\\overrightarrow{OB}=\\mathbf b$. The point $P$ lies on $AC$ with $AP:PC=1:2$. The point $Q$ is the midpoint of $OB$. Which expression equals $\\overrightarrow{PQ}$?",
+      "solution": "Since $\\overrightarrow{AC}=\\mathbf b$ and $AP$ is one third of $AC$, $\\overrightarrow{OP}=\\mathbf a+\\frac13\\mathbf b$. Also $\\overrightarrow{OQ}=\\frac12\\mathbf b$. Subtracting in the direction of travel gives $\\overrightarrow{PQ}=\\overrightarrow{OQ}-\\overrightarrow{OP}=-\\mathbf a+\\frac16\\mathbf b$.",
+      "tip": "Check the direction by tracing the route from $P$ back to $O$, then from $O$ to $Q$.",
+      "options": [
+        "$\\mathbf a+\\frac16\\mathbf b$",
+        "$-\\mathbf a+\\frac16\\mathbf b$",
+        "$-\\mathbf a-\\frac16\\mathbf b$",
+        "$\\mathbf a-\\frac16\\mathbf b$",
+        "$-\\mathbf a+\\frac13\\mathbf b$",
+        "$-\\mathbf a+\\frac56\\mathbf b$"
+      ],
+      "answer": "B"
+    },
+    {
+      "module": "maths1",
+      "n": 24,
+      "topic": "Interpreting grouped scatter data",
+      "stem": "A gardener records how much water ten plots receive and the mass of fruit each produces. Each plot grows one of two varieties, X or Y. Which statements are supported by the scatter diagram?\n\nI. Within each variety there is a negative correlation between water supplied and fruit yield.\n\nII. The five plots receiving the most water have a mean yield exactly $3$ kg higher than that of the other five.\n\nIII. The results establish that reducing the water supplied to a plot will increase its yield.",
+      "solution": "Within each variety the points trend downwards from left to right, so I holds. The five wettest plots are all variety Y. Their yields total $10+9+9+8+7=43$ kg. The other five total $7+6+6+5+4=28$ kg. The mean difference is $(43-28)/5=3$ kg, so II holds. III does not follow. Other differences between plots, such as soil quality, could explain the pattern.",
+      "tip": "Look at one set of symbols at a time before comparing the two groups. An association alone cannot establish cause and effect.",
+      "options": [
+        "None",
+        "I only",
+        "II only",
+        "III only",
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "answer": "E",
+      "diagram": "revMplots.svg",
+      "alt": "Water in litres and fruit in kilograms. Variety X has points (2,7), (3,6), (4,6), (5,5), (6,4). Variety Y has points (7,10), (8,9), (9,9), (10,8), (11,7)."
+    },
+    {
+      "n": 2,
+      "topic": "Conjugate surds and integer bounds",
+      "stem": "What is the greatest integer less than $(\\sqrt3+\\sqrt2)^6$?",
+      "options": [
+        "$484$",
+        "$485$",
+        "$969$",
+        "$970$",
+        "$999$",
+        "$1000$"
+      ],
+      "answer": "C",
+      "solution": "Put $u=5+2\\sqrt6$ and $v=5-2\\sqrt6$. These are the squares of $\\sqrt3+\\sqrt2$ and $\\sqrt3-\\sqrt2$ respectively. Since $u+v=10$ and $uv=1$, we have $u^3+v^3=10^3-3(1)(10)=970$. Now $0<v<1$, so $969<u^3<970$. The greatest integer below $u^3$ is $969$.",
+      "tip": "Adding the conjugate produces an exact integer. Check which side of that integer the original power lies on.",
+      "module": "maths2"
+    },
+    {
+      "n": 3,
+      "topic": "Logarithms in reciprocal bases",
+      "stem": "Real numbers $x>y>1$ satisfy $xy=8$ and $\\log_x y+\\log_y x=\\frac{10}{3}$. What is $x^2+y^2$?",
+      "options": [
+        "$9\\sqrt2$",
+        "$16\\sqrt2$",
+        "$18\\sqrt2$",
+        "$20\\sqrt2$",
+        "$32$",
+        "$36$",
+        "$72$"
+      ],
+      "answer": "C",
+      "solution": "Put $t=\\log_y x$. Since $x>y>1$, $t>1$. Now $x=y^t$ gives $y=x^{1/t}$, so $\\log_x y=1/t$. Hence $t+1/t=10/3$ and $3t^2-10t+3=(3t-1)(t-3)=0$. Only $t=3$ is possible. Substituting $x=y^3$ into $xy=8$ gives $y^4=8$. Thus $y^2=2\\sqrt2$ and $x^2=y^6=8y^2$. The sum is $9y^2=18\\sqrt2$.",
+      "tip": "Write each logarithm as an exponent and use $x>y$ to select the larger root.",
+      "module": "maths2"
+    },
+    {
+      "n": 6,
+      "topic": "Two sectors rolled into cones",
+      "stem": "A circular sheet of radius $10$ cm is cut into two sectors. Each sector is rolled into a right circular cone, with the radial edges meeting without overlap. The squares of the perpendicular heights of the cones differ by $20$ cm$^2$. A cone of base radius $r$ and perpendicular height $h$ has volume $V=\\frac13\\pi r^2h$. What is the volume of the cone with the larger base divided by the volume of the other cone?",
+      "options": [
+        "$\\frac{3}{2}$",
+        "$\\frac{9}{4}$",
+        "$\\frac{27}{8}$",
+        "$\\frac{\\sqrt{21}}{9}$",
+        "$\\frac{4\\sqrt{21}}{21}$",
+        "$\\frac{3\\sqrt{21}}{7}$",
+        "$\\frac{4\\sqrt{21}}{9}$",
+        "$\\frac{9\\sqrt{21}}{16}$"
+      ],
+      "answer": "F",
+      "solution": "Write $r>s$ for the base radii in cm. The two base circumferences together use the full arc, so $r+s=10$. Both slant heights are $10$, so the difference of the squared perpendicular heights is $r^2-s^2=20$. Thus $r-s=2$, giving $r=6$ and $s=4$. The corresponding heights are $8$ and $2\\sqrt{21}$. The volume ratio is $\\frac{36\\times8}{16\\times2\\sqrt{21}}=\\frac{3\\sqrt{21}}{7}$.",
+      "tip": "The larger base goes with the smaller perpendicular height.",
+      "module": "maths2"
+    },
+    {
+      "n": 14,
+      "topic": "Extrema on a closed interval",
+      "stem": "For a real number $a$, let $m$ and $M$ be the minimum and maximum of $(x-a)^2$ on $1\\leq x\\leq5$. For each value of $a$ satisfying $M=16m+9$, calculate $(a-1)^2$. What is the sum of these results?",
+      "options": [
+        "$10$",
+        "$26$",
+        "$35$",
+        "$36$",
+        "$40$",
+        "$56$"
+      ],
+      "answer": "D",
+      "solution": "If $1\\leq a\\leq5$, then $m=0$. The farther endpoint must be $3$ units from $a$, giving $a=2$ or $4$. If $a$ lies outside the interval, let $d>0$ be its distance from the nearer endpoint. Then $(d+4)^2=16d^2+9$, so $(d-1)(15d+7)=0$. Thus $d=1$, giving $a=0$ or $6$. The required sum is $(-1)^2+1^2+3^2+5^2=36$.",
+      "tip": "The minimum is zero only when the vertex lies in the specified interval.",
+      "module": "maths2"
+    },
+    {
+      "n": 15,
+      "topic": "Polynomial remainder at paired roots",
+      "stem": "The roots of $x^2-3x+1=0$ are $r$ and $3-r$, with $r(3-r)=1$. When $(x+1)P(x)$ is divided by $x^2-3x+1$, the remainder is $2x+3$. Here $P$ is a polynomial. What is the remainder when $P(x)P(3-x)$ is divided by the same quadratic?",
+      "options": [
+        "$\\frac{13}{5}$",
+        "$5$",
+        "$\\frac{27}{5}$",
+        "$\\frac{31}{5}$",
+        "$\\frac{31}{4}$",
+        "$31$"
+      ],
+      "answer": "D",
+      "solution": "Put $s=3-r$. Substituting the roots gives $(r+1)P(r)=2r+3$ and $(s+1)P(s)=2s+3$. As $r+s=3$ and $rs=1$, multiplying gives $P(r)P(s)=\\frac{4rs+6(r+s)+9}{rs+r+s+1}=\\frac{31}{5}$. The product $P(x)P(3-x)$ takes this value at both roots. Its remainder has degree at most one, so equal values at two distinct points force the constant remainder $31/5$.",
+      "tip": "The substitution $x\\mapsto3-x$ exchanges the roots of the divisor.",
+      "module": "maths2"
+    },
+    {
+      "module": "physics",
+      "n": 3,
+      "topic": "Charging by induction",
+      "stem": "In each of two experiments a negatively charged rod is held near a neutral metal sphere without touching it. A switch is closed to earth the sphere.\n\nThe diagrams show the next stage. In X the switch has been opened first. In Y the rod has been taken far away first. In both cases enough time is allowed for charge to redistribute.\n\nThe rod is now taken far away in X and the switch is opened in Y. What are the final net charges on the spheres?",
+      "options": [
+        "X negative, Y positive",
+        "X negative, Y zero",
+        "X zero, Y zero",
+        "X zero, Y positive",
+        "X positive, Y negative",
+        "X positive, Y zero",
+        "X positive, Y positive"
+      ],
+      "answer": "F",
+      "solution": "With the rod nearby, electrons are repelled from the earthed sphere into the Earth. This leaves the sphere positively charged.\n\nIn X, opening the switch isolates the sphere. Moving the rod away redistributes the remaining charge but leaves the net charge positive.\n\nIn Y, the sphere is still earthed when the rod is removed. Electrons return from the Earth until the sphere is neutral. Opening the switch then leaves it neutral.",
+      "tip": "Identify whether electrons still have a path to the sphere at the instant the rod is moved away.",
+      "diagram": "revPH03.svg",
+      "alt": "Stage after the first action. In X a negative rod remains near the sphere and the earth switch is open. In Y the rod has been taken away and the earth switch is closed."
+    },
+    {
+      "module": "physics",
+      "n": 9,
+      "topic": "Terminal speed from discrete measurements",
+      "stem": "Objects X and Y weigh $6\\,\\mathrm{N}$ and $12\\,\\mathrm{N}$ respectively. The table gives their drag forces in air. For each object the drag increases continuously and strictly with speed. Ignore upthrust.\n\nLet $v_X$ and $v_Y$ be their terminal speeds in still air. Which statements must be true?\n\nI. $v_X$ is greater than $4\\,\\mathrm{m\\,s^{-1}}$.\n\nII. $v_Y$ is less than $6\\,\\mathrm{m\\,s^{-1}}$.\n\nIII. $v_X=v_Y$.",
+      "options": [
+        "None of them",
+        "I only",
+        "II only",
+        "III only",
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "answer": "E",
+      "solution": "At terminal speed the drag balances the weight. For X, $4<6<9$, so the terminal speed lies strictly between $4$ and $6\\,\\mathrm{m\\,s^{-1}}$. For Y, $8<12<18$, giving the same interval. Statements I and II follow.\n\nThe table does not fix either drag between measurements. At $5\\,\\mathrm{m\\,s^{-1}}$, for instance, the drags could be $6\\,\\mathrm{N}$ and $11\\,\\mathrm{N}$. Joining these values to the measured ones by straight segments satisfies the conditions, yet X then has the lower terminal speed. Statement III need not hold.",
+      "tip": "The ratio of the drags is known only at the three recorded speeds.",
+      "table": [
+        [
+          "Speed / $\\mathrm{m\\,s^{-1}}$",
+          "2",
+          "4",
+          "6"
+        ],
+        [
+          "Drag on X / N",
+          "1",
+          "4",
+          "9"
+        ],
+        [
+          "Drag on Y / N",
+          "2",
+          "8",
+          "18"
+        ]
+      ]
+    },
+    {
+      "module": "physics",
+      "n": 22,
+      "topic": "Induced voltage in a rotating coil",
+      "stem": "A simple a.c. generator rotates at constant speed in a uniform magnetic field. Its output has peak voltage $V$ and frequency $f$.\n\nAt position A the active sides of the coil move parallel to the field. A quarter-turn later, at B, they move perpendicular to the field. The rotation speed is then doubled, with no other change.\n\nWhich row gives the original voltage magnitudes at A and B and the new peak voltage and frequency?",
+      "options": [
+        "Row 1",
+        "Row 2",
+        "Row 3",
+        "Row 4",
+        "Row 5",
+        "Row 6",
+        "Row 7",
+        "Row 8"
+      ],
+      "answer": "G",
+      "solution": "At A the active sides move along the field lines and the induced voltage is zero. At B they cut field lines at the greatest rate, so the voltage magnitude is $V$.\n\nDoubling the rotation speed doubles the maximum rate of cutting field lines. The new peak voltage is $2V$. Each revolution still produces one cycle, so the new frequency is $2f$.",
+      "tip": "Separate the two positions during the first rotation from the later change of speed.",
+      "table": [
+        [
+          "Row",
+          "At A",
+          "At B",
+          "New peak",
+          "New frequency"
+        ],
+        [
+          "1",
+          "$V$",
+          "$0$",
+          "$V$",
+          "$2f$"
+        ],
+        [
+          "2",
+          "$V$",
+          "$0$",
+          "$2V$",
+          "$f/2$"
+        ],
+        [
+          "3",
+          "$V$",
+          "$0$",
+          "$2V$",
+          "$2f$"
+        ],
+        [
+          "4",
+          "$V$",
+          "$0$",
+          "$V/2$",
+          "$2f$"
+        ],
+        [
+          "5",
+          "$0$",
+          "$V$",
+          "$V$",
+          "$2f$"
+        ],
+        [
+          "6",
+          "$0$",
+          "$V$",
+          "$2V$",
+          "$f/2$"
+        ],
+        [
+          "7",
+          "$0$",
+          "$V$",
+          "$2V$",
+          "$2f$"
+        ],
+        [
+          "8",
+          "$0$",
+          "$V$",
+          "$V/2$",
+          "$2f$"
+        ]
+      ]
+    }
+  ]
+}

@@ -11,9 +11,11 @@ const FINGERPRINT = "ATTEMPTS_ROUTE_PATCH_v3_TMUA_SCORE9_20260306";
 
 // Never return the raw predictor metadata to a browser. Unmarked attempts
 // pre-date the October revision and retain their original solution books.
-function mockEdition(metadata: unknown) {
-  return metadata && typeof metadata === "object" && "mock_edition" in metadata &&
-    metadata.mock_edition === "october-2026-r2" ? { mock_edition: "october-2026-r2" } : {};
+function mockEdition(testId: string, metadata: unknown) {
+  if (!metadata || typeof metadata !== "object" || !("mock_edition" in metadata)) return {};
+  const edition = metadata.mock_edition;
+  return typeof edition === "string" && practiceSpec(testId, edition)
+    ? { mock_edition: edition } : {};
 }
 
 export async function GET(req: Request) {
@@ -80,7 +82,7 @@ export async function GET(req: Request) {
     const conversions = await conversionsFor(data ?? []);
     const attempts = (data ?? []).map(({ predictor_metadata, ...row }, idx) => ({
       ...row,
-      ...mockEdition(predictor_metadata),
+      ...mockEdition(row.test_id, predictor_metadata),
       attempt_settings: readTmuaPastPaperSettings(row.test_id, predictor_metadata),
       ...readTrustedPracticeResult(row.test_id, predictor_metadata, row.answers, row.score, conversions.get(row.test_id)),
       attempt_no: idx + 1,
@@ -130,7 +132,7 @@ export async function GET(req: Request) {
     void answers;
     return {
       ...row,
-      ...mockEdition(predictor_metadata),
+      ...mockEdition(row.test_id, predictor_metadata),
       attempt_settings: readTmuaPastPaperSettings(row.test_id, predictor_metadata),
       ...readTrustedPracticeResult(row.test_id, predictor_metadata, canonicalAnswers.get(row.id), row.score, conversions.get(row.test_id)),
       attempt_no: counts[row.test_id] ?? null,

@@ -1,0 +1,1539 @@
+{
+  "order": {
+    "maths1": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      26,
+      13,
+      14,
+      15,
+      16,
+      17,
+      24,
+      19,
+      20,
+      21,
+      25,
+      23,
+      12,
+      18,
+      22,
+      27
+    ]
+  },
+  "changes": [
+    {
+      "module": "P1",
+      "n": 1,
+      "topic": "A weighted sum of coefficients",
+      "stem": "The coefficient of $x^r$ in the expansion of $(2+x)^6$ is $a_r$.\n\nWhat is the value of $2a_2+4a_4+6a_6$?",
+      "options": [
+        "$726$",
+        "$732$",
+        "$486$",
+        "$1458$",
+        "$301$",
+        "$972$",
+        "$720$"
+      ],
+      "answer": "A",
+      "solution": "The terms in $x^2$, $x^4$ and $x^6$ have coefficients $15\\times 2^4=240$, $15\\times2^2=60$ and $1$.\n\nThe weighted sum is $2(240)+4(60)+6=726$.\n\nAlternatively, if $f(x)=(2+x)^6$, then $[f'(1)-f'(-1)]/2$ selects precisely these weighted coefficients. For odd $r$ the derivative term $ra_rx^{r-1}$ has the same value at $1$ and $-1$, so it cancels. For even $r$ the signs are opposite and the difference is $2ra_r$.",
+      "tip": "The power of $2$ is the number of factors from which you did not select $x$."
+    },
+    {
+      "module": "P1",
+      "n": 3,
+      "topic": "Lengths of logarithmic solution intervals",
+      "stem": "The real values of $x$ satisfying $\\log_x(4-x)>-1$ form two disjoint intervals.\n\nWhat is the sum of their lengths?",
+      "options": [
+        "$2\\sqrt{3}$",
+        "$4$",
+        "$4-\\sqrt{3}$",
+        "$1+\\sqrt{3}$",
+        "$2-\\sqrt{3}$",
+        "$3$",
+        "$2\\sqrt{3}-1$"
+      ],
+      "answer": "F",
+      "solution": "The domain is $0<x<4$, excluding $1$. Compare $\\log_x(4-x)$ with $\\log_x(1/x)$.\n\nFor $0<x<1$ the logarithm decreases, so $x(4-x)<1$. For $1<x<4$ it increases, so $x(4-x)>1$.\n\nThe boundary roots are $2\\pm\\sqrt{3}$. The intervals are $(0,2-\\sqrt{3})$ and $(1,2+\\sqrt{3})$. Their lengths sum to $(2-\\sqrt{3})+(1+\\sqrt{3})=3$.",
+      "tip": "The base varies. Split the domain at $1$ before comparing the arguments."
+    },
+    {
+      "module": "P1",
+      "n": 4,
+      "topic": "A trigonometric equation over three half-turns",
+      "stem": "What is the sum of all distinct solutions of $(1+\\sin x)^2=3\\cos^2 x$ in the interval $-\\pi<x<2\\pi$?",
+      "options": [
+        "$0$",
+        "$\\dfrac{\\pi}{2}$",
+        "$\\pi$",
+        "$\\dfrac{3\\pi}{2}$",
+        "$2\\pi$",
+        "$\\dfrac{5\\pi}{2}$",
+        "$3\\pi$"
+      ],
+      "answer": "E",
+      "solution": "Replacing $\\cos^2x$ by $(1-\\sin x)(1+\\sin x)$ gives $(1+\\sin x)(4\\sin x-2)=0$.\n\nFor $\\sin x=-1$ the solutions are $-\\pi/2$ and $3\\pi/2$. For $\\sin x=1/2$ they are $\\pi/6$ and $5\\pi/6$. Each pair sums to $\\pi$, giving $2\\pi$.",
+      "tip": "Cancelling $1+\\sin x$ would remove two solutions."
+    },
+    {
+      "module": "P1",
+      "n": 5,
+      "topic": "Consecutive integers removed from a list",
+      "stem": "Two consecutive integers are deleted from the list $1,2,\\ldots,n$, where $n>2$.\n\nThe arithmetic mean of the remaining integers is $\\dfrac{46}{3}$.\n\nWhat is the smaller of the two deleted integers?",
+      "options": [
+        "$9$",
+        "$13$",
+        "$8$",
+        "$7$",
+        "$11$",
+        "$12$",
+        "$10$"
+      ],
+      "answer": "G",
+      "solution": "Deleting the two largest integers gives the least possible mean, $(n-1)/2$. Deleting the two smallest gives the greatest, $(n+3)/2$.\n\nSo $(n-1)/2\\leq46/3\\leq(n+3)/2$ and $28\\leq n\\leq31$. The remaining sum $46(n-2)/3$ must be an integer. Only $n=29$ works.\n\nThe deleted sum is $29\\times15-27\\times46/3=21$. The consecutive integers are $10$ and $11$.",
+      "tip": "First bound the length of the original list. The denominator of the mean then fixes it."
+    },
+    {
+      "module": "P1",
+      "n": 6,
+      "topic": "A tangent cutting a cubic",
+      "stem": "The tangent to $y=x^3-5x+2$ at the point where $x=2$ meets the curve again at $P$.\n\nWhat is the area enclosed by this tangent and the curve?",
+      "options": [
+        "$72$",
+        "$108$",
+        "$54$",
+        "$36$",
+        "$144$",
+        "$18$",
+        "$216$"
+      ],
+      "answer": "B",
+      "solution": "The gradient at $x=2$ is $3(2)^2-5=7$ and the point is $(2,0)$. The tangent is $y=7x-14$.\n\nCurve minus line is $x^3-12x+16=(x-2)^2(x+4)$. Thus $P$ has $x=-4$ and the curve lies above the line between the contacts.\n\nThe area is $[x^4/4-6x^2+16x]_{-4}^{2}=12-(-96)=108$.",
+      "tip": "The tangent contact gives a repeated factor in the difference of the two equations."
+    },
+    {
+      "module": "P1",
+      "n": 7,
+      "topic": "A pair of nested radicals",
+      "stem": "A positive real number $x$ satisfies $x=\\sqrt{5+\\sqrt{5-x}}$.\n\nWhat is the value of $x+\\sqrt{5-x}$?",
+      "options": [
+        "$\\sqrt{13}$",
+        "$4$",
+        "$\\sqrt{17}$",
+        "$\\sqrt{19}$",
+        "$\\sqrt{21}$",
+        "$1+\\sqrt{17}$"
+      ],
+      "answer": "C",
+      "solution": "Set $y=\\sqrt{5-x}$. Then $x^2=5+y$ and $y^2=5-x$. Subtraction gives $(x-y)(x+y)=x+y$.\n\nSince $x+y>0$, this implies $x-y=1$. Substituting $y=x-1$ yields $x^2-x-4=0$ and $x=(1+\\sqrt{17})/2$. Both $x$ and $y$ are positive, so the square roots have the required signs.\n\nThe requested sum is $2x-1=\\sqrt{17}$.",
+      "tip": "Treat the inner square root as a second unknown before squaring again."
+    },
+    {
+      "module": "P1",
+      "n": 8,
+      "topic": "Acute triangles in a regular polygon",
+      "stem": "Three distinct vertices of a regular nine-sided polygon are chosen at random. All sets of three vertices are equally likely.\n\nWhat is the probability that the triangle formed is acute-angled?",
+      "options": [
+        "$\\dfrac{5}{14}$",
+        "$\\dfrac{2}{7}$",
+        "$\\dfrac{9}{14}$",
+        "$\\dfrac{9}{28}$",
+        "$\\dfrac{5}{7}$",
+        "$\\dfrac{3}{14}$",
+        "$\\dfrac{3}{7}$"
+      ],
+      "answer": "A",
+      "solution": "There are $\\binom{9}{3}=84$ triangles. None is right-angled because no two vertices are diametrically opposite.\n\nAn obtuse triangle has one gap of at least five polygon sides between consecutive chosen vertices around the circle. This follows because the angle subtending that empty arc is half the central angle, so it exceeds $90^\\circ$. There can be only one such gap.\n\nStart just after that gap. There are nine choices of start and both remaining vertices must be among the next four clockwise. This counts $9\\binom{4}{2}=54$ obtuse triangles once each. The acute probability is $(84-54)/84=5/14$.",
+      "tip": "A long empty arc singles out a unique starting vertex. Counting the complement avoids rotational overcounting."
+    },
+    {
+      "module": "P1",
+      "n": 11,
+      "topic": "A high power and a quadratic divisor",
+      "stem": "What is the remainder when $x^{2027}+(x+1)^{2026}$ is divided by $x^2+x+1$?",
+      "options": [
+        "$0$",
+        "$2x$",
+        "$x-1$",
+        "$-1$",
+        "$-x-2$",
+        "$-2x-2$",
+        "$2x+2$"
+      ],
+      "answer": "F",
+      "solution": "Since $x^3-1=(x-1)(x^2+x+1)$, replacing $x^3$ by $1$ preserves the remainder. Also $x+1$ can be replaced by $-x^2$.\n\nThe expression therefore reduces to $x^{2027}+x^{4052}$. Both exponents leave remainder $2$ on division by $3$, so we get $2x^2$.\n\nFinally $x^2$ has remainder $-x-1$, giving $-2x-2$.",
+      "tip": "The final remainder must have degree less than two."
+    },
+    {
+      "module": "P1",
+      "n": 12,
+      "topic": "The longest chord with a fixed horizontal span",
+      "stem": "The points $P$ and $Q$ lie on the part of the curve $y=x(6-x)^2$ for which $1\\leq x\\leq6$. Their $x$-coordinates differ by $2$.\n\nWhat is the greatest possible length of $PQ$?",
+      "options": [
+        "$2\\sqrt{145}$",
+        "$2\\sqrt{122}$",
+        "$22$",
+        "$24$",
+        "$20$",
+        "$2\\sqrt{101}$"
+      ],
+      "answer": "B",
+      "solution": "Write the coordinates as $t$ and $t+2$, where $1\\leq t\\leq4$. With $f(t)=t^3-12t^2+36t$, the signed vertical change is $f(t+2)-f(t)=6t^2-36t+32=6(t-3)^2-22$.\n\nOn this interval the change ranges from $-22$ at $t=3$ to $2$ at $t=1$. The greatest vertical separation is therefore $22$.\n\nThe horizontal separation is fixed, so the greatest length is $\\sqrt{22^2+2^2}=2\\sqrt{122}$.",
+      "tip": "The largest absolute change can come from the smallest signed change."
+    },
+    {
+      "module": "P1",
+      "n": 13,
+      "topic": "The ambiguous triangle",
+      "stem": "Two non-congruent triangles $ABC$ have $AB=6$, $AC=4$ and $\\angle ABC=30^\\circ$.\n\nWhat is the positive difference between their areas?",
+      "options": [
+        "$6\\sqrt{3}$",
+        "$6\\sqrt{7}$",
+        "$\\dfrac{3\\sqrt{7}}{2}$",
+        "$2\\sqrt{7}$",
+        "$9\\sqrt{3}$",
+        "$3\\sqrt{7}$"
+      ],
+      "answer": "F",
+      "solution": "Let $D$ be the foot of the perpendicular from $A$ to the line $BC$. Then $AD=3$ and $BD=3\\sqrt{3}$.\n\nThe distance $DC$ is $\\sqrt{4^2-3^2}=\\sqrt{7}$. As $BD>DC$, both positions of $C$ are on the ray from $B$ through $D$.\n\nTheir bases differ by $2\\sqrt{7}$ and share height $3$. The area difference is $3\\sqrt{7}$.",
+      "tip": "Draw the two possible positions of $C$ on the same ray."
+    },
+    {
+      "module": "P1",
+      "n": 14,
+      "topic": "A finite sum of exponentials",
+      "stem": "Let $f(x)=\\dfrac{5^{2x}}{5^{2x}+5}$.\n\nWhat is the value of $\\displaystyle\\sum_{r=0}^{20} f\\left(\\dfrac{r}{21}\\right)$?",
+      "options": [
+        "$\\dfrac{59}{6}$",
+        "$10$",
+        "$\\dfrac{61}{6}$",
+        "$\\dfrac{21}{2}$",
+        "$\\dfrac{65}{6}$",
+        "$11$"
+      ],
+      "answer": "C",
+      "solution": "Divide numerator and denominator by $5^{2x}$ to write $f(x)=1/(1+5^{1-2x})$. Replacing $x$ by $1-x$ reverses the sign of this exponent. Thus $f(x)+f(1-x)=1$.\n\nThe terms with $r=1$ to $20$ pair as $r$ and $21-r$, giving ten pairs. The unpaired term is $f(0)=1/6$. The total is $61/6$.",
+      "tip": "Check which index is left over before multiplying by the number of pairs."
+    },
+    {
+      "module": "P1",
+      "n": 15,
+      "topic": "A changing sample space",
+      "stem": "A bag initially contains two red and four blue counters. A counter is picked at random and replaced by a new counter of the opposite colour. This procedure is carried out three times.\n\nGiven that the bag then contains three red counters, what is the probability that the second counter picked was red?",
+      "options": [
+        "$\\dfrac12$",
+        "$\\dfrac{6}{17}$",
+        "$\\dfrac13$",
+        "$\\dfrac{5}{17}$",
+        "$\\dfrac{2}{9}$",
+        "$\\dfrac25$"
+      ],
+      "answer": "B",
+      "solution": "A blue pick increases the red count by one. A red pick decreases it by one. The net increase of one requires two blue picks and one red pick.\n\nAll order probabilities have denominator $6^3$. For the orders RBB, BRB and BBR, their numerators are respectively $2\\times5\\times4=40$, $4\\times3\\times4=48$ and $4\\times3\\times4=48$.\n\nOnly BRB has red second, giving $48/(40+48+48)=6/17$.",
+      "tip": "The possible colour orders have different probabilities because each pick changes the bag."
+    },
+    {
+      "module": "P1",
+      "n": 16,
+      "topic": "Recovering an exact integral",
+      "stem": "For a quadratic polynomial $f$, the trapezium rule on $0\\leq x\\leq2$ gives $14$ using one strip and $10$ using two equal strips.\n\nWhat is $\\displaystyle\\int_0^2 f(x)\\,dx$?",
+      "options": [
+        "$6$",
+        "$12$",
+        "$14$",
+        "$8$",
+        "$10$",
+        "$\\dfrac{28}{3}$",
+        "$9$",
+        "$\\dfrac{26}{3}$"
+      ],
+      "answer": "H",
+      "solution": "Write $f(x)=a(x-1)^2+b(x-1)+c$. The one-strip estimate is $f(0)+f(2)=2a+2c=14$.\n\nThe two-strip estimate is $[f(0)+2f(1)+f(2)]/2=7+c=10$, giving $c=3$ and $a=4$.\n\nThe linear term integrates to zero by symmetry. The integral is $4\\int_{-1}^1 u^2\\,du+6=8/3+6=26/3$.",
+      "tip": "Centre the quadratic at the middle sample point. The unknown linear coefficient then cancels."
+    },
+    {
+      "module": "P1",
+      "n": 17,
+      "topic": "The distance to a space diagonal",
+      "stem": "A cuboid has mutually perpendicular edges $OA$, $OB$ and $OC$ of lengths $2$, $3$ and $6$, respectively. The corner opposite $O$ is $V$. The point $M$ is the midpoint of $AB$.\n\nWhat is the shortest distance from $M$ to the line segment $OV$?",
+      "options": [
+        "$\\dfrac67$",
+        "$\\dfrac{\\sqrt{61}}7$",
+        "$\\dfrac{\\sqrt{13}}{2}$",
+        "$\\dfrac{\\sqrt{13}}{7}$",
+        "$\\dfrac{3\\sqrt{61}}{14}$",
+        "$\\dfrac{13}{7}$",
+        "$\\dfrac{3\\sqrt{13}}7$"
+      ],
+      "answer": "G",
+      "solution": "Take $O=(0,0,0)$, $M=(1,3/2,0)$ and $V=(2,3,6)$. A point on the diagonal is $(2t,3t,6t)$ for $0\\leq t\\leq1$.\n\nThe squared distance is $(2t-1)^2+(3t-3/2)^2+36t^2=49t^2-13t+13/4$.\n\nThe minimum occurs at $t=13/98$, inside the segment. Its value is $13/4-169/196=468/196$, so the distance is $3\\sqrt{13}/7$.",
+      "tip": "Minimise the squared distance and check that the minimising point lies on the segment.",
+      "diagram": "revTcuboid.svg",
+      "alt": "OA and OB are adjacent edges of the base. OC is vertical. M is halfway along AB. A dashed line joins O to the opposite vertex V."
+    },
+    {
+      "module": "P1",
+      "n": 18,
+      "topic": "Counting differences of squares",
+      "stem": "How many ordered pairs $(x,y)$ of positive integers satisfy $x^2-y^2=2025$ with $x$ divisible by $3$?",
+      "options": [
+        "$8$",
+        "$2$",
+        "$7$",
+        "$3$",
+        "$4$",
+        "$15$",
+        "$5$",
+        "$1$"
+      ],
+      "answer": "E",
+      "solution": "If $3$ divides $x$, it also divides $y$, since $3$ divides $y^2$. Write $x=3u$ and $y=3v$. Then $(u-v)(u+v)=225=3^2\\times5^2$.\n\nThere are $3\\times3=9$ positive divisors, giving four unequal factor pairs and the equal pair $(15,15)$. The equal pair gives $v=0$ and is excluded.\n\nBoth factors in each remaining pair are odd, so their half-sum and half-difference recover positive integers $u,v$. There are four pairs.",
+      "tip": "Use the divisibility condition before listing factors, and exclude a zero second coordinate."
+    },
+    {
+      "module": "P1",
+      "n": 20,
+      "topic": "Four roots of a folded parabola",
+      "stem": "Which option gives the full set of positive real values of $m$ for which $|x^2-4x+3|=m(x-\\tfrac12)$ has four distinct real solutions?",
+      "options": [
+        "$0<m<4-2\\sqrt{3}$",
+        "$0<m<2$",
+        "$0<m\\leq3-\\sqrt{5}$",
+        "$0<m<3-\\sqrt{5}\\ \\text{or}\\ m>3+\\sqrt{5}$",
+        "$0<m<1$",
+        "$0<m<3-\\sqrt{5}$",
+        "$0<m<3+\\sqrt{5}$"
+      ],
+      "answer": "F",
+      "solution": "We require $x\\geq1/2$. Outside the interval $[1,3]$ use $x^2-4x+3-m(x-1/2)=0$. Its left side is positive at $1/2$, negative at $1$ and $3$, and tends to positive infinity. This gives exactly two roots, one on each side of $[1,3]$.\n\nInside $[1,3]$ use $x^2+(m-4)x+3-m/2=0$. This quadratic is positive at $1$ and $3$. For two roots inside, its vertex $2-m/2$ must be interior and its discriminant $m^2-6m+4$ must be positive.\n\nThe vertex condition gives $0<m<2$. The discriminant then reduces this to $0<m<3-\\sqrt{5}$. Equality at the upper end gives just one inner root.",
+      "tip": "A positive discriminant is only useful if the roots belong to the branch being solved."
+    },
+    {
+      "module": "P2",
+      "n": 1,
+      "topic": "Negating a statement about lines and circles",
+      "stem": "A collection of circles and a point $O$ are given. Consider the statement\n\n“Every straight line through $O$ meets at least one of the circles at two distinct points.”\n\nWhich is its negation?",
+      "options": [
+        "Some line through $O$ meets each circle at most once.",
+        "Some line through $O$ misses every circle.",
+        "Some line through $O$ is tangent to every circle.",
+        "Every line through $O$ meets some circle at most once.",
+        "There is a circle which some straight line through $O$ misses.",
+        "There is a circle which every line through $O$ meets at most once."
+      ],
+      "answer": "A",
+      "solution": "For the statement to fail we need a single line through $O$ for which no circle gives two distinct intersections.\n\nA straight line can meet a circle at zero, one or two points. Thus on that one line each circle must give at most one point. Individual circles may be missed or touched, so requiring all to be missed or all to be touched is too strong. Finding a line that misses just one particular circle is insufficient. A circle centred at $O$ could still meet every such line twice.",
+      "tip": "Keep the same exceptional line when considering every circle."
+    },
+    {
+      "module": "P2",
+      "n": 2,
+      "topic": "A necessary condition for a bound",
+      "stem": "Real numbers $x$ and $y$ satisfy $x+y=1$.\n\nWhich condition is necessary but not sufficient for $x^2+y^2<\\dfrac34$?",
+      "options": [
+        "$xy>\\dfrac18$",
+        "$xy<\\dfrac14$",
+        "$xy>\\dfrac15$",
+        "$|x-y|<\\dfrac12$",
+        "$x=y$",
+        "$xy>0$"
+      ],
+      "answer": "F",
+      "solution": "Since $x^2+y^2=1-2xy$, the target is equivalent to $xy>1/8$. This implies $xy>0$, but $x=1/10$, $y=9/10$ give a positive product below $1/8$.\n\nThe bound $xy>1/5$ is stronger than required. So is $|x-y|<1/2$, since $(x-y)^2=1-4xy$ gives $xy>3/16$. Equality of $x,y$ is sufficient too. For example, $x=1/4$, $y=3/4$ satisfy the target without satisfying any of these stronger conditions. The condition $xy<1/4$ fails at $x=y=1/2$, which satisfies the target, so it is not necessary.",
+      "tip": "Translate each condition into a bound on one quantity before comparing the implications."
+    },
+    {
+      "module": "P2",
+      "n": 3,
+      "topic": "The first invalid deduction",
+      "stem": "Suppose $a,b$ are non-zero real numbers with $a<b$. A student attempts to prove that $1/a>1/b$.\n\nI. $b-a>0$.\nII. $(b-a)^2>0$.\nIII. $\\dfrac{(b-a)^2}{a^2b^2}>0$.\nIV. $\\dfrac{b-a}{ab}>0$.\nV. $\\dfrac1a>\\dfrac1b$.\n\nWhich is the first unjustified step, or are all five steps justified?",
+      "options": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "All five steps are justified."
+      ],
+      "answer": "D",
+      "solution": "I follows by subtraction. II squares a positive quantity, and III divides by a strictly positive quantity.\n\nIII shows that $(b-a)/(ab)$ is non-zero. Its sign has not been established. For $a=-1$ and $b=1$ the quotient is $-2$. Thus IV is the first invalid step. The rewrite from IV to V is algebraically correct.",
+      "tip": "The positive square root of $z^2$ is $|z|$."
+    },
+    {
+      "module": "P2",
+      "n": 4,
+      "topic": "Information from a derivative graph",
+      "stem": "The graph of the derivative of a polynomial $f$ consists of the parabola shown, with vertex $(2,-1)$ and zeros $1$ and $3$. Also $f(0)=0$.\n\nWhich statements are true?\n\nI. $f(1)>f(4)$.\nII. $f(3)=0$.\nIII. The equation $f(x)=1$ has three distinct real solutions.",
+      "options": [
+        "None of them",
+        "I only",
+        "II only",
+        "III only",
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "answer": "G",
+      "solution": "The graph gives $f'(x)=(x-2)^2-1=x^2-4x+3$. Integrating and using $f(0)=0$ gives $f(x)=x^3/3-2x^2+3x=x(x-3)^2/3$.\n\nNow $f(1)=4/3=f(4)$, so I is false. Also $f(3)=0$, proving II.\n\nThe function increases to $4/3$ at $1$, decreases to $0$ at $3$ and then increases again. It takes the value $1$ exactly once on each of these three intervals, proving III.",
+      "tip": "The zero heights on the diagram refer to the derivative. Use the given function value to fix the integration constant.",
+      "diagram": "P2Q4.svg"
+    },
+    {
+      "module": "P2",
+      "n": 5,
+      "topic": "A remainder cycle",
+      "stem": "The positive integers $u_1,u_2,\\ldots$ satisfy $u_{n+1}=2u_n+1$.\n\nWhich statements are true for every choice of $u_1$?\n\nI. If $7$ divides $u_n$, then $7$ divides $u_{n+3}$.\nII. At least one of $u_1,u_2,u_3$ is divisible by $7$.\nIII. If $7$ divides $u_{n+2}$, then $7$ divides $u_n$.",
+      "options": [
+        "None of them",
+        "I only",
+        "II only",
+        "III only",
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "answer": "B",
+      "solution": "Two steps give $u_{n+2}=4u_n+3$. A third gives $u_{n+3}=8u_n+7$. So $u_{n+3}-u_n=7(u_n+1)$, proving I.\n\nWith $u_1=2$ the first three terms are $2,5,11$, none divisible by $7$. This disproves II.\n\nWith $u_1=1$ the first three terms are $1,3,7$. The third is divisible by $7$ but the first is not, disproving III. Only I holds for every starting value.",
+      "tip": "Look carefully at the number of steps in each implication. A return after three steps tells you little about the second step."
+    },
+    {
+      "module": "P2",
+      "n": 6,
+      "topic": "Disproving a statement about means",
+      "stem": "A student makes the following claim.\n\n“If two lists of five distinct positive integers have the same mean and the same range, then adding the same sixth integer to each list gives lists with the same median.”\n\nThe first list is $1,3,5,7,9$. Append $6$ to each list, even if it already occurs. Which second list gives a counterexample?",
+      "options": [
+        "$1,3,4,8,10$",
+        "$1,2,4,8,9$",
+        "$1,3,4,7,10$",
+        "$1,2,6,7,9$",
+        "$2,3,4,7,9$",
+        "$1,2,5,8,9$",
+        "$2,3,5,7,10$"
+      ],
+      "answer": "D",
+      "solution": "The required starting sum is $25$ and the range must be $8$. The first list becomes $1,3,5,6,7,9$ with median $11/2$.\n\nThe list $1,2,6,7,9$ has sum $25$ and range $8$. After insertion its middle pair is $6,6$, giving median $6$.\n\nThe other list meeting both starting conditions is $1,2,5,8,9$. Its new median is still $11/2$, so it does not refute the claim. The list $2,3,5,7,10$ has total $27$. Both lists starting at $1$ and ending at $10$ have range $9$.",
+      "tip": "Check both hypotheses before using a different median to disprove the conclusion."
+    },
+    {
+      "module": "P2",
+      "n": 8,
+      "topic": "Comparing proofs of irrationality",
+      "stem": "Let $a=\\sqrt{5+2\\sqrt3}$, $b=\\sqrt{5-2\\sqrt3}$ and $r=a+b$. You may assume that $\\sqrt3$ and $\\sqrt{13}$ are irrational.\n\nWhich of the following arguments prove that $r$ is irrational?\n\nI. Both $a^2$ and $b^2$ are irrational, so $a$ and $b$ are irrational. Their sum must therefore be irrational.\n\nII. If $r$ were rational, then $(r^2-10)/2$ would be rational. But this number equals $ab=\\sqrt{13}$.\n\nIII. If $r$ were rational, then $(a-b)^2=48/r^2$ would be rational. Subtracting this from $r^2$ would give a rational value for $4\\sqrt{13}$.",
+      "options": [
+        "None of them",
+        "I only",
+        "II only",
+        "III only",
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "answer": "G",
+      "solution": "The last inference in I is invalid. Two irrational numbers can have a rational sum. For example, $\\sqrt3$ and $2-\\sqrt3$ add up to $2$.\n\nIn II, $a^2+b^2=10$ and $ab=\\sqrt{25-12}=\\sqrt{13}$. Expanding $r^2$ gives $(r^2-10)/2=\\sqrt{13}$, a contradiction if $r$ is rational.\n\nFor III, $(a-b)r=a^2-b^2=4\\sqrt3$. Since $r>0$, squaring and dividing gives $(a-b)^2=48/r^2$. The difference $r^2-(a-b)^2=4ab=4\\sqrt{13}$ is irrational, so the two terms cannot both be rational. Both II and III are valid.",
+      "tip": "Check what each argument establishes. A true conclusion does not guarantee a valid proof."
+    },
+    {
+      "module": "P2",
+      "n": 9,
+      "topic": "Independence under conditioning",
+      "stem": "Two fair six-sided dice, one red and one blue, are thrown independently.\n\nP is the event that the red score is even. Q is the event that the sum is even. R is the event that the product is even.\n\nWhich pairs of events are independent?",
+      "options": [
+        "No pair",
+        "$P,Q$ only",
+        "$P,R$ only",
+        "$Q,R$ only",
+        "$(P,Q)$ and $(P,R)$ only",
+        "$(P,Q)$ and $(Q,R)$ only",
+        "$(P,R)$ and $(Q,R)$ only",
+        "All three pairs"
+      ],
+      "answer": "B",
+      "solution": "The four ordered parity patterns are equally likely. Thus $P$ and $Q$ each have probability $1/2$ and $R$ has probability $3/4$.\n\nBoth $P$ and $Q$ occur only for even-even, with probability $1/4=(1/2)(1/2)$. They are independent.\n\nBoth $P$ and $R$ occur with probability $1/2$, and both $Q$ and $R$ occur with probability $1/4$. Neither equals $(1/2)(3/4)=3/8$.",
+      "tip": "The four parity patterns retain all the information needed here."
+    },
+    {
+      "module": "P2",
+      "n": 10,
+      "topic": "A line that meets every parabola",
+      "stem": "For each real number $t$, let $C_t$ be the curve $y=(x-t)^2+t$.\n\nWhich straight line meets every $C_t$ in exactly two distinct points?",
+      "options": [
+        "$y=-x+1$",
+        "$y=x-\\dfrac14$",
+        "$y=\\dfrac{x}{2}+1$",
+        "$y=2x+1$",
+        "$y=x$",
+        "$y=x-\\dfrac12$",
+        "$y=1$"
+      ],
+      "answer": "E",
+      "solution": "For a line $y=mx+c$, set $u=x-t$. The intersection equation becomes $u^2-mu+(1-m)t-c=0$.\n\nIts discriminant is $m^2+4c+4(m-1)t$. This can stay positive for every real $t$ only if $m=1$, since otherwise one direction of $t$ makes it negative.\n\nFor $m=1$ we need $1+4c>0$. The line $y=x$ works, while $y=x-1/4$ gives tangency. For $y=x-1/2$ the discriminant is negative.",
+      "tip": "A non-constant linear expression in an unrestricted real parameter cannot always be positive."
+    },
+    {
+      "module": "P2",
+      "n": 11,
+      "topic": "Reversing a composition",
+      "stem": "A function $f$ from the real numbers to the real numbers satisfies $f(f(x))=x$ for all $x$.\n\nWhich statements must be true?\n\nI. Every real number is a value of $f$.\nII. If $f$ is strictly increasing, then $f(x)=x$ for every $x$.\nIII. If $f$ has at least two distinct fixed points, then $f(x)=x$ for every $x$. A fixed point is a number $a$ such that $f(a)=a$.",
+      "options": [
+        "None of them",
+        "I only",
+        "II only",
+        "III only",
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "answer": "E",
+      "solution": "For any real $y$, using input $f(y)$ gives output $y$, proving I.\n\nIf $f$ is strictly increasing and $f(x)>x$, applying $f$ gives $x>f(x)$, a contradiction. The case $f(x)<x$ similarly gives $x<f(x)$. This proves II.\n\nFor III, exchange $0$ and $1$ and leave every other number unchanged. This function is its own inverse and fixes both $2$ and $3$, yet it is not the identity.",
+      "tip": "No continuity is assumed. A function can exchange two numbers and fix all the others."
+    },
+    {
+      "module": "P2",
+      "n": 12,
+      "topic": "Choosing one integer for two bounds",
+      "stem": "Which option gives the full set of real values of $a$ for which the following statement is true?\n\nFor every real $x$ there is an integer $n$ such that both $|x-2n|<a$ and $|x-(2n+1)|<a$.",
+      "options": [
+        "$a\\geq2$",
+        "$a>1$",
+        "$a>\\dfrac32$",
+        "$a>2$",
+        "$a\\geq1$",
+        "$a>\\dfrac12$",
+        "$a\\geq\\dfrac32$"
+      ],
+      "answer": "C",
+      "solution": "For a fixed $n$ both inequalities hold on $(2n+1-a,2n+a)$, if that interval is nonempty.\n\nThe next interval starts at $2n+3-a$. To cover every real number, adjacent open intervals have to overlap. Thus $2n+a>2n+3-a$, or $a>3/2$.\n\nThis makes every successive pair overlap and the intervals extend indefinitely in both directions. At equality the point $x=3/2$, for instance, is missed.",
+      "tip": "The same integer has to work twice. Intersect the intervals before considering different integers."
+    },
+    {
+      "module": "P2",
+      "n": 14,
+      "topic": "A necessary and sufficient condition for a logarithmic inequality",
+      "stem": "Real numbers $a$ and $b$ satisfy $0<a<b$, with $a\\ne1$ and $b\\ne1$.\n\nWhich condition is necessary and sufficient for $\\log_a b+\\log_b a\\geq 2$?",
+      "options": [
+        "$ab>1$",
+        "$(a-1)(b-1)>0$",
+        "$0<a<b<1$",
+        "$1<a<b$",
+        "$a+b>2$",
+        "$ab<1$",
+        "$a<1<b$"
+      ],
+      "answer": "B",
+      "solution": "Set $t=\\log_a b$. Then $t\\ne0$ and $a^t=b$, so $b^{1/t}=a$. Hence $\\log_b a=1/t$.\n\nSubtracting $2$ gives $t+1/t-2=(t-1)^2/t$. For $t>0$ this is nonnegative. For $t<0$ the numerator is positive and the expression is negative.\n\nNow $t>0$ exactly when $a$ and $b$ are both greater than $1$ or both less than $1$. This is equivalent to $(a-1)(b-1)>0$. For example, $a=1/4$, $b=1/2$ satisfies the inequality just as $a=2$, $b=4$ does.",
+      "tip": "Try a base smaller than $1$ as well as a larger one. The sign of a logarithm depends on both its base and its argument."
+    },
+    {
+      "module": "P2",
+      "n": 15,
+      "topic": "Exactly one true claim",
+      "stem": "An integer $n$ satisfies $1\\leq n\\leq100$. Exactly one of the following statements is true.\n\nI. $n$ is a multiple of $4$.\nII. $n$ is a multiple of $6$.\nIII. $n$ is not a multiple of $9$.\n\nHow many values of $n$ are possible?",
+      "options": [
+        "$69$",
+        "$56$",
+        "$63$",
+        "$59$",
+        "$61$",
+        "$72$",
+        "$66$",
+        "$64$"
+      ],
+      "answer": "H",
+      "solution": "If III alone is true, $n$ is divisible by none of $4,6,9$. The number divisible by at least one is $25+16+11-8-2-5+2=39$, using pairwise least common multiples $12,36,18$ and the triple least common multiple $36$. This gives $61$ values.\n\nIf III is false then $9$ divides $n$. A multiple of both $9$ and $4$ is also a multiple of $6$, so I cannot be the only true statement. For II alone count multiples of $18$ which are not multiples of $36$. There are $5-2=3$.\n\nThe total is $61+3=64$.",
+      "tip": "Separate the cases according to the negative statement before counting multiples."
+    },
+    {
+      "module": "P2",
+      "n": 16,
+      "topic": "Which information determines a polynomial?",
+      "stem": "A polynomial $p$ has degree at most three and satisfies $p(0)=0$, $p(1)=1$. Which additional condition is sufficient to conclude that $p(x)=x$ for all real $x$?",
+      "options": [
+        "$p'(0)+p'(1)=2$",
+        "$p'(0)=1$",
+        "$p(2)=2$",
+        "$p'(0)=p'(1)=1$",
+        "$\\displaystyle\\int_0^1xp(x)\\,dx=\\dfrac13$",
+        "$p(1-x)=1-p(x)$ for every $x$"
+      ],
+      "answer": "D",
+      "solution": "Put $q(x)=p(x)-x$. It has zeros at $0$ and $1$. Under $p'(0)=p'(1)=1$, each is a repeated zero of $q$. A non-zero polynomial of degree at most three cannot have those four factors, so $q$ vanishes identically.\n\nFor the other conditions, set $p(x)=x+q(x)$ with a non-zero polynomial $q$ vanishing at both endpoints.\n\nTaking $q(x)=x(x-1)$ gives $p'(0)+p'(1)=2$. Taking $q(x)=x^2(x-1)$ gives $p'(0)=1$. Taking $q(x)=x(x-1)(x-2)$ gives $p(2)=2$.\n\nFor symmetry use $q(x)=x(x-1)(x-1/2)$, since $q(1-x)=-q(x)$. For the integral use $q(x)=x(x-1)(x-3/5)$. Then $\\int_0^1xq(x)\\,dx=1/5-2/5+1/5=0$, so $\\int_0^1xp(x)\\,dx=1/3$. Each alternative therefore admits a counterexample.",
+      "tip": "Subtract the proposed identity. An equality of values and an equality of derivatives at one point give a double root."
+    },
+    {
+      "module": "P2",
+      "n": 17,
+      "topic": "An invariant under a replacement rule",
+      "stem": "A board initially shows $1,2,3,4,5$. At each move, two displayed numbers $a$ and $b$ are erased and replaced by $a+b+ab$.\n\nFor a function $f$, let $P$ be the product of the values $f(x)$ over all entries $x$ currently on the board, including any repetitions.\n\nFor which of the following choices of $f(x)$ is $P$ unchanged by every move, whatever the choices of $a$ and $b$?",
+      "options": [
+        "$x^2+x$",
+        "$x^2+2x$",
+        "$x^2+3x$",
+        "$x^2+3$",
+        "$x^2+x+2$",
+        "$x^2+2x+1$"
+      ],
+      "answer": "F",
+      "solution": "For $f(x)=x^2+2x+1=(x+1)^2$, the replacement gives\n\n$f(a+b+ab)=(a+b+ab+1)^2=(a+1)^2(b+1)^2=f(a)f(b)$.\n\nAll other factors stay in place, so the whole product is preserved.\n\nTo rule out all the alternatives, choose $a=1$ and $b=3$. Their replacement is $7$. For $x^2+x$, $x^2+2x$ and $x^2+3x$, the products $f(1)f(3)$ are $24,45,72$, whereas $f(7)$ gives $56,63,70$. For $x^2+3$ and $x^2+x+2$ the products are $48,56$, whereas $f(7)$ gives $52,58$. The untouched factors are all positive, so each discrepancy changes the product.",
+      "tip": "The move using $1$ and $2$ works for several choices of $f$. Try another pair or find a general identity."
+    },
+    {
+      "module": "P2",
+      "n": 18,
+      "topic": "Tests for the number of intersections",
+      "stem": "The function $f$ is defined by $f(x)=x^3-3x$. A straight line $y=mx+c$ meets the graph of $f$ at three distinct points.\n\nWhich of the following must be true?\n\nI. $m>-3$.\nII. $|c|<2$.\nIII. At least one intersection lies on each side of the $y$-axis.",
+      "options": [
+        "None of them",
+        "I only",
+        "II only",
+        "III only",
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "answer": "F",
+      "solution": "The intersection polynomial is $g(x)=x^3-(m+3)x-c$. If $m\\leq-3$, then $x^3$ plus a non-decreasing linear term is strictly increasing, ruling out three roots. So I holds.\n\nTake roots $-3,1,2$. Their product expansion is $(x+3)(x-1)(x-2)=x^3-7x+6$. This corresponds to $m=4$ and $c=-6$, disproving II.\n\nThe coefficient of $x^2$ is zero, so expanding the three linear factors shows the roots sum to zero. Three distinct real numbers with zero sum include both signs. This proves III.",
+      "tip": "To refute a bound, build three roots whose sum is zero and expand their factors."
+    },
+    {
+      "module": "P2",
+      "n": 20,
+      "topic": "Overlapping groups around a circle",
+      "stem": "There are $23$ tiles in a circle, each coloured black or white. No two black tiles are adjacent. Every group of five consecutive tiles contains at least two black tiles.\n\nWhich option gives all the possible numbers of black tiles?",
+      "options": [
+        "$9$ or $10$ only",
+        "$10$ only",
+        "$10$ or $11$ only",
+        "$11$ only",
+        "$9$, $10$ or $11$ only",
+        "$10$, $11$ or $12$ only",
+        "$11$ or $12$ only"
+      ],
+      "answer": "C",
+      "solution": "Let $b$ be the number of black tiles. Count black tiles in all $23$ groups of five. Each black tile is counted five times, so $5b\\geq46$. Thus $b\\geq10$. Each black tile needs a different white tile immediately after it, giving $2b\\leq23$. Hence $b\\leq11$.\n\nTo show both bounds work, specify the numbers of white tiles between successive black tiles, including the last gap back to the start.\n\nFor ten black tiles use $2,1,2,1,2,1,1,1,1,1$. For eleven use one gap of two and ten gaps of one.\n\nBoth arrangements have $23$ tiles. In either, a run containing just one black can contain at most three whites because no two neighbouring gaps both have size two. A run containing no black has length at most two. This verifies the five-tile condition.",
+      "tip": "Counting overlapping groups gives a necessary lower bound. Test its attainability by prescribing the gaps."
+    },
+    {
+      "module": "biology",
+      "n": 7,
+      "topic": "Environmental and inherited variation",
+      "stem": "Cuttings from two genotypes grow under identical conditions apart from the light level. The table shows exact mean leaf areas. Which statements are supported by the results?\n\n1. Averaging the two genotypes with equal weights gives the same mean area at both light levels.\n2. The magnitude of the change in mean leaf area is twice as large for P as for Q.\n3. Changing the light level changes which genotype has the larger mean leaf area.",
+      "options": [
+        "None of them",
+        "1 only",
+        "2 only",
+        "3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": "G",
+      "solution": "The equally weighted means are $(24+18)/2=21$ and $(16+22)/2=19\\,\\mathrm{cm^2}$, so statement 1 is false. P decreases by $8$ and Q increases by $4\\,\\mathrm{cm^2}$. The change for P has twice the magnitude. The larger mean switches from P to Q. Both 2 and 3 are true.",
+      "tip": "Compare the genotypes within each light level, then the light levels within each genotype.",
+      "table": [
+        [
+          "Genotype",
+          "Low light ($\\mathrm{cm^2}$)",
+          "High light ($\\mathrm{cm^2}$)"
+        ],
+        [
+          "P",
+          "24",
+          "16"
+        ],
+        [
+          "Q",
+          "18",
+          "22"
+        ]
+      ]
+    },
+    {
+      "module": "biology",
+      "n": 9,
+      "topic": "Controls in fat digestion",
+      "stem": "Equal samples of fat are mixed with lipase and either bile or water. Some lipase was boiled and then cooled before use. Total volume, pH and temperature are kept constant. The table shows the amount of fatty acid released in five minutes.\n\nWhich comparison tests whether bile increases digestion by active lipase, and what is the most likely explanation?",
+      "options": [
+        "P and Q. Bile increases the surface area of fat droplets.",
+        "P and R. Bile increases the surface area of fat droplets.",
+        "P and S. Bile increases the surface area of fat droplets.",
+        "P and Q. Bile raises the pH.",
+        "P and R. Bile raises the pH.",
+        "P and S. Bile raises the pH."
+      ],
+      "answer": "B",
+      "solution": "P and R both contain active lipase and differ only in the presence of bile. R releases three times as much fatty acid as P. Bile emulsifies the fat, increasing the surface available to lipase. The pH was kept constant. S shows that adding bile with boiled lipase produces no detectable fatty acid.",
+      "tip": "Compare rows that differ in only the variable under investigation.",
+      "table": [
+        [
+          "Tube",
+          "Lipase",
+          "Addition",
+          "Fatty acid ($\\mathrm{mg}$)"
+        ],
+        [
+          "P",
+          "Active",
+          "Water",
+          "4"
+        ],
+        [
+          "Q",
+          "Boiled",
+          "Water",
+          "0"
+        ],
+        [
+          "R",
+          "Active",
+          "Bile",
+          "12"
+        ],
+        [
+          "S",
+          "Boiled",
+          "Bile",
+          "0"
+        ]
+      ]
+    },
+    {
+      "module": "biology",
+      "n": 11,
+      "topic": "A tracer pulse through the circulation",
+      "stem": "A short pulse of labelled red blood cells enters the right atrium at time zero. Detectors in the pulmonary artery, pulmonary vein, aorta and vena cava record the first passage of the pulse. The graph shows the four traces.\n\nWhich vessel records the first peak, and how much later does the peak reach the aorta?",
+      "options": [
+        "Pulmonary artery, $5$ s",
+        "Pulmonary vein, $5$ s",
+        "Vena cava, $5$ s",
+        "Pulmonary artery, $7$ s",
+        "Pulmonary vein, $7$ s",
+        "Vena cava, $7$ s",
+        "Pulmonary artery, $8$ s"
+      ],
+      "answer": "D",
+      "solution": "Blood goes from the right atrium through the right ventricle to the pulmonary artery. After passing through the lungs it enters the pulmonary vein, then the left side of the heart and the aorta. It returns via the vena cava. Thus Q is the pulmonary artery and P is the aorta. The difference between their peak times is $8-1=7\\,\\mathrm{s}$.",
+      "tip": "Identify the order of the vessels first. Measure the interval between peaks from the first peak.",
+      "diagram": "revSB11.svg",
+      "alt": "Concentration of labelled cells versus time. Four distinct first-passage peaks occur in the order Q at 1 s, S at 6 s, P at 8 s and R at 18 s."
+    },
+    {
+      "module": "biology",
+      "n": 19,
+      "topic": "Stem cell potential",
+      "stem": "Three cell populations show the properties in the table. Each has been assigned a different level of developmental potential. Which order gives the totipotent, pluripotent and multipotent populations, respectively?",
+      "options": [
+        "R, Q, P",
+        "P, Q, R",
+        "Q, R, P",
+        "Q, P, R",
+        "R, P, Q",
+        "P, R, Q"
+      ],
+      "answer": "C",
+      "solution": "Q can give rise to a complete organism and its supporting tissues, so it is totipotent. R can generate any body cell type but lacks that wider capacity, making it pluripotent. P is restricted to several related blood cell types and is multipotent.",
+      "tip": "The capacity to generate all body cell types differs from the capacity to develop into a complete organism.",
+      "table": [
+        [
+          "Population",
+          "Developmental potential"
+        ],
+        [
+          "P",
+          "Several types of blood cell only"
+        ],
+        [
+          "Q",
+          "A complete organism including supporting tissues"
+        ],
+        [
+          "R",
+          "Any body cell type but no supporting tissues outside the embryo"
+        ]
+      ]
+    },
+    {
+      "module": "biology",
+      "n": 22,
+      "topic": "Oxygen in a pond",
+      "stem": "A nutrient input causes rapid algal growth. Several days later many algae die. The graph shows dissolved oxygen at midday and immediately before sunrise.\n\nWhich day shows the greatest difference between the two readings, and which process would directly increase oxygen consumption after many algae die?",
+      "options": [
+        "Day 3. Reduced photosynthesis by surviving algae.",
+        "Day 4. Increased aerobic respiration by decomposers.",
+        "Day 3. Increased aerobic respiration by decomposers.",
+        "Day 4. Reduced photosynthesis by surviving algae.",
+        "Day 5. Increased aerobic respiration by decomposers.",
+        "Day 5. Reduced photosynthesis by surviving algae."
+      ],
+      "answer": "C",
+      "solution": "The daily gaps from day 1 to day 5 are $2$, $5$, $9$, $6$ and $2\\,\\mathrm{mg\\,L^{-1}}$. The largest is on day 3. Decomposers use oxygen during aerobic respiration as they break down dead algae. Reduced photosynthesis lowers oxygen production without directly increasing oxygen consumption.",
+      "tip": "Distinguish the rate of oxygen use from the rate at which oxygen is supplied.",
+      "diagram": "BI22.svg"
+    },
+    {
+      "module": "biology",
+      "n": 24,
+      "topic": "Competition or mutualism",
+      "stem": "Two plant species grow in equal-sized plots. Starting numbers of each species are the same whenever that species is present. The table shows the final mean mass per plant. Relative to growing alone, which species experiences the greater percentage decrease in mass when grown with the other, and what interaction is supported?",
+      "options": [
+        "Species P, parasitism",
+        "Species P, competition",
+        "Both decrease by the same percentage, competition",
+        "Species Q, competition",
+        "Species Q, mutualism",
+        "Species P, mutualism",
+        "Species Q, parasitism"
+      ],
+      "answer": "D",
+      "solution": "P loses $6/30=20\\%$ of its original mean mass. Q loses $4/10=40\\%$. Each grows less well in the other's presence, which supports competition for shared resources. The greater proportional effect is on Q.",
+      "tip": "Use the original mass of each species as its own denominator.",
+      "table": [
+        [
+          "Species",
+          "Alone (g)",
+          "Together (g)"
+        ],
+        [
+          "P",
+          "30",
+          "24"
+        ],
+        [
+          "Q",
+          "10",
+          "6"
+        ]
+      ]
+    },
+    {
+      "module": "biology",
+      "n": 25,
+      "topic": "Interpreting a trial",
+      "stem": "Volunteers were allocated at random to a vaccine or a placebo. The same fraction of each group completed follow-up. The table gives the results for those followed up. Which statements are correct?\n\n1. The proportion developing disease in the vaccinated group is $75\\%$ lower than in the placebo group.\n2. Random allocation guarantees that volunteers do not know which treatment they receive.\n3. Random allocation helps to reduce systematic differences between the groups before treatment.",
+      "options": [
+        "None of them",
+        "1 only",
+        "2 only",
+        "3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": "F",
+      "solution": "The risks are $24/1200=2\\%$ for the vaccine and $48/600=8\\%$ for the placebo. The relative reduction is $(8-2)/8=75\\%$. Random allocation helps balance other influences. Blinding is a separate feature of the study. Statements 1 and 3 are true.",
+      "tip": "Use the risk in the placebo group as the baseline for the relative reduction.",
+      "table": [
+        [
+          "Group",
+          "Number followed up",
+          "Developed disease"
+        ],
+        [
+          "Vaccine",
+          "1200",
+          "24"
+        ],
+        [
+          "Placebo",
+          "600",
+          "48"
+        ]
+      ]
+    },
+    {
+      "module": "chemistry",
+      "n": 4,
+      "topic": "Energy during cooling",
+      "stem": "A pure substance starts as a gas. It loses heat at a constant rate of $50\\,\\mathrm{J\\,s^{-1}}$. The graph shows the complete change to solid. What quantity of energy leaves the sample while it is entirely liquid, and which change occurs on the lower horizontal section?",
+      "options": [
+        "$9000\\,\\mathrm J$, condensation",
+        "$15000\\,\\mathrm J$, freezing",
+        "$6000\\,\\mathrm J$, condensation",
+        "$150\\,\\mathrm J$, freezing",
+        "$9000\\,\\mathrm J$, freezing",
+        "$6000\\,\\mathrm J$, freezing",
+        "$15000\\,\\mathrm J$, condensation",
+        "$150\\,\\mathrm J$, condensation"
+      ],
+      "answer": "E",
+      "solution": "The first horizontal section is condensation. The liquid alone cools between minutes 3 and 6. The time is $3\\times60=180\\,\\mathrm s$, so the energy removed is $50\\times180=9000\\,\\mathrm J$. The second horizontal section is the change from liquid to solid.",
+      "tip": "Read the times at the end of condensation and the start of freezing.",
+      "diagram": "CH04.svg"
+    },
+    {
+      "module": "chemistry",
+      "n": 5,
+      "topic": "Acid strength and amount",
+      "stem": "Equal volumes of two monoprotic acids P and Q require equal volumes of the same sodium hydroxide solution for complete neutralisation. P has pH $2$ and Q has pH $4$. P is fully ionised. Ignore ions from water. Which statements about the acids before mixing with the alkali are correct?\n\n1. The total acid concentrations are equal.\n2. P contains twice as many hydrogen ions per unit volume as Q.\n3. One in every $100$ molecules of Q is ionised.",
+      "options": [
+        "None of them",
+        "1 only",
+        "2 only",
+        "3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": "F",
+      "solution": "Each acid molecule supplies one proton on complete neutralisation. Equal alkali amounts and equal acid volumes therefore give equal total acid concentrations. The two pH units give a hydrogen ion concentration ratio of $10^2=100$. P is fully ionised, so the fraction ionised in Q is $1/100$. Statements 1 and 3 hold.",
+      "tip": "Use the neutralisation result for total acid and the pH for hydrogen ions already present."
+    },
+    {
+      "module": "chemistry",
+      "n": 10,
+      "topic": "Counting possible alcohols",
+      "stem": "A straight-chain alkene has five carbon atoms. Addition of steam gives one or more straight-chain alcohols without rearranging the carbon chain. Consider every possible position of the double bond in the starting alkene and either attachment of the OH group across it. How many distinct structural isomers of the alcohol can result, and which one can arise from either position of the double bond?",
+      "options": [
+        "$4$, pentan-2-ol",
+        "$5$, pentan-3-ol",
+        "$3$, pentan-2-ol",
+        "$3$, pentan-3-ol",
+        "$2$, pentan-2-ol",
+        "$2$, pentan-3-ol",
+        "$4$, pentan-3-ol",
+        "$5$, pentan-2-ol"
+      ],
+      "answer": "C",
+      "solution": "Pent-1-ene gives possible OH positions 1 and 2. Pent-2-ene gives positions 2 and 3. Numbering from the opposite end creates no further structural isomers. The union is positions 1, 2 and 3, and the overlap is position 2.",
+      "tip": "Only count changes in connectivity. Read the same chain from both ends."
+    },
+    {
+      "module": "chemistry",
+      "n": 12,
+      "topic": "Recovering three substances",
+      "stem": "A separating funnel contains two clear layers. One is $51\\,\\mathrm{g}$ of an aqueous salt solution occupying $50\\,\\mathrm{cm^3}$. The other is $35\\,\\mathrm{g}$ of oil occupying $25\\,\\mathrm{cm^3}$. The oil is immiscible with water. The salt is non-volatile, contains no water of crystallisation and is insoluble in the oil.\n\nThe layers are separated. To recover all three components, one layer is distilled and the other is kept. Which layer should be distilled, and which substance should be collected from the condenser?",
+      "options": [
+        "Lower layer, oil",
+        "Lower layer, water",
+        "Lower layer, salt",
+        "Upper layer, oil",
+        "Upper layer, water",
+        "Upper layer, salt"
+      ],
+      "answer": "E",
+      "solution": "The solution density is $51/50=1.02\\,\\mathrm{g\\,cm^{-3}}$ and the oil density is $35/25=1.40\\,\\mathrm{g\\,cm^{-3}}$. The denser oil is the lower layer. Keep it separately and distil the upper layer. Water vapour condenses in the condenser and the non-volatile salt stays in the flask.",
+      "tip": "Determine which liquid is denser from the measurements before deciding what to distil."
+    },
+    {
+      "module": "chemistry",
+      "n": 14,
+      "topic": "Reversible reaction",
+      "stem": "The forward reaction $\\mathrm{H_2(g)+I_2(g)}\\rightleftharpoons\\mathrm{2HI(g)}$ is exothermic. Each change below is applied separately to a gas mixture at equilibrium. All substances remain gases. Which changes increase the amount of hydrogen iodide at the new equilibrium?\n\n1. Lowering the temperature at constant volume\n2. Halving the volume at constant temperature\n3. Adding a catalyst at constant temperature and volume",
+      "options": [
+        "None of them",
+        "1 only",
+        "2 only",
+        "3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": "B",
+      "solution": "Cooling favours the exothermic direction, which forms hydrogen iodide. There are two gas molecules on each side, so compression favours neither side. A catalyst increases the rates of both reactions without shifting the equilibrium. Only change 1 increases the amount of hydrogen iodide.",
+      "tip": "Distinguish the amount of product from its concentration. Compression can change one without changing the other."
+    },
+    {
+      "module": "chemistry",
+      "n": 15,
+      "topic": "A molecular mass spectrum",
+      "stem": "An element has isotopes of mass numbers $35$ and $37$ in a ratio of $3$ to $1$. Its atoms pair randomly to form diatomic molecules. A detector records each molecule at a peak numbered by the sum of the two mass numbers. All molecules are equally likely to be detected. Of the molecules recorded at peaks $72$ or $74$, what fraction give peak $72$?",
+      "options": [
+        "$\\dfrac37$",
+        "$\\dfrac34$",
+        "$\\dfrac38$",
+        "$\\dfrac67$",
+        "$\\dfrac78$",
+        "$\\dfrac{1}{7}$",
+        "$\\dfrac{9}{16}$"
+      ],
+      "answer": "D",
+      "solution": "The combinations $35+35$, mixed and $37+37$ occur in the proportions $9$, $6$ and $1$. The mixed pair has two possible orders and mass number sum $72$. Among the two selected peaks, the fraction is $6/(6+1)=6/7$.",
+      "tip": "Restrict the denominator to the two peaks named in the question."
+    },
+    {
+      "module": "chemistry",
+      "n": 17,
+      "topic": "Isolating a change in reaction rate",
+      "stem": "Equal masses of identical marble chips react with equal volumes of excess hydrochloric acid. The gas volumes are measured at a common temperature and pressure. Only the initial acid concentration and the reaction temperature are varied.\n\nWhich pair of trials isolates the effect of acid concentration, and what is the ratio of the higher to the lower mean gas production rate over the first $20\\,\\mathrm{s}$ for that pair?",
+      "options": [
+        "P and Q, $3:2$",
+        "P and R, $2:1$",
+        "Q and R, $4:3$",
+        "P and R, $1:1$",
+        "Q and R, $3:1$",
+        "P and R, $3:1$"
+      ],
+      "answer": "B",
+      "solution": "P and R are both at $20\\,^\\circ\\mathrm C$ and differ in initial acid concentration. The volumes after $20\\,\\mathrm{s}$ are $20\\,\\mathrm{cm^3}$ and $40\\,\\mathrm{cm^3}$. The elapsed times are equal, so the rate ratio is $40:20=2:1$. The common final volume reflects equal amounts of marble.",
+      "tip": "Find the controlled pair before reading the curves. Use the volume gained during the specified interval.",
+      "diagram": "revSC17.svg",
+      "alt": "Volume of gas against time. At 20 seconds, traces P, Q and R have volumes of 20, 30 and 40 cubic centimetres respectively. Each approaches 60 cubic centimetres.",
+      "table": [
+        [
+          "Trial",
+          "Acid ($\\mathrm{mol\\,dm^{-3}}$)",
+          "Temperature ($^\\circ\\mathrm C$)"
+        ],
+        [
+          "P",
+          "0.50",
+          "20"
+        ],
+        [
+          "Q",
+          "0.50",
+          "30"
+        ],
+        [
+          "R",
+          "1.50",
+          "20"
+        ]
+      ]
+    },
+    {
+      "module": "chemistry",
+      "n": 26,
+      "topic": "Electroplating with two different anodes",
+      "stem": "The spoon is plated with silver. In a second cell the silver electrode is replaced by inert graphite. Each cell starts with excess silver nitrate solution and passes $0.030\\,\\mathrm{mol}$ of electrons. At the spoon all the current deposits silver from $\\mathrm{Ag^+}$. At the silver electrode all the current dissolves silver as $\\mathrm{Ag^+}$. Use $A_{\\mathrm r}(\\mathrm{Ag})=108$.\n\nWhich statements are correct?\n\n1. Terminal P is positive in both cells.\n2. The spoon gains $3.24\\,\\mathrm g$ in each cell.\n3. The mass of silver dissolved in each solution falls by $3.24\\,\\mathrm g$.",
+      "options": [
+        "None of them",
+        "1 only",
+        "2 only",
+        "3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": "E",
+      "solution": "Silver ions gain electrons at the spoon, so Q is negative and P is positive. Each silver ion requires one electron, giving $0.030\\times108=3.24\\,\\mathrm g$ on each spoon. The silver anode replenishes the dissolved silver at exactly the same rate. Graphite supplies no silver, so only the second solution loses $3.24\\,\\mathrm g$ of dissolved silver. Statements 1 and 2 are true.",
+      "tip": "Write a separate balance for the silver entering and leaving each solution.",
+      "diagram": "CH26.svg"
+    },
+    {
+      "module": "maths1",
+      "n": 1,
+      "topic": "Ticket sales and percentage changes",
+      "stem": "A museum charges $9$ pounds for an adult ticket and $3$ pounds for a child ticket. On Saturday it sells equal numbers of the two types. On Sunday it sells $20\\%$ more tickets in total and takes $10\\%$ more money from ticket sales than on Saturday. What fraction of the tickets sold on Sunday are adult tickets?",
+      "options": [
+        "$\\frac{1}{3}$",
+        "$\\frac{3}{8}$",
+        "$\\frac{5}{12}$",
+        "$\\frac{9}{20}$",
+        "$\\frac{11}{20}$",
+        "$\\frac{7}{12}$"
+      ],
+      "answer": "C",
+      "solution": "The average ticket price on Saturday is $6$ pounds. On Sunday it is $6\\times\\frac{1.1}{1.2}=5.5$ pounds. If the adult fraction is $f$, the average price is $9f+3(1-f)=3+6f$. Thus $6f=2.5$, giving $f=\\frac{5}{12}$.",
+      "tip": "Divide the revenue multiplier by the ticket multiplier to find the change in the average price."
+    },
+    {
+      "module": "maths1",
+      "n": 3,
+      "topic": "Regions inside two semicircles",
+      "stem": "Two semicircles are drawn inside a square $ABCD$ of side $8$, with diameters $AB$ and $BC$. The shaded region consists of points inside exactly one of the semicircles. What is its area?",
+      "options": [
+        "$8\\pi-16$",
+        "$8\\pi$",
+        "$8\\pi+16$",
+        "$16\\pi-32$",
+        "$16\\pi$",
+        "$32$"
+      ],
+      "answer": "F",
+      "solution": "The arcs meet at $B$ and the centre of the square. At each diameter midpoint these two points subtend a right angle. Half of the overlap is a quarter-disc of radius $4$ less a right triangle of legs $4$, with area $4\\pi-8$. The overlap therefore has area $8\\pi-16$. The two semicircles have total area $16\\pi$, counting the overlap twice. The shaded area is $16\\pi-2(8\\pi-16)=32$.",
+      "tip": "To count points in exactly one region, remove both copies of the common part.",
+      "diagram": "M1Q3.svg"
+    },
+    {
+      "module": "maths1",
+      "n": 5,
+      "topic": "A changing flow rate",
+      "stem": "A tank initially contains $10$ litres of water. The graph shows the rate at which water enters it. Water leaves at a constant rate of $4$ litres per minute. What is the greatest volume of water, in litres, in the tank during the first $9$ minutes?",
+      "options": [
+        "$16$",
+        "$22$",
+        "$26$",
+        "$28$",
+        "$38$",
+        "$44$"
+      ],
+      "answer": "C",
+      "solution": "The volume falls until minute $1$, rises between minutes $1$ and $7$, then falls again. By minute $7$ the inflow is the area under the graph, $\\frac{1}{2}(2)(8)+3(8)+\\frac{1}{2}(8+4)(2)=44$ litres. The outflow is $7\\times4=28$ litres, giving $10+44-28=26$ litres. This exceeds the starting volume.",
+      "tip": "The peak volume occurs when the inflow falls through the outflow rate. Also compare with the initial volume.",
+      "diagram": "M1Q5.svg"
+    },
+    {
+      "module": "maths1",
+      "n": 8,
+      "topic": "Comparing two hire charges",
+      "stem": "Bike hire is charged for a whole number of minutes. Plan A costs $24$ pence per minute for the first $15$ minutes and $8$ pence for each further minute. Plan B costs $144$ pence plus $12$ pence per minute. For how many positive whole numbers of minutes is plan B strictly cheaper?",
+      "options": [
+        "$8$",
+        "$9$",
+        "$10$",
+        "$11$",
+        "$12$",
+        "$13$"
+      ],
+      "answer": "D",
+      "solution": "For $t\\le15$, plan B is cheaper when $144+12t<24t$, giving $t>12$. For $t>15$, plan A costs $360+8(t-15)=240+8t$. Thus $144+12t<240+8t$, giving $t<24$. The qualifying times are $13$ through $23$ inclusive, so there are $11$.",
+      "tip": "Check the two pricing intervals separately. Exclude times at which the charges agree."
+    },
+    {
+      "module": "maths1",
+      "n": 13,
+      "topic": "A roll of film",
+      "stem": "A strip of film of uniform thickness $25$ micrometres is wound tightly around a cylindrical core of radius $2$ cm. The outer radius of the roll is $6$ cm. The width of the strip equals the length of the core and there are no gaps. What is the length of the strip in metres? One micrometre is $10^{-6}$ metres.",
+      "options": [
+        "$16\\pi$",
+        "$64\\pi$",
+        "$128\\pi$",
+        "$144\\pi$",
+        "$160\\pi$",
+        "$256\\pi$"
+      ],
+      "answer": "C",
+      "solution": "Let $w$ metres be the width of the strip. The volume in cubic metres is $\\pi(0.06^2-0.02^2)w=0.0032\\pi w$. Unrolled, the volume is $25\\times10^{-6}wL$, where $L$ is the length in metres. Equating and cancelling the width gives $L=\\frac{0.0032\\pi}{25\\times10^{-6}}=128\\pi$.",
+      "tip": "Use the difference of the squared radii. Squaring the difference gives the wrong cross-sectional area."
+    },
+    {
+      "module": "maths1",
+      "n": 19,
+      "topic": "Stack heights from a plan",
+      "stem": "The diagram is a plan of vertical stacks of unit cubes. Every shaded square holds at least one cube. The white square is empty. Each number gives the height of the tallest stack in that row or column. What is the least possible total number of cubes?",
+      "options": [
+        "$13$",
+        "$14$",
+        "$15$",
+        "$16$",
+        "$17$",
+        "$18$"
+      ],
+      "answer": "D",
+      "solution": "Start with one cube in each of the $8$ occupied squares. The only possible height $4$ is at the bottom of the middle column, costing $3$ more cubes. The middle row and the left column both require height $3$. Their intersection is empty, so two separate stacks each need $2$ more cubes. The top row still requires a stack of height $2$, costing at least $1$ more. This gives $8+3+4+1=16$. It works with height $3$ at the centre and bottom left, and height $2$ at the top right.",
+      "tip": "A stack can meet both a row maximum and a column maximum only if those maxima agree and that square is occupied.",
+      "diagram": "M1Q19.svg"
+    },
+    {
+      "module": "maths1",
+      "n": 23,
+      "topic": "Projection of a sloping cable",
+      "stem": "A rectangular floor $ABCD$ has $AB=9$ m and $BC=12$ m. A straight cable $AT$ makes an angle of $30^\\circ$ with the floor. The point $T$ is vertically above $C$. A mark $M$ on the cable is vertically above the point $P$ on the floor, with $MP=\\frac{5\\sqrt3}{3}$ m. What is the length of $BP$ in metres?",
+      "options": [
+        "$5$",
+        "$6$",
+        "$\\sqrt{41}$",
+        "$2\\sqrt{13}$",
+        "$\\sqrt{61}$",
+        "$\\sqrt{73}$",
+        "$10$"
+      ],
+      "answer": "D",
+      "solution": "The cable projects onto $AC$. The right triangle at the mark gives $AP\\tan30^\\circ=\\frac{5\\sqrt{3}}{3}$, so $AP=5$. The floor diagonal is $AC=\\sqrt{9^2+12^2}=15$. Thus $P$ is one third of the way from $A$ to $C$. Taking $A=(0,0)$, $B=(9,0)$ and $C=(9,12)$ gives $P=(3,4)$. Hence $BP=\\sqrt{6^2+4^2}=2\\sqrt{13}$.",
+      "tip": "Separate the vertical triangle containing the cable from the horizontal triangle on the floor.",
+      "diagram": "revMcable.svg",
+      "alt": "The plan shows rectangle ABCD with AB 9 m, BC 12 m and P on diagonal AC. The elevation along AC shows cable AT at 30 degrees to AC, T vertically above C and mark M vertically above P."
+    },
+    {
+      "module": "maths1",
+      "n": 24,
+      "topic": "First arrival on a number line",
+      "stem": "A token starts at $0$ on a number line. At each step it moves one unit right for heads or one unit left for tails on an independent toss of a fair coin. What is the probability that it reaches $1$ for the first time on step $5$?",
+      "options": [
+        "$\\frac{1}{32}$",
+        "$\\frac{1}{16}$",
+        "$\\frac{3}{32}$",
+        "$\\frac{1}{8}$",
+        "$\\frac{3}{16}$",
+        "$\\frac{5}{16}$"
+      ],
+      "answer": "B",
+      "solution": "The token must be at $0$ after four steps, then move right. The first four steps must include two left and two right moves without ever reaching $1$. The first move must be left. If the second is left, both remaining moves must be right. If the second is right, the next two must be left then right. These give exactly two paths, $LLRRR$ and $LRLRR$. Each has probability $1/32$, so the required probability is $1/16$.",
+      "tip": "Work back one step from the target. Discard paths that have already crossed the target before step five."
+    },
+    {
+      "module": "maths1",
+      "n": 26,
+      "topic": "Reversing an integer process",
+      "stem": "A positive integer is displayed. At each press of a button an even number is halved and an odd number is reduced by $1$. The process stops when $1$ is displayed. How many starting numbers require exactly five presses?",
+      "options": [
+        "$5$",
+        "$6$",
+        "$7$",
+        "$8$",
+        "$10$",
+        "$13$"
+      ],
+      "answer": "D",
+      "solution": "To reach a number $m$, the preceding number could be $2m$. It could also be $m+1$ if $m$ is even, because only odd numbers are reduced by $1$. Starting from $1$, the possible numbers one press earlier are just $2$. Two presses earlier they are $3,4$, then $5,6,8$, then $7,9,10,12,16$. One more reverse step gives $11,13,14,17,18,20,24,32$. These are eight different starting numbers.",
+      "tip": "The odd predecessor exists only for an even target. Check that condition at every reverse step."
+    },
+    {
+      "module": "maths2",
+      "n": 1,
+      "topic": "Rational powers",
+      "stem": "For $u>0$, $u^{1/3}-u^{-1/3}=2$. What is $u-\\frac1u$?",
+      "options": [
+        "$2$",
+        "$6$",
+        "$8$",
+        "$12$",
+        "$14$",
+        "$20$"
+      ],
+      "answer": "E",
+      "solution": "Put $a=u^{1/3}$ and $b=u^{-1/3}$. Then $a-b=2$ and $ab=1$. Expanding the cube gives $(a-b)^3=a^3-b^3-3ab(a-b)$. Therefore $u-1/u=2^3+3(1)(2)=14$.",
+      "tip": "The cross terms in a cube of a difference do not vanish."
+    },
+    {
+      "module": "maths2",
+      "n": 4,
+      "topic": "Reading a quadratic through a transformation",
+      "stem": "The diagram shows the graph of $y=f(3-2x)$, where $f$ is quadratic. What is the gradient of $y=f(x)$ at $x=5$?",
+      "options": [
+        "$-16$",
+        "$-8$",
+        "$-4$",
+        "$4$",
+        "$8$",
+        "$16$"
+      ],
+      "answer": "C",
+      "solution": "Write $g(x)=f(3-2x)$. Its vertex gives $g(x)=8+c(x-1)^2$. Substituting $x=3$ gives $c=-2$. To recover $f$, replace the input of $g$ by $(3-x)/2$. Thus $f(x)=8-\\frac12(x-1)^2$, so $f^{\\prime}(x)=1-x$ and $f^{\\prime}(5)=-4$.",
+      "tip": "Find the equation of the displayed curve before undoing its horizontal transformation.",
+      "diagram": "M2Q4.svg",
+      "alt": "A downward-opening parabola with vertex (1, 8) and horizontal intercepts (−1, 0) and (3, 0)."
+    },
+    {
+      "module": "maths2",
+      "n": 8,
+      "topic": "A constant term from two contributions",
+      "stem": "For $x\\ne0$, the expression $\\left(x-\\frac1x\\right)\\left(x+\\frac2x\\right)^5$ is expanded in powers of $x$. What is the constant term?",
+      "options": [
+        "$-40$",
+        "$0$",
+        "$20$",
+        "$40$",
+        "$80$",
+        "$120$"
+      ],
+      "answer": "D",
+      "solution": "The term using $r$ factors of $2/x$ from the fifth power is $\\binom5r2^r x^{5-2r}$. Multiplication by $x$ needs $r=3$, giving $80$. Multiplication by $-1/x$ needs $r=2$, giving $-40$. Adding gives $40$.",
+      "tip": "Look for exponents $-1$ and $1$ before multiplying by the first bracket."
+    },
+    {
+      "module": "maths2",
+      "n": 13,
+      "topic": "Range of an accumulated integral",
+      "stem": "The graph of $y=f(x)$ consists of straight segments joining the marked points in order. Let $F(x)=\\int_0^x f(t)\\,dt$ for $0\\le x\\le8$. What is the difference between the greatest and least values of $F$?",
+      "options": [
+        "$\\frac94$",
+        "$\\frac{7}{2}$",
+        "$\\frac92$",
+        "$\\frac{27}{4}$",
+        "$7$",
+        "$\\frac{19}{2}$"
+      ],
+      "answer": "D",
+      "solution": "The zeros of $f$ are $3/2$, $6$ and $8$. The integral increases up to $3/2$, decreases to $6$ and then increases. The first positive triangle gives $F(3/2)=9/4$. The two negative triangles have total area $\\frac12(3/2+3)3=27/4$, so $F(6)=-9/2$. The last positive triangle has area $1$, giving $F(8)=-7/2$. Comparing with $F(0)=0$, the required difference is $9/4+9/2=27/4$.",
+      "tip": "Use the sign of $f$ to find where $F$ changes direction. Check both endpoints.",
+      "diagram": "M2Q13.svg"
+    },
+    {
+      "module": "maths2",
+      "n": 16,
+      "topic": "An exponential inequality",
+      "stem": "What is the total length of the intervals of real $x$ satisfying $2^{2x^2-2}-10\\left(2^{x^2-1}\\right)+16<0$?",
+      "options": [
+        "$2-\\sqrt2$",
+        "$4-2\\sqrt2$",
+        "$2$",
+        "$4-\\sqrt2$",
+        "$2\\sqrt2$",
+        "$4$"
+      ],
+      "answer": "B",
+      "solution": "Put $t=2^{x^2-1}$. The inequality becomes $(t-2)(t-8)<0$, giving $2<t<8$. Since powers of $2$ increase with the exponent, $1<x^2-1<3$. Thus $\\sqrt2<|x|<2$. There are two intervals, each of length $2-\\sqrt2$, so the total is $4-2\\sqrt2$.",
+      "tip": "The exponent is even in $x$, so every positive solution has a negative partner."
+    },
+    {
+      "module": "maths2",
+      "n": 20,
+      "topic": "An unknown linear map",
+      "stem": "A function $f(x)=ax+b$, where $a,b$ are real, satisfies $f(f(x))=9x+8$ for all real $x$. What is the product of all possible values of $f(3)$?",
+      "options": [
+        "$143$",
+        "$77$",
+        "$-77$",
+        "$-81$",
+        "$-117$",
+        "$-143$"
+      ],
+      "answer": "F",
+      "solution": "Expansion gives $f(f(x))=a^2x+(a+1)b$. Thus $a^2=9$ and $(a+1)b=8$. The pair $(a,b)=(3,2)$ gives $f(3)=11$. The other pair $(-3,-4)$ gives $f(3)=-13$. The product is $-143$.",
+      "tip": "The coefficient of $x$ in the composition determines $a^2$, leaving two possible signs."
+    },
+    {
+      "module": "maths2",
+      "n": 24,
+      "topic": "Two possible angles",
+      "stem": "For $\\frac{\\pi}{2}<\\theta<\\pi$, the equation $\\sin\\theta-2\\cos\\theta=\\frac{11}{5}$ has two solutions. What is the sum of the two corresponding values of $\\tan\\theta$?",
+      "options": [
+        "$-\\frac{25}{12}$",
+        "$-\\frac{11}{10}$",
+        "$-\\frac{25}{24}$",
+        "$-\\frac{24}{25}$",
+        "$-\\frac{11}{24}$",
+        "$\\frac{25}{24}$",
+        "$\\frac{25}{12}$"
+      ],
+      "answer": "C",
+      "solution": "Put $t=\\tan\\theta$. The equation becomes $(t-2)\\cos\\theta=11/5$. Squaring and using $\\cos^2\\theta=1/(1+t^2)$ gives $25(t-2)^2=121(1+t^2)$, so $96t^2+100t+21=0$. Both roots are negative. In quadrant II, $t-2$ and $\\cos\\theta$ are both negative, so their product has the required positive sign. The two tangents sum to $-100/96=-25/24$.",
+      "tip": "When the sum of two roots is required, compare the coefficients of the quadratic. Check the sign in the original equation after squaring."
+    },
+    {
+      "module": "maths2",
+      "n": 25,
+      "topic": "An exact trapezium error",
+      "stem": "Let $I=\\int_1^{49}\\sqrt{x}\\,dx$. Let $T$ be its trapezium rule estimate using two strips of equal width. What is $I-T$?",
+      "options": [
+        "$-24$",
+        "$-12$",
+        "$-6$",
+        "$6$",
+        "$12$",
+        "$24$"
+      ],
+      "answer": "E",
+      "solution": "The strip width is $(49-1)/2=24$. The heights are $1,5,7$, so $T=12(1+2\\cdot5+7)=216$. The exact integral is $I=\\frac23(49^{3/2}-1)=\\frac23(343-1)=228$. Therefore $I-T=12$.",
+      "tip": "The graph bends downwards, so the chords beneath it should give an underestimate."
+    },
+    {
+      "module": "physics",
+      "n": 1,
+      "topic": "Current from a charge–time graph",
+      "stem": "A tracking tag transmits a signal from $0.50\\,\\mathrm{s}$ to $0.60\\,\\mathrm{s}$. The graph shows the total charge that has passed through its cell since time zero.\n\nWhat is the current through the cell while the tag is transmitting?",
+      "options": [
+        "$20\\,\\mathrm{mA}$",
+        "$38\\,\\mathrm{mA}$",
+        "$50\\,\\mathrm{mA}$",
+        "$180\\,\\mathrm{mA}$",
+        "$200\\,\\mathrm{mA}$",
+        "$300\\,\\mathrm{mA}$"
+      ],
+      "answer": "E",
+      "solution": "The charge increases from $10$ to $30\\,\\mathrm{mC}$ during transmission. Its rate of change is $(30-10)/(0.60-0.50)=200\\,\\mathrm{mC\\,s^{-1}}$, giving a current of $200\\,\\mathrm{mA}$.",
+      "tip": "Take the gradient between the two marked points. Both the charge and the time must be measured over that interval.",
+      "diagram": "revPH01.svg",
+      "alt": "Charge in millicoulombs against time in seconds. Straight lines join (0, 0), (0.50, 10), (0.60, 30) and (1.00, 38)."
+    },
+    {
+      "module": "physics",
+      "n": 4,
+      "topic": "Current in a connecting wire",
+      "stem": "An ideal ammeter joins points P and Q. An ideal $6.0\\,\\mathrm{V}$ supply maintains the upper rail at the higher potential. What is the conventional current through the ammeter?",
+      "options": [
+        "$0\\,\\mathrm{A}$",
+        "$0.50\\,\\mathrm{A}$ from P to Q",
+        "$0.50\\,\\mathrm{A}$ from Q to P",
+        "$1.0\\,\\mathrm{A}$ from P to Q",
+        "$1.0\\,\\mathrm{A}$ from Q to P",
+        "$1.5\\,\\mathrm{A}$ from P to Q",
+        "$1.5\\,\\mathrm{A}$ from Q to P"
+      ],
+      "answer": "B",
+      "solution": "The ammeter makes P and Q equipotential. The upper pair of resistors is in parallel, as is the identical lower pair. The supply voltage divides equally, giving $3.0\\,\\mathrm{V}$ across each resistor. At P the current in is $3/3=1.0\\,\\mathrm{A}$ and the current downwards is $3/6=0.50\\,\\mathrm{A}$. The remaining $0.50\\,\\mathrm{A}$ flows from P to Q.",
+      "tip": "A zero potential difference across an ideal ammeter can coexist with a non-zero current.",
+      "diagram": "PH04.svg"
+    },
+    {
+      "module": "physics",
+      "n": 5,
+      "topic": "Motion of a point on a wave",
+      "stem": "The graph is a snapshot of a transverse wave travelling to the right along a string at $40\\,\\mathrm{cm\\,s^{-1}}$. What is the direction of motion of the marked point P at this instant, and how long will it take to reach its next highest position?",
+      "options": [
+        "Upwards, $0.050\\,\\mathrm{s}$",
+        "Upwards, $0.10\\,\\mathrm{s}$",
+        "Upwards, $0.15\\,\\mathrm{s}$",
+        "Upwards, $0.20\\,\\mathrm{s}$",
+        "Downwards, $0.050\\,\\mathrm{s}$",
+        "Downwards, $0.10\\,\\mathrm{s}$",
+        "Downwards, $0.15\\,\\mathrm{s}$",
+        "Downwards, $0.20\\,\\mathrm{s}$"
+      ],
+      "answer": "A",
+      "solution": "The part of the wave immediately to the left of P has positive displacement. As it arrives, P rises. The crest at $x=2\\,\\mathrm{cm}$ must travel to $x=4\\,\\mathrm{cm}$, so the delay is $(4-2)/40=0.050\\,\\mathrm{s}$. The point itself moves vertically.",
+      "tip": "Slide the curve slightly in the direction of travel and inspect the height at the same horizontal coordinate.",
+      "diagram": "PH05.svg"
+    },
+    {
+      "module": "physics",
+      "n": 7,
+      "topic": "Forces in a lift",
+      "stem": "A person of mass $50\\,\\mathrm{kg}$ stands on a force plate in a lift, holding a $10\\,\\mathrm{kg}$ case at a fixed height above the floor. The lift is travelling downwards and slows uniformly from $6.0\\,\\mathrm{m\\,s^{-1}}$ to rest in $3.0\\,\\mathrm{s}$. What force does the plate register during this time? Take $g=10\\,\\mathrm{N\\,kg^{-1}}$.",
+      "options": [
+        "$120\\,\\mathrm{N}$",
+        "$400\\,\\mathrm{N}$",
+        "$480\\,\\mathrm{N}$",
+        "$500\\,\\mathrm{N}$",
+        "$600\\,\\mathrm{N}$",
+        "$620\\,\\mathrm{N}$",
+        "$700\\,\\mathrm{N}$",
+        "$720\\,\\mathrm{N}$"
+      ],
+      "answer": "H",
+      "solution": "The velocity is downwards but its magnitude falls, so the acceleration is $6/3=2\\,\\mathrm{m\\,s^{-2}}$ upwards. Treat the person and case as a single mass of $60\\,\\mathrm{kg}$. The upward force $F$ satisfies $F-60(10)=60(2)$. Therefore $F=720\\,\\mathrm{N}$.",
+      "tip": "The direction of the change in velocity determines the sign of the resultant force."
+    },
+    {
+      "module": "physics",
+      "n": 11,
+      "topic": "Energy transferred by a pulsed supply",
+      "stem": "An ideal diode is in series with a $6\\,\\Omega$ resistor. The supply applies $12\\,\\mathrm{V}$ in the forward direction for $2\\,\\mathrm{ms}$ and then $6\\,\\mathrm{V}$ in the reverse direction for $3\\,\\mathrm{ms}$. This cycle repeats continuously. What is the mean power dissipated in the resistor?",
+      "options": [
+        "$3.84\\,\\mathrm{W}$",
+        "$4.8\\,\\mathrm{W}$",
+        "$9.6\\,\\mathrm{W}$",
+        "$12\\,\\mathrm{W}$",
+        "$13.2\\,\\mathrm{W}$",
+        "$14.4\\,\\mathrm{W}$",
+        "$24\\,\\mathrm{W}$"
+      ],
+      "answer": "C",
+      "solution": "During forward conduction the diode has no voltage drop. The resistor dissipates $12^2/6=24\\,\\mathrm{W}$. The reverse current is zero. Each $5\\,\\mathrm{ms}$ cycle transfers $24\\times0.002=0.048\\,\\mathrm{J}$. The mean power is $0.048/0.005=9.6\\,\\mathrm{W}$.",
+      "tip": "Calculate the power during conduction and multiply by the fraction of each cycle spent conducting."
+    },
+    {
+      "module": "physics",
+      "n": 14,
+      "topic": "Heat loss through walls",
+      "stem": "A model room is maintained at $22^\\circ\\mathrm{C}$ when the outside is at $6^\\circ\\mathrm{C}$. Its heater supplies $120\\,\\mathrm{W}$. The walls account for $75\\%$ of the heat loss. Insulation halves the rate of loss through the walls at any given temperature difference. All losses are proportional to the temperature difference. What heater power now maintains $22^\\circ\\mathrm{C}$ when the outside is at $-2^\\circ\\mathrm{C}$?",
+      "options": [
+        "$67.5\\,\\mathrm{W}$",
+        "$75\\,\\mathrm{W}$",
+        "$90\\,\\mathrm{W}$",
+        "$112.5\\,\\mathrm{W}$",
+        "$135\\,\\mathrm{W}$",
+        "$157.5\\,\\mathrm{W}$",
+        "$180\\,\\mathrm{W}$"
+      ],
+      "answer": "D",
+      "solution": "Originally the walls lose $90\\,\\mathrm{W}$ and other routes lose $30\\,\\mathrm{W}$. At the original temperatures insulation reduces the total to $45+30=75\\,\\mathrm{W}$. The new temperature difference is $24^\\circ\\mathrm{C}$ instead of $16^\\circ\\mathrm{C}$. The required power is $75\\times24/16=112.5\\,\\mathrm{W}$.",
+      "tip": "First change the insulation at fixed temperatures. Then scale the entire loss by the temperature difference ratio."
+    },
+    {
+      "module": "physics",
+      "n": 16,
+      "topic": "Fields of parallel wires",
+      "stem": "Two long straight wires P and Q are perpendicular to the page. P carries current $I$ out of the page. The magnetic field due to the two wires is zero at X. For each wire the field strength is proportional to its current divided by distance from the wire. What current flows in Q?",
+      "options": [
+        "$I/3$ into the page",
+        "$I/3$ out of the page",
+        "$I/2$ into the page",
+        "$I/2$ out of the page",
+        "$2I$ into the page",
+        "$2I$ out of the page",
+        "$3I$ into the page",
+        "$3I$ out of the page"
+      ],
+      "answer": "G",
+      "solution": "X is to the left of both wires. For their fields there to oppose one another, the currents must run in opposite directions. Q therefore carries current into the page. The distances from X are $2\\,\\mathrm{cm}$ and $6\\,\\mathrm{cm}$. Equating field strengths gives $I/2=I_Q/6$, so $I_Q=3I$.",
+      "tip": "Add the two marked lengths to get the full distance from X to Q.",
+      "diagram": "PH16.svg"
+    },
+    {
+      "module": "physics",
+      "n": 17,
+      "topic": "Springs with unequal free lengths",
+      "stem": "Two light vertical springs hang side by side from points at the same height. Their lower ends carry a bar that is guided vertically without friction and stays horizontal. The first spring has stiffness $200\\,\\mathrm{N\\,m^{-1}}$. The second, of stiffness $400\\,\\mathrm{N\\,m^{-1}}$, has a natural length $3.0\\,\\mathrm{cm}$ greater than the first. The total downward load is $18\\,\\mathrm{N}$. Both springs are stretched in equilibrium. What is the total energy stored in them?",
+      "options": [
+        "$0.18\\,\\mathrm{J}$",
+        "$0.27\\,\\mathrm{J}$",
+        "$0.33\\,\\mathrm{J}$",
+        "$0.45\\,\\mathrm{J}$",
+        "$0.54\\,\\mathrm{J}$",
+        "$0.66\\,\\mathrm{J}$",
+        "$0.81\\,\\mathrm{J}$"
+      ],
+      "answer": "C",
+      "solution": "Let the longer spring stretch by $x$ metres. The shorter one stretches by $x+0.030$. Force balance gives $400x+200(x+0.030)=18$, so $x=0.020$. The extensions are $0.020\\,\\mathrm{m}$ and $0.050\\,\\mathrm{m}$. The stored energies are $\\tfrac12(400)(0.020)^2=0.080\\,\\mathrm{J}$ and $\\tfrac12(200)(0.050)^2=0.25\\,\\mathrm{J}$. Their sum is $0.33\\,\\mathrm{J}$.",
+      "tip": "The springs finish at the same length but have different extensions."
+    },
+    {
+      "module": "physics",
+      "n": 20,
+      "topic": "Pressure on an underwater hatch",
+      "stem": "A sealed chamber contains air at $110\\,\\mathrm{kPa}$. Its horizontal hatch has area $0.080\\,\\mathrm{m^2}$ and is $3.5\\,\\mathrm{m}$ below the surface of a lake. Water lies above the hatch. Atmospheric pressure is $100\\,\\mathrm{kPa}$, water density is $1000\\,\\mathrm{kg\\,m^{-3}}$ and $g=10\\,\\mathrm{N\\,kg^{-1}}$. What resultant force do the water and the trapped air exert on the hatch?",
+      "options": [
+        "$0.80\\,\\mathrm{kN}$ upwards",
+        "$0.80\\,\\mathrm{kN}$ downwards",
+        "$2.0\\,\\mathrm{kN}$ upwards",
+        "$2.0\\,\\mathrm{kN}$ downwards",
+        "$2.8\\,\\mathrm{kN}$ upwards",
+        "$2.8\\,\\mathrm{kN}$ downwards",
+        "$10.8\\,\\mathrm{kN}$ upwards",
+        "$10.8\\,\\mathrm{kN}$ downwards"
+      ],
+      "answer": "D",
+      "solution": "The water adds $1000\\times10\\times3.5=35\\,000\\,\\mathrm{Pa}$ to atmospheric pressure. The outside absolute pressure is $135\\,\\mathrm{kPa}$, so the net downward pressure is $135-110=25\\,\\mathrm{kPa}$. The force is $25\\times0.080=2.0\\,\\mathrm{kN}$ downwards.",
+      "tip": "Use absolute pressures on both surfaces, or subtract the same atmospheric pressure from both."
+    },
+    {
+      "module": "physics",
+      "n": 23,
+      "topic": "Measuring the volume of a cavity",
+      "stem": "A metal object of mass $216\\,\\mathrm{g}$ has one sealed cavity containing air of negligible mass. When fully immersed, it raises the water reading in a measuring cylinder from $155$ to $255\\,\\mathrm{cm^3}$. Two tiny holes are then made without appreciable loss of metal. With the object still immersed, water fills the cavity and all air escapes. The new reading is $235\\,\\mathrm{cm^3}$. What is the density of the metal, and what fraction of the external volume was air?",
+      "options": [
+        "$2.16\\,\\mathrm{g\\,cm^{-3}}$ and $1/5$",
+        "$2.16\\,\\mathrm{g\\,cm^{-3}}$ and $1/4$",
+        "$2.70\\,\\mathrm{g\\,cm^{-3}}$ and $1/5$",
+        "$2.70\\,\\mathrm{g\\,cm^{-3}}$ and $1/4$",
+        "$10.8\\,\\mathrm{g\\,cm^{-3}}$ and $1/5$",
+        "$10.8\\,\\mathrm{g\\,cm^{-3}}$ and $1/4$"
+      ],
+      "answer": "C",
+      "solution": "The sealed object displaces $255-155=100\\,\\mathrm{cm^3}$. Once flooded, the metal alone displaces $235-155=80\\,\\mathrm{cm^3}$. The density of the metal is $216/80=2.70\\,\\mathrm{g\\,cm^{-3}}$. The cavity occupies $(100-80)/100=1/5$ of the external volume.",
+      "tip": "Use the flooded reading for material density and the sealed reading for external volume."
+    },
+    {
+      "module": "physics",
+      "n": 26,
+      "topic": "Refraction of wavefronts",
+      "stem": "Straight water waves travel from region X into region Y in a ripple tank. The diagram shows successive crests at one instant. In X, the perpendicular distance between crests is $4.0\\,\\mathrm{cm}$ and their speed is $24\\,\\mathrm{cm\\,s^{-1}}$. In Y, that distance is $3.0\\,\\mathrm{cm}$. What is the speed in Y, and which angle is the angle of refraction?",
+      "options": [
+        "$18\\,\\mathrm{cm\\,s^{-1}}$ and $a$",
+        "$18\\,\\mathrm{cm\\,s^{-1}}$ and $b$",
+        "$18\\,\\mathrm{cm\\,s^{-1}}$ and $c$",
+        "$18\\,\\mathrm{cm\\,s^{-1}}$ and $d$",
+        "$32\\,\\mathrm{cm\\,s^{-1}}$ and $a$",
+        "$32\\,\\mathrm{cm\\,s^{-1}}$ and $b$",
+        "$32\\,\\mathrm{cm\\,s^{-1}}$ and $c$",
+        "$32\\,\\mathrm{cm\\,s^{-1}}$ and $d$"
+      ],
+      "answer": "C",
+      "solution": "The frequency is unchanged at $24/4.0=6\\,\\mathrm{Hz}$. In Y the speed is $6\\times3.0=18\\,\\mathrm{cm\\,s^{-1}}$. The direction of travel is perpendicular to a crest. The normal is perpendicular to the boundary. Rotating both lines through a right angle leaves their acute angle unchanged. The angle between the Y crest and the boundary is $c$.",
+      "tip": "Identify whether each line represents a crest, a ray or a normal before reading any angle.",
+      "diagram": "PH26.svg"
+    }
+  ]
+}

@@ -214,6 +214,16 @@ export async function proxy(req: NextRequest) {
       return withSessionCookies(pendingRedirect(req, gate.product), res);
     }
 
+    // Existing links launch the current paper. Explicit resume links still
+    // reach the matching older player, which has its own local progress key.
+    const edition = req.nextUrl.searchParams.get("edition");
+    const tmuaEntry = /^\/practice-tests\/tests\/tmua-(?:january-2027|october-2026)\/index\.html$/;
+    const esatEntry = /^\/esat-practice-tests\/tests\/esat-(?:october-2026|january-2027)-(?:engineering|physics-(?:biology|chemistry)|maths-2-(?:biology|chemistry)|chemistry-biology)\/(?:october-mock|index)\.html$/;
+    if (edition !== "prior" && edition !== "original" && (tmuaEntry.test(pathname) || esatEntry.test(pathname))) {
+      const url = req.nextUrl.clone();
+      url.pathname = pathname.replace(/[^/]+$/, "reviewed.html");
+      return withSessionCookies(NextResponse.redirect(url), res);
+    }
     return res;
   } catch (error) {
     console.error("Portal access service unavailable", error);
