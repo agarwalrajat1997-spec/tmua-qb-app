@@ -1,7 +1,7 @@
 'use client';
 
 import { answersChecked, mockSet } from '@/lib/mock-practice';
-import { linkedSet, pendingIndex, startSet, type PracticeSet, lastModule, rememberModule } from '@/lib/practice-session';
+import { clearPracticeLink, linkedSet, pendingIndex, startSet, type PracticeSet, lastModule, rememberModule } from '@/lib/practice-session';
 import { CheckActions, PracticeStart, usePracticeSession } from '../components/PracticeActions';
 import MockSetComplete from '../components/MockSetComplete';
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
@@ -261,7 +261,9 @@ export default function ESATQuestionBank({ embedded = false }: { embedded?: bool
   }, [moduleQuestions, modules]);
   const filtered = useMemo(() => {
     if (followup) return followup.questions;
-    const result = filterESATQuestions(questions, filterProgress, filters);
+    // A direct qid must not also match longer IDs with the same prefix.
+    const exact = filters.search && questions.find(q => q.qid === filters.search);
+    const result = filterESATQuestions(exact ? [exact] : questions, filterProgress, filters);
     return sort === 'random' ? result.sort((a, b) => (shuffle[a.qid] || 0) - (shuffle[b.qid] || 0)) : result;
   }, [followup, questions, filterProgress, filters, sort, shuffle]);
   const safePage = Math.min(page, Math.max(0, Math.ceil(filtered.length / PAGE_SIZE) - 1));
@@ -300,14 +302,23 @@ export default function ESATQuestionBank({ embedded = false }: { embedded?: bool
     window.addEventListener('scroll', schedule, { capture: true, passive: true }); window.addEventListener('resize', schedule); schedule();
     return () => { observer.disconnect(); cancelAnimationFrame(raf); window.removeEventListener('scroll', schedule, true); window.removeEventListener('resize', schedule); };
   }, [visibleKeys, practice, loading]);
-  function changeFilters(patch: Partial<ESATFilters>) { setFollowup(undefined); setFilterProgress(currentProgress.current); setFilters(f => ({ ...f, ...patch })); setPage(0); }
+  function changeFilters(patch: Partial<ESATFilters>) {
+    clearPracticeLink(embedded);
+    setFollowup(undefined); setFilterProgress(currentProgress.current);
+    setFilters(f => ({ ...f, ...patch })); setPage(0);
+  }
   function openTopic(key = 'all', status = 'all') {
+    clearPracticeLink(embedded);
     setFollowup(undefined);
     setFilterProgress(currentProgress.current);
     setFilters(f => ({ ...initialFilters, module: f.module, topic: key, status })); setPage(0); setPractice(true);
     requestAnimationFrame(() => { heading.current?.focus(); heading.current?.scrollIntoView({ block: 'start' }); });
   }
-  function selectModule(module: string) { if (module !== 'all') {setChosenModule(module);rememberModule(viewer, module);} setCatalogue(true);setFollowup(undefined); setFilterProgress(currentProgress.current); setFilters({ ...initialFilters, module }); setPage(0); setPractice(false); }
+  function selectModule(module: string) {
+    if (module !== 'all') { setChosenModule(module); rememberModule(viewer, module); }
+    setCatalogue(true); setPractice(false);
+    changeFilters({ ...initialFilters, module });
+  }
   const saved = moduleQuestions.filter(q => progress[q.qid]?.flagged).length;
   const attempted = moduleQuestions.filter(q => hasAttempt(progress[q.qid])).length;
   const correct = moduleQuestions.filter(q => progress[q.qid]?.status === 'correct').length;

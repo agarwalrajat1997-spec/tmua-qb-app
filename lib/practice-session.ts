@@ -116,3 +116,14 @@ export function linkedSet<T extends Item>(exam: Exam, user: string, key: string,
   }
   return { ...fresh, kind: 'mock', key };
 }
+
+// A linked set survives refresh while it is open. Once the student leaves
+// it, the old link must not override a newer set on the next page load.
+export function clearPracticeLink(embedded: boolean) {
+  if (embedded) return;
+  const url = new URL(window.location.href);
+  const keys = ['followup', 'nextMock', 'qid'];
+  if (!keys.some(key => url.searchParams.has(key))) return;
+  for (const key of keys) url.searchParams.delete(key);
+  window.history.replaceState(window.history.state, '', url);
+}

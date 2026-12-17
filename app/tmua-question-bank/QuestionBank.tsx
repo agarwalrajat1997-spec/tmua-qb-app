@@ -1,7 +1,7 @@
 'use client';
 
 import { answersChecked, mockSet } from '@/lib/mock-practice';
-import { linkedSet, pendingIndex, startSet, type PracticeSet } from '@/lib/practice-session';
+import { clearPracticeLink, linkedSet, pendingIndex, startSet, type PracticeSet } from '@/lib/practice-session';
 import { CheckActions, PracticeStart, usePracticeSession } from '../components/PracticeActions';
 import MockSetComplete from '../components/MockSetComplete';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -290,7 +290,11 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
     return()=>{observer.disconnect();cancelAnimationFrame(raf);window.removeEventListener('scroll',request,true);window.removeEventListener('resize',request);cards.forEach(c=>c.classList.remove('is-in-focus'));window.dispatchEvent(new Event('ts-bank-focus'));};
   },[visibleKeys, topic, loading, error]);
   const saved=questions.filter(q=>progress[q.qid]?.flagged).length;
-  function openTopic(name:string){setFollowup(undefined);setFilterProgress(currentProgress.current);setTopic(name);setSubtopic('all');setDifficulty('all');setStatus('all');setSearch('');setPage(0);}
+  function openTopic(name: string) {
+    clearPracticeLink(embedded);
+    setFollowup(undefined); setFilterProgress(currentProgress.current);
+    setTopic(name); setSubtopic('all'); setDifficulty('all'); setStatus('all'); setSearch(''); setPage(0);
+  }
   function save(q:BankQuestion,patch:Partial<QuestionProgress>){
     if (loading || !viewer) return;
     if (patch.submission_id) session.recordAnswer(q.qid);
