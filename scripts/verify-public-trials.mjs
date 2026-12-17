@@ -124,10 +124,10 @@ for (const program of ['tmua', 'esat', 'ib', 'amc']) {
   assert.equal(data.login_email_sent, true);
   assert.equal(data.welcome_email_sent, true);
   assert.equal(Date.parse(data.expires_at) - now, 48 * 3_600_000);
-  assert.equal(data.dashboard_url, `https://apps.thrivingscholars.com/${program === 'tmua' ? 'dashboard' : program}`);
+  assert.equal(data.dashboard_url, `https://apps.thrivingscholars.com/${program === 'tmua' ? 'dashboard?view=tmua' : program}`);
   assert.equal(loginMails.at(-1).email, email);
   assert.equal(loginMails.at(-1).options.shouldCreateUser, true);
-  assert.ok(loginMails.at(-1).options.emailRedirectTo.endsWith(program === 'tmua' ? 'next=%2Fdashboard' : `next=%2F${program}`));
+  assert.ok(loginMails.at(-1).options.emailRedirectTo.endsWith(program === 'tmua' ? 'next=%2Fdashboard%3Fview%3Dtmua' : `next=%2F${program}`));
   assert.equal(welcomeMails.at(-1).program, program);
   assert.equal(welcomeMails.at(-1).expiresAt, data.expires_at);
 
@@ -226,7 +226,7 @@ for (const program of ['tmua', 'esat', 'ib', 'amc']) {
   assert.equal(payload.service_id, 'service_5l4w8x2');
   assert.equal(payload.template_params.exam_name, program.toUpperCase());
   assert.equal(payload.template_params.access_duration, '2 days');
-  assert.equal(payload.template_params.login_url, `https://apps.thrivingscholars.com/${program === 'tmua' ? 'dashboard' : program === 'ib' ? 'ib-login?next=%2Fib' : program === 'amc' ? 'amc-login' : 'esat'}`);
+  assert.equal(payload.template_params.login_url, `https://apps.thrivingscholars.com/${program === 'tmua' ? 'dashboard?view=tmua' : program === 'ib' ? 'ib-login?next=%2Fib' : program === 'amc' ? 'amc-login' : 'esat'}`);
   if (program === 'amc') {
     assert.equal(payload.template_params.portal_label, 'AMC 8, 10 & 12 Prep Portal');
     assert.equal(payload.template_params.programme_url, 'https://www.thrivingscholars.com/amc-prep-portal');

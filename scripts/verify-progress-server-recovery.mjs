@@ -172,6 +172,8 @@ for (const helperFile of ['app/api/esat/qb/_server.ts', 'app/api/tmua/qb/_server
 // Refresh cookies must survive a later access-service outage and a redirect.
 let refreshedCookies;
 const cookieProxy = moduleAt('proxy.ts', {
+  '@/lib/portal-tour-entry': moduleAt('lib/portal-tour-entry.ts'),
+  '@/lib/server/portal-tour': { tourStatus: async () => { throw Error('Only check tour after access'); } },
   'next/server': { NextResponse }, '@/lib/auth/service-recovery': recovery,
   '@supabase/ssr': { createServerClient: (_url, _key, opts) => {
     refreshedCookies = opts.cookies;

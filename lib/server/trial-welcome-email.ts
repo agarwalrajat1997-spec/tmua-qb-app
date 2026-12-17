@@ -31,7 +31,7 @@ const PROGRAM_DETAILS = {
   },
   tmua: {
     examName: "TMUA", portalLabel: "TMUA Dashboard",
-    loginUrl: "https://apps.thrivingscholars.com/dashboard",
+    loginUrl: "https://apps.thrivingscholars.com/dashboard?view=tmua",
     programmeUrl: "https://www.thrivingscholars.com/tmua",
     featureOne: "TMUA Question Bank", featureTwo: "TMUA Practice Tests",
     featureThree: "Worked solutions and progress tools",
