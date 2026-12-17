@@ -4,6 +4,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { ibHarness } from './ib-component-harness.mjs';
 
 // Fixtures exercise the real content module and authenticated components, without live accounts or messages.
+// The synthetic numeric IDs intentionally reuse the first slots, independently of production retirements.
+const fixtureOptions={useContentModule:true,moduleMocks:{'@/content/ib/chemistry-retired.json':{}}};
 const chemistry={id:'ib-chem-s1-001',subject:'chemistry',topicId:'structure-1',collectionId:'chemistry-structure-1',number:1,title:'Synthetic helium atom',subtopic:'The nuclear atom',syllabusCode:'S1.2',level:'sl',questionType:'multiple-choice',difficulty:'easy',calculator:true,marks:1,stem:'A neutral helium atom has two protons. How many electrons does it contain?',parts:[],options:[{label:'A',text:'One'},{label:'B',text:'Two'},{label:'C',text:'Three'},{label:'D',text:'Four'}],correctOption:'B',markScheme:[{part:'',steps:[{code:'A1',text:'CHEMISTRY-SOLUTION-CANARY B. A neutral atom contains equal numbers of protons and electrons.'}]}],source:{document:'Independent syllabus-authored practice',question:1},verification:{method:'Synthetic route fixture',notes:'PRIVATE-CHEMISTRY-VERIFICATION'},answerSummary:'PRIVATE-CHEMISTRY-ANSWER',status:'published'};
 const ahl={...chemistry,id:'ib-chem-s1-002',number:2,title:'Synthetic additional HL',subtopic:'Electron configurations',syllabusCode:'S1.3',level:'ahl',questionType:'structured',difficulty:'hard',options:undefined,correctOption:undefined,marks:2,markScheme:[{part:'',steps:[{code:'M1',text:'CHEMISTRY-AHL-METHOD'},{code:'A1',text:'CHEMISTRY-AHL-ANSWER'}]}],source:{...chemistry.source,question:2}};
 const dataBased={...ahl,id:'ib-chem-s1-003',number:3,title:'Synthetic data response',syllabusCode:'S1.2',subtopic:'The nuclear atom',level:'sl',questionType:'data-based',difficulty:'medium',source:{...chemistry.source,question:3}};
@@ -27,7 +29,7 @@ const themes=collections.slice(1).map(c=>({...chemistry,id:'ib-chem-'+c.code.toL
 const entropy={...ahl,id:'ib-chem-r1-002',topicId:'reactivity-1',collectionId:'chemistry-reactivity-1',syllabusCode:'R1.4',subtopic:'Entropy and spontaneity'};
 const questions=[chemistry,ahl,dataBased,draft,...themes,entropy];
 const authCalls=[];
-const harness=ibHarness({questions,useContentModule:true,onAuth:next=>authCalls.push(next)});
+const harness=ibHarness({questions,...fixtureOptions,onAuth:next=>authCalls.push(next)});
 const content=harness.load('lib/ib/content.ts');
 const bank=harness.load('app/ib/question-bank/[collection]/page.tsx').default;
 const questionPage=harness.load('app/ib/questions/[id]/page.tsx').default;
@@ -97,7 +99,7 @@ for(const route of [questionPage,schemePage]){
   html=renderToStaticMarkup(await route(detailRequest(ahl.id)));assert.match(html,/Additional HL/);
   assert.match(html,/href="\/ib\/question-bank\/chemistry-structure-1\?course=sl"/);
 }
-const blocked=ibHarness({questions,useContentModule:true,user:null,onAuth:next=>authCalls.push(next)});
+const blocked=ibHarness({questions,...fixtureOptions,user:null,onAuth:next=>authCalls.push(next)});
 for(const route of ['app/ib/questions/[id]/page.tsx','app/ib/mark-scheme/[id]/page.tsx']){
   await assert.rejects(()=>blocked.load(route).default(detailRequest(ahl.id,'sl')),/AUTH_REQUIRED/);
   assert.match(authCalls.at(-1),/ib-chem-s1-002\?course=sl$/);
@@ -106,14 +108,14 @@ await assert.rejects(()=>blocked.load('app/ib/question-bank/[collection]/page.ts
 assert.match(authCalls.at(-1),/course=sl/);
 
 const many=Array.from({length:10},(_,index)=>({...chemistry,id:'ib-chem-s1-'+String(index+1).padStart(3,'0'),number:index+1,source:{...chemistry.source,question:index+1}}));
-const paging=ibHarness({questions:many,useContentModule:true}).load('app/ib/question-bank/[collection]/page.tsx').default;
+const paging=ibHarness({questions:many,...fixtureOptions}).load('app/ib/question-bank/[collection]/page.tsx').default;
 html=renderToStaticMarkup(await paging(bankRequest({course:'sl',syllabus:'S1.2',level:'sl',type:'multiple-choice'})));
 assert.match(html,/Page 1 of 2/);assert.match(html,/course=sl&amp;syllabus=S1.2&amp;level=sl&amp;type=multiple-choice&amp;page=2/);
 html=renderToStaticMarkup(await paging(bankRequest({course:'sl',page:'999'})));
 assert.match(html,/Page 2 of 2/);assert.match(html,/Question 10</);
 
 for(const course of ['sl','hl']){
-  const overviewHarness=ibHarness({questions,useContentModule:true,query:'subject=chemistry&course='+course});
+  const overviewHarness=ibHarness({questions,...fixtureOptions,query:'subject=chemistry&course='+course});
   const overview=overviewHarness.load('app/ib/IBPortalClient.tsx').default;
   const summary=content.getIbSummary(course);
   html=renderToStaticMarkup(React.createElement(overview,{email:'review@example.invalid',summary:summary.chemistry,subject:'chemistry',view:'questions',courseLevel:course}));
@@ -127,7 +129,7 @@ for(const course of ['sl','hl']){
   assert.match(html,new RegExp('<strong>'+(course==='sl'?7:9)+'</strong><span>Questions available'));
 }
 const destinations=[];
-const blockedPortal=ibHarness({questions,useContentModule:true,user:null,onDestination:url=>destinations.push(url)}).load('app/ib/page.tsx').default;
+const blockedPortal=ibHarness({questions,...fixtureOptions,user:null,onDestination:url=>destinations.push(url)}).load('app/ib/page.tsx').default;
 await assert.rejects(()=>blockedPortal({searchParams:Promise.resolve({subject:'chemistry',course:'sl',view:'questions'})}),/AUTH_REQUIRED/);
 for(const path of ['/ib/question-bank/chemistry-structure-1','/ib/questions/ib-chem-s1-001','/ib/mark-scheme/ib-chem-s1-001']){
   assert.equal(catalog.ibSubjectForPath(path),'chemistry');

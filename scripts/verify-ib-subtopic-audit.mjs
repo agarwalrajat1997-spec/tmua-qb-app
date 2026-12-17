@@ -4,6 +4,7 @@ import {renderToStaticMarkup as render} from 'react-dom/server';
 import {ibHarness} from './ib-component-harness.mjs';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const seed=ibHarness(),content=seed.load('lib/ib/content.ts');
+const retired=read('content/ib/chemistry-retired.json');
 const raw=(await Promise.all(Object.values(seed.load('lib/ib/bank-loaders.ts').IB_BANK_LOADERS).map(load=>load()))).flatMap(m=>m.default).filter(q=>q.status==='published');
 const questions=await content.getIbQuestions(),amendments=read('content/ib/subtopic-amendments.json');
 const {applySyllabusAmendments}=seed.load('lib/ib/syllabus-amendments.ts');
@@ -43,7 +44,7 @@ for(const [id,group]of Object.entries(expected)){
 let legacyChecks=0;
 for(const c of seed.model.IB_COLLECTIONS)for(const course of ['sl','hl']){
  const available=questions.filter(q=>q.collectionId===c.id&&seed.model.questionAvailableForCourse(q,course));
- const originals=raw.filter(q=>q.collectionId===c.id&&seed.model.questionAvailableForCourse(applySyllabusAmendments(q),course));
+ const originals=raw.filter(q=>!Object.hasOwn(retired,q.id)&&q.collectionId===c.id&&seed.model.questionAvailableForCourse(applySyllabusAmendments(q),course));
  const current=ibTopicGroups(c,available,course);
  for(const g of ibLegacyTopicGroups(c.id,available,course)){
   assert(!current.some(x=>x.id===g.id),'legacy IDs cannot shadow current categories');
