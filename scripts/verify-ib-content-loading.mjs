@@ -43,7 +43,21 @@ timer=performance.now();
 for(let i=0;i<1000;i++)await content.getIbQuestions('physics-space-time-motion','sl');
 const collectionLookupAverageMs=(performance.now()-timer)/1000;
 
-const retired = JSON.parse(readFileSync('content/ib/chemistry-retired.json','utf8'));
+const chemistry = JSON.parse(readFileSync('content/ib/chemistry-retired.json','utf8'));
+const maths = JSON.parse(readFileSync('content/ib/maths-duplicates.json','utf8'));
+const replacements = new Map();
+const retained = new Set();
+for (const {keep,remove,reason} of maths) {
+ assert.ok(remove.length && reason.trim() && !retained.has(keep),keep);
+ retained.add(keep);
+ for (const id of remove) {
+   assert(!replacements.has(id),id+' retired twice');
+   replacements.set(id,keep);
+ }
+}
+const retired = new Set([...Object.keys(chemistry),...replacements.keys()]);
+const {applySyllabusAmendments}=h.load('lib/ib/syllabus-amendments.ts');
+const allMaths = [], activeMaths = [];
 const seenRetired = new Set();
 let total=0;
 for(const collection of h.model.IB_COLLECTIONS){
@@ -60,26 +74,60 @@ for(const collection of h.model.IB_COLLECTIONS){
  const adapted=collection.subject==='biology'?JSON.parse(readFileSync('content/ib/biology-topical/'+collection.id+'.json','utf8')):collection.subject==='chemistry'?JSON.parse(readFileSync('content/ib/chemistry-adapted/'+collection.id+'.json','utf8')):[];
  const expected=[...JSON.parse(readFileSync(file,'utf8')),...enrichment,...chemistryPractice,...fiscal,...fnPractice,...assessmentPractice,...formatPractice,...adapted].filter(q=>q.status==='published');
  const actual=await content.getIbQuestions(collection.id,'hl');
- for (const q of expected.filter(q=>Object.hasOwn(retired,q.id))) {
-   assert.equal(q.subject,'chemistry');
+ for (const q of expected.filter(q=>retired.has(q.id))) {
+   if (replacements.has(q.id)) {
+     const original = await content.getIbQuestion(replacements.get(q.id));
+     assert.ok(q.subject.startsWith('math-') && original?.subject===q.subject,q.id+' needs a same-course original');
+     assert.ok(!retired.has(original.id),original.id+' must be active');
+   } else assert.equal(q.subject,'chemistry');
    assert.equal((await content.getIbQuestion(q.id))?.id,q.id,'past attempts retain their question');
    assert.ok(!actual.some(item=>item.id===q.id));
    seenRetired.add(q.id);
  }
- const active=expected.filter(q=>!Object.hasOwn(retired,q.id));
+ const active=expected.filter(q=>!retired.has(q.id));
  assert.deepEqual(Array.from(actual,q=>q.id),active.map(q=>q.id),'question order preserved');
  assert.deepEqual(Array.from(await content.getIbQuestions(collection.id,'sl'),q=>q.id),active.filter(q=>h.model.questionAvailableForCourse(q,'sl')).map(q=>q.id));
+ if (collection.subject.startsWith('math-')) {
+   allMaths.push(...expected.map(applySyllabusAmendments));
+   activeMaths.push(...actual);
+   for(const level of ['hl','sl']) {
+     const summary=content.getIbSummary(level)[collection.subject];
+     const view=summary.collections.find(c=>c.id===collection.id);
+     assert.equal(view.count,actual.length,collection.id);
+     assert.equal(view.groups.reduce((n,g)=>n+g.count,0),actual.length,collection.id);
+   }
+ }
  for(const q of actual)assert.equal(await content.getIbQuestion(q.id),q,'generated ID index resolves every published question');
  total+=actual.length;
 }
 assert.equal(h.model.IB_COLLECTIONS.filter(c=>c.subject!=='psychology').length,45,'all established banks remain');
 assert.equal(h.model.IB_COLLECTIONS.filter(c=>c.subject==='psychology').length,7);
 assert.equal(bankImports().length,71,'52 established banks, four topical Biology chunks, twelve Chemistry chunks, a fiscal-policy chunk and two AA Functions chunks');
-assert.equal(seenRetired.size,Object.keys(retired).length);
-assert.equal(total,7105);
-assert.equal(total-content.getIbSummary('hl').psychology.questions,6865,'non-Psychology banks including the targeted science and economics questions');
-assert.equal((await content.getIbQuestions('aa-sl-functions')).length,160);
-assert.equal((await content.getIbQuestions('functions')).length,269);
+assert.equal(seenRetired.size,retired.size);
+assert.equal(allMaths.length,2961);
+assert.equal(activeMaths.length,allMaths.length-replacements.size);
+for(const subject of new Set(allMaths.map(q=>q.subject))){
+ const visible=activeMaths.filter(q=>q.subject===subject);
+ for(const level of ['hl','sl'])assert.equal(content.getIbSummary(level)[subject].questions,visible.length);
+ const skills=items=>new Set(items.filter(q=>q.subject===subject&&q.syllabusCode).map(q=>q.syllabusCode));
+ assert.deepEqual(skills(visible),skills(allMaths),subject+' lost a syllabus code');
+ // Catch recycled numeric templates in the same course. Distinct figure-only
+ // questions need a separate comparison of their diagrams.
+ const templates=new Map();
+ for(const q of visible){
+   const prompt=[q.stem,...q.parts.map(p=>p.prompt)].join(' ').normalize('NFC')
+     .toLowerCase().replace(/\d+(?:[.,]\d+)?/g,'#').replace(/\s/g,'');
+   const key=JSON.stringify([prompt,q.diagramUrl??q.diagramSvg??'']);
+   assert(!templates.has(key),q.id+' matches the prompt template of '+templates.get(key));
+   templates.set(key,q.id);
+ }
+}
+assert.equal(total,7105-replacements.size);
+assert.equal(total-content.getIbSummary('hl').psychology.questions,6865-replacements.size,'non-Psychology banks including the targeted science and economics questions');
+for(const [id,n] of [['aa-sl-functions',160],['functions',269]]) {
+ const removed=allMaths.filter(q=>q.collectionId===id && replacements.has(q.id)).length;
+ assert.equal((await content.getIbQuestions(id)).length,n-removed);
+}
 assert.equal(content.getIbSummary('hl').chemistry.questions,1218);
 assert.equal(content.getIbSummary('sl').chemistry.questions,709);
 assert.equal(content.getIbSummary('hl').psychology.questions,240);

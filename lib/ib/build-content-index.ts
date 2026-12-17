@@ -14,8 +14,7 @@ import { IB_COURSES, ibIsMathSubject, ibSyllabusSubtopics, ibTopicVisible, ibTop
 import { IB_COLLECTIONS, questionAvailableForCourse, type IbQuestion } from "./question";
 import { ibTopicGroups } from "./topic-groups";
 
-import retiredChemistry from "@/content/ib/chemistry-retired.json";
-const retiredIds = new Set(Object.keys(retiredChemistry));
+import { retiredIds } from "./retired-questions";
 
 /** Build-time navigation metadata. Never include prompts, diagrams or answers. */
 export function buildIbContentIndex(all: IbQuestion[]) {

@@ -7,8 +7,7 @@ import { ibQuestionSchema, questionAvailableForCourse, type IbQuestion } from ".
 import type { IbCourseLevel } from "./catalog";
 export { getIbSummary } from "./content-index";
 
-import retiredChemistry from "@/content/ib/chemistry-retired.json";
-const retiredIds = new Set(Object.keys(retiredChemistry));
+import { retiredIds } from "./retired-questions";
 
 // Correct missing spaces in plain text in the frozen expansion. Leave TeX unchanged.
 function chemistryCopy(question: IbQuestion): IbQuestion {

@@ -37,11 +37,12 @@ for (const c of h.model.IB_COLLECTIONS) {
   }
 }
 // Historical review links remain indexed but must not count as practice.
-const archivedIds = Object.keys(read('content/ib/chemistry-retired.json'));
+const mathsIds = new Set(read('content/ib/maths-duplicates.json').flatMap(g=>g.remove));
+const archivedIds = [...Object.keys(read('content/ib/chemistry-retired.json')), ...mathsIds];
 for (const id of archivedIds) {
   assert(!seen.has(id), id+' unexpectedly available in practice');
   const prior = await content.getIbQuestion(id,'hl');
-  assert.equal(prior?.subject,'chemistry',id+' missing from historical review');
+  assert(mathsIds.has(id) ? prior?.subject.startsWith('math-') : prior?.subject==='chemistry',id+' missing from historical review');
   assert.equal(index.questionCollections[id],prior.collectionId,id);
 }
 assert.equal(seen.size+archivedIds.length,Object.keys(index.questionCollections).length);
