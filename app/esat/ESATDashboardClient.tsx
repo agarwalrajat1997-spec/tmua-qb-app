@@ -413,6 +413,9 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
 
   function attemptSolutionLink(attempt: AttemptSummary) {
     const mock = visibleMocks.find(item => item.test_id === attempt.test_id);
+    if (mock?.solutionUrl && mock.test_id.startsWith("esat-january-2027-")) {
+      return <> · <a href={mock.solutionUrl} target="_blank" rel="noopener noreferrer">Worked solutions</a></>;
+    }
     if (!mock?.previousSolutionUrl || !mock.solutionUrl) return null;
     const revised = attempt.mock_edition === "october-2026-r2";
     return <> · <a href={revised ? mock.solutionUrl : mock.previousSolutionUrl} target="_blank" rel="noopener noreferrer">

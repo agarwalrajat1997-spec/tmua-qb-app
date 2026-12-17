@@ -1146,6 +1146,9 @@ src="/tmua-classes/index.html"
                         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
                           <div>
                             <b>Attempt {a.attempt_no}</b>
+                            {modalTest.test_id === "tmua-january-2027" && modalTest.solution_url && (
+                              <> · <a href={modalTest.solution_url} target="_blank" rel="noopener noreferrer">Worked solutions</a></>
+                            )}
                             {modalTest.previous_solution_url && (
                               <> · <a
                                 href={a.mock_edition === "october-2026-r2" ? modalTest.solution_url : modalTest.previous_solution_url}
