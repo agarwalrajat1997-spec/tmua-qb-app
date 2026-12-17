@@ -13,6 +13,7 @@ type Props = {
   nextLabel: string;
   onNext: () => void;
   onBack?: () => void;
+  onStart?: () => void;
   exam: "tmua" | "esat";
 };
 
@@ -79,7 +80,7 @@ function position(dialog: HTMLDialogElement, card: HTMLElement, subject?: HTMLEl
   return { card: box, hole: { left, top, width: right - left, height: bottom - top }, side, tip };
 }
 
-export default function Spotlight({ target, title, text, step, total, nextLabel, onNext, onBack, exam }: Props) {
+export default function Spotlight({ target, title, text, step, total, nextLabel, onNext, onBack, onStart, exam }: Props) {
   const modal = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const next = useRef<HTMLButtonElement>(null);
@@ -153,7 +154,7 @@ export default function Spotlight({ target, title, text, step, total, nextLabel,
         if (event.key === "Escape") event.preventDefault();
         if (event.key === "Tab") {
           event.preventDefault();
-          const previous = panel.current?.querySelector<HTMLButtonElement>("[data-tour-back]");
+          const previous = panel.current?.querySelector<HTMLButtonElement>("[data-tour-back], [data-tour-start]");
           (previous && document.activeElement === next.current ? previous : next.current)?.focus();
         }
       }}>
@@ -173,6 +174,9 @@ export default function Spotlight({ target, title, text, step, total, nextLabel,
           <p id={id + "-text"}>{text}</p>
         </div>
         <div className={styles.actions}>
+          {onStart && <button type="button" data-tour-start="" onClick={onStart}>
+            Start practice
+          </button>}
           {onBack && <button type="button" data-tour-back="" onClick={onBack}>
             <ArrowLeft size={17} aria-hidden="true" /> Back
           </button>}

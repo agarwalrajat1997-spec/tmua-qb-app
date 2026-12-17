@@ -85,10 +85,11 @@ function renderLogin(next, selected = { tests: true, bank: true }) {
   return { html: renderToStaticMarkup(tree), opened, checkout };
 }
 
-for (const next of ['/esat', '/esat-question-bank', '/esat-practice-tests/tests/esat-mock-01/index.html']) {
+for (const next of ['/esat', '/esat?section=bank', '/esat-question-bank', '/esat-practice-tests/tests/esat-mock-01/index.html']) {
   const { html, opened } = renderLogin(next);
   assert.doesNotMatch(html, /Holiday Offer/i);
   assert.match(html, /Complete ESAT Access/);
+  assert.match(html, /Use the email you entered for your trial or at checkout/);
   assert.match(html, /Get Complete Access for £119/);
   assert.match(html, /<s>£149<\/s>/);
   assert.doesNotMatch(html, /first 50|while available/i);

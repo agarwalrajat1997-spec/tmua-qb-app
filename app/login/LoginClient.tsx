@@ -33,7 +33,7 @@ const ESAT_PRICE = JANUARY_OFFER_PRICE;
 
 const LOGIN_ERROR_MESSAGES: Record<string, string> = {
   invalid_or_consumed_link:
-    "That sign-in link is invalid, expired, or was already opened. Request a fresh link below and open only the newest email. Until the cross-device update is completed, open it in this same browser and device.",
+    "This link is invalid, expired or already used. Request a new link below and open the newest email in this browser on this device.",
   missing_code:
     "That sign-in link did not contain a valid login token. Request a fresh link below and open only the newest email in this same browser and device.",
   callback_exchange_failed:
@@ -47,10 +47,11 @@ export default function LoginClient({ uiMark }: Props) {
   const search = useSearchParams();
 
   const nextPath = safeLoginDestination(search.get("next"));
+  const destinationPath = nextPath.split("?")[0];
   const isEsat =
-    nextPath === "/esat" ||
-    nextPath.startsWith("/esat/") ||
-    nextPath.startsWith("/esat-");
+    destinationPath === "/esat" ||
+    destinationPath.startsWith("/esat/") ||
+    destinationPath.startsWith("/esat-");
 
   const supabase = useMemo(() => supabaseBrowser(), []);
 
@@ -103,9 +104,8 @@ export default function LoginClient({ uiMark }: Props) {
   useEffect(() => {
     const e = search?.get("e");
     if (e) {
-      const code = decodeURIComponent(e);
       setErr(
-        LOGIN_ERROR_MESSAGES[code] ??
+        LOGIN_ERROR_MESSAGES[e] ??
           "The sign-in link could not be completed. Request a fresh link below.",
       );
     }
@@ -207,30 +207,35 @@ export default function LoginClient({ uiMark }: Props) {
         </div>
 
         <div className={styles.brandTag}>
-          Paid Access <span aria-hidden="true">&bull;</span> Secure Login
+          {isEsat ? "Student Access" : "Paid Access"} <span aria-hidden="true">&bull;</span> Secure Login
         </div>
       </header>
 
       <main className={styles.main}>
         <div className={styles.grid}>
           <section className={`${styles.card} ${styles.leftCard}`}>
-            <div className={styles.kicker}>Already enrolled?</div>
+            <div className={styles.kicker}>{isEsat ? "Trial and paid access" : "Already enrolled?"}</div>
 
             <div className={styles.bigLine}>
               Sign in with your registered email
             </div>
 
             <p className={styles.subLine}>
-              Use the same email you used at checkout. We will send a secure
-              one-time login link to your inbox.
+              {isEsat
+                ? "Use the email you entered for your trial or at checkout."
+                : "Use the same email you used at checkout."}{" "}
+              We will send a secure one-time login link to your inbox.
             </p>
 
             <div className={styles.hr}></div>
 
             <form className={styles.form} onSubmit={sendLink}>
-              <label className={styles.label}>Email</label>
+              <label className={styles.label} htmlFor="login-email">Email</label>
 
               <input
+                id="login-email"
+                type="email"
+                required
                 className={styles.input}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -253,13 +258,13 @@ export default function LoginClient({ uiMark }: Props) {
               </button>
 
               {err && (
-                <div className={`${styles.alert} ${styles.err}`}>
+                <div role="alert" className={`${styles.alert} ${styles.err}`}>
                   {err}
                 </div>
               )}
 
               {msg && (
-                <div className={`${styles.alert} ${styles.ok}`}>
+                <div role="status" className={`${styles.alert} ${styles.ok}`}>
                   {msg}
                 </div>
               )}
@@ -271,7 +276,7 @@ export default function LoginClient({ uiMark }: Props) {
               WhatsApp +44 7459 070019
               <br />
               If you just purchased, approval may take a short time. If
-              you're stuck, message us with your payment email.
+              you’re stuck, message us with your registered email.
             </div>
 
             <div className={styles.tiny}>

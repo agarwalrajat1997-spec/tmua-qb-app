@@ -45,14 +45,19 @@ export function usePortalTour(exam: Programme, viewer: string, bank: boolean, pr
   }
 
   const last = index === steps.length - 1;
+  const canStart = exam === "esat" && bank && index === 0;
   return {
     pending,
     section: current?.section,
     demo: current?.scene ? <TourDemo exam={exam} scene={current.scene} /> : null,
     overlay: current ? <Spotlight exam={exam} step={index + 1} total={steps.length}
-      title={current.title} text={current.text} target={current.target}
+      title={current.title} target={current.target}
+      text={canStart
+        ? "Choose a module and try a question now, or take a short tour to see how worked solutions and feedback help you practise."
+        : current.text}
+      onStart={canStart ? finish : undefined}
       onBack={index > 0 ? () => setStatus({ viewer, index: index - 1 }) : undefined}
-      nextLabel={last ? (bank ? "Start practising" : "Finish") : index ? "Next" : "Let’s explore"}
+      nextLabel={last ? (bank ? "Start practising" : "Finish") : index ? "Next" : canStart ? "Take tour" : "Let’s explore"}
       onNext={last ? finish : () => setStatus({ viewer, index: index + 1 })} /> : null,
   };
 }
