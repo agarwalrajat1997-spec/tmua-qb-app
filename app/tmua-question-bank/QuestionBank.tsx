@@ -156,7 +156,6 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
   }
   const [questions,setQuestions] = useState<BankQuestion[]>([]);
   const [followup, setFollowup] = useState<PracticeSet<BankQuestion>>();
-  const [catalogue, setCatalogue] = useState(false);
   const catalogueRef = useRef<HTMLDivElement>(null);
   const [filterProgress, setFilterProgress] = useState<Record<string, QuestionProgress>>({});
   const [viewer,setViewer] = useState('');
@@ -266,7 +265,6 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
     session.goTo(Math.max(0, pendingIndex(set, progress)), set.questions);
   }
   function browse() {
-    setCatalogue(true);
     requestAnimationFrame(() => catalogueRef.current?.scrollIntoView());
   }
   useEffect(()=>{
@@ -324,9 +322,16 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
       {!loading && sync && <p className="bank-sync" role="status">{sync}</p>}
       {error && <div className="bank-error" role="alert"><p>{error}</p><button className="btn" onClick={()=>setRetry(n=>n+1)}>Retry loading</button><a className="btn" href="/login?next=%2Ftmua-question-bank">Sign in</a></div>}
       {!loading && !error && (!topic ? <section id="overview" className="qb-view">
-        <PracticeStart resume={session.resume} start={launch} browse={browse} />
-        <div className="practice-catalogue" ref={catalogueRef} hidden={!catalogue}>
-        <div className="page-heading"><div><h2>All topics</h2></div><button className="btn" onClick={()=>{openTopic('all');setStatus('saved');}}><Bookmark className="icon small"/>Saved {saved}</button></div><div className="topic-overview-grid">{topics.map((t,i)=>{
+        <div className="practice-catalogue" ref={catalogueRef}>
+          <div className="page-heading practice-heading">
+            <div><h1>QUESTION BANK</h1><p>Choose a topic. Questions progress from Level 1 to Level 5.</p></div>
+            <div className="practice-tools">
+              <PracticeStart resume={session.resume} start={launch} />
+              <button className="btn" onClick={()=>{openTopic('all');setStatus('saved');}}><Bookmark className="icon small"/>Saved {saved}</button>
+            </div>
+          </div>
+          <div className="practice-topics-label"><h2>All topics</h2></div>
+          <div className="topic-overview-grid">{topics.map((t,i)=>{
         const set=questions.filter(q=>q.topic===t), done=set.filter(q=>hasAttempt(progress[q.qid])).length;
         const subjects=[...new Set(set.map(q=>q.subtopic))].slice(0,3).map(cleanTopic).join(' · ');
         return <article className="topic-tile" key={t}><div className="topic-tile-head"><span className="topic-index">{String(i+1).padStart(2,'0')}</span><span className="topic-count">{set.length} questions</span></div><h2><button className="topic-open" onClick={()=>openTopic(t)}>{cleanTopic(t)}</button></h2><p className="topic-description">{subjects}</p><div className="topic-progress-meta"><span>{done} / {set.length} practised</span></div><div className="progress-track" role="progressbar" aria-label={`${cleanTopic(t)} questions practised`} aria-valuemin={0} aria-valuemax={set.length} aria-valuenow={done}><span style={{width:`${done/set.length*100}%`}}/></div><div className="topic-tile-foot"><button className="topic-open" onClick={()=>openTopic(t)}>Open topic <ArrowRight className="icon small"/></button></div></article>;

@@ -16,15 +16,16 @@ assert.match(popup, /<del>£28\.99<\/del><strong>£19\.99/);
 assert.match(popup, /<dialog/);
 assert.match(popup, /onCancel=/);
 assert.match(popup, /data-testid="erasable-notepad-popup"/);
-for (const page of ["dashboard/DashboardClient", "esat/ESATDashboardClient"]) {
-  assert.match(readFileSync(join(root, "app", page + ".tsx"), "utf8"), /<NotepadBanner/);
-}
 assert.match(layout, /<ErasableNotepadPopup\s*\/>/);
 assert.doesNotMatch(popup, /ts-esat-attempt-saved|waitingForAnswer/);
 assert.match(popup, /const ANNOUNCEMENT_ROUTES = new Set\(\["\/classes", "\/tmua-classes", "\/group-sessions"\]\)/);
 for (const file of ["dashboard/DashboardClient", "esat/ESATDashboardClient"]) {
   const source = readFileSync(join(root, "app", file + ".tsx"), "utf8");
   assert.match(source, /<ErasableNotepadPopup forcePortal/);
+  assert.doesNotMatch(source, /NotepadBanner|ERASABLE_NOTEPAD_AMAZON_URL|Erasable practice notepad/i);
+  assert.doesNotMatch(source, /RecommendedTest|nextRecommended|Browse all \{/);
+  assert.ok(source.indexOf('PredictionStrip />') < source.indexOf('<h1 className={styles.h1}>Practice Tests'));
+  assert.match(source, /data-tour-test=""/);
 }
 
 console.log("Erasable notepad popup verification passed.");

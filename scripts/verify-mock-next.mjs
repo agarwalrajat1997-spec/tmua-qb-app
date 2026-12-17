@@ -84,9 +84,11 @@ assert.match(html, /share=parent/);
 assert.match(html, /3 of 5 correct/);
 assert.match(html, /dashboard[?]view=tmua&amp;section=practice/);
 assert.match(render(paid, 'esat'), /esat[?]section=practice/);
-assert.doesNotMatch(render({ bank: true, practice: false, trial: true }, 'esat'), /recommended test/);
-assert.doesNotMatch(render({ bank: false, practice: true }), /recommended test/);
-assert.ok(html.indexOf('View recommended test') < html.indexOf('buy.stripe.com'));
+assert.doesNotMatch(render({ bank: true, practice: false, trial: true }, 'esat'), /Browse practice tests/);
+assert.doesNotMatch(render({ bank: false, practice: true }), /Browse practice tests/);
+assert.doesNotMatch(html, /recommended test/i);
+assert.match(html, /Browse practice tests/);
+assert.ok(html.indexOf('Browse practice tests') < html.indexOf('buy.stripe.com'));
 
 // Exercise each standalone results layout with the same score and row structure
 // as the HTML templates. Capture every request and never allow a real network call.

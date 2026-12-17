@@ -24,10 +24,9 @@ export default function MockSetComplete({ exam, correct }: { exam: 'tmua' | 'esa
     <h2 role="status">{correct} of 5 correct</h2>
     {correct !== 5 && <p>Review the questions you missed, then try them again without hints.</p>}
     {access?.bank && (access.practice || access.trial) && <>
-      {access.practice && <p className={styles.preview}>Check your recommended test and timing before you begin.</p>}
       {access.trial && <p>Full {full} access includes the Question Bank and Practice Test Series for one year. One payment of £{JANUARY_OFFER_PRICE}.</p>}
       <div className={styles.links}>
-        {access.practice && <a className={styles.primary} href={next}>View recommended test</a>}
+        {access.practice && <a className={styles.primary} href={next}>Browse practice tests</a>}
         {access.trial && <a className={access.practice ? undefined : styles.primary} href={januaryCheckout(exam)} target="_blank" rel="noopener noreferrer">Get full {full} access · £{JANUARY_OFFER_PRICE}</a>}
         {access.trial && <a href={'https://www.thrivingscholars.com/' + exam + '?share=parent#january-offer'} target="_blank" rel="noopener noreferrer">Share course with a parent</a>}
       </div>

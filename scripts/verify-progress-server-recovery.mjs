@@ -306,7 +306,6 @@ async function dashboardScenario(failure, accessRows = [], section = '') {
     'next/dynamic': { default: loader => { assert.equal(typeof loader, 'function'); return function LazyQuestionBank() {}; } },
     'next/navigation': { useRouter: () => ({ replace: value => redirects.push(value) }) },
     '@/utils/supabase/browser': { supabaseBrowser: () => dashboardDb },
-    '../_components/NotepadBanner': { default() {} },
     '../_components/ErasableNotepadPopup': { default: 'NotepadPopup' },
     '../_components/GoodLuckPopup': { default: 'GoodLuckPopup' },
     './StudyNavigation': moduleAt('app/dashboard/StudyNavigation.tsx', { './dashboard.module.css': { default: {} } }),
@@ -338,7 +337,12 @@ assert.match(await dashboardScenario(null), /No products enabled/, 'A successful
 assert.doesNotMatch(await dashboardScenario(null, [{ product: 'tmua-question-bank' }]), /No products enabled/);
 const combined = [{ product: 'tmua-question-bank' }, { product: 'practice-tests' }];
 const home = await dashboardScenario(null, combined);
-assert.match(home, /"data-portal-section":"bank"/, 'Students start in the question bank by default');
+assert.match(home, /"data-portal-section":"practice"/, 'Students with test access see the classic full catalogue by default');
+assert.match(home, /TMUA January 2027 Predictive Mock Test/);
+assert.doesNotMatch(home, /Recommended test|Browse all|NotepadBanner/i);
+const bank = await dashboardScenario(null, combined, 'bank');
+assert.match(bank, /"data-portal-section":"bank"/, 'Explicit bank deep links take priority');
+assert.doesNotMatch(bank, /NotepadPopup|GoodLuckPopup/);
 assert.doesNotMatch(home, /NotepadPopup|GoodLuckPopup/, 'Practice has no promotional popups');
 const tests = await dashboardScenario(null, combined, 'practice');
 assert.match(tests, /"data-portal-section":"practice"/, 'The tests deep link opens the test chooser');
