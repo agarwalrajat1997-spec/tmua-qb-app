@@ -609,7 +609,9 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
     router.replace("/login");
   }
 
-  if (loading) {
+  if (!loading && tour.error) return <ServiceRetry onRetry={tour.retry} />;
+
+  if (loading || tour.pending) {
     return (
       <div className={styles.page} data-ui={uiMark} data-tour-pending="">
         <div className={styles.topbar}>
@@ -649,7 +651,6 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
           <div className={styles.pill}>
             <b>Signed in:</b> {email || "—"}
           </div>
-          {tour.start && <button type="button" className={styles.btn} onClick={tour.start}>Take a tour</button>}
           <button type="button" className={`${styles.btn} ${styles.btnPrimary}`} onClick={logout}>
             Logout
           </button>

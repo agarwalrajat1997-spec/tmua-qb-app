@@ -53,10 +53,14 @@ assert.deepEqual(plain(rpcArgs.args.p_patch),{answers:{'8':{selected:'H'}}});
 // The real access proxy never calls a database outage "pending approval".
 const replies={
   next:()=>({kind:'next',cookies:{set(){},getAll:()=>[]}}),
-  redirect:url=>({kind:'redirect',url,cookies:{set(){},getAll:()=>[]}}),
+  redirect:url=>({kind:'redirect',url,headers:new Headers(),cookies:{set(){},getAll:()=>[]}}),
   rewrite:(url,options)=>({kind:'rewrite',url,...options,cookies:{set(){},getAll:()=>[]}})
 };
-const proxy=moduleAt('proxy.ts',{'@supabase/ssr':{createServerClient:()=>db},
+let needsIntroduction = false;
+const proxy=moduleAt('proxy.ts',{
+  '@/lib/portal-tour-entry':moduleAt('lib/portal-tour-entry.ts'),
+  '@/lib/server/portal-tour':{tourStatus:async()=>({completed:!needsIntroduction,required:needsIntroduction})},
+  '@supabase/ssr':{createServerClient:()=>db},
   'next/server':{NextResponse:replies},'@/lib/auth/service-recovery':recoveryModule});
 const proxyRequest=path=>{
   const url=new URL(path,'https://portal.test');url.clone=()=>new URL(url);
@@ -73,6 +77,23 @@ assert.equal((await proxy.proxy(proxyRequest('/esat-question-bank/index.html')))
 allowed=true;
 assert.equal((await proxy.proxy(proxyRequest('/esat-question-bank/index.html'))).kind,'next');
 assert.equal((await proxy.proxy(proxyRequest('/practice-tests/solutions/test.pdf'))).kind,'next');
+
+needsIntroduction=true;
+for (const [path,landing] of [
+  ['/tmua-question-bank?qid=75','/dashboard'],
+  ['/practice-tests/tests/tmua-january-2027/index.html?edition=prior','/dashboard'],
+  ['/esat-question-bank/index_diff45_only.html','/esat'],
+  ['/esat-practice-tests/tests/esat-january-2027-engineering/reviewed.html','/esat'],
+]) {
+  const redirect = await proxy.proxy(proxyRequest(path));
+  assert.equal(redirect.url.pathname,landing);
+  assert.equal(redirect.url.searchParams.get('afterTour'),path);
+  if(landing==='/dashboard') assert.equal(redirect.url.searchParams.get('view'),'tmua');
+  assert.equal(redirect.headers.get('Cache-Control'),'private, no-store');
+}
+assert.equal((await proxy.proxy(proxyRequest('/practice-tests/solutions/test.pdf'))).kind,'next');
+assert.equal((await proxy.proxy(proxyRequest('/esat-practice-tests/tests/mock/plot.svg'))).kind,'next');
+needsIntroduction=false;
 
 // IB uses the existing verified session, never an unrelated programme purchase.
 allowed=false;

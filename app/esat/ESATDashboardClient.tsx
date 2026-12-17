@@ -435,7 +435,9 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
     return <ServiceRetry onRetry={() => { setErr(null); setLoading(true); setRetryAttempt(n => n + 1); }} />;
   }
 
-  if (loading) {
+  if (!loading && tour.error) return <ServiceRetry onRetry={tour.retry} />;
+
+  if (loading || tour.pending) {
     return (
       <div className={styles.page} data-ui={uiMark} data-tour-pending="">
         <div className={styles.topbar}>
@@ -469,7 +471,6 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
 
         <div className={styles.right}>
           <div className={styles.pill}>Signed in as {email || "student"}</div>
-          {tour.start && <button type="button" className={styles.btn} onClick={tour.start}>Take a tour</button>}
           <button type="button" className={`${styles.btn} ${styles.btnPrimary}`}
             onClick={() => (window.location.href = "/api/logout")}
           >

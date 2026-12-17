@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useLayoutEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, GraduationCap } from "lucide-react";
+import { ArrowLeft, ArrowRight, GraduationCap } from "lucide-react";
 import styles from "./Spotlight.module.css";
 
 type Props = {
@@ -10,8 +10,9 @@ type Props = {
   text: string;
   step: number;
   total: number;
-  nextLabel: string;
-  onNext: () => void;
+  saving: boolean;
+  saveError: boolean;
+  onNext?: () => void;
   onBack?: () => void;
   onSkip: () => void;
   exam: "tmua" | "esat";
@@ -80,10 +81,10 @@ function position(dialog: HTMLDialogElement, card: HTMLElement, subject?: HTMLEl
   return { card: box, hole: { left, top, width: right - left, height: bottom - top }, side, tip };
 }
 
-export default function Spotlight({ target, title, text, step, total, nextLabel, onNext, onBack, onSkip, exam }: Props) {
+export default function Spotlight({ target, title, text, step, total, saving, saveError, onNext, onBack, onSkip, exam }: Props) {
   const modal = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const next = useRef<HTMLButtonElement>(null);
+  const primary = useRef<HTMLButtonElement>(null);
   const id = useId();
   const [layout, setLayout] = useState<ReturnType<typeof position>>();
 
@@ -104,7 +105,7 @@ export default function Spotlight({ target, title, text, step, total, nextLabel,
   useLayoutEffect(() => {
     const dialog = modal.current!;
     const card = panel.current!;
-    next.current?.focus({ preventScroll: true });
+    primary.current?.focus({ preventScroll: true });
     card.scrollTop = 0;
     let frame = 0;
     let subject: HTMLElement | undefined;
@@ -143,7 +144,11 @@ export default function Spotlight({ target, title, text, step, total, nextLabel,
       window.removeEventListener("scroll", schedule, true);
       cancelAnimationFrame(frame);
     };
-  }, [step, target]);
+  }, [step, target, saveError]);
+
+  useLayoutEffect(() => {
+    if (saveError && !saving) panel.current?.querySelector<HTMLButtonElement>("[data-tour-skip]")?.focus();
+  }, [saving, saveError]);
 
   return (
     <dialog ref={modal} data-portal-tour={exam} data-step={step} className={styles.dialog}
@@ -152,13 +157,15 @@ export default function Spotlight({ target, title, text, step, total, nextLabel,
       onKeyDown={event => {
         event.stopPropagation();
         if (event.key === "Tab") {
-          const first = panel.current?.querySelector<HTMLButtonElement>("button");
+          const buttons = panel.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)");
+          if (!buttons?.length) { event.preventDefault(); return; }
+          const first = buttons[0], last = buttons[buttons.length - 1];
           if (event.shiftKey && document.activeElement === first) {
             event.preventDefault();
-            next.current?.focus();
-          } else if (!event.shiftKey && document.activeElement === next.current) {
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
             event.preventDefault();
-            first?.focus();
+            first.focus();
           }
         }
       }}>
@@ -176,18 +183,20 @@ export default function Spotlight({ target, title, text, step, total, nextLabel,
           <div className={styles.track} aria-hidden="true"><div style={{ width: (step / total * 100) + "%" }} /></div>
           <h2 id={id}>{title}</h2>
           <p id={id + "-text"}>{text}</p>
+          {saveError && <p role="alert">We couldn’t save your choice. Check your connection and select Skip tour again.</p>}
         </div>
-        <div className={styles.actions}>
-          {step < total && <button type="button" data-tour-skip="" onClick={onSkip}>
-            Skip tour
-          </button>}
-          {onBack && <button type="button" data-tour-back="" onClick={onBack}>
+        <div className={styles.actions} aria-busy={saving}>
+          {onBack && <button type="button" data-tour-back="" onClick={onBack} disabled={saving}>
             <ArrowLeft size={17} aria-hidden="true" /> Back
           </button>}
-          <button ref={next} type="button" className={styles.primary} data-tour-next=""
-            onClick={onNext}>
-            {nextLabel}{step === total ? <Check size={18} aria-hidden="true" /> : <ArrowRight size={17} aria-hidden="true" />}
+          <button ref={onNext ? undefined : primary} type="button" data-tour-skip=""
+            className={onNext ? undefined : styles.primary} disabled={saving} onClick={onSkip}>
+            {saving ? "Saving…" : "Skip tour"}
           </button>
+          {onNext && <button ref={primary} type="button" className={styles.primary} data-tour-next=""
+            onClick={onNext} disabled={saving}>
+            Next <ArrowRight size={17} aria-hidden="true" />
+          </button>}
         </div>
       </div>
     </dialog>

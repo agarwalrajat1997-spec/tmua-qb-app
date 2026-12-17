@@ -15,7 +15,7 @@ const PROGRAMMES = {
     marker: "mark_amc_trial_started_email_sent" },
   ib: { dashboard: "/ib", grant: "grant_ib_free_trial", table: "ib_free_trials",
     marker: "mark_ib_trial_started_email_sent" },
-  tmua: { dashboard: "/dashboard", grant: "grant_tmua_free_trial", table: "tmua_free_trials",
+  tmua: { dashboard: "/dashboard?view=tmua", grant: "grant_tmua_free_trial", table: "tmua_free_trials",
     marker: "mark_tmua_trial_started_email_sent" },
   esat: { dashboard: "/esat", grant: "grant_esat_free_trial", table: "esat_free_trials",
     marker: "mark_esat_trial_started_email_sent" },

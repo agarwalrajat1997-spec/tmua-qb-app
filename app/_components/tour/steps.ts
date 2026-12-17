@@ -14,8 +14,8 @@ export function tourSteps(exam: Programme, bank: boolean, practice: boolean) {
     {
       title: `Welcome to your ${exam.toUpperCase()} portal`,
       text: bank
-        ? "See how to start practice, share your working and review mistakes. You can leave the tour at any time."
-        : "Take a quick look at your performance, practice tests and revision materials before starting a paper.",
+        ? "See how to start practice, share your working and review mistakes. Select Skip tour at any time to start using your portal."
+        : "See where to find practice tests, results and revision materials. Select Skip tour at any time to start using your portal.",
     },
     {
       title: esat ? "Your three module scores" : "Track your preparation",

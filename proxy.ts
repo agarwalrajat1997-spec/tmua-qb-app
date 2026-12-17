@@ -1,3 +1,5 @@
+import { tourEntry } from "@/lib/portal-tour-entry";
+import { tourStatus } from "@/lib/server/portal-tour";
 import { createServerClient } from "@supabase/ssr";
 import { NextRequest, NextResponse } from "next/server";
 import { isMissingSession, serviceFetch, withServiceTimeout } from "@/lib/auth/service-recovery";
@@ -212,6 +214,22 @@ export async function proxy(req: NextRequest) {
 
     if (!accessRows || accessRows.length === 0) {
       return withSessionCookies(pendingRedirect(req, gate.product), res);
+    }
+
+    // Keep direct student links behind the same introduction as the two
+    // dashboards. First check the usual product entitlement above. Retain
+    // the original paper, edition, question and practice settings on return.
+    const entry = tourEntry(pathname);
+    if (entry && (await tourStatus(supabase, entry.exam, { id: user.id, email })).required) {
+      const url = req.nextUrl.clone();
+      url.pathname = entry.exam === "tmua" ? "/dashboard" : "/esat";
+      url.search = "";
+      if (entry.exam === "tmua") url.searchParams.set("view", "tmua");
+      url.searchParams.set("section", entry.section);
+      url.searchParams.set("afterTour", pathname + req.nextUrl.search);
+      const redirect = NextResponse.redirect(url);
+      redirect.headers.set("Cache-Control", "private, no-store");
+      return withSessionCookies(redirect, res);
     }
 
     // Existing links launch the current paper. Explicit resume links still
