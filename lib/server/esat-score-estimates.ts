@@ -568,7 +568,7 @@ const TEST_PROFILES: Readonly<
     ],
   },
   "esat-chemistry-biology-level-0": {
-    title: "Chemistry + Biology — Level 0 Easy",
+    title: "Biology + Chemistry — Level 0 Easy",
     difficulty: "easy",
     modules: ["Mathematics 1", "Chemistry", "Biology"],
     calibrationIds: [
@@ -578,7 +578,7 @@ const TEST_PROFILES: Readonly<
     ],
   },
   "esat-chemistry-biology-level-1": {
-    title: "Chemistry + Biology — Level 1 Standard",
+    title: "Biology + Chemistry — Level 1 Standard",
     difficulty: "standard",
     modules: ["Mathematics 1", "Chemistry", "Biology"],
     calibrationIds: [
@@ -588,7 +588,7 @@ const TEST_PROFILES: Readonly<
     ],
   },
   "esat-chemistry-biology-level-2": {
-    title: "Chemistry + Biology — Level 2 Harder than ESAT",
+    title: "Biology + Chemistry — Level 2 Harder than ESAT",
     difficulty: "hard",
     modules: ["Mathematics 1", "Chemistry", "Biology"],
     calibrationIds: [
@@ -628,7 +628,7 @@ const TEST_PROFILES: Readonly<
     calibrationIds: ["engineering-05-m1", "engineering-05-m2", "biology-hard"],
   },
   "esat-recall-2024-25-chemistry-biology": {
-    title: "ESAT 2024–25 Recall Mock — Chemistry + Biology",
+    title: "ESAT 2024–25 Recall Mock — Biology + Chemistry",
     difficulty: "hard",
     modules: ["Mathematics 1", "Chemistry", "Biology"],
     calibrationIds: ["engineering-05-m1", "chemistry-hard", "biology-hard"],

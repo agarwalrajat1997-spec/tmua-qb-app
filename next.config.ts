@@ -33,6 +33,13 @@ const nextConfig: NextConfig = {
   // also work for signed-out visitors. All other AMC routes stay protected.
   async redirects() {
     return [
+      // Retain previously emailed and bookmarked ESAT solution links.
+      { source: "/esat-practice-tests/solutions/esat-2024-2025-recall-mock-chemistry-biology-solutions.pdf", destination: "/esat-practice-tests/solutions/esat-2024-2025-recall-mock-biology-chemistry-solutions.pdf", permanent: false },
+      { source: "/esat-practice-tests/solutions/esat-chemistry-biology-level-0-solutions.pdf", destination: "/esat-practice-tests/solutions/esat-biology-chemistry-level-0-solutions.pdf", permanent: false },
+      { source: "/esat-practice-tests/solutions/esat-chemistry-biology-level-1-solutions.pdf", destination: "/esat-practice-tests/solutions/esat-biology-chemistry-level-1-solutions.pdf", permanent: false },
+      { source: "/esat-practice-tests/solutions/esat-chemistry-biology-level-2-solutions.pdf", destination: "/esat-practice-tests/solutions/esat-biology-chemistry-level-2-solutions.pdf", permanent: false },
+      { source: "/esat-practice-tests/solutions/esat-october-2026-chemistry-biology-solution-book.pdf", destination: "/esat-practice-tests/solutions/esat-october-2026-biology-chemistry-solution-book.pdf", permanent: false },
+      { source: "/esat-solution-assets/esat-2024-2025-recall-mock-chemistry-biology-solutions.pdf", destination: "/esat-solution-assets/esat-2024-2025-recall-mock-biology-chemistry-solutions.pdf", permanent: false },
       // Keep bookmarked tests and solution books on the current student edition.
       { source: "/tmua-question-bank/index_diff45_only.html", destination: "/tmua-question-bank", permanent: false },
       { source: "/tmua-question-bank/index.html.backup_safe_mojibake_fix_20260629_192547", destination: "/tmua-question-bank", permanent: false },

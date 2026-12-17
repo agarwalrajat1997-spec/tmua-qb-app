@@ -67,6 +67,7 @@ type Props = {
   phoneUploadQuestion?: { qid: string; contentVersion: string };
   feedback: Feedback | null;
   readOnly?: boolean;
+  restoreMode?: "draft" | "saved";
   onRevision: (n: number) => void;
   onStatus: (s: string) => void;
   checking?: boolean;
@@ -91,6 +92,7 @@ export const InkBoard = forwardRef<BoardHandle, Props>(function InkBoard(
     phoneUploadQuestion,
     feedback,
     readOnly: externalReadOnly = false,
+    restoreMode,
     onRevision,
     onStatus,
     checking = false,
@@ -125,6 +127,12 @@ export const InkBoard = forwardRef<BoardHandle, Props>(function InkBoard(
   });
   const [noteFont, setNoteFont] = useState(36);
   const [loaded, setLoaded] = useState(false);
+  // A submit can change a pad's status while mounted. Only its initial
+  // status determines whether a missing board is a legitimate new draft.
+  const initialRestore = useRef(restoreMode).current;
+  const [restoreFailed, setRestoreFailed] = useState(false);
+  const [restoreAttempt, setRestoreAttempt] = useState(0);
+  const immutable = restoreMode === "saved" && externalReadOnly;
   const [tool, setTool] = useState<"pen" | "highlighter" | "eraser" | "hand">(
     "pen",
   );
@@ -172,6 +180,10 @@ export const InkBoard = forwardRef<BoardHandle, Props>(function InkBoard(
     Promise.all([loadBoard(storageKey), loadPadView(storageKey)])
       .then(([b, savedView]) => {
         if (!ignore) {
+          if (!b && initialRestore === "saved") {
+            setRestoreFailed(true);
+            return;
+          }
           if (b) setBoard(b);
           if (savedView) {
             setView(savedView.view);
@@ -189,6 +201,10 @@ export const InkBoard = forwardRef<BoardHandle, Props>(function InkBoard(
       })
       .catch(() => {
         if (!ignore) {
+          if (initialRestore) {
+            setRestoreFailed(true);
+            return;
+          }
           setLoaded(true);
           setError(
             "Device storage is unavailable. Export your work before leaving.",
@@ -199,7 +215,7 @@ export const InkBoard = forwardRef<BoardHandle, Props>(function InkBoard(
       ignore = true;
       photoGeneration.current++;
     };
-  }, [storageKey]);
+  }, [storageKey, initialRestore, restoreAttempt]);
   useEffect(() => {
     if (!loaded) return;
     const pending = restoreScroll.current;
@@ -223,6 +239,7 @@ export const InkBoard = forwardRef<BoardHandle, Props>(function InkBoard(
   useEffect(() => {
     if (!loaded) return;
     onRevision(board.revision);
+    if (immutable) return;
     onStatus("Saving…");
     const value = board;
     const timer = setTimeout(() => {
@@ -234,7 +251,7 @@ export const InkBoard = forwardRef<BoardHandle, Props>(function InkBoard(
       clearTimeout(timer);
       void saveBoard(storageKey, value).catch(() => {});
     };
-  }, [board, loaded, storageKey, onRevision, onStatus]);
+  }, [board, loaded, immutable, storageKey, onRevision, onStatus]);
   useEffect(() => {
     if (!loaded || readOnly) return;
     let cancelled = false,
@@ -619,6 +636,19 @@ export const InkBoard = forwardRef<BoardHandle, Props>(function InkBoard(
     ) - paperY;
   const displayedStrokes = erasing ?? board.strokes;
   const blank = !displayedStrokes.length && !board.photo && !active && !visible;
+  if (initialRestore && !loaded) {
+    return (
+      <div className="notebook-loading" role="status">
+        {restoreFailed ? <>
+          <p>We couldn't load your saved working. Check your connection and try again.</p>
+          <button className="secondary" onClick={() => {
+            setRestoreFailed(false);
+            setRestoreAttempt((n) => n + 1);
+          }}>Reload working</button>
+        </> : "Opening your saved working…"}
+      </div>
+    );
+  }
   return (
     <div className="ink-workspace" onKeyDown={shortcuts}>
       <div className="board-tools">

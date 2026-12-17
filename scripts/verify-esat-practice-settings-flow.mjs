@@ -107,6 +107,7 @@ function select(h,order,multiplier){
   }
 }
 const legacy=fs.readdirSync(root).filter(folder=>/^(?:esat-mock-(?:0[1-4]|13)|esat-.*-level-[012]|esat-recall-2024-25-.*)$/.test(folder));
+const legacyOrder=folder=>folder.includes('chemistry-biology')?[0,2,1]:[0,1,2];
 let checked=0;
 for(const folder of legacy)for(const multiplier of [1,1.25,1.5])for(const order of ['sequential','randomised']){
   const h=environment(folder),recall=folder.includes('recall-');select(h,order,multiplier);h.context.startExam();
@@ -114,7 +115,7 @@ for(const folder of legacy)for(const multiplier of [1,1.25,1.5])for(const order 
   const allowance=()=>recall?h.read('(sectionDeadline-Date.now())/1000'):h.read('secondsRemaining');
   assert.equal(allowance(),2400*multiplier);assert.equal(settings.order,order);
   h.advance(1);const before=allowance();h.context.startExam();assert.equal(allowance(),before,'repeated start retains clock');
-  for(let section=0;section<3;section++){
+  for(const section of legacyOrder(folder)){
     if(section){h.context.showBreakScreen();h.advance(10);h.context.skipBreak();assert.equal(allowance(),2400*multiplier);}
     const first=settings.question_order[section*27],second=settings.question_order[section*27+1];
     assert.equal(h.read('current'),first);h.context.prevQuestion();assert.equal(h.read('current'),first);
@@ -139,7 +140,8 @@ let deadlineChecks=0;
 for(const folder of legacy)for(const multiplier of [1,1.25,1.5])for(const order of ['sequential','randomised']){
   const h=environment(folder);select(h,order,multiplier);h.context.startExam();
   const duration=2400*multiplier,settings=clean(h.read('practiceSettings.metadata()'));
-  for(let section=0;section<3;section++){
+  const sitting=legacyOrder(folder);
+  for(const [position,section] of sitting.entries()){
     const first=settings.question_order[section*27];assert.equal(h.read('current'),first);
     const input=h.elements.get('question-container').querySelectorAll('input[type="radio"]')[0];
     h.advance(duration+45);input.dispatch('change');
@@ -147,11 +149,11 @@ for(const folder of legacy)for(const multiplier of [1,1.25,1.5])for(const order 
     assert.equal(h.read(`timeSpent[${first}]`),duration,'question time is capped at its selected module deadline');
     h.context.nextQuestion();h.context.prevQuestion();h.context.toggleFlag();h.context.jumpTo(first+1);
     assert.equal(h.read('current'),first);assert.equal(h.read(`flags[${first}]`),false);
-    if(section<2){
+    if(position<2){
       assert.notEqual(h.elements.get('break-screen').style.display,'none');
       h.context.skipBreak();const deadline=h.read('sectionDeadline');
       h.context.skipBreak();h.context.updateBreakTimer();
-      assert.equal(h.read('sectionIndex'),section+1);assert.equal(h.read('sectionDeadline'),deadline);
+      assert.equal(h.read('sectionIndex'),sitting[position+1]);assert.equal(h.read('sectionDeadline'),deadline);
       assert.equal(h.read('(sectionDeadline-Date.now())/1000'),duration);
     }
   }
@@ -161,6 +163,86 @@ for(const folder of legacy)for(const multiplier of [1,1.25,1.5])for(const order 
   assert.deepEqual(submitted.practice_settings,settings);
   assert.equal([...h.intervals.values()].filter(timer=>timer.ms===250||timer.ms===1000).length,0,'completion clears active timers');
   deadlineChecks++;
+}
+
+// Use distinct scores so swapped Biology/Chemistry marks cannot pass unnoticed.
+const scoreJS=fs.readFileSync('public/shared/esat-score-estimates.js','utf8');
+const hookJS=fs.readFileSync('public/shared/esat-score-result-hook.js','utf8');
+for(const folder of legacy.filter(f=>f.includes('chemistry-biology'))){
+  const h=environment(folder), recall=folder.includes('recall-');
+  const names=['Mathematics 1','Chemistry','Biology'], marks=[4,9,15], order=[0,2,1];
+  let email, raw, prediction;
+  h.elements.get('student-email').value='nobody@example.test';
+  h.context.emailjs={send:async(service,template,payload)=>{email=payload;return {status:200};}};
+  const submit=h.context.fetch;
+  h.context.fetch=async(url,options)=>{
+    if(url!=='/api/esat/score-estimate')return submit(url,options);
+    raw=JSON.parse(options.body).raw_scores;
+    const modules=raw.map((value,i)=>({module:names[i],estimatedScore:i+1,raw:value}));
+    return {ok:true,json:async()=>({ok:true,estimate:{modules}})};
+  };
+  vm.runInContext(scoreJS,h.context);
+  select(h,'randomised',1.25);
+  h.context.startExam();
+  for(const [position,section] of order.entries()){
+    assert.equal(h.elements.get('section-chip').textContent,names[section]);
+    for(let q=0;q<marks[section];q++){
+      const answer=h.read('correctAnswers[current]');
+      h.elements.get('question-container').querySelectorAll('input[type="radio"]').find(i=>i.value===answer).dispatch('change');
+      h.context.nextQuestion();
+    }
+    if(position<2){
+      h.context.confirmSubmit();
+      assert.ok(h.elements.get('break-copy').textContent.includes(names[order[position+1]]));
+      h.context.skipBreak();
+    }
+  }
+  await h.context.submitExam();
+  const html=h.elements.get('question-container').innerHTML;
+  const saved=h.requests.at(-1).payload;
+  assert.equal(saved.score,28);
+  for(const [position,section] of order.entries()){
+    assert.equal(saved.answers.slice(section*27,(section+1)*27).filter(Boolean).length,marks[section]);
+    assert.equal(email[`section${position+1}_name`],names[section]);
+    assert.equal(email[`section${position+1}_score`],`${marks[section]} / 27`);
+  }
+  assert.ok(email.paper2.indexOf('Biology Analysis')>=0 && email.paper2.indexOf('Biology Analysis')<email.paper2.indexOf('Chemistry Analysis'));
+  assert.match(email.solution_link,/biology-chemistry.*\.pdf$/);
+  assert.ok(html.includes(h.read('solutionPDF')));
+  if(recall){
+    const cards=Array.from(html.matchAll(/data-section-index="(\d+)">(\d+) \/ 27/g),m=>({getAttribute:()=>m[1],textContent:m[2]}));
+    assert.deepEqual(cards.map(card=>Number(card.getAttribute())),order);
+    const target={insertAdjacentHTML:(position,markup)=>{prediction=markup;}};
+    h.doc.querySelector=()=>({querySelector:s=>s==='.result-grid'?target:null,querySelectorAll:()=>cards});
+    h.context.MutationObserver=class{observe(){}};
+    vm.runInContext(hookJS,h.context);
+    await new Promise(resolve=>setImmediate(resolve));
+  }else prediction=html;
+  assert.deepEqual(raw,marks.map(mark=>h.read(`practiceSettings.adjustedRaw(${mark},27)`)));
+  const profiles=Array.from(prediction.matchAll(/<article class="ts-esat-estimate__card"><h3>([^<]+)<\/h3>.*?<p>(\d+)\/27 raw/g),m=>[m[1],Number(m[2])]);
+  assert.deepEqual(profiles,order.map(i=>[names[i],marks[i]]));
+}
+
+// A pre-change v3 save has no biologyFirst flag. Resume both on a break and
+// inside Chemistry, without accidentally restarting Biology or the clock.
+{
+  const folder='esat-recall-2024-25-chemistry-biology';
+  const original=environment(folder);select(original,'randomised',1.25);
+  original.context.startExam();original.context.confirmSubmit();
+  const key=original.read('ACTIVE_KEY'), saved=JSON.parse(original.storage.get(key));
+  assert.equal(saved.biologyFirst,true);delete saved.biologyFirst;
+  original.storage.set(key,JSON.stringify(saved));
+  const resumed=environment(folder,original.storage);
+  resumed.context.persistActive();
+  assert.deepEqual(JSON.parse(original.storage.get(key)),saved,'leaving instructions preserves active test');
+  resumed.context.startExam();
+  assert.ok(resumed.elements.get('break-copy').textContent.includes('Chemistry'));
+  resumed.context.skipBreak();resumed.context.nextQuestion();
+  const chemistry=environment(folder,original.storage);chemistry.context.startExam();
+  assert.equal(chemistry.read('current'),saved.practice_settings.question_order[28]);
+  assert.equal(chemistry.read('sectionDeadline'),resumed.read('sectionDeadline'));
+  chemistry.context.confirmSubmit();chemistry.context.skipBreak();
+  assert.equal(chemistry.read('current'),saved.practice_settings.question_order[54]);
 }
 
 function action(h,name,index){
@@ -175,22 +257,70 @@ function octoberStart(h){
 for(const folder of fs.readdirSync(root).filter(f=>f.startsWith('esat-october-2026-')))for(const multiplier of [1,1.25,1.5])for(const order of ['sequential','randomised']){
   const h=environment(folder);select(h,order,multiplier);octoberStart(h);
   let state=h.context.ESATRuntime.getState();const metadata=state.practice_settings;assert.equal(metadata.order,order);assert.equal(metadata.time_multiplier,multiplier);
-  for(let mi=0;mi<3;mi++){
+  const changed=folder==='esat-october-2026-chemistry-biology';
+  const sittingOrder=changed?[0,2,1]:[0,1,2];
+  for(const [position,mi] of sittingOrder.entries()){
     state=h.context.ESATRuntime.getState();const first=metadata.question_order[mi*27]-mi*27,second=metadata.question_order[mi*27+1]-mi*27;
+    assert.equal(state.moduleIndex,mi);
+    assert.ok(h.elements.get('app').innerHTML.includes(`Module ${position+1} · ${h.data.modules[mi].name}`));
     assert.equal(state.questionIndex,first);assert.equal(state.modules[mi].deadline-state.modules[mi].startedAt,2400000*multiplier);
     const answer=h.data.modules[mi].questions[first].correctAnswer;
     const button={dataset:{action:'select',label:answer},disabled:false};h.elements.get('app').dispatch('click',{target:{closest:()=>button}});
-    h.advance(7);action(h,'next');state=h.context.ESATRuntime.getState();assert.equal(state.questionIndex,second);assert.equal(state.modules[mi].answers[first],answer);assert.equal(state.modules[mi].timesMs[first],7000);
+    if(mi===2)action(h,'flag');
+    h.advance(7+mi);action(h,'next');state=h.context.ESATRuntime.getState();assert.equal(state.questionIndex,second);assert.equal(state.modules[mi].answers[first],answer);assert.equal(state.modules[mi].timesMs[first],(7+mi)*1000);
     action(h,'prev');assert.equal(h.context.ESATRuntime.getState().questionIndex,first);
+    action(h,'review');
+    if(position<2)assert.ok(h.elements.get('app').innerHTML.includes(h.data.modules[sittingOrder[position+1]].name+' timer'));
     action(h,'confirm-submit');
   }
   const report=h.context.ESATRuntime.getReport();assert.equal(report.totalScore,3);assert.deepEqual(clean(report.practice_settings),clean(metadata));
-  report.modules.forEach((m,mi)=>{assert.equal(m.questions.length,27);assert.equal(m.rawScore,1);assert.equal(m.adjustedRaw,multiplier===1?1:0);assert.equal(m.questions[metadata.question_order[mi*27]-mi*27].selectedAnswer,h.data.modules[mi].questions[metadata.question_order[mi*27]-mi*27].correctAnswer);});
+  assert.deepEqual(clean(report.modules.map(m=>m.id)),sittingOrder.map(i=>h.data.modules[i].id));
+  const canonical=h.data.modules.map(module=>report.modules.find(m=>m.id===module.id));
+  canonical.forEach((m,mi)=>{assert.equal(m.questions.length,27);assert.equal(m.rawScore,1);assert.equal(m.adjustedRaw,multiplier===1?1:0);assert.equal(m.questions[metadata.question_order[mi*27]-mi*27].selectedAnswer,h.data.modules[mi].questions[metadata.question_order[mi*27]-mi*27].correctAnswer);});
   if(multiplier!==1)assert.equal(report.scoreLabel,'Estimated standard-time equivalent');
   vm.runInContext(portal,h.context);const saved=await h.context.TS_ESAT_PORTAL.onComplete(report);assert.equal(saved.status,'sent');
-  const submitted=h.requests.at(-1).payload;assert.deepEqual(submitted.practice_settings,clean(metadata));assert.deepEqual(submitted.answers,clean(report.modules.flatMap(m=>m.questions.map(q=>q.selectedAnswer||''))));assert.deepEqual(submitted.time_spent,clean(report.modules.flatMap(m=>m.questions.map(q=>q.timeSpentSeconds))));assert.equal(submitted.score,3);
+  const submitted=h.requests.at(-1).payload;assert.deepEqual(submitted.practice_settings,clean(metadata));assert.equal(submitted.score,3);
+  const questions=canonical.flatMap(m=>Array.from(m.questions));
+  assert.deepEqual(submitted.answers,questions.map(q=>q.selectedAnswer||''));
+  assert.deepEqual(submitted.correct_answers,h.data.modules.flatMap(m=>m.questions.map(q=>q.correctAnswer)));
+  assert.deepEqual(submitted.time_spent,questions.map(q=>q.timeSpentSeconds));
+  assert.deepEqual(submitted.flags,questions.map(q=>q.flagged));
+  assert.deepEqual(submitted.incorrect,questions.flatMap((q,i)=>q.correct?[]:[i+1]));
+  if(changed){
+    const pdf='https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-biology-chemistry-solution-book.pdf';
+    assert.ok(h.context.ESATRuntime.getReportHTML().includes(pdf));
+    assert.ok(h.elements.get('app').innerHTML.includes(pdf));
+    const mail=h.context.TS_ESAT_PORTAL.emailParams(report,h.data.config);
+    assert.equal(mail.solution_link,pdf);assert.equal(mail.section2_name,'Biology');assert.equal(mail.section3_name,'Chemistry');
+    action(h,'result-module',1);action(h,'open-solution',0);
+    assert.ok(h.elements.get('app').innerHTML.includes(h.data.modules[2].questions[0].solutionHtml));
+  }
   const restored=environment(folder,h.storage);assert.deepEqual(clean(restored.context.ESATRuntime.getState().practice_settings),clean(metadata));assert.equal(restored.context.ESATRuntime.getReport().totalScore,3);
+  assert.deepEqual(clean(restored.context.ESATRuntime.getReport().modules),clean(report.modules));
   checked++;
+}
+
+// Unmarked October attempts stay in their original order through resume, expiry
+// and completed review. Restarting always picks up the new default.
+for(const legacySitting of [false,true]){
+  const folder='esat-october-2026-chemistry-biology';
+  const h=environment(folder);select(h,'randomised',1.25);octoberStart(h);
+  const key=h.context.ESATRuntime.storageKey;
+  const initial=JSON.parse(h.storage.get(key));
+  if(legacySitting)delete initial.presentationOrder;
+  h.storage.set(key,JSON.stringify(initial));
+  const resumed=environment(folder,h.storage);action(resumed,'resume');
+  const order=legacySitting?[0,1,2]:[0,2,1];
+  for(const mi of order){
+    const current=resumed.context.ESATRuntime.getState();
+    assert.equal(current.moduleIndex,mi);
+    assert.equal(current.questionIndex,initial.practice_settings.question_order[mi*27]-mi*27);
+    resumed.advance(3000);resumed.tick();
+  }
+  const complete=environment(folder,resumed.storage);action(complete,'resume');
+  assert.deepEqual(clean(complete.context.ESATRuntime.getReport().modules.map(m=>m.id)),order.map(i=>h.data.modules[i].id));
+  action(complete,'confirm-restart');octoberStart(complete);action(complete,'confirm-submit');
+  assert.equal(complete.context.ESATRuntime.getState().moduleIndex,2);
 }
 
 // An in-progress shuffled October attempt retains its order and adjusted allowance after reload,
@@ -207,7 +337,7 @@ for(const folder of legacy.filter(f=>f.includes('recall-'))){
   const h=environment(folder);select(h,'randomised',1.25);h.context.startExam();h.context.confirmSubmit();
   const deadline=h.read('breakDeadline'),restored=environment(folder,h.storage);restored.context.startExam();
   assert.equal(restored.read('breakDeadline'),deadline);assert.equal(restored.elements.get('exam-interface').style.display,'none');assert.equal(restored.elements.get('break-screen').style.display,'flex');
-  restored.context.skipBreak();assert.equal(restored.read('(sectionDeadline-Date.now())/1000'),3000);assert.equal(restored.read('current'),restored.read('practiceSettings.questionAt(1,0)'));
+  restored.context.skipBreak();assert.equal(restored.read('(sectionDeadline-Date.now())/1000'),3000);assert.equal(restored.read('current'),restored.read(`practiceSettings.questionAt(${legacyOrder(folder)[1]},0)`));
 
   // Resuming an expired active module must not install a stale section timer after opening the break.
   const expired=environment(folder);select(expired,'randomised',1.5);expired.context.startExam();

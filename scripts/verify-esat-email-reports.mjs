@@ -93,13 +93,14 @@ for (const folder of folders) {
   }
 
   if (recallFolders.includes(folder)) {
+    const reordered = folder === "esat-recall-2024-25-chemistry-biology";
     for (const marker of [
-      "const emailAnalyses=sectionNames.map",
+      reordered ? "const emailAnalyses=sectionOrder.map(i=>buildSectionEmailAnalysis(sectionNames[i],i))" : "const emailAnalyses=sectionNames.map",
       "paper1:emailAnalyses[0]",
       "paper2:`${emailAnalyses[1]}\\n\\n${emailAnalyses[2]}`",
       "paper3:emailAnalyses[2]",
-      "payload[`section${i+1}_name`]=name",
-      "payload[`section${i+1}_score`]=`${scores[i]} / 27`",
+      reordered ? "payload[`section${position+1}_name`]=sectionNames[i]" : "payload[`section${i+1}_name`]=name",
+      reordered ? "payload[`section${position+1}_score`]=`${scores[i]} / 27`" : "payload[`section${i+1}_score`]=`${scores[i]} / 27`",
     ]) {
       if (!block.includes(marker)) failures.push(`${folder}: recall report marker is missing: ${marker}`);
     }

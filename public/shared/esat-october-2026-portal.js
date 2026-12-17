@@ -89,7 +89,14 @@
         !Number.isFinite(Date.parse(r.startedAt)) || !Number.isInteger(r.totalScore) || r.totalScore < 0 || r.totalScore > 81) {
       throw new Error('The completed report could not be validated. Download your report before leaving this page.');
     }
-    const questions = r.modules.flatMap(m => m.questions);
+    // Reports are presented in sitting order. Older clients, replayed reports
+    // and new clients must all submit the same 81 positions to the predictor.
+    let modules = r.modules;
+    if (r.testId === 'esat-october-2026-chemistry-biology') {
+      modules = ['maths1', 'chemistry', 'biology'].map(id => r.modules.find(m => m.id === id));
+      if (modules.some(m => !m)) throw new Error('The report has missing modules. Download your report before leaving this page.');
+    }
+    const questions = modules.flatMap(m => m.questions);
     return {
       test_id: r.testId,
       test_title: r.testTitle + ' — ' + r.pathway,

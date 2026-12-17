@@ -64,7 +64,7 @@ const cases = [
       "Chemistry",
       "Biology"
     ],
-    "solutionFile": "esat-2024-2025-recall-mock-chemistry-biology-solutions.pdf",
+    "solutionFile": "esat-2024-2025-recall-mock-biology-chemistry-solutions.pdf",
     "answerHash": "3c05386f4b7a723c2f4cf222e1fbd6fdfc7c5c392d6738cdb330f2f98c5e4d1a"
   }
 ];

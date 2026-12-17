@@ -200,4 +200,94 @@ const erased = eraseInk([stroke], [160,90,.5], [160,110,.5], 4);
 assert.deepEqual(stroke, original, 'Erasing does not modify the saved original stroke');
 assert.ok(strokeGeometry(erased[0]).length >= 2, 'Precise erasing retains both sides of a line');
 
+// ESAT can continue from a reviewed pad on the first visit. The earlier
+// annotations must remain tied to their original board and request.
+const { contentHash } = await import('./lib/board-preparation.ts');
+const esatKey = 'user:student-a:practice:esat:q1@version-a';
+const esatContext = { ...context, exam: 'esat' };
+const assessments = [];
+let rejectNext = false, failNext = false;
+const esatDeps = {
+  read: async key => structuredClone(stored.get(key)),
+  write: async (key, value) => stored.set(key, structuredClone(value)),
+  loadBoard: async key => boards.get(key),
+  saveBoard: async (key, value) => boards.set(key, structuredClone(value)),
+  loadReview: async key => reviews.get(key),
+  saveReview: async (key, value) => reviews.set(key, structuredClone(value)),
+  hash: contentHash,
+  assess: async request => {
+    assessments.push(request);
+    if (rejectNext) {
+      rejectNext = false;
+      throw new ReviewNotAcceptedError(request.requestId, 'Please wait.');
+    }
+    if (failNext) { failNext = false; throw Error('Connection interrupted.'); }
+    return { ...feedback, summary: 'Review ' + assessments.length };
+  },
+  solution: async () => ({ qid: 'q1', answer: 'B', solutionHtml: '<p>Solution</p>', shortcuts: [] }),
+  recover: async () => ({ status: 'complete', feedback }),
+};
+const esat = createNotebookStore(esatDeps);
+const submitted = { revision: 3, strokes: [stroke], note: '2x = 6',
+  photo: { id: 'photo', data: 'data:image/png;base64,AA==', rotation: 90, x: 8, y: 24, w: 90, h: 60 } };
+const capture = async board => ({ ...snapshot, board: structuredClone(board), hash: await contentHash(board) });
+await esat.open(esatKey, 'esat-open', esatContext);
+await esat.continueWorking(esatKey, 'first');
+assert.equal(esat.get(esatKey).pads.length, 1, 'A draft cannot be continued into a duplicate');
+await esat.submit(esatKey, 'first', () => capture(submitted), esatContext);
+const reviewed = structuredClone(esat.get(esatKey).pads[0]);
+boards.delete(esatKey);
+await assert.rejects(esat.continueWorking(esatKey, 'first'), /could not be restored/);
+assert.equal(esat.get(esatKey).active, 'first', 'Missing working must never be replaced with a blank draft');
+boards.set(esatKey, submitted);
+await Promise.all([esat.continueWorking(esatKey, 'first'), esat.continueWorking(esatKey, 'first')]);
+assert.equal(esat.get(esatKey).pads.length, 2, 'Double-click opens a single continuation');
+const draft = esat.get(esatKey).pads[1];
+assert.equal(esat.get(esatKey).active, draft.id);
+assert.equal(draft.storageKey, esatKey + ':pad:' + draft.id);
+assert.deepEqual(boards.get(draft.storageKey), submitted);
+assert.equal(draft.status, 'draft');
+assert.equal(draft.feedback, undefined);
+assert.equal(draft.requestId, undefined);
+let released = false;
+await esat.submit(esatKey, draft.id, () => capture({ ...submitted, revision: 5 }),
+  esatContext, () => { released = true; });
+assert.match(esat.get(esatKey).pads[1].error, /Add or edit/);
+assert.equal(esat.get(esatKey).pads[1].status, 'draft');
+assert.ok(released, 'Undoing edits and rechecking an unchanged board releases the input lock');
+assert.equal(assessments.length, 1, 'Continuing or rechecking unchanged content does not use AI');
+const edited = { ...submitted, revision: 6, strokes: erased, note: '2x = 6\nx = 3' };
+await esatDeps.saveBoard(draft.storageKey, edited);
+await esat.select(esatKey, 'first');
+await esat.continueWorking(esatKey, 'first');
+assert.equal(esat.get(esatKey).active, draft.id, 'Return from previous feedback resumes the existing draft');
+await esat.select(esatKey, 'first');
+const restored = createNotebookStore(esatDeps);
+await restored.open(esatKey, 'esat-reload', esatContext);
+assert.equal(restored.get(esatKey).active, draft.id, 'Reload restores the latest working after reading prior notes');
+assert.deepEqual(boards.get(draft.storageKey), edited);
+rejectNext = true;
+await restored.submit(esatKey, draft.id, () => capture(edited), esatContext);
+assert.equal(restored.get(esatKey).pads[1].status, 'draft', 'A rejected recheck stays editable');
+await restored.submit(esatKey, draft.id, () => capture(edited), esatContext);
+assert.equal(assessments.at(-1).note, edited.note);
+assert.notEqual(assessments.at(-1).requestId, reviewed.requestId);
+assert.deepEqual(restored.get(esatKey).pads[0], reviewed);
+assert.deepEqual(boards.get(esatKey), submitted);
+assert.equal(reviews.get(esatKey).summary, 'Review 1');
+await restored.continueWorking(esatKey, draft.id);
+const third = restored.get(esatKey).pads[2];
+assert.deepEqual(boards.get(third.storageKey), edited);
+failNext = true;
+await restored.submit(esatKey, third.id, () => capture({ ...edited, note: 'Check x = 3', revision: 7 }), esatContext);
+assert.equal(restored.get(esatKey).pads[2].status, 'failed');
+await restored.continueWorking(esatKey, third.id);
+const fourth = restored.get(esatKey).pads[3];
+assert.equal(boards.get(fourth.storageKey).note, 'Check x = 3');
+await restored.recover(esatKey, third.id);
+assert.equal(restored.get(esatKey).pads[2].status, 'complete');
+assert.equal(restored.get(esatKey).active, fourth.id, 'Recovery must not replace the newer editable draft');
+assert.equal(assessments.length, 4, 'Continuing after failure and recovering never resubmit on their own');
+assert.equal(stored.get(scopeA).pads.length, 2, 'The same question identifier in TMUA is untouched');
+
 console.log(`Studio verification passed: student wording/filter across ${Object.keys(guideIndex).length.toLocaleString('en-GB')} guides (${actualMethods} useful methods, ${actualShortcuts} shortcuts), ${assetManifest.assets.length} complete assets, real animation containers/types, eligible-bank manifest, iframe handshake, cookie transport, identity binding, review recovery, duplicate prevention, notebook separation, saved pads, precise erasing. No live API calls.`);

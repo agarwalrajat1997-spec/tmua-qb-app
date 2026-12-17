@@ -21,6 +21,9 @@ export type AttemptPad = {
   id: string;
   storageKey: string;
   createdAt: number;
+  // Each review owns its exact input. An editable continuation owns a new
+  // board, and only points back to the earlier pad in this notebook.
+  continuedFrom?: { id: string; revision: number; hash: string };
   status:
     | "draft"
     | "preparing"
@@ -67,6 +70,17 @@ type Dependencies = {
   recover?: (id: string) => Promise<ReviewStatus>;
 };
 type NotebookContext = { exam: Exam; qid: string; contentVersion?: string };
+
+// Pads are append-only. Follow just this attempt's chain, never a separate
+// fresh attempt on the same question.
+export function latestContinuation(n: Notebook, id: string) {
+  let latest = id;
+  for (const pad of n.pads) {
+    if (pad.continuedFrom?.id === latest) latest = pad.id;
+  }
+  return latest;
+}
+
 // App-lifetime ownership: navigating away unsubscribes the view, never the job.
 export function createNotebookStore(deps: Dependencies) {
   const records = new Map<string, Notebook>(),
@@ -345,7 +359,11 @@ export function createNotebookStore(deps: Dependencies) {
       await ensure(key);
       if (!entries.has(entry)) {
         entries.add(entry);
-        await change(key, (n) => ({ ...n, visits: n.visits + 1 }));
+        await change(key, (n) => ({
+          ...n,
+          visits: n.visits + 1,
+          active: context.exam === "esat" ? latestContinuation(n, n.active) : n.active,
+        }));
       }
       const n = records.get(key)!;
       if (n.solutionUnlocked)
@@ -375,6 +393,49 @@ export function createNotebookStore(deps: Dependencies) {
       )
         return;
       await change(key, (n) => ({ ...n, active: id }));
+    },
+    async continueWorking(key: string, id: string) {
+      const n = records.get(key);
+      const pad = n?.pads.find((p) => p.id === id);
+      if (!n || !pad || n.active !== id ||
+          (pad.status !== "complete" && pad.status !== "failed")) return;
+      const latest = latestContinuation(n, id);
+      if (latest !== id) {
+        await change(key, (value) => ({ ...value, active: latest }));
+        return;
+      }
+      const job = `${key}/continue/${id}`;
+      if (jobs.has(job)) return;
+      jobs.add(job);
+      try {
+        // Use the stored board, never a raster of the annotations. Ink stays
+        // erasable, and the original text and photo remain independently editable.
+        const storageKey = id === "first" ? key : `${key}:pad:${id}`;
+        if (pad.storageKey !== storageKey)
+          throw Error("Reopen the correct question to continue working.");
+        const saved = await deps.loadBoard(storageKey);
+        if (!saved || (pad.revision !== undefined && pad.revision !== saved.revision) ||
+            !(saved.strokes.length || saved.photo || saved.note.trim()))
+          throw Error("Your submitted working could not be restored. Reconnect and try again.");
+        const draftId = crypto.randomUUID();
+        const draft: AttemptPad = {
+          id: draftId,
+          storageKey: `${key}:pad:${draftId}`,
+          createdAt: Date.now(),
+          status: "draft",
+          continuedFrom: { id, revision: saved.revision, hash: await deps.hash(saved) },
+        };
+        // Persist the copy before rendering it. Do not switch tabs if the
+        // student navigated away while the board was loading.
+        await deps.saveBoard(draft.storageKey, structuredClone(saved));
+        await change(key, (value) => ({
+          ...value,
+          active: value.active === id ? draftId : value.active,
+          pads: [...value.pads, draft],
+        }));
+      } finally {
+        jobs.delete(job);
+      }
     },
     async fresh(key: string) {
       const n = records.get(key)!;
@@ -639,8 +700,12 @@ export function createNotebookStore(deps: Dependencies) {
         );
         const result = await captured;
         if ("error" in result) throw result.error;
-        await padChange(key, id, { status: "preparing", error: undefined });
         const snapshot = result.snapshot;
+        if (pad.continuedFrom &&
+            (snapshot.board.revision === pad.continuedFrom.revision ||
+             snapshot.hash === pad.continuedFrom.hash))
+          throw Error("Add or edit a step before requesting another review.");
+        await padChange(key, id, { status: "preparing", error: undefined });
         await deps.saveBoard(pad.storageKey, snapshot.board);
         accepted = true;
         const source = {

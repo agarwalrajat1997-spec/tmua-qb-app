@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ESAT Chemistry + Biology — Level 2 Harder than ESAT | Thriving Scholars</title>
+  <title>ESAT Biology + Chemistry — Level 2 Harder than ESAT | Thriving Scholars</title>
   <script type="text/javascript" async src="/shared/mathjax-tex-mml-chtml.js?v=3"></script>
   <style>
     .top-right {
@@ -388,7 +388,7 @@
 <body>
 
 <div id="instructions">
-  <h2 id="test-title">ESAT Chemistry + Biology — Level 2 Harder than ESAT</h2>
+  <h2 id="test-title">ESAT Biology + Chemistry — Level 2 Harder than ESAT</h2>
 <div id="ts-practice-settings"></div>
 
   <div class="test-difficulty-chip">Level 2 · Harder than ESAT</div>
@@ -435,13 +435,13 @@
       </tr>
       <tr>
         <td style="border: 1px solid #ccc; padding: 10px; text-align: center;">Section 2</td>
-        <td style="border: 1px solid #ccc; padding: 10px;">Chemistry</td>
+        <td style="border: 1px solid #ccc; padding: 10px;">Biology</td>
         <td style="border: 1px solid #ccc; padding: 10px; text-align: center;">27</td>
         <td style="border: 1px solid #ccc; padding: 10px; text-align: center;"><span data-esat-duration="section">40 minutes</span></td>
       </tr>
       <tr>
         <td style="border: 1px solid #ccc; padding: 10px; text-align: center;">Section 3</td>
-        <td style="border: 1px solid #ccc; padding: 10px;">Biology</td>
+        <td style="border: 1px solid #ccc; padding: 10px;">Chemistry</td>
         <td style="border: 1px solid #ccc; padding: 10px; text-align: center;">27</td>
         <td style="border: 1px solid #ccc; padding: 10px; text-align: center;"><span data-esat-duration="section">40 minutes</span></td>
       </tr>
@@ -454,7 +454,7 @@
   </p>
 
   <p style="font-size: 16px;">
-    A countdown timer will begin once the test starts. You may navigate between questions within the current section at any time. The current section will automatically submit when the time expires. After Mathematics 1 and Chemistry, you will get an optional 5-minute break before the next section begins.
+    A countdown timer will begin once the test starts. You may navigate between questions within the current section at any time. The current section will automatically submit when the time expires. After each of the first two sections, you will get an optional 5-minute break before the next section begins.
   </p>
 
   <p style="font-weight: bold; font-size: 16px;">When you're ready, click the START EXAM button at the top to begin.</p>
@@ -496,11 +496,17 @@
 </div>
 
 <script>
-const solutionPDF = "/esat-practice-tests/solutions/esat-chemistry-biology-level-2-solutions.pdf";
+const solutionPDF = "/esat-practice-tests/solutions/esat-biology-chemistry-level-2-solutions.pdf";
 const SECTION_SIZE = 27;
 const SECTION_SECONDS = 40 * 60;
 const BREAK_SECONDS = 5 * 60;
 const sectionNames = ["Mathematics 1", "Chemistry", "Biology"];
+// sectionIndex always identifies the original question, answer and scoring block.
+// Only delivery and student-facing reports follow the sitting order.
+const sectionOrder = [0, 2, 1];
+function nextSectionIndex() {
+  return sectionOrder[sectionOrder.indexOf(sectionIndex) + 1];
+}
 const testId = "esat-chemistry-biology-level-2";
 
 // TS_ESAT_PRACTICE_SETTINGS_V1: display order never changes canonical answer identities.
@@ -978,7 +984,7 @@ function updateTimer() {
   if (secondsRemaining <= 0) {
     clearInterval(timerInterval);
     commitVisibleTime();
-    if (sectionIndex < sectionNames.length - 1) {
+    if (nextSectionIndex() !== undefined) {
       showBreakScreen();
     } else {
       submitExam();
@@ -1015,7 +1021,7 @@ function renderQuestion() {
   if (nextBtn) {
     nextBtn.disabled = false;
     nextBtn.textContent = practiceSettings.positionOf(current) === SECTION_SIZE - 1
-      ? (sectionIndex === sectionNames.length - 1 ? "Finish →" : "Finish Section →")
+      ? (nextSectionIndex() === undefined ? "Finish →" : "Finish Section →")
       : "Next →";
   }
 }
@@ -1025,7 +1031,7 @@ function nextQuestion() {
   commitVisibleTime();
 
   if (practiceSettings.positionOf(current) === SECTION_SIZE - 1) {
-    if (sectionIndex < sectionNames.length - 1) {
+    if (nextSectionIndex() !== undefined) {
       showBreakScreen();
     } else {
       submitExam();
@@ -1049,7 +1055,7 @@ function prevQuestion() {
 
 function confirmSubmit() {
   if (!ensureSectionOpen()) return;
-  if (sectionIndex < sectionNames.length - 1) {
+  if (nextSectionIndex() !== undefined) {
     const confirmBox = confirm(`You're about to submit ${sectionNames[sectionIndex]} and move to the next section. Do you want to continue?`);
     if (confirmBox) {
       commitVisibleTime();
@@ -1065,7 +1071,7 @@ function confirmSubmit() {
 }
 
 function showBreakScreen() {
-  if (esatStage !== "section") return;
+  if (esatStage !== "section" || nextSectionIndex() === undefined) return;
   commitVisibleTime();
   esatStage = "break";
   closeNavigator();
@@ -1073,7 +1079,7 @@ function showBreakScreen() {
   document.getElementById("exam-interface").style.display = "none";
   document.getElementById("break-screen").style.display = "block";
   document.getElementById("break-title").textContent = `End of ${sectionNames[sectionIndex]}`;
-  document.getElementById("break-copy").textContent = `You can take a 5-minute break before starting ${sectionNames[sectionIndex + 1]}.`;
+  document.getElementById("break-copy").textContent = `You can take a 5-minute break before starting ${sectionNames[nextSectionIndex()]}.`;
   breakRemaining = BREAK_SECONDS;
   document.getElementById("break-timer").textContent = formatTime(breakRemaining);
   clearInterval(breakInterval);
@@ -1095,7 +1101,7 @@ function skipBreak() {
   clearInterval(breakInterval);
   clearInterval(timerInterval);
 
-  sectionIndex++;
+  sectionIndex = nextSectionIndex();
   current = practiceSettings.questionAt(sectionIndex, 0);
   secondsRemaining = practiceSettings.durationSeconds();
   timerDisplay.textContent = formatTime(secondsRemaining);
@@ -1294,8 +1300,8 @@ function sendResultsEmail(totalScore, sectionResults, timestamp) {
   }
 
   const testTitle = (document.getElementById("test-title")?.textContent || testId).trim();
-  const analyses = sectionNames.map((name, index) =>
-    buildSectionEmailAnalysis(name, index * SECTION_SIZE, (index + 1) * SECTION_SIZE - 1)
+  const analyses = sectionOrder.map(i =>
+    buildSectionEmailAnalysis(sectionNames[i], i * SECTION_SIZE, (i + 1) * SECTION_SIZE - 1)
   );
   const payload = {
     name: studentName,
@@ -1309,9 +1315,9 @@ function sendResultsEmail(totalScore, sectionResults, timestamp) {
     paper2: `${analyses[1]}\n\n${analyses[2]}`,
     paper3: analyses[2]
   };
-  sectionNames.forEach((name, index) => {
-    payload[`section${index + 1}_name`] = name;
-    payload[`section${index + 1}_score`] = `${sectionResults[index].score} / 27`;
+  sectionOrder.forEach((i, index) => {
+    payload[`section${index + 1}_name`] = sectionNames[i];
+    payload[`section${index + 1}_score`] = `${sectionResults[i].score} / 27`;
   });
 
   return emailjs.send("service_5l4w8x2", "template_j1jrs4o", payload)
@@ -1355,6 +1361,7 @@ async function submitExam() {
   const predictorPromise = window.TS_ESAT_SCORE_ESTIMATES
     ? window.TS_ESAT_SCORE_ESTIMATES.fetchAndRender({
         testId,
+        sectionOrder,
         rawScores: sectionResults.map(result => result.score)
       })
     : Promise.resolve("");
@@ -1381,11 +1388,11 @@ async function submitExam() {
   const solutionBlock = solutionPDF
     ? `<h3 style="margin-top: 40px;">📄 View Full Solutions</h3><p><a href="${solutionPDF}" target="_blank" rel="noopener" style="display:inline-block;margin-bottom:12px;">Open solution PDF in a new tab</a></p><iframe id="solution-frame" src="${solutionPDF}" title="Full solution book" width="100%" height="600px" style="border: 1px solid #ccc; margin-top: 10px;"></iframe>`
     : "";
-  const resultCards = sectionNames.map((name, index) =>
-    `<div class="result-mini"><h3>${name}</h3><div>${sectionResults[index].score} / 27</div></div>`
+  const resultCards = sectionOrder.map(index =>
+    `<div class="result-mini"><h3>${sectionNames[index]}</h3><div>${sectionResults[index].score} / 27</div></div>`
   ).join("");
-  const analysisTables = sectionNames.map((name, index) =>
-    makeSectionTable(name, sectionResults[index].score, sectionResults[index].rows)
+  const analysisTables = sectionOrder.map(index =>
+    makeSectionTable(sectionNames[index], sectionResults[index].score, sectionResults[index].rows)
   ).join("");
 
   const html = `
@@ -1432,7 +1439,7 @@ window.addEventListener("contextmenu", function(e) {
   e.preventDefault();
 }, true);
 </script>
-<script src="/shared/esat-score-estimates.js?v=20261005-1"></script>
+<script src="/shared/esat-score-estimates.js?v=20261217-1"></script>
 <script id="ts-hotkeys-v1">
 (function () {
   if (window.__TS_HOTKEYS_V1__) return;
