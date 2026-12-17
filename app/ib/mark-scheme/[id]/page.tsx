@@ -43,6 +43,9 @@ export default async function MarkScheme({ params, searchParams }: { params: Pro
         </section>)}
         <QuestionDiagram svg={q.markSchemeDiagramSvg} url={q.markSchemeDiagramUrl} caption={`Worked solution diagram for question ${q.number}`} credit={q.markSchemeDiagramCaption} />
         {q.subject==="chemistry"&&examiner(q).map(note=><p key={note} className={styles.markNote}>{note}</p>)}
+        {q.subject === "biology" && q.source.document === "Adapted biology practice (2025 syllabus)" && <p className={styles.markNote}>
+          Adapted practice · {q.syllabusCode} · Biology {q.source.paper?.slice(0,2)} Paper {q.source.paper?.slice(-1)} Topical Past Papers, PDF page {q.source.page}. This marking guidance applies to the adapted question.
+        </p>}
         <div className={styles.schemeTotal}>Total <strong>{q.marks} {q.marks === 1 ? "mark" : "marks"}</strong></div>
         <p className={styles.markNote}>{isHumanitiesQuestion(q) ? "Apply the stated marking points, bands or criteria up to each part’s maximum. For levelled responses, use best fit; indicative content is not an additive checklist. Credit accurate alternative analysis and supported judgements. For calculations, accept equivalent valid methods and apply the stated units and rounding." : isScienceQuestion(q)
           ? q.questionType === "multiple-choice" ? `Award one mark for the correct option. The explanation develops the ${q.subject === "biology" ? "biology" : q.subject === "chemistry" ? "chemistry" : "physics"} behind the choice and does not earn additional marks.`

@@ -57,7 +57,7 @@ for(const collection of h.model.IB_COLLECTIONS){
  const assessmentPractice=existsSync(practicePath)?JSON.parse(readFileSync(practicePath,'utf8')):[];
  const formatPath='content/ib/practice-2027/formats/'+collection.id+'.json';
  const formatPractice=existsSync(formatPath)?JSON.parse(readFileSync(formatPath,'utf8')):[];
- const adapted=collection.subject==='chemistry'?JSON.parse(readFileSync('content/ib/chemistry-adapted/'+collection.id+'.json','utf8')):[];
+ const adapted=collection.subject==='biology'?JSON.parse(readFileSync('content/ib/biology-topical/'+collection.id+'.json','utf8')):collection.subject==='chemistry'?JSON.parse(readFileSync('content/ib/chemistry-adapted/'+collection.id+'.json','utf8')):[];
  const expected=[...JSON.parse(readFileSync(file,'utf8')),...enrichment,...chemistryPractice,...fiscal,...fnPractice,...assessmentPractice,...formatPractice,...adapted].filter(q=>q.status==='published');
  const actual=await content.getIbQuestions(collection.id,'hl');
  for (const q of expected.filter(q=>Object.hasOwn(retired,q.id))) {
@@ -74,10 +74,10 @@ for(const collection of h.model.IB_COLLECTIONS){
 }
 assert.equal(h.model.IB_COLLECTIONS.filter(c=>c.subject!=='psychology').length,45,'all established banks remain');
 assert.equal(h.model.IB_COLLECTIONS.filter(c=>c.subject==='psychology').length,7);
-assert.equal(bankImports().length,67,'52 established banks, twelve Chemistry chunks, a fiscal-policy chunk and two AA Functions chunks');
+assert.equal(bankImports().length,71,'52 established banks, four topical Biology chunks, twelve Chemistry chunks, a fiscal-policy chunk and two AA Functions chunks');
 assert.equal(seenRetired.size,Object.keys(retired).length);
-assert.equal(total,6765);
-assert.equal(total-content.getIbSummary('hl').psychology.questions,6525,'non-Psychology banks including the targeted science and economics questions');
+assert.equal(total,7105);
+assert.equal(total-content.getIbSummary('hl').psychology.questions,6865,'non-Psychology banks including the targeted science and economics questions');
 assert.equal((await content.getIbQuestions('aa-sl-functions')).length,160);
 assert.equal((await content.getIbQuestions('functions')).length,269);
 assert.equal(content.getIbSummary('hl').chemistry.questions,1218);

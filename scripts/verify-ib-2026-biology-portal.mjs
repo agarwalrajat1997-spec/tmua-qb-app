@@ -16,33 +16,40 @@ const catalog=real.load('lib/ib/catalog.ts'),grouping=real.load('lib/ib/topic-gr
 const bodyImports=()=>imports.filter(n=>/^@\/content\/ib\/(?:[^/]+\/[^/]+|(?:math|chemistry|biology)-2026-expansion\/by-collection\/[^/]+)\.json$/.test(n));
 assert.equal(bodyImports().length,0);const hlSummary=content.getIbSummary('hl'),slSummary=content.getIbSummary('sl');assert.equal(bodyImports().length,0);
 const index=JSON.parse(readFileSync('content/ib/content-index.json','utf8'));
-const frozen=[],collections=[];let oldHL=0,oldSL=0;
+const frozen=[],collections=[];let oldHL=0,oldSL=0,topicalHL=0,topicalSL=0;
 for(const c of real.model.IB_COLLECTIONS.filter(c=>c.subject==='biology')){
  const file=`content/ib/biology/${c.topicId}.json`,bytes=readFileSync(file),original=execFileSync('git',['show',`${baseline}:${file}`],{maxBuffer:15_000_000});
  assert.equal(lf(bytes),lf(original),'original640 content changed: '+file);frozen.push({file,sha256:hash(lf(bytes)),normalization:'LF only; Windows checkout line endings ignored'});
  const old=JSON.parse(bytes).filter(q=>q.status==='published'),extra=additions.filter(q=>q.collectionId===c.id);
+ const topical=JSON.parse(readFileSync('content/ib/biology-topical/'+c.id+'.json','utf8'));
+ assert.ok(topical.length>0 && topical.every(q=>q.collectionId===c.id && q.status==='published'));
+ topicalHL+=topical.length;topicalSL+=topical.filter(q=>q.level==='sl').length;
  oldHL+=old.length;oldSL+=old.filter(q=>q.level==='sl').length;
  const before=bodyImports().length;
  const [all,sl,one,repeat]=await Promise.all([content.getIbQuestions(c.id,'hl'),content.getIbQuestions(c.id,'sl'),content.getIbQuestion(extra[0].id,'hl'),content.getIbQuestions(c.id,'hl')]);
- assert.equal(bodyImports().length-before,2,'one original plus one small addition bank');assert.equal(all,repeat);assert.equal(one,all.find(q=>q.id===extra[0].id));
- assert.deepEqual(Array.from(all,q=>q.id),[...old,...extra].map(q=>q.id));
- assert.deepEqual(Array.from(sl,q=>q.id),[...old,...extra].filter(q=>q.level==='sl').map(q=>q.id));
+ assert.equal(bodyImports().length-before,3,'original, 2026 expansion and topical questions');assert.equal(all,repeat);assert.equal(one,all.find(q=>q.id===extra[0].id));
+ assert.deepEqual(Array.from(all,q=>q.id),[...old,...extra,...topical].map(q=>q.id));
+ assert.deepEqual(Array.from(sl,q=>q.id),[...old,...extra,...topical].filter(q=>q.level==='sl').map(q=>q.id));
  assert.equal(readFileSync(`${root}/by-collection/${c.id}.json`,'utf8'),JSON.stringify(extra.map(q=>real.model.ibQuestionSchema.parse(q)))+'\n');
  const groups=grouping.ibTopicGroups(c,all,'hl');
- for(const q of extra){
+ for(const q of [...extra,...topical]){
   assert.equal(index.questionCollections[q.id],c.id);assert.equal(await content.getIbQuestion(q.id,'hl'),all.find(x=>x.id===q.id));
   assert.equal(Boolean(await content.getIbQuestion(q.id,'sl')),q.level==='sl','SL gating '+q.id);
   assert.ok(groups.some(g=>grouping.questionInTopicGroup(q,g)),'category coverage '+q.id);
  }
- collections.push({id:c.id,legacy:old.length,added:extra.length,total:all.length,sl:sl.length});
+ collections.push({id:c.id,legacy:old.length,added:extra.length,topical:topical.length,total:all.length,sl:sl.length});
 }
-assert.equal(oldHL,640);assert.equal(hlSummary.biology.questions,840);assert.equal(slSummary.biology.questions,oldSL+80);
+assert.equal(oldHL,640);assert.equal(hlSummary.biology.questions,840+topicalHL);assert.equal(slSummary.biology.questions,oldSL+80+topicalSL);
 assert.equal(readdirSync(root+'/by-collection').filter(f=>f.endsWith('.json')).length,4);
 for(const id of ['missing','__proto__','constructor','../../escape'])assert.equal(await content.getIbQuestion(id),undefined);
 const fixtures=structuredClone(additions),canary='BIO_SOLUTION_CANARY_',privateCanary='BIO_REVIEW_CANARY_';
 for(const q of fixtures){q.markScheme[0].steps[0].text+=' '+canary+q.id;q.verification.notes=privateCanary+q.id;}
 const auth=[],h=ibHarness({questions:fixtures,useContentModule:true,onAuth:p=>auth.push(p)}),fc=h.load('lib/ib/content.ts');
-assert.equal((await fc.getIbQuestions()).length,200);assert.equal((await fc.getIbQuestions(undefined,'sl')).length,80);
+// The shared loader also resolves the separately bundled 2027 practice sets for other subjects.
+const fixtureHL=await fc.getIbQuestions(),fixtureSL=await fc.getIbQuestions(undefined,'sl');
+assert.equal(fixtureHL.length,226);
+assert.equal(fixtureHL.filter(q=>q.subject==='biology').length,200);
+assert.equal(fixtureSL.filter(q=>q.subject==='biology').length,80);
 const question=h.load('app/ib/questions/[id]/page.tsx').default,scheme=h.load('app/ib/mark-scheme/[id]/page.tsx').default,bank=h.load('app/ib/question-bank/[collection]/page.tsx').default;
 const args=(id,course='hl')=>({params:Promise.resolve({id}),searchParams:Promise.resolve({course})});
 const articles=html=>Array.from(html.matchAll(/<article\b[^>]*id="([^"]+)"/g),m=>m[1]);
@@ -73,6 +80,6 @@ for(const c of collections){
  await assert.rejects(()=>blocked.load('app/ib/question-bank/[collection]/page.tsx').default({params:Promise.resolve({collection:c.id}),searchParams:Promise.resolve({})}),/AUTH_REQUIRED/);blockedRoutes++;
 }
 assert.equal(blockedImports.filter(n=>n.includes('/by-collection/')).length,0);
-const report={status:'passed',baseline,questionsAdded:200,canonicalResolved:200,totalBiologyHL:840,totalBiologySL:slSummary.biology.questions,addedSL:80,addedAHL:120,overviewBodyImports:0,firstTopicChunks:2,cachedPromiseShared:true,frozenLegacy:{questions:640,files:frozen},collections,filters,routeViews:views,authentication:{unsignedRoutesRejected:blockedRoutes,all120AHLQuestionAndSchemeRoutesRejectSL:true},privacy:'Per-question canaries visible only in authenticated worked schemes; absent from question/bank views and search.',provenance:'Original syllabus-authored questions; no claim of official IB origin or human examiner moderation.'};
+const report={status:'passed',baseline,questionsAdded:200,canonicalResolved:200,topicalHL,topicalSL,totalBiologyHL:840+topicalHL,totalBiologySL:slSummary.biology.questions,addedSL:80,addedAHL:120,overviewBodyImports:0,firstTopicChunks:3,cachedPromiseShared:true,frozenLegacy:{questions:640,files:frozen},collections,filters,routeViews:views,authentication:{unsignedRoutesRejected:blockedRoutes,all120AHLQuestionAndSchemeRoutesRejectSL:true},privacy:'Per-question canaries visible only in authenticated worked schemes; absent from question/bank views and search.',provenance:'Original syllabus-authored questions; no claim of official IB origin or human examiner moderation.'};
 mkdirSync('docs/ib-2026-biology',{recursive:true});writeFileSync('docs/ib-2026-biology/portal-checks.json',JSON.stringify(report,null,2)+'\n');
-console.log(JSON.stringify({status:'passed',questions:200,hl:840,sl:slSummary.biology.questions,routeViews:views,SLblockedAHL:120,authRoutes:blockedRoutes,overviewBodyImports:0,frozenLegacy:640}));
+console.log(JSON.stringify({status:'passed',questions:200,topicalHL,hl:840+topicalHL,sl:slSummary.biology.questions,routeViews:views,SLblockedAHL:120,authRoutes:blockedRoutes,overviewBodyImports:0,frozenLegacy:640}));

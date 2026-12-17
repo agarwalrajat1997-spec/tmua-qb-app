@@ -151,7 +151,7 @@ const biologyQuestion = commonQuestion.extend({
   syllabusCode: z.string().regex(/^[A-D][1-4]\.[1-3]$/), level: z.enum(["sl", "ahl"]),
   questionType: z.enum(["multiple-choice", "structured", "data-based"]), calculator: z.literal(true),
   options: z.array(z.object({ label: optionLabel, text })).length(4).optional(), correctOption: optionLabel.optional(),
-  source: z.object({ document: z.literal("Independent syllabus-authored practice"), question: z.number().int().positive() }),
+  source: z.object({ document: z.enum(["Independent syllabus-authored practice","Adapted biology practice (2025 syllabus)"]), question: z.number().int().positive(), paper: z.enum(["HLP1","HLP2","SLP1","SLP2"]).optional(), page: z.number().int().positive().optional() }),
 });
 const psychologyQuestion = commonQuestion.extend({
   id: z.string().regex(/^ib-psy-(?:bio|cog|soc|res|cul|mot|tec)-\d{3}$/), subject: z.literal("psychology"),
