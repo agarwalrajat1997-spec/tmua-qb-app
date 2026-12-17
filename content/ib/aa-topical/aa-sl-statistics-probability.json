@@ -1,0 +1,1288 @@
+[
+  {
+    "id": "ib-aasl-sp-901",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 901,
+    "title": "Reconstructing a score sheet",
+    "subtopic": "Descriptive statistics",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": false,
+    "marks": 6,
+    "syllabusCode": "4.3",
+    "examStyle": "short-response",
+    "stem": "Four non-negative integer scores have mean $11$, median $12$ and unique mode $14$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find all four scores. Justify why there is only one possibility.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "One of the highest scores is corrected to $8$. Find the changes in the mean and the median.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The mode occurs at least twice. Three or more scores of $14$ would make the median $14$."
+          },
+          {
+            "code": "R1",
+            "text": "Both copies must be the top two, since the median is below $14$."
+          },
+          {
+            "code": "M1",
+            "text": "The middle pair totals $24$, so the second score is $10$."
+          },
+          {
+            "code": "A1",
+            "text": "The total is $44$, giving $6,10,14,14$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The mean decreases by $6/4=1.5$."
+          },
+          {
+            "code": "A1",
+            "text": "The new middle pair is $8,10$, so the median decreases by $3$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 245,
+      "question": 901
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Reconstruct a small data set from three summaries and trace a correction through its order statistics. The corrected total is 38 and the sorted middle pair averages 9."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aasl-sp-902",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 902,
+    "title": "When the average is unusual",
+    "subtopic": "Descriptive statistics",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": false,
+    "marks": 6,
+    "syllabusCode": "4.3",
+    "examStyle": "short-response",
+    "stem": "Of $15$ entries, fourteen equal $b$ and the other equals $2$, where $b>2$. The median exceeds the mean by $2$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Calculate $b$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "A further entry $x$ is added. Find the least integer $x$ such that at most one of the sixteen entries is above the new mean.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The median is $b$."
+          },
+          {
+            "code": "M1",
+            "text": "Set $b-(14b+2)/15=2$."
+          },
+          {
+            "code": "A1",
+            "text": "This gives $b=32$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The mean must be at least $32$ or all fourteen copies of $32$ exceed it."
+          },
+          {
+            "code": "M1",
+            "text": "Solve $(450+x)/16\\ge32$."
+          },
+          {
+            "code": "A1",
+            "text": "The minimum is $62$, when only the new entry exceeds the mean."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 246,
+      "question": 902
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Reverse the one-exception mean problem and find the point at which the count above the mean changes. At 61 the mean is 31.9375. At 62 it equals 32."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aasl-sp-903",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 903,
+    "title": "Which quartiles are possible?",
+    "subtopic": "Outliers",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": false,
+    "marks": 6,
+    "syllabusCode": "4.1",
+    "examStyle": "short-response",
+    "stem": "The minimum, median and maximum of a set of waiting times are $4$, $25$ and $52$ minutes. The interquartile range is $16$ minutes. There are no outliers under the $1.5\\,\\mathrm{IQR}$ rule. Write $L$ for the lower quartile.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the full interval of possible values of $L$.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "A new time of $60$ minutes is compared with the original fences. For which allowed values of $L$ is it an outlier?",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The fences are $L-24$ and $L+16+24$."
+          },
+          {
+            "code": "A1",
+            "text": "The extreme times give $L\\le28$ and $L\\ge12$."
+          },
+          {
+            "code": "M1",
+            "text": "The median requires $L\\le25\\le L+16$, so $9\\le L\\le25$."
+          },
+          {
+            "code": "A1",
+            "text": "Intersecting gives $12\\le L\\le25$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Require $60>L+40$."
+          },
+          {
+            "code": "A1",
+            "text": "Hence $12\\le L<20$. A value on a fence is not an outlier."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 250,
+      "question": 903
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Use both fences and the median to bound quartiles before testing an additional observation. The original upper fence equals 52 at L=12 and reaches 60 at L=20."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aasl-sp-904",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 904,
+    "title": "Two proposed probability rules",
+    "subtopic": "Discrete random variables",
+    "difficulty": "easy",
+    "level": "sl",
+    "calculator": false,
+    "marks": 6,
+    "syllabusCode": "4.7",
+    "examStyle": "short-response",
+    "stem": "For $x\\in\\{0,1,2,3\\}$ two rules are proposed for $P(X=x)$, namely $f(x)=(2x-1)/8$ and $g(x)=|2x-3|/8$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Decide whether each rule gives a valid probability distribution. Give reasons.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "For the valid rule find $E(X)$ and $P(X>E(X))$.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "Reject $f$ because $f(0)=-1/8$, even though its values sum to one."
+          },
+          {
+            "code": "A1",
+            "text": "The $g$ values are $3/8,1/8,1/8,3/8$."
+          },
+          {
+            "code": "R1",
+            "text": "They are non-negative and total one, so $g$ is valid."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the equal probabilities of pairs symmetric about $3/2$, or sum $xg(x)$."
+          },
+          {
+            "code": "A1",
+            "text": "$E(X)=3/2$."
+          },
+          {
+            "code": "A1",
+            "text": "$P(X\\ge2)=1/8+3/8=1/2$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 253,
+      "question": 904
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Select a valid probability rule on a finite domain, including a misleading sum-to-one option. The weighted numerator for g is 12 and its denominator is 8."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aasl-sp-905",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 905,
+    "title": "Changing the second draw",
+    "subtopic": "Probability trees",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": false,
+    "marks": 6,
+    "syllabusCode": "4.6",
+    "examStyle": "short-response",
+    "stem": "A bag holds three amber tokens, two blue tokens and one white token. Two tokens are drawn at random, initially without replacement.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the probability that the colours match.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "A new rule returns the first token before the second draw only if the first token was white. Find the new probability of a match.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "Under the new rule a match occurs. Find the probability that it is white.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The only possible matches are amber and blue."
+          },
+          {
+            "code": "A1",
+            "text": "$P(\\text{match})=(3/6)(2/5)+(2/6)(1/5)=4/15$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The amber and blue contributions remain unchanged. White now contributes $(1/6)(1/6)$."
+          },
+          {
+            "code": "A1",
+            "text": "The new probability is $4/15+1/36=53/180$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Divide the white-match probability by the total match probability."
+          },
+          {
+            "code": "A1",
+            "text": "$(1/36)/(53/180)=5/53$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 257,
+      "question": 905
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Replace the original same-type draw by a colour-dependent replacement policy and condition on a match. Match weights in units of 1/180 are 36, 12 and 5."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aasl-sp-906",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 906,
+    "title": "Incomplete survey records",
+    "subtopic": "Venn probability",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": false,
+    "marks": 6,
+    "syllabusCode": "4.5",
+    "examStyle": "short-response",
+    "stem": "Two events $A$ and $B$ have probabilities $3/5$ and $7/10$ respectively. The overlap $P(A\\cap B)$ is $x$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the possible range of $x$ and justify both endpoints.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "A report states that exactly one of the events occurs with probability $2/5$. Decide whether the report is feasible and whether the events would then be independent.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$P(A\\cup B)=13/10-x\\le1$."
+          },
+          {
+            "code": "A1",
+            "text": "Hence $x\\ge3/10$, with equality if the union fills the sample space."
+          },
+          {
+            "code": "R1",
+            "text": "The overlap cannot exceed $P(A)$, giving $x\\le3/5$, attainable if $A\\subseteq B$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Set $13/10-2x=2/5$."
+          },
+          {
+            "code": "A1",
+            "text": "$x=9/20$, within the allowed range, so the report is feasible."
+          },
+          {
+            "code": "R1",
+            "text": "$P(A)P(B)=21/50\\ne9/20$, so the events would be dependent."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 263,
+      "question": 906
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Bound the unknown overlap before testing whether a report about the exclusive regions is consistent. The four probabilities in twentieths are 3, 9, 5 and 3."
+    },
+    "status": "published",
+    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 230\" role=\"img\" aria-label=\"Two overlapping events in the same sample space\"><rect width=\"580\" height=\"230\" fill=\"white\"/><g font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#142d40\" text-anchor=\"middle\"><rect x=\"48\" y=\"10\" width=\"484\" height=\"204\" fill=\"#f9fbff\" stroke=\"#1c455f\" stroke-width=\"2\"/><circle cx=\"222\" cy=\"113\" r=\"92\" fill=\"#228494\" fill-opacity=\".13\" stroke=\"#1c455f\" stroke-width=\"2\"/><circle cx=\"358\" cy=\"113\" r=\"92\" fill=\"#55b493\" fill-opacity=\".16\" stroke=\"#1c455f\" stroke-width=\"2\"/><text x=\"188\" y=\"68\">A</text><text x=\"395\" y=\"68\">B</text><text x=\"290\" y=\"118\">x</text><text x=\"70\" y=\"33\">U</text></g></svg>"
+  },
+  {
+    "id": "ib-aasl-sp-907",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 907,
+    "title": "Do the two spinners agree?",
+    "subtopic": "Discrete random variables",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": false,
+    "marks": 7,
+    "syllabusCode": "4.7",
+    "examStyle": "short-response",
+    "stem": "Two independent fair spinners each display $1$, $2$ or $3$ with equal probability. The score is the larger result, except that equal results score zero.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the probability distribution of the score $S$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "A player may repeat the game once, using independent spins and replacing the first score. Determine the optimal rule for maximising the expected final score, and find this expectation.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The nine ordered pairs are equally likely, and three equal pairs score zero."
+          },
+          {
+            "code": "A1",
+            "text": "The pairs $(1,2),(2,1)$ score $2$, and the four unequal pairs containing $3$ score $3$."
+          },
+          {
+            "code": "A1",
+            "text": "$P(S=0)=1/3$, $P(S=2)=2/9$, $P(S=3)=4/9$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "A fresh game has expectation $(4+12)/9=16/9$."
+          },
+          {
+            "code": "R1",
+            "text": "Repeat only on zero, since $0<16/9<2<3$."
+          },
+          {
+            "code": "M1",
+            "text": "Add the gain $P(S=0)\\times16/9$ to the original expectation."
+          },
+          {
+            "code": "A1",
+            "text": "The expected final score is $64/27$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 276,
+      "question": 907
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Modify the maximum of two uniform scores with a tie rule and evaluate a one-retry decision. The outcome weights over 81 cases are 9, 24 and 48 for scores 0, 2 and 3."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aasl-sp-908",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 908,
+    "title": "A two-sided filter",
+    "subtopic": "Conditional probability",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": false,
+    "marks": 5,
+    "syllabusCode": "4.11",
+    "examStyle": "short-response",
+    "stem": "The error $X$ of an instrument follows a normal distribution with mean $\\mu$. For $a>0$, $P(X<\\mu-a)=1/8$. The instrument records only readings with $X>\\mu-a$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Without finding the standard deviation, calculate the fraction of recorded readings which exceed $\\mu+a$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Two recorded readings are selected independently. Find the probability that exactly one exceeds $\\mu+a$.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "Symmetry gives $P(X>\\mu+a)=1/8$."
+          },
+          {
+            "code": "M1",
+            "text": "Every such reading is recorded, and the recording probability is $7/8$."
+          },
+          {
+            "code": "A1",
+            "text": "The fraction is $(1/8)/(7/8)=1/7$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "There are two orders, each of probability $(1/7)(6/7)$."
+          },
+          {
+            "code": "A1",
+            "text": "The answer is $12/49$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 279,
+      "question": 908
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Combine normal symmetry with truncation and independent selections from a filtered population. The probabilities of zero, one and two high readings sum to (36+12+1)/49."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aasl-sp-909",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 909,
+    "title": "How many students tied?",
+    "subtopic": "Box-and-whisker diagrams",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "4.2",
+    "examStyle": "short-response",
+    "stem": "The box plot summarises $21$ integer scores. The quartiles are the medians of the ten scores on either side of the overall median.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Read the median and the interquartile range.",
+        "marks": 1
+      },
+      {
+        "label": "b",
+        "prompt": "Find the maximum possible number of scores equal to the median. Give a set of frequencies that attains it.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "For your example use technology to find the population standard deviation.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The median is $4$ and the IQR is $7-3=4$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "In order, the fifth and sixth scores average $3$, so the fifth is at most $3$."
+          },
+          {
+            "code": "R1",
+            "text": "The sixteenth and seventeenth average $7$. The seventeenth is at most $9$, so the sixteenth is at least $5$."
+          },
+          {
+            "code": "A1",
+            "text": "Only positions $6$ to $15$ can be $4$, giving a maximum of $10$."
+          },
+          {
+            "code": "A1",
+            "text": "For example, scores $1,2,4,5,9$ with frequencies $1,4,10,1,5$ attain all five displayed values."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the scores with their frequencies and divisor $21$."
+          },
+          {
+            "code": "A1",
+            "text": "For the given example $\\sigma=2.58$ to three significant figures. Accept the standard deviation of any valid example."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 181,
+      "question": 909
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Use order-position bounds from a discrete box plot and construct a frequency list attaining the maximum tie count. The example gives quartiles (2+4)/2 and (5+9)/2. Accept other valid sets and their corresponding standard deviations."
+    },
+    "status": "published",
+    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 170\" role=\"img\" aria-label=\"Box plot of scores on a scale from zero to ten\"><rect width=\"580\" height=\"170\" fill=\"white\"/><g font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#142d40\" text-anchor=\"middle\"><line x1=\"50\" y1=\"100\" x2=\"530\" y2=\"100\" stroke=\"#1c455f\" stroke-width=\"2\"/><line x1=\"50\" y1=\"94\" x2=\"50\" y2=\"105\" stroke=\"#1c455f\" stroke-width=\"2\"/><text x=\"50\" y=\"124\">0</text><line x1=\"98\" y1=\"94\" x2=\"98\" y2=\"105\" stroke=\"#1c455f\" stroke-width=\"2\"/><text x=\"98\" y=\"124\">1</text><line x1=\"146\" y1=\"94\" x2=\"146\" y2=\"105\" stroke=\"#1c455f\" stroke-width=\"2\"/><text x=\"146\" y=\"124\">2</text><line x1=\"194\" y1=\"94\" x2=\"194\" y2=\"105\" stroke=\"#1c455f\" stroke-width=\"2\"/><text x=\"194\" y=\"124\">3</text><line x1=\"242\" y1=\"94\" x2=\"242\" y2=\"105\" stroke=\"#1c455f\" stroke-width=\"2\"/><text x=\"242\" y=\"124\">4</text><line x1=\"290\" y1=\"94\" x2=\"290\" y2=\"105\" stroke=\"#1c455f\" stroke-width=\"2\"/><text x=\"290\" y=\"124\">5</text><line x1=\"338\" y1=\"94\" x2=\"338\" y2=\"105\" stroke=\"#1c455f\" stroke-width=\"2\"/><text x=\"338\" y=\"124\">6</text><line x1=\"386\" y1=\"94\" x2=\"386\" y2=\"105\" stroke=\"#1c455f\" stroke-width=\"2\"/><text x=\"386\" y=\"124\">7</text><line x1=\"434\" y1=\"94\" x2=\"434\" y2=\"105\" stroke=\"#1c455f\" stroke-width=\"2\"/><text x=\"434\" y=\"124\">8</text><line x1=\"482\" y1=\"94\" x2=\"482\" y2=\"105\" stroke=\"#1c455f\" stroke-width=\"2\"/><text x=\"482\" y=\"124\">9</text><line x1=\"530\" y1=\"94\" x2=\"530\" y2=\"105\" stroke=\"#1c455f\" stroke-width=\"2\"/><text x=\"530\" y=\"124\">10</text><text x=\"290\" y=\"150\">Score</text><line x1=\"98\" y1=\"52\" x2=\"482\" y2=\"52\" stroke=\"#1c455f\" stroke-width=\"2\"/><line x1=\"98\" y1=\"36\" x2=\"98\" y2=\"68\" stroke=\"#1c455f\" stroke-width=\"2\"/><line x1=\"482\" y1=\"36\" x2=\"482\" y2=\"68\" stroke=\"#1c455f\" stroke-width=\"2\"/><rect x=\"194\" y=\"25\" width=\"192\" height=\"54\" fill=\"#d4eeed\" stroke=\"#1c455f\" stroke-width=\"2\"/><line x1=\"242\" y1=\"25\" x2=\"242\" y2=\"79\" stroke=\"#1c455f\" stroke-width=\"2\"/></g></svg>"
+  },
+  {
+    "id": "ib-aasl-sp-910",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 910,
+    "title": "The missing busiest day",
+    "subtopic": "Descriptive statistics",
+    "difficulty": "easy",
+    "level": "sl",
+    "calculator": true,
+    "marks": 6,
+    "syllabusCode": "4.3",
+    "examStyle": "short-response",
+    "stem": "A counter recorded the number of calls on each of $24$ days. Counts of $0,1,2,3,4$ occurred on $4,8,6,3,3$ days respectively. It is discovered that a further day with $12$ calls was omitted.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Use technology to calculate the original median and population standard deviation.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Calculate the corrected median and population standard deviation. Which of the two statistics has the greater percentage increase?",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "Positions 12 and 13 give a median of $1.5$."
+          },
+          {
+            "code": "A1",
+            "text": "$\\sigma=1.24$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The 13th value is $2$."
+          },
+          {
+            "code": "A1",
+            "text": "The new standard deviation is $2.35$."
+          },
+          {
+            "code": "M1",
+            "text": "Compare $(2-1.5)/1.5$ with $(2.35491-1.24094)/1.24094$."
+          },
+          {
+            "code": "R1",
+            "text": "The standard deviation increases more, about $89.8\\%$ compared with $33.3\\%$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 191,
+      "question": 910
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Revisit the effect of an omitted extreme observation by comparing relative changes in centre and spread. The frequency totals give 41 and 53 calls before and after the correction."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aasl-sp-911",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 911,
+    "title": "Recovering an attendance table",
+    "subtopic": "Descriptive statistics",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 6,
+    "syllabusCode": "4.3",
+    "examStyle": "short-response",
+    "stem": "In $20$ sessions the number of absent members was $0$, $1$, $2$ or $3$. Exactly two sessions had three absences. The mean and population standard deviation were both $1$. You may use $\\sum x^2=n(\\sigma^2+\\bar{x}^2)$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the frequencies for zero, one and two absences.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "Two of these sessions are selected uniformly without replacement. Find the probability that the total number of absences across them is two.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The sum of counts is $20$ and the sum of their squares is $40$."
+          },
+          {
+            "code": "M1",
+            "text": "Let the frequencies of one and two be $b,c$. Removing the two threes gives $b+2c=14$ and $b+4c=22$."
+          },
+          {
+            "code": "A1",
+            "text": "Thus $c=4$ and $b=6$."
+          },
+          {
+            "code": "A1",
+            "text": "The remaining frequency for zero is $20-2-4-6=8$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The possibilities are $(0,2),(2,0),(1,1)$."
+          },
+          {
+            "code": "A1",
+            "text": "$[2(8)(4)+6(5)]/(20\\cdot19)=47/190\\approx0.247$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 198,
+      "question": 911
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Use mean and spread to recover a frequency table and apply the reconstructed counts to sampling. The reconstructed second moment is (6+16+18)/20=2, confirming variance 1."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aasl-sp-912",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 912,
+    "title": "Setting an integer rejection limit",
+    "subtopic": "Normal distributions",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 5,
+    "syllabusCode": "4.12",
+    "examStyle": "short-response",
+    "stem": "The breaking force $F$ in newtons of a cord is normally distributed with mean $42$ and standard deviation $5$. A rule rejects cords with $F<c$, where $c$ is a whole number of newtons. At most $8\\%$ may be rejected.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Determine the largest allowable value of $c$. Justify the integer choice.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Using this rule, find the probability that an accepted cord has breaking force above $50$ N.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The lower 8th percentile is $42+5\\Phi^{-1}(0.08)=34.9746\\ldots$, where $\\Phi$ is the standard normal distribution function."
+          },
+          {
+            "code": "A1",
+            "text": "The greatest integer below this is $34$."
+          },
+          {
+            "code": "R1",
+            "text": "At $35$ the rejected fraction is $0.0807567>0.08$, while at $34$ it is $0.0547993$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $P(F>50)/P(F\\ge34)$, since all such cords are accepted."
+          },
+          {
+            "code": "A1",
+            "text": "$0.0547993/0.945201=0.0580$ to three significant figures."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 279,
+      "question": 912
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Convert a one-sided normal rejection problem into an integer design choice where rounding up fails. The two cutoffs 34 and 50 lie symmetrically about 42."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aasl-sp-913",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 913,
+    "title": "Three attempts at a challenge",
+    "subtopic": "Probability trees",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "4.6",
+    "examStyle": "short-response",
+    "stem": "The first attempt succeeds with probability $0.42$. After a success the probability of success on the next attempt rises by $0.18$ from the probability used on the current attempt. After a failure it resets to $0.42$. There are three attempts.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the probability of exactly two successes. Show the contribution from each possible order.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "Given exactly two successes, find the probability the final attempt succeeded.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "Explain why a binomial model with three trials is inappropriate.",
+        "marks": 1
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Consider SSF, SFS and FSS, with S for success and F for failure."
+          },
+          {
+            "code": "A1",
+            "text": "SSF contributes $0.42(0.60)(0.22)=0.05544$."
+          },
+          {
+            "code": "A1",
+            "text": "SFS and FSS contribute $0.42(0.40)(0.42)=0.07056$ and $0.58(0.42)(0.60)=0.14616$."
+          },
+          {
+            "code": "A1",
+            "text": "Total $0.27216$ or $0.272$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the SFS and FSS weights over the total from part (a)."
+          },
+          {
+            "code": "A1",
+            "text": "$0.21672/0.27216\\approx0.796$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "Success probabilities depend on earlier outcomes, so trials are not independent with a fixed probability."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 270,
+      "question": 913
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Track a success-dependent probability and infer the outcome of the last attempt from the total number of successes. Excluding SSF from all two-success paths leaves a fraction 43/54."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aasl-sp-914",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 914,
+    "title": "How many faults trigger a review?",
+    "subtopic": "Binomial distributions",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "4.8",
+    "examStyle": "short-response",
+    "stem": "Each of $36$ sensors independently fails a check with probability $0.07$. A batch is flagged if at least one sensor fails. Write $X$ for the number of failures.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the probability a batch is flagged.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "For a flagged batch find $P(X\\le2\\mid X\\ge1)$.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "A detailed review is required when $X\\ge k$. Find the smallest positive integer $k$ for which fewer than $30\\%$ of flagged batches require a review.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$X\\sim\\mathrm{B}(36,0.07)$, so use $1-P(X=0)$."
+          },
+          {
+            "code": "A1",
+            "text": "$1-0.93^{36}\\approx0.927$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $[P(X\\le2)-P(X=0)]/[1-P(X=0)]$."
+          },
+          {
+            "code": "A1",
+            "text": "The result is $0.497$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Compare upper binomial tails divided by $P(X\\ge1)$."
+          },
+          {
+            "code": "A1",
+            "text": "At $k=3$ the fraction is $0.503$ and at $k=4$ it is $0.262$."
+          },
+          {
+            "code": "R1",
+            "text": "Since the tail decreases as $k$ increases, the least value is $4$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 284,
+      "question": 914
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Extend a conditional defect count to design a minimum escalation threshold for flagged batches. The conditional probabilities of 1–2, 3, and 4 or more add to one."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aasl-sp-915",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 915,
+    "title": "Three charging bays",
+    "subtopic": "Discrete random variables",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.7",
+    "examStyle": "short-response",
+    "stem": "Each of seven drivers independently requests a charging bay with probability $0.35$ on a particular day. Only three bays are available, with one vehicle per bay that day. Let $X$ count requests and $Y$ count vehicles accommodated.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Construct the probability distribution of $Y$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Calculate the expected number of requests turned away per day.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "Find the expected increase in the number accommodated if a fourth bay opens.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$X\\sim\\mathrm{B}(7,0.35)$ and $Y=\\min(X,3)$."
+          },
+          {
+            "code": "A1",
+            "text": "For $Y=0,1,2$ the probabilities are respectively $0.0490,0.185,0.298$."
+          },
+          {
+            "code": "A1",
+            "text": "$P(Y=3)=P(X\\ge3)=0.468$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$E(Y)=P(Y=1)+2P(Y=2)+3P(Y=3)$."
+          },
+          {
+            "code": "A1",
+            "text": "$E(Y)=2.184895\\ldots$ and $E(X)=2.45$."
+          },
+          {
+            "code": "A1",
+            "text": "The expected shortfall is $2.45-2.184895\\ldots=0.265$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "One extra driver is served exactly when $X\\ge4$."
+          },
+          {
+            "code": "A1",
+            "text": "The increase is $P(X\\ge4)=0.200$ vehicles per day."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 272,
+      "question": 915
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Replace a capped count model from the older paper with a binomial count and evaluate extra capacity. Summing the excess above three separately over four to seven requests gives 0.265104."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aasl-sp-916",
+    "subject": "math-aa-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "aa-sl-statistics-probability",
+    "number": 916,
+    "title": "Setting a dispatch allowance",
+    "subtopic": "Binomial distributions",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.8",
+    "examStyle": "short-response",
+    "stem": "Parcel processing times in minutes are independent and normally distributed with mean $50$ and standard deviation $\\sigma$. Exactly $5\\%$ exceed $60$ minutes. A parcel counts as late if it takes longer than $56$ minutes.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find $\\sigma$ and the probability that a parcel is late.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "A dispatch contains $14$ parcels. The team can handle $k$ late parcels without delay. Find the smallest $k$ ensuring that the probability of delay is below $0.10$.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "Explain why a shared equipment fault could make this probability unreliable.",
+        "marks": 1
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$(60-50)/\\sigma=\\Phi^{-1}(0.95)\\approx1.64485$."
+          },
+          {
+            "code": "A1",
+            "text": "$\\sigma=6.08$ minutes."
+          },
+          {
+            "code": "A1",
+            "text": "$P(T>56)=1-\\Phi(6/\\sigma)=0.1618428\\ldots$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Model the late count by $L\\sim\\mathrm{B}(14,0.1618428\\ldots)$."
+          },
+          {
+            "code": "M1",
+            "text": "Evaluate $1-P(L\\le k)$ at neighbouring integers."
+          },
+          {
+            "code": "A1",
+            "text": "$P(L>3)=0.17949\\ldots$ and $P(L>4)=0.06198\\ldots$."
+          },
+          {
+            "code": "R1",
+            "text": "The tail decreases, hence the smallest allowance is $4$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "A fault could delay several parcels together, violating the independence assumption used for the binomial count."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 283,
+      "question": 916
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Infer a normal spread from an upper percentile and size an allowance for late items using a binomial tail. The 95th percentile is 50+1.64485 times the unrounded standard deviation, giving 60."
+    },
+    "status": "published"
+  }
+]

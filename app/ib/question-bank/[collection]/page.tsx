@@ -81,10 +81,11 @@ export default async function QuestionBank({ params, searchParams }: { params: P
   const allowedTypes = psychology ? ["short-response", "scenario-response", "extended-response", "research-methods", "data-response"] : science && !humanities ? ["multiple-choice", "structured", "data-based"] : [];
   const type = selectedValues(raw.type, allowedTypes);
   const biology = collection.subject === "biology";
-  const series = biology && single(raw.series) === "topical" ? "topical" : "";
-  const topicalCount = biology ? all.filter(q => q.source.document === "Adapted biology practice (2025 syllabus)").length : 0;
+  const series = (biology || isAA) && single(raw.series) === "topical" ? "topical" : "";
+  const topicalSource = isAA ? "AA topical adaptation" : "Adapted biology practice (2025 syllabus)";
+  const topicalCount = biology || isAA ? all.filter(q => q.source.document === topicalSource).length : 0;
   const filtered = all.filter(q => {
-    if (series && q.source.document !== "Adapted biology practice (2025 syllabus)") return false;
+    if (series && q.source.document !== topicalSource) return false;
     if (difficulty.length && !difficulty.includes(q.difficulty) && !(difficulty.includes("challenge") && q.subject==="chemistry" && gradeSeven(q))) return false;
     if (!isScienceQuestion(q) && style.length && !style.includes(q.examStyle ?? "")) return false;
     if (calculator.length && !calculator.includes(q.calculator ? "yes" : "no")) return false;
@@ -121,9 +122,9 @@ export default async function QuestionBank({ params, searchParams }: { params: P
     <div className={styles.bankHeading}><div><span className={styles.overline}>IB {courseLabel.toUpperCase()} · {psychology ? "CONTENT AREA" : science ? "THEME" : "TOPIC"} {collection.code}</span><h1>{collection.title}{!/[.!?]$/.test(collection.title) ? <span>.</span> : null}</h1><p>{collection.description}</p></div><div className={styles.bankCount}><strong>{all.length}</strong><span>questions</span></div></div>
     <ExamInstructions subject={collection.subject} />
     <p className={styles.filterHint}>Choose one or more options in each filter. Related {psychology ? "content areas" : "subtopics"} are grouped into {groups.length} {psychology ? "content groups" : "study categories"}.</p>
-    {biology && topicalCount > 0 && <nav className={styles.themeNav} aria-label="Biology question sets">
+    {topicalCount > 0 && <nav className={styles.themeNav} aria-label={isAA ? "Mathematics AA question sets" : "Biology question sets"}>
       <Link href={filterHref({series: ""})} aria-current={!series ? "page" : undefined}>All questions · {all.length}</Link>
-      <Link href={filterHref({series: "topical"})} aria-current={series ? "page" : undefined}>Topical adaptations · {topicalCount}</Link>
+      <Link href={filterHref({series: "topical"})} aria-current={series ? "page" : undefined}>{isAA ? "Paper 1 & 2 adaptations" : "Topical adaptations"} · {topicalCount}</Link>
     </nav>}
     <AutoFilterForm key={collection.id + courseLevel + series} className={`${styles.filters} ${styles.physicsFilters}`} action={pathname}>
       {series && <input type="hidden" name="series" value={series} />}
@@ -150,7 +151,7 @@ export default async function QuestionBank({ params, searchParams }: { params: P
     <div className={styles.questionList}>{visible.map(question => {
       const q = questionPrompt(question);
       return <article className={styles.questionCard} id={q.id} key={q.id}>
-        <header className={styles.questionHeader}><div><Link href={ibCourseHref("/ib/questions/" + q.id, q.subject, courseLevel)} className={styles.questionNumber}>Question {q.number}</Link><span className={styles.subtopic}>{q.subtopic}{question.subject==="biology" && question.source.document==="Adapted biology practice (2025 syllabus)" ? " · Topical adaptation" : ""}{question.subject==="chemistry"?" · "+paperName(question)+(gradeSeven(question)?" · Grade 7":""):""}</span></div><QuestionBadges question={q} /></header>
+        <header className={styles.questionHeader}><div><Link href={ibCourseHref("/ib/questions/" + q.id, q.subject, courseLevel)} className={styles.questionNumber}>Question {q.number}</Link><span className={styles.subtopic}>{q.subtopic}{isAA && question.source.document===topicalSource ? (q.calculator ? " · Paper 2 practice" : " · Paper 1 practice") : ""}{question.subject==="biology" && question.source.document==="Adapted biology practice (2025 syllabus)" ? " · Topical adaptation" : ""}{question.subject==="chemistry"?" · "+paperName(question)+(gradeSeven(question)?" · Grade 7":""):""}</span></div><QuestionBadges question={q} /></header>
         <div className={styles.questionContent}><QuestionBody question={q} /><aside data-chem-timed={test?"yes":undefined} className={styles.questionActions+(q.subject==="chemistry"?" "+chemStyles.chemAside:"")}><Link href={ibCourseHref("/ib/mark-scheme/" + q.id, q.subject, courseLevel)} target="_blank" rel="noopener noreferrer" className={styles.schemeButton}>Mark scheme <span aria-hidden="true">↗</span><span className={styles.srOnly}> for question {q.number} (opens in a new tab)</span></Link><span>Written solution<br />with mark allocations</span>{q.subject==="chemistry"&&<ChemistryAction key={q.id+courseLevel} id={q.id} account={user.id} course={courseLevel} sl={q.level==="sl"} code={q.syllabusCode} mc={q.questionType==="multiple-choice"} />}</aside></div>
       </article>;
     })}</div>

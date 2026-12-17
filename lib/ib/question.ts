@@ -86,7 +86,13 @@ const commonQuestion = z.object({
   source: z.object({ document: text, question: z.number().int().positive() }),
   verification: z.object({ method: text, notes: text }), status: z.enum(["draft", "published"]),
 });
+const aaTopicalSource = commonQuestion.shape.source.extend({
+  document: z.literal("AA topical adaptation"),
+  paper: z.union([z.literal(1), z.literal(2)]),
+  page: z.number().int().min(2).max(403),
+});
 const mathsQuestion = commonQuestion.extend({
+  source: z.union([aaTopicalSource, commonQuestion.shape.source.refine(s => s.document !== "AA topical adaptation")]),
   id: z.string().regex(/^ib-aa-(?:na|fn|gt|sp|c1|c2)-\d{3}$/),
   subject: z.literal("math-aa-hl"),
   topicId: z.enum(["number-algebra", "functions", "geometry-trigonometry", "statistics-probability", "calculus"]),
@@ -101,6 +107,7 @@ const mathsSlFields = {
   source: z.object({ document: z.literal("Independent syllabus-authored practice"), question: z.number().int().positive() }),
 };
 const mathsAaSlQuestion = commonQuestion.extend({ ...mathsSlFields,
+  source: z.union([aaTopicalSource, mathsSlFields.source]),
   id: z.string().regex(/^ib-aasl-(?:na|fn|gt|sp|ca)-\d{3}$/), subject: z.literal("math-aa-sl"),
   collectionId: z.enum(["aa-sl-number-algebra", "aa-sl-functions", "aa-sl-geometry-trigonometry", "aa-sl-statistics-probability", "aa-sl-calculus"]),
 });
@@ -202,6 +209,11 @@ export const ibQuestionSchema = z.discriminatedUnion("subject", [mathsQuestion, 
     if (q.examStyle === "paper-3" && q.level !== "ahl") fail("Humanities Paper 3 is HL only");
     if (q.subject === "business-management" && q.examStyle === "paper-1" && q.level !== "sl") fail("The shared Business Paper 1 excludes additional HL content");
   } else {
+    if ((q.subject === "math-aa-sl" || q.subject === "math-aa-hl") && "paper" in q.source) {
+      if (q.calculator !== (q.source.paper === 2)) fail("AA calculator mode must match the practice paper");
+      if (q.source.paper === 2 && q.source.page > 379) fail("AA source page is outside the question section");
+      if (!q.syllabusCode || !q.level || !q.examStyle || q.examStyle === "problem-solving") fail("AA topical practice requires a mapped Paper 1 or 2 question");
+    }
     const topicNumber = { "number-algebra": 1, functions: 2, "geometry-trigonometry": 3, "statistics-probability": 4, calculus: 5 }[q.topicId];
     // Legacy HL collections include mixed-topic problems, such as optimisation in geometry.
     if ((q.subject === "math-aa-sl" || q.subject === "math-ai-sl") && q.syllabusCode && !q.syllabusCode.startsWith(topicNumber + ".")) fail("Maths syllabus code must belong to its topic");

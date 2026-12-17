@@ -43,6 +43,9 @@ export default async function MarkScheme({ params, searchParams }: { params: Pro
         </section>)}
         <QuestionDiagram svg={q.markSchemeDiagramSvg} url={q.markSchemeDiagramUrl} caption={`Worked solution diagram for question ${q.number}`} credit={q.markSchemeDiagramCaption} />
         {q.subject==="chemistry"&&examiner(q).map(note=><p key={note} className={styles.markNote}>{note}</p>)}
+        {(q.subject === "math-aa-sl" || q.subject === "math-aa-hl") && "paper" in q.source && <p className={styles.markNote}>
+          AA {q.subject === "math-aa-sl" ? "SL" : "HL"} practice · {q.syllabusCode} · Adapted from the AA HL Paper {q.source.paper} collection, PDF page {q.source.page}. The worked solution and marks apply to this version.
+        </p>}
         {q.subject === "biology" && q.source.document === "Adapted biology practice (2025 syllabus)" && <p className={styles.markNote}>
           Adapted practice · {q.syllabusCode} · Biology {q.source.paper?.slice(0,2)} Paper {q.source.paper?.slice(-1)} Topical Past Papers, PDF page {q.source.page}. This marking guidance applies to the adapted question.
         </p>}

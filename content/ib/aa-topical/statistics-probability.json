@@ -1,0 +1,1129 @@
+[
+  {
+    "id": "ib-aa-sp-901",
+    "subject": "math-aa-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "statistics-probability",
+    "number": 901,
+    "title": "Matching three envelopes",
+    "subtopic": "Discrete moments",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": false,
+    "marks": 9,
+    "syllabusCode": "4.14",
+    "examStyle": "short-response",
+    "stem": "Three distinct letters are put at random into three addressed envelopes, one letter per envelope. All assignments are equally likely. Let $X$ be the number delivered to the correct address.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the distribution of $X$, explaining why one count is impossible.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "Find $E(X)$ and $\\operatorname{Var}(X)$.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "Someone models $X$ by $\\mathrm{B}(3,1/3)$. Explain why matching the mean does not validate this choice.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "There are $3!=6$ assignments, one entirely correct."
+          },
+          {
+            "code": "R1",
+            "text": "Two correct placements force the third, so $P(X=2)=0$."
+          },
+          {
+            "code": "A1",
+            "text": "There are three choices for the only correct letter, with the others swapped, giving $P(X=1)=1/2$."
+          },
+          {
+            "code": "A1",
+            "text": "$P(X=0)=1/3$ and $P(X=3)=1/6$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$E(X)=1/2+3/6=1$."
+          },
+          {
+            "code": "M1",
+            "text": "$E(X^2)=1/2+9/6=2$."
+          },
+          {
+            "code": "A1",
+            "text": "The variance is $2-1^2=1$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The binomial mean is also $1$ but its variance is $3(1/3)(2/3)=2/3$."
+          },
+          {
+            "code": "R1",
+            "text": "Placements are dependent. For example, after two correct placements the third is certain, whereas the binomial model permits exactly two correct."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 249,
+      "question": 901
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Replace a no-match question with a distribution of match counts and test a tempting binomial model. The six counts are 0,0,1,1,1,3, whose sum is 6 and sum of squares is 12."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-sp-902",
+    "subject": "math-aa-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "statistics-probability",
+    "number": 902,
+    "title": "A calibration point",
+    "subtopic": "Discrete moments",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": false,
+    "marks": 8,
+    "syllabusCode": "4.14",
+    "examStyle": "short-response",
+    "stem": "A signal $X$ takes values $0,1,3$ with respective probabilities $1/2,1/4,1/4$. A display set to $c$ incurs a loss of $(X-c)^2$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Calculate $E(X)$ and $\\operatorname{Var}(X)$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Obtain the expected loss as a function of $c$ and find the minimizing setting.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "Find all settings for which the expected loss is at most twice its minimum.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$E(X)=1/4+3/4=1$."
+          },
+          {
+            "code": "M1",
+            "text": "$E(X^2)=1/4+9/4=5/2$."
+          },
+          {
+            "code": "A1",
+            "text": "$\\operatorname{Var}(X)=5/2-1=3/2$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Expand the square to obtain $E(X^2)-2cE(X)+c^2$."
+          },
+          {
+            "code": "A1",
+            "text": "This is $c^2-2c+5/2=(c-1)^2+3/2$."
+          },
+          {
+            "code": "R1",
+            "text": "A square is non-negative, so the minimum occurs at $c=1$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Require $(c-1)^2\\le3/2$."
+          },
+          {
+            "code": "A1",
+            "text": "$1-\\sqrt{3/2}\\le c\\le1+\\sqrt{3/2}$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 260,
+      "question": 902
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Turn a discrete moment calculation into a calibration decision with a tolerance interval. Direct averaging at c=1 gives loss 1/2+0+4/4=3/2."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-sp-903",
+    "subject": "math-aa-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "statistics-probability",
+    "number": 903,
+    "title": "Angles within a window",
+    "subtopic": "Continuous random variables",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": false,
+    "marks": 8,
+    "syllabusCode": "4.14",
+    "examStyle": "short-response",
+    "stem": "An angle $X$ in radians has density $f(x)=k(1+\\cos x)$ for $-\\pi\\le x\\le\\pi$, and zero elsewhere.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find $k$. State the mode and justify your answer.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Find $P(|X|\\le\\pi/2)$ exactly.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "For $0\\le a\\le\\pi$ write $H(a)=P(|X|\\le a)$. Show that equal increases in $a$ give progressively smaller increases in $H(a)$ as the window expands.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The total area is $k[x+\\sin x]_{-\\pi}^{\\pi}=2\\pi k$."
+          },
+          {
+            "code": "A1",
+            "text": "$k=1/(2\\pi)$."
+          },
+          {
+            "code": "R1",
+            "text": "The mode is $0$, where the cosine is greatest."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "By symmetry integrate twice over $[0,\\pi/2]$."
+          },
+          {
+            "code": "A1",
+            "text": "This gives $(\\pi/2+1)/\\pi=1/2+1/\\pi$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$H(a)=(a+\\sin a)/\\pi$."
+          },
+          {
+            "code": "M1",
+            "text": "$H^\\prime(a)=(1+\\cos a)/\\pi$ and $H^{\\prime\\prime}(a)=-\\sin a/\\pi$."
+          },
+          {
+            "code": "R1",
+            "text": "The second derivative is negative for $0<a<\\pi$, so the slope decreases and equal-width increments get smaller."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 248,
+      "question": 903
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Use symmetry of a trigonometric density to analyse the marginal gain from widening an angular window. The window probability rises from 0 to 1, with slopes 2/π and 0 at the endpoints."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-sp-904",
+    "subject": "math-aa-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "statistics-probability",
+    "number": 904,
+    "title": "The median of a curved density",
+    "subtopic": "Continuous random variables",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": false,
+    "marks": 8,
+    "syllabusCode": "4.14",
+    "examStyle": "short-response",
+    "stem": "A continuous random variable has probability density $f(x)=k/\\sqrt{4-x^2}$ for $0\\le x\\le\\sqrt 3$ and zero elsewhere.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find $k$ and the median of $X$.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "A value is recorded only when it exceeds the median. Calculate the mean of the recorded values exactly. You may use the rule that the recorded density equals $2f(x)$ on the retained interval.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the primitive $k\\arcsin(x/2)$, with angles in radians."
+          },
+          {
+            "code": "A1",
+            "text": "$k\\pi/3=1$, so $k=3/\\pi$."
+          },
+          {
+            "code": "M1",
+            "text": "The median satisfies $(3/\\pi)\\arcsin(m/2)=1/2$."
+          },
+          {
+            "code": "A1",
+            "text": "$m=2\\sin(\\pi/6)=1$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The retained interval is $1<x\\le\\sqrt3$, which holds half the mass."
+          },
+          {
+            "code": "M1",
+            "text": "Integrate $(6/\\pi)x/\\sqrt{4-x^2}$ over this interval."
+          },
+          {
+            "code": "A1",
+            "text": "The primitive is $-(6/\\pi)\\sqrt{4-x^2}$."
+          },
+          {
+            "code": "A1",
+            "text": "The recorded mean is $6(\\sqrt3-1)/\\pi$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 287,
+      "question": 904
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Use an inverse-trigonometric density to locate a median and evaluate a mean after truncation. The retained density integrates to 2(3/π)(π/3−π/6)=1. The mean lies between 1 and √3."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-sp-905",
+    "subject": "math-aa-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "statistics-probability",
+    "number": 905,
+    "title": "Identifying a delayed route",
+    "subtopic": "Bayes theorem",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": false,
+    "marks": 8,
+    "syllabusCode": "4.13",
+    "examStyle": "short-response",
+    "stem": "Parcels travel by exactly one of three routes $A,B,C$ with probabilities $1/2,3/10,1/5$. The respective conditional probabilities of delay are $1/10,1/5,q$. Let $D$ denote a delay.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find $P(C\\mid D)$ in terms of $q$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Determine the range of $q$ for which $C$ is the unique most likely route given a delay, but its posterior probability is less than $1/2$.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "Explain how the two endpoints differ.",
+        "marks": 1
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The first two routes contribute $1/20+3/50=11/100$ to $P(D)$."
+          },
+          {
+            "code": "A1",
+            "text": "$P(D)=11/100+q/5$."
+          },
+          {
+            "code": "A1",
+            "text": "$P(C\\mid D)=(q/5)/P(D)=20q/(11+20q)$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Compare the three joint probabilities, which share the same posterior denominator."
+          },
+          {
+            "code": "A1",
+            "text": "$q/5>3/50$ gives $q>3/10$."
+          },
+          {
+            "code": "M1",
+            "text": "$20q/(11+20q)<1/2$ gives $20q<11$."
+          },
+          {
+            "code": "A1",
+            "text": "Therefore $3/10<q<11/20$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "At $3/10$ routes B and C tie. At $11/20$ route C alone accounts for exactly half of all delays."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 284,
+      "question": 905
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Invert a three-branch conditional tree to distinguish the most likely source from a majority source. At q=2/5 the posterior weights are 5,6,8 out of 19, so C is largest but below half."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-sp-906",
+    "subject": "math-aa-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "statistics-probability",
+    "number": 906,
+    "title": "A peak inferred from tail area",
+    "subtopic": "Continuous random variables",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": false,
+    "marks": 8,
+    "syllabusCode": "4.14",
+    "examStyle": "short-response",
+    "stem": "The probability density of $X$ consists of straight segments joining $(0,0)$, $(c,h)$ and $(10,0)$, with $0<c<5$. It vanishes elsewhere. It is known that $P(X>6)=1/5$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Determine $h$ and $c$.",
+        "marks": 5
+      },
+      {
+        "label": "b",
+        "prompt": "Explain on which side of the peak the median lies and determine it exactly.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The full triangle has area $10h/2=1$."
+          },
+          {
+            "code": "A1",
+            "text": "$h=1/5$."
+          },
+          {
+            "code": "M1",
+            "text": "Similar triangles give $f(6)=4h/(10-c)$."
+          },
+          {
+            "code": "M1",
+            "text": "The tail area equals $4f(6)/2=1/5$."
+          },
+          {
+            "code": "A1",
+            "text": "Thus $10-c=8$ and $c=2$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The mass left of the peak is $2h/2=1/5<1/2$, so $m>2$."
+          },
+          {
+            "code": "M1",
+            "text": "Equate the upper triangle area to half the total, giving $(10-m)^2/80=1/2$."
+          },
+          {
+            "code": "A1",
+            "text": "$m=10-2\\sqrt{10}$. The other root lies outside the support."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 288,
+      "question": 906
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Reverse the triangular density problem by inferring the peak from an observed tail, then select the correct median branch. The triangle above x=6 has height 1/10 and base 4, so its area is 1/5."
+    },
+    "status": "published",
+    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 230\" role=\"img\" aria-label=\"Triangular probability density with a peak at an unknown value c to the left of 5\"><rect width=\"580\" height=\"230\" fill=\"white\"/><g font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#142d40\" text-anchor=\"middle\"><line x1=\"36\" y1=\"176\" x2=\"550\" y2=\"176\" stroke=\"#1c455f\" stroke-width=\"2\"/><line x1=\"60\" y1=\"193\" x2=\"60\" y2=\"16\" stroke=\"#1c455f\" stroke-width=\"2\"/><line x1=\"60\" y1=\"176\" x2=\"216\" y2=\"44\" stroke=\"#1c455f\" stroke-width=\"2\"/><line x1=\"216\" y1=\"44\" x2=\"520\" y2=\"176\" stroke=\"#1c455f\" stroke-width=\"2\"/><path d=\"M216 44V176M60 44H216\" fill=\"none\" stroke=\"#057367\" stroke-dasharray=\"6 4\" stroke-width=\"2\"/><text x=\"40\" y=\"47\">h</text><text x=\"37\" y=\"18\">f(x)</text><text x=\"552\" y=\"199\">x</text><text x=\"60\" y=\"199\">0</text><text x=\"216\" y=\"199\">c</text><text x=\"290\" y=\"199\">5</text><line x1=\"290\" y1=\"172\" x2=\"290\" y2=\"181\" stroke=\"#1c455f\" stroke-width=\"2\"/><text x=\"520\" y=\"199\">10</text><text x=\"453\" y=\"31\">Schematic</text></g></svg>"
+  },
+  {
+    "id": "ib-aa-sp-907",
+    "subject": "math-aa-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "statistics-probability",
+    "number": 907,
+    "title": "Inferring a concentration parameter",
+    "subtopic": "Continuous random variables",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 9,
+    "syllabusCode": "4.14",
+    "examStyle": "short-response",
+    "stem": "A sensor gives a reading $X$ between $0$ and $1$ with density $f(x)=(n+1)x^n$ on this interval and zero elsewhere. The parameter $n$ is real and positive. The median is $0.86$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Determine $n$ to three significant figures.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Find the standard deviation of $X$ using the unrounded value of $n$.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "Among readings exceeding $0.80$, find the fraction below $0.95$.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Integrating up to $t$ gives $P(X\\le t)=t^{n+1}$ for $0\\le t\\le1$."
+          },
+          {
+            "code": "M1",
+            "text": "Set $0.86^{n+1}=0.5$."
+          },
+          {
+            "code": "A1",
+            "text": "$n=\\ln(0.5)/\\ln(0.86)-1=3.60$ to three significant figures."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Integrate $xf(x)$ and $x^2f(x)$ over the full interval."
+          },
+          {
+            "code": "A1",
+            "text": "$E(X)=(n+1)/(n+2)$ and $E(X^2)=(n+1)/(n+3)$."
+          },
+          {
+            "code": "M1",
+            "text": "Take $\\sqrt{E(X^2)-[E(X)]^2}$."
+          },
+          {
+            "code": "A1",
+            "text": "The standard deviation is $0.149$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $(0.95^{n+1}-0.80^{n+1})/(1-0.80^{n+1})$."
+          },
+          {
+            "code": "A1",
+            "text": "The fraction is $0.673$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 281,
+      "question": 907
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Infer a power-density exponent from the median before using its moments and restricted probabilities. Substituting n=3.5957691288 gives a mean of 0.821294 and a median of 0.860000."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-sp-908",
+    "subject": "math-aa-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "statistics-probability",
+    "number": 908,
+    "title": "An unknown scale and a cutoff",
+    "subtopic": "Continuous random variables",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.14",
+    "examStyle": "short-response",
+    "stem": "The density of $X$ is $f(x)=x(x^2+k)^{-3/2}$ for $0\\le x\\le3$, zero elsewhere, with $k>0$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Show that $k$ satisfies $1/\\sqrt{k}-1/\\sqrt{9+k}=1$. Hence determine $k$ and justify uniqueness.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "Find the 90th percentile of $X$.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "Use technology to find $E(X)$.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Require the integral of $f$ from zero to three to be one."
+          },
+          {
+            "code": "A1",
+            "text": "A primitive is $-(x^2+k)^{-1/2}$, giving the required equation at the endpoints."
+          },
+          {
+            "code": "A1",
+            "text": "Numerical solution yields $k=0.571118\\ldots$."
+          },
+          {
+            "code": "R1",
+            "text": "The left side decreases strictly for positive $k$ since its derivative is $[(9+k)^{-3/2}-k^{-3/2}]/2<0$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $1/\\sqrt{k}-1/\\sqrt{t^2+k}=0.9$ with $0<t<3$."
+          },
+          {
+            "code": "A1",
+            "text": "$t=2.24$ to three significant figures."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Integrate $x^2(x^2+k)^{-3/2}$ from zero to three."
+          },
+          {
+            "code": "A1",
+            "text": "$E(X)=1.12$ to three significant figures."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 282,
+      "question": 908
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Extend normalisation of a radical density with a uniqueness argument and a numerical percentile. Numerical quadrature gives a total area of 1 and a mean of 1.11763314. The 90th percentile is 2.23863367."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-sp-909",
+    "subject": "math-aa-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "statistics-probability",
+    "number": 909,
+    "title": "When a symmetric interval crosses zero",
+    "subtopic": "Continuous random variables",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 9,
+    "syllabusCode": "4.14",
+    "examStyle": "short-response",
+    "stem": "A variable $X$ has density $f(x)=\\arccos x$ for $0\\le x\\le1$ and zero elsewhere. Angles are in radians. Its median is $m$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Show that for $0\\le t\\le1$, $P(X\\le t)=1+t\\arccos t-\\sqrt{1-t^2}$. Find $m$.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "Find the least $a>0$ for which $P(|X-m|\\le a)\\ge0.97$. Explain why the lower end of the interval requires special care.",
+        "marks": 5
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Integrate by parts with $u=\\arccos x$ and $dv=dx$, or differentiate the proposed expression."
+          },
+          {
+            "code": "A1",
+            "text": "A primitive is $x\\arccos x-\\sqrt{1-x^2}$ and its value at zero is $-1$, giving the stated result."
+          },
+          {
+            "code": "M1",
+            "text": "Solve $1+m\\arccos m-\\sqrt{1-m^2}=0.5$ on $[0,1]$."
+          },
+          {
+            "code": "A1",
+            "text": "$m=0.36003498\\ldots$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "At $a=m$ the probability is $P(X\\le2m)\\approx0.858$."
+          },
+          {
+            "code": "R1",
+            "text": "Thus $a>m$ and the lower endpoint is negative, where the density vanishes. The integral must start at zero on the given support."
+          },
+          {
+            "code": "M1",
+            "text": "Solve $P(X\\le m+a)=0.97$ for $m+a\\le1$."
+          },
+          {
+            "code": "A1",
+            "text": "$m+a=0.899924\\ldots$, so $a=0.540$ to three significant figures."
+          },
+          {
+            "code": "R1",
+            "text": "The probability increases strictly up to this point because the upper endpoint moves through positive density, so this is the minimum."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 285,
+      "question": 909
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Raise the target mass of a median-centred interval until it crosses the boundary of the support. Integrating arccos from zero to 0.8999241 gives 0.970000 to six decimal places."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-sp-910",
+    "subject": "math-aa-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "statistics-probability",
+    "number": 910,
+    "title": "A density with a flat section",
+    "subtopic": "Continuous random variables",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "4.14",
+    "examStyle": "extended-response",
+    "stem": "The density of $X$ is $3a$ for $0\\le x\\le1$, $ax(4-x)$ for $1<x\\le4$, and zero elsewhere. Here $a>0$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find $a$ and the mode.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Determine the mean and median and state which is larger. Give both values to four decimal places.",
+        "marks": 5
+      },
+      {
+        "label": "c",
+        "prompt": "Given $X>1$, find $P(X<3\\mid X>1)$.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$3a+a[2x^2-x^3/3]_1^4=1$."
+          },
+          {
+            "code": "A1",
+            "text": "$3a+9a=1$, so $a=1/12$."
+          },
+          {
+            "code": "R1",
+            "text": "The quadratic has its maximum $4a$ at $x=2$, greater than $3a$, so the mode is $2$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$E(X)=\\int_0^13ax\\,dx+\\int_1^4ax^2(4-x)\\,dx$."
+          },
+          {
+            "code": "A1",
+            "text": "$E(X)=1.8125$."
+          },
+          {
+            "code": "R1",
+            "text": "$P(X\\le1)=1/4$, so the median lies in the second interval."
+          },
+          {
+            "code": "M1",
+            "text": "Solve $1/4+(2m^2-m^3/3-5/3)/12=1/2$ for $1<m<4$."
+          },
+          {
+            "code": "A1",
+            "text": "$m=1.8329$, greater than the mean."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Divide the area from 1 to 3 by the area from 1 to 4."
+          },
+          {
+            "code": "A1",
+            "text": "$(11/18)/(3/4)=22/27\\approx0.815$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 275,
+      "question": 910
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Compare the mode, mean and median of a continuous piecewise density and condition within its curved section. The two regions have masses 1/4 and 3/4. The mean from piecewise quadrature is 29/16."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-sp-911",
+    "subject": "math-aa-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "statistics-probability",
+    "number": 911,
+    "title": "A courier retained for six deliveries",
+    "subtopic": "Bayes theorem",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 9,
+    "syllabusCode": "4.13",
+    "examStyle": "short-response",
+    "stem": "A shop randomly assigns a six-delivery contract to courier $A$, $B$ or $C$ with probabilities $0.56$, $0.26$ and $0.18$. Conditional on the courier, delays are independent, each with probability $0.02$, $0.10$ or $0.25$ respectively. The assigned courier makes all six deliveries. Exactly two deliveries are delayed, an event denoted by $D$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Calculate $P(D)$, showing how the single choice of courier enters the calculation.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "Given $D$, find the probability that $C$ was assigned.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "The same courier makes a seventh delivery under the same conditions. Given $D$, estimate the probability of a delay. Explain why the original unconditional delay probability is unsuitable.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "For delay probability $p$, use $L(p)=\\binom62p^2(1-p)^4$."
+          },
+          {
+            "code": "M1",
+            "text": "Weight the three likelihoods by the courier probabilities, giving $0.56L(0.02)+0.26L(0.10)+0.18L(0.25)$."
+          },
+          {
+            "code": "A1",
+            "text": "The weighted terms are approximately $0.00309916,0.0255879,0.0533936$."
+          },
+          {
+            "code": "A1",
+            "text": "$P(D)=0.0821$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $0.18L(0.25)/P(D)$."
+          },
+          {
+            "code": "A1",
+            "text": "This is $0.650501\\ldots\\approx0.651$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Weight the three delay probabilities by the posterior probabilities $0.0377575,0.311741,0.650501$."
+          },
+          {
+            "code": "A1",
+            "text": "The probability is $0.19455\\ldots\\approx0.195$."
+          },
+          {
+            "code": "R1",
+            "text": "The two delays give evidence about the shared courier. Independence holds conditional on the courier, so the original weights no longer represent the information available."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 234,
+      "question": 911
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Extend inference from travel choices to posterior prediction after a series of outcomes with a shared cause. The unconditional delay probability is 0.0822. Multiplying each joint weight by its delay rate and dividing the sum by 0.08208061 gives 0.194555."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-sp-912",
+    "subject": "math-aa-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "statistics-probability",
+    "number": 912,
+    "title": "Six points from two rounds",
+    "subtopic": "Discrete moments",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 12,
+    "syllabusCode": "4.14",
+    "examStyle": "extended-response",
+    "stem": "In four independent round-one attempts a player succeeds with probability $0.75$ each time. Six independent round-two attempts have success probability $0.35$ each. The two rounds are independent. Each success earns one point. Let $X,Y$ count the points in the respective rounds.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Calculate the probability that the total score is six.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "Given that the total score is six, calculate the probability of a perfect first round and the conditional mean number of first-round points. Use the conditional probabilities as the weights for the mean.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "Find the variance of the first-round score under this conditional distribution, and compare it with the unconditional variance.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$X\\sim\\mathrm B(4,0.75)$ and $Y\\sim\\mathrm B(6,0.35)$."
+          },
+          {
+            "code": "M1",
+            "text": "Sum $P(X=j)P(Y=6-j)$ for $j=0,1,2,3,4$."
+          },
+          {
+            "code": "A1",
+            "text": "The five terms in order are $0.00000718$, $0.00096017$, $0.02006060$, $0.09934774$, $0.10378291$ approximately."
+          },
+          {
+            "code": "A1",
+            "text": "Their sum is $0.224159\\ldots$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Divide each joint term by $0.22415859\\ldots$."
+          },
+          {
+            "code": "A1",
+            "text": "The probability of a perfect first round is $0.10378291/0.22415859\\approx0.463$."
+          },
+          {
+            "code": "M1",
+            "text": "Weight each $j$ by the corresponding conditional probability and sum."
+          },
+          {
+            "code": "A1",
+            "text": "The conditional mean is $3.36$ points."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Compute the conditional second moment by weighting the squares $j^2$."
+          },
+          {
+            "code": "A1",
+            "text": "The second moment is $11.7589\\ldots$."
+          },
+          {
+            "code": "A1",
+            "text": "Subtract the square of the unrounded conditional mean to obtain $0.437$ approximately."
+          },
+          {
+            "code": "R1",
+            "text": "This is smaller than $4(0.75)(0.25)=0.75$, the original variance."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 222,
+      "question": 912
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Condition on a combined total from two different binomial counts and compare the resulting spread with the initial spread. The conditional mean and the corresponding second-round mean add to 6. Joint probability weights sum to 0.2241585929."
+    },
+    "status": "published"
+  }
+]

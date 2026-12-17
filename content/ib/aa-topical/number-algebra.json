@@ -1,0 +1,1124 @@
+[
+  {
+    "id": "ib-aa-na-901",
+    "subject": "math-aa-hl",
+    "topicId": "number-algebra",
+    "collectionId": "number-algebra",
+    "number": 901,
+    "title": "A spiral of partial sums",
+    "subtopic": "Complex numbers and argument",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": false,
+    "marks": 8,
+    "syllabusCode": "1.13",
+    "examStyle": "short-response",
+    "stem": "Let $q=(1+i)/2$ and $S_n=1+q+\\cdots+q^{n-1}$ for positive integers $n$. The point $P_n$ represents $S_n$ in the Argand plane.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Write $q$ in modulus–argument form and find $S_4$ in Cartesian form.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Show that $S_n-(1+i)=-(1+i)q^n$.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "Find the least $n$ for which $P_n$ lies strictly inside the circle with centre $1+i$ and radius $1/16$.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$q=2^{-1/2}e^{i\\pi/4}$."
+          },
+          {
+            "code": "M1",
+            "text": "Compute $q^2=i/2$ and $q^3=(-1+i)/4$, or use $q^4=-1/4$ in the sum formula."
+          },
+          {
+            "code": "A1",
+            "text": "Thus $S_4=\\tfrac54+\\tfrac54 i$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $(1-q)S_n=1-q^n$."
+          },
+          {
+            "code": "A1",
+            "text": "Since $1/(1-q)=1+i$, subtracting $1+i$ gives the required expression."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The distance is $\\sqrt2\\,|q|^n=2^{(1-n)/2}$."
+          },
+          {
+            "code": "A1",
+            "text": "Require $(1-n)/2<-4$, which gives $n>9$."
+          },
+          {
+            "code": "A1",
+            "text": "Hence $n=10$, since the ninth point is on the boundary."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 83,
+      "question": 901
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Use complex geometric terms to locate partial sums within a circle and determine the first entry. The distances at indices 9 and 10 are exactly 1/16 and 1/(16√2)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-na-902",
+    "subject": "math-aa-hl",
+    "topicId": "number-algebra",
+    "collectionId": "number-algebra",
+    "number": 902,
+    "title": "An exact side length from five roots",
+    "subtopic": "Complex roots",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": false,
+    "marks": 8,
+    "syllabusCode": "1.14",
+    "examStyle": "short-response",
+    "stem": "Let $\\omega=e^{2\\pi i/5}$. The powers $1,\\omega,\\omega^2,\\omega^3,\\omega^4$ form the vertices of a regular pentagon.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Show that $1+\\omega+\\omega^2+\\omega^3+\\omega^4=0$.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Let $u=\\omega+\\omega^{-1}$. Show that $u^2+u-1=0$ and determine $u$ exactly.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "Hence find the exact side length of the pentagon.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Multiply the sum by $\\omega-1$ to obtain $\\omega^5-1=0$."
+          },
+          {
+            "code": "R1",
+            "text": "Since $\\omega\\ne1$, division gives the stated sum."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Divide the identity by $\\omega^2$ to group reciprocal pairs."
+          },
+          {
+            "code": "A1",
+            "text": "Use $\\omega^2+\\omega^{-2}=u^2-2$, giving $u^2+u-1=0$."
+          },
+          {
+            "code": "R1",
+            "text": "Since $u=2\\cos(2\\pi/5)>0$, only the positive root applies."
+          },
+          {
+            "code": "A1",
+            "text": "Thus $u=(\\sqrt5-1)/2$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $|1-\\omega|^2=(1-\\omega)(1-\\omega^{-1})=2-u$."
+          },
+          {
+            "code": "A1",
+            "text": "The length is $\\sqrt{(5-\\sqrt5)/2}$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 88,
+      "question": 902
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Replace the roots-of-unity polygon with a pentagon and derive its side from a real quadratic. The side squared is (5−√5)/2, agreeing with the chord of central angle 72 degrees."
+    },
+    "status": "published",
+    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 276\" role=\"img\" aria-label=\"Five equally spaced vertices on the unit circle in the complex plane\"><rect width=\"340\" height=\"276\" fill=\"white\"/><g font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#16324b\" text-anchor=\"middle\"><circle cx=\"170\" cy=\"138\" r=\"103\" fill=\"none\" stroke=\"#a2b5bf\"/><path d=\"M34 138 H306 M170 16 V260\" stroke=\"#8499a5\"/><polygon points=\"273.0,138.0 201.8,40.0 86.7,77.5 86.7,198.5 201.8,236.0\" stroke=\"#0a7770\" stroke-width=\"2\" fill=\"#0a7770\" fill-opacity=\".06\"/><circle cx=\"273.0\" cy=\"138.0\" r=\"4\" fill=\"#0a7770\"/><text x=\"294.6\" y=\"131.0\">1</text><circle cx=\"201.8\" cy=\"40.0\" r=\"4\" fill=\"#0a7770\"/><text x=\"208.5\" y=\"24.5\">ω</text><circle cx=\"86.7\" cy=\"77.5\" r=\"4\" fill=\"#0a7770\"/><text x=\"69.2\" y=\"69.7\">ω²</text><circle cx=\"86.7\" cy=\"198.5\" r=\"4\" fill=\"#0a7770\"/><text x=\"69.2\" y=\"216.3\">ω³</text><circle cx=\"201.8\" cy=\"236.0\" r=\"4\" fill=\"#0a7770\"/><text x=\"208.5\" y=\"261.5\">ω⁴</text><text x=\"156\" y=\"155\">O</text></g></svg>"
+  },
+  {
+    "id": "ib-aa-na-903",
+    "subject": "math-aa-hl",
+    "topicId": "number-algebra",
+    "collectionId": "number-algebra",
+    "number": 903,
+    "title": "A translated set of cube roots",
+    "subtopic": "Complex roots",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": false,
+    "marks": 6,
+    "syllabusCode": "1.14",
+    "examStyle": "short-response",
+    "stem": "For real $t$, consider the equation $(z-t+i)^3=8i$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the three solutions in Cartesian form in terms of $t$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Determine the set of values of $t$ for which exactly two solutions have strictly positive real part.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Write $z-t+i=2e^{i(\\pi/6+2k\\pi/3)}$ for $k=0,1,2$."
+          },
+          {
+            "code": "A1",
+            "text": "These three values are $\\sqrt3+i$, $-\\sqrt3+i$ and $-2i$."
+          },
+          {
+            "code": "A1",
+            "text": "The roots of the given equation are $t+\\sqrt3$, $t-\\sqrt3$ and $t-3i$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The real parts in increasing order are $t-\\sqrt3,t,t+\\sqrt3$."
+          },
+          {
+            "code": "M1",
+            "text": "Require $t>0$ and $t-\\sqrt3\\le0$."
+          },
+          {
+            "code": "A1",
+            "text": "Hence $0<t\\le\\sqrt3$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 93,
+      "question": 903
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Resolve a translated cubic and vary the translation so that exactly two roots lie in the right half-plane. Cubing each translated point gives 8i. At t=√3 one root has real part 0 and the other two have positive real parts."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-na-904",
+    "subject": "math-aa-hl",
+    "topicId": "number-algebra",
+    "collectionId": "number-algebra",
+    "number": 904,
+    "title": "Three sensors in a rectangular array",
+    "subtopic": "Counting principles",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": false,
+    "marks": 6,
+    "syllabusCode": "1.10",
+    "examStyle": "short-response",
+    "stem": "Three distinct sensors occupy cells in a grid with three rows and four columns. Each row must contain exactly one sensor. Every placement satisfying this rule is equally likely.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the total number of placements and the number in which all columns used are different.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Given that at least two sensors share a column, find the probability that exactly two columns are occupied.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Assign the sensors to rows in $3!$ ways."
+          },
+          {
+            "code": "A1",
+            "text": "The total is $3!\\cdot4^3=384$."
+          },
+          {
+            "code": "A1",
+            "text": "With distinct columns there are $3!\\cdot4\\cdot3\\cdot2=144$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "There are $384-144=240$ placements satisfying the condition."
+          },
+          {
+            "code": "M1",
+            "text": "The number with a single occupied column is $4\\cdot3!=24$."
+          },
+          {
+            "code": "A1",
+            "text": "Thus the conditional probability is $(240-24)/240=9/10$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 109,
+      "question": 904
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Replace pen placements with a one-per-row rule and condition on a repeated column. Direct enumeration of 384 placements gives 144 with all distinct columns, 216 with two columns and 24 with one."
+    },
+    "status": "published",
+    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 192\" role=\"img\" aria-label=\"Three numbered rows, each with four labelled columns\"><rect width=\"360\" height=\"192\" fill=\"white\"/><g font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#16324b\" text-anchor=\"middle\"><text x=\"48\" y=\"65\">Row 1</text><rect x=\"90\" y=\"38\" width=\"56\" height=\"41\" rx=\"4\" stroke=\"#197669\" fill=\"#edf7f7\"/><text x=\"118\" y=\"26\">A</text><rect x=\"149\" y=\"38\" width=\"56\" height=\"41\" rx=\"4\" stroke=\"#197669\" fill=\"#edf7f7\"/><text x=\"177\" y=\"26\">B</text><rect x=\"208\" y=\"38\" width=\"56\" height=\"41\" rx=\"4\" stroke=\"#197669\" fill=\"#edf7f7\"/><text x=\"236\" y=\"26\">C</text><rect x=\"267\" y=\"38\" width=\"56\" height=\"41\" rx=\"4\" stroke=\"#197669\" fill=\"#edf7f7\"/><text x=\"295\" y=\"26\">D</text><text x=\"48\" y=\"109\">Row 2</text><rect x=\"90\" y=\"82\" width=\"56\" height=\"41\" rx=\"4\" stroke=\"#197669\" fill=\"#edf7f7\"/><rect x=\"149\" y=\"82\" width=\"56\" height=\"41\" rx=\"4\" stroke=\"#197669\" fill=\"#edf7f7\"/><rect x=\"208\" y=\"82\" width=\"56\" height=\"41\" rx=\"4\" stroke=\"#197669\" fill=\"#edf7f7\"/><rect x=\"267\" y=\"82\" width=\"56\" height=\"41\" rx=\"4\" stroke=\"#197669\" fill=\"#edf7f7\"/><text x=\"48\" y=\"153\">Row 3</text><rect x=\"90\" y=\"126\" width=\"56\" height=\"41\" rx=\"4\" stroke=\"#197669\" fill=\"#edf7f7\"/><rect x=\"149\" y=\"126\" width=\"56\" height=\"41\" rx=\"4\" stroke=\"#197669\" fill=\"#edf7f7\"/><rect x=\"208\" y=\"126\" width=\"56\" height=\"41\" rx=\"4\" stroke=\"#197669\" fill=\"#edf7f7\"/><rect x=\"267\" y=\"126\" width=\"56\" height=\"41\" rx=\"4\" stroke=\"#197669\" fill=\"#edf7f7\"/></g></svg>"
+  },
+  {
+    "id": "ib-aa-na-905",
+    "subject": "math-aa-hl",
+    "topicId": "number-algebra",
+    "collectionId": "number-algebra",
+    "number": 905,
+    "title": "A cancellation between two radical expansions",
+    "subtopic": "Generalized binomial theorem",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": false,
+    "marks": 8,
+    "syllabusCode": "1.10",
+    "examStyle": "short-response",
+    "stem": "For real $k$, let $F(x)=(1+4x)^{-1/2}+k(1-x)^{1/2}$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Expand the two expressions $(1+4x)^{-1/2}$ and $(1-x)^{1/2}$ through $x^3$. State the common open interval of validity.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "Choose $k$ so that there is no linear term in $F$. For this $k$, find $a$ so that $\\displaystyle\\lim_{x\\to0}\\frac{F(x)-F(0)-ax^2}{x^3}$ is finite. Evaluate the limit.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $1+au+\\frac{a(a-1)}2u^2+\\frac{a(a-1)(a-2)}6u^3+\\cdots$ for each power."
+          },
+          {
+            "code": "A1",
+            "text": "$(1+4x)^{-1/2}=1-2x+6x^2-20x^3+\\cdots$."
+          },
+          {
+            "code": "A1",
+            "text": "$(1-x)^{1/2}=1-\\frac12x-\\frac18x^2-\\frac1{16}x^3+\\cdots$."
+          },
+          {
+            "code": "R1",
+            "text": "Require $|4x|<1$ and $|x|<1$, hence $-1/4<x<1/4$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Set $-2-k/2=0$, giving $k=-4$."
+          },
+          {
+            "code": "A1",
+            "text": "The coefficient of $x^2$ is $6+4/8=13/2$."
+          },
+          {
+            "code": "R1",
+            "text": "An uncancelled quadratic leaves a multiple of $1/x$, so $a=13/2$."
+          },
+          {
+            "code": "A1",
+            "text": "The limit is the cubic coefficient $-20+4/16=-79/4$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 123,
+      "question": 905
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Choose the multiplier making the linear term vanish and apply the surviving terms to an exact limit. Binomial coefficients give second and third terms after cancellation of 13/2 and −79/4."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-na-906",
+    "subject": "math-aa-hl",
+    "topicId": "number-algebra",
+    "collectionId": "number-algebra",
+    "number": 906,
+    "title": "The largest number in a selection",
+    "subtopic": "Mathematical induction",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": false,
+    "marks": 9,
+    "syllabusCode": "1.15",
+    "examStyle": "short-response",
+    "stem": "For an integer $n\\ge3$, define $T_n=\\sum_{r=3}^{n}\\binom r3$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Prove by mathematical induction that $T_n=\\binom{n+1}4$ for every $n\\ge3$. You may use Pascal’s identity.",
+        "marks": 5
+      },
+      {
+        "label": "b",
+        "prompt": "Four distinct numbers are chosen from $1,2,\\ldots,n+1$. Explain how grouping the selections by their largest number gives another proof of the identity.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "For $n=7$, find the probability that the largest number is at least 7 if all such selections are equally likely.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "For $n=3$, $T_3=1=\\binom44$."
+          },
+          {
+            "code": "M1",
+            "text": "Assume the result is true for an arbitrary integer $k\\ge3$."
+          },
+          {
+            "code": "M1",
+            "text": "Then $T_{k+1}=\\binom{k+1}4+\\binom{k+1}3$."
+          },
+          {
+            "code": "A1",
+            "text": "Pascal’s identity gives $\\binom{k+2}4$, as required for $k+1$."
+          },
+          {
+            "code": "R1",
+            "text": "The base case and inductive step establish the result for every integer $n\\ge3$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "For a largest number $r+1$, select the other three from $1,\\ldots,r$ in $\\binom r3$ ways."
+          },
+          {
+            "code": "R1",
+            "text": "Each choice has exactly one largest number from 4 to $n+1$, so summing gives the total $\\binom{n+1}4$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the complement with all four chosen from 1 to 6."
+          },
+          {
+            "code": "A1",
+            "text": "The probability is $1-\\binom64/\\binom84=11/14$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 142,
+      "question": 906
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Prove a shifted sum of combinations and interpret each summand using the largest member of a subset. For n=7 the sum is 1+4+10+20+35=70, matching all four-element subsets of eight labels."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-na-907",
+    "subject": "math-aa-hl",
+    "topicId": "number-algebra",
+    "collectionId": "number-algebra",
+    "number": 907,
+    "title": "The final digits of a factorial sum",
+    "subtopic": "Mathematical induction",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": false,
+    "marks": 9,
+    "syllabusCode": "1.15",
+    "examStyle": "short-response",
+    "stem": "For a positive integer $n$, define $A_n=\\sum_{r=1}^{n}(r+1)(r+1)!$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Prove by induction that $A_n=(n+2)!-2$.",
+        "marks": 5
+      },
+      {
+        "label": "b",
+        "prompt": "Find the least positive integer $N$ such that $A_n$ ends in the digits 998 for every $n\\ge N$. Justify minimality.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$A_1=2\\cdot2!=4=3!-2$."
+          },
+          {
+            "code": "M1",
+            "text": "Assume $A_k=(k+2)!-2$ for an arbitrary positive integer $k$."
+          },
+          {
+            "code": "M1",
+            "text": "$A_{k+1}=(k+2)!-2+(k+2)(k+2)!$."
+          },
+          {
+            "code": "A1",
+            "text": "Factoring yields $(k+3)(k+2)!-2=(k+3)!-2$."
+          },
+          {
+            "code": "R1",
+            "text": "The base case and implication prove the identity for all positive integers."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "This requires $1000=2^3\\cdot5^3$ to divide $(n+2)!$."
+          },
+          {
+            "code": "M1",
+            "text": "The factors $5,10,15$ supply three factors of 5 in $15!$, and there are more than three factors of 2."
+          },
+          {
+            "code": "R1",
+            "text": "$14!$ has only two factors of 5. All factorials from $15!$ onwards are multiples of $15!$."
+          },
+          {
+            "code": "A1",
+            "text": "Therefore $N=15-2=13$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 1,
+      "page": 145,
+      "question": 907
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Prove a shifted factorial sum and use its factors to establish when the last three digits stabilize. Fourteen factorial has exactly two factors of 5, whereas fifteen factorial has three."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-na-908",
+    "subject": "math-aa-hl",
+    "topicId": "number-algebra",
+    "collectionId": "number-algebra",
+    "number": 908,
+    "title": "A rotating signal crosses a threshold",
+    "subtopic": "Complex numbers and argument",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "1.13",
+    "examStyle": "short-response",
+    "stem": "Let $q=\\dfrac{-1+4i}{2-i}$. For a positive integer $n$, the point $P_n$ represents $q^n$ in the Argand plane. Use radians.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find $q$ in Cartesian form, its exact modulus and its principal argument to four decimal places.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "Determine the least $n$ such that $P_n$ lies strictly in the third quadrant and its distance from the origin exceeds 100. Give numerical evidence.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Multiply numerator and denominator by $2+i$."
+          },
+          {
+            "code": "A1",
+            "text": "$q=(-6+7i)/5$."
+          },
+          {
+            "code": "A1",
+            "text": "$|q|=\\sqrt{85}/5$."
+          },
+          {
+            "code": "A1",
+            "text": "$\\arg q=\\pi-\\arctan(7/6)=2.2794$ radians."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Require $n>\\ln(100)/\\ln(\\sqrt{85}/5)$, so $n\\ge8$."
+          },
+          {
+            "code": "M1",
+            "text": "Evaluate principal arguments of consecutive powers using unrounded values."
+          },
+          {
+            "code": "A1",
+            "text": "At $n=8,9$ they are approximately $-0.614$ and $1.665$, neither in the third quadrant."
+          },
+          {
+            "code": "A1",
+            "text": "At $n=10$ the argument is about $-2.339$ and the modulus is about $454$, so $10$ is the least index."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 68,
+      "question": 908
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Use modulus and argument of a complex quotient to filter powers by both magnitude and quadrant. Direct multiplication places powers 8 and 9 in quadrants IV and II, respectively, before power 10 enters quadrant III."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-na-909",
+    "subject": "math-aa-hl",
+    "topicId": "number-algebra",
+    "collectionId": "number-algebra",
+    "number": 909,
+    "title": "An angle between reflected points",
+    "subtopic": "Complex numbers and argument",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "1.13",
+    "examStyle": "short-response",
+    "stem": "Let $z=5+bi$ with $b>0$, and let $w=z-10$. The points $Z$ and $W$ represent $z$ and $w$. The smaller angle $ZOW$ at the origin is $1.15$ radians. The diagram is schematic.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Express $w$ using the conjugate of $z$. Let $\\theta=\\arg z$. Explain why $\\arg(w/z)=\\pi-2\\theta$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Find $b$ and the area of triangle $ZOW$, each to three significant figures.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$w=-\\overline{z}$."
+          },
+          {
+            "code": "R1",
+            "text": "Reflection in the imaginary axis gives $\\arg w=\\pi-\\theta$."
+          },
+          {
+            "code": "A1",
+            "text": "Subtract $\\theta$ to get $\\pi-2\\theta$, already in $(0,\\pi)$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $\\pi-2\\theta=1.15$ and use $b=5\\tan\\theta$."
+          },
+          {
+            "code": "A1",
+            "text": "$b=7.72$."
+          },
+          {
+            "code": "M1",
+            "text": "With base 10 and height $b$, the area is $5b$."
+          },
+          {
+            "code": "A1",
+            "text": "Using unrounded $b$ gives $38.6$ square units."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 70,
+      "question": 909
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Find an unknown height by interpreting the argument of a ratio between reflected points. The height is approximately 7.715508. Substituting this into the quotient recovers angle 1.15 radians."
+    },
+    "status": "published",
+    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 236\" role=\"img\" aria-label=\"Two points reflected across the imaginary axis with a common positive height\"><rect width=\"420\" height=\"236\" fill=\"white\"/><g font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#16324b\" text-anchor=\"middle\"><path d=\"M23 196 H392 M210 12 V222\" stroke=\"#8196a8\"/><path d=\"M92 52 L210 196 L328 52 Z\" fill=\"#ecf8fa\" stroke=\"#0f766e\" stroke-width=\"2\"/><circle cx=\"92\" cy=\"52\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"328\" cy=\"52\" r=\"4\" fill=\"#0f766e\"/><text x=\"74\" y=\"42\">W</text><text x=\"346\" y=\"42\">Z</text><text x=\"195\" y=\"217\">O</text><text x=\"238\" y=\"21\">Im</text><text x=\"388\" y=\"216\">Re</text><text x=\"208\" y=\"101\">1.15</text><path d=\"M181 161 Q210 139 239 161\" stroke=\"#0f766e\" fill=\"none\"/></g></svg>"
+  },
+  {
+    "id": "ib-aa-na-910",
+    "subject": "math-aa-hl",
+    "topicId": "number-algebra",
+    "collectionId": "number-algebra",
+    "number": 910,
+    "title": "Separating a pair of samples",
+    "subtopic": "Counting principles",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "1.10",
+    "examStyle": "short-response",
+    "stem": "Twelve distinct samples, including X and Y, are allocated to three labelled laboratories. A receives four samples, B receives five and C receives three. The order within each laboratory does not matter.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the total number of allocations.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "All allocations are equally likely. Find the probability that X and Y go to the same laboratory.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "Given that X and Y go to different laboratories, find the probability that X goes to A.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Select A’s samples first, then B’s from the remaining eight."
+          },
+          {
+            "code": "A1",
+            "text": "$\\binom{12}4\\binom85=27720$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "For a laboratory with $m$ places the probability that both are sent there is $(m/12)((m-1)/11)$."
+          },
+          {
+            "code": "M1",
+            "text": "Add the three mutually exclusive probabilities to obtain $(4\\cdot3+5\\cdot4+3\\cdot2)/(12\\cdot11)$."
+          },
+          {
+            "code": "A1",
+            "text": "The probability is $19/66$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The probability that X goes to A and Y elsewhere is $(4/12)(8/11)=16/66$."
+          },
+          {
+            "code": "A1",
+            "text": "Divide by $1-19/66$ to obtain $16/47$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 78,
+      "question": 910
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Assign distinct items to unequal groups, then count a restricted pair by conditioning on the group size. There are 7980 allocations placing both marked samples together and 19740 separating them."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-na-911",
+    "subject": "math-aa-hl",
+    "topicId": "number-algebra",
+    "collectionId": "number-algebra",
+    "number": 911,
+    "title": "Selecting a panel with a conflict rule",
+    "subtopic": "Counting principles",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "1.10",
+    "examStyle": "short-response",
+    "stem": "A panel of five is selected from eight senior and six junior delegates. One particular senior delegate and one particular junior delegate cannot both serve. An eligible panel is one that satisfies this rule.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the number of eligible panels.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Determine the number of eligible panels with a majority of senior delegates.",
+        "marks": 5
+      },
+      {
+        "label": "c",
+        "prompt": "An eligible panel is selected uniformly at random. Find the probability of a senior majority to three significant figures.",
+        "marks": 1
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Remove panels containing the incompatible pair, selecting three further delegates from 12."
+          },
+          {
+            "code": "A1",
+            "text": "$\\binom{14}5-\\binom{12}3=1782$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Before the exclusion, count panels with three, four or five seniors."
+          },
+          {
+            "code": "A1",
+            "text": "$\\binom83\\binom62+\\binom84\\binom61+\\binom85=840+420+56=1316$."
+          },
+          {
+            "code": "M1",
+            "text": "For panels containing the pair, the remaining three must include two or three seniors."
+          },
+          {
+            "code": "A1",
+            "text": "Exclude $\\binom72\\binom51+\\binom73=140$."
+          },
+          {
+            "code": "A1",
+            "text": "This leaves $1176$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$1176/1782=0.660$ to three significant figures."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 83,
+      "question": 911
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Apply the majority and exclusion conditions simultaneously and normalise over eligible panels. Enumerating five-person subsets gives 1782 eligible panels, of which 1176 have a senior majority."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-na-912",
+    "subject": "math-aa-hl",
+    "topicId": "number-algebra",
+    "collectionId": "number-algebra",
+    "number": 912,
+    "title": "Triangles from a partly collinear set",
+    "subtopic": "Counting principles",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "1.10",
+    "examStyle": "short-response",
+    "stem": "A design contains $3n+2$ distinct points, where $n\\ge2$ is an integer. Exactly $2n$ points lie on one straight line. No other straight line contains three or more points.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Obtain a formula for the number $T_n$ of different triangles with vertices chosen from the design.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Explain why $T_n$ increases strictly with $n$. Hence determine the least number of points required for more than 40000 triangles.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "There are $\\binom{3n+2}3$ possible triples."
+          },
+          {
+            "code": "R1",
+            "text": "Only the $\\binom{2n}3$ triples lying on the specified line fail to form a triangle."
+          },
+          {
+            "code": "A1",
+            "text": "Thus $T_n=\\binom{3n+2}3-\\binom{2n}3$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "When increasing $n$ by one, one can retain all points, add two on the line and one off it avoiding other alignments. Existing triangles remain and new ones are created."
+          },
+          {
+            "code": "M1",
+            "text": "Search the integer values or solve the corresponding cubic inequality."
+          },
+          {
+            "code": "A1",
+            "text": "$T_{22}=36872<40000<T_{23}=41975$."
+          },
+          {
+            "code": "A1",
+            "text": "The least number of points is $3(23)+2=71$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 90,
+      "question": 912
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Use a difference of combination counts and find the first integer passing a large threshold. At n=22 and 23 the counts are 36872 and 41975."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aa-na-913",
+    "subject": "math-aa-hl",
+    "topicId": "number-algebra",
+    "collectionId": "number-algebra",
+    "number": 913,
+    "title": "Evenly spaced finishing positions",
+    "subtopic": "Counting principles",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "1.10",
+    "examStyle": "short-response",
+    "stem": "Thirty distinct runners finish a race without ties. Every finishing order is equally likely. It is known that Ana finished before Ben and Ben before Chen. Their finishing positions are $a<b<c$, with the winner at position 1.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Explain why the number of equally likely triples $(a,b,c)$ is $\\binom{30}3$.",
+        "marks": 1
+      },
+      {
+        "label": "b",
+        "prompt": "Find the probability, given the stated order, that $a,b,c$ form an arithmetic sequence.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "Given also that the three ranks form an arithmetic sequence, find the probability that at least seven runners finished strictly between Ana and Ben.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "Every choice of three places fixes the order of these runners uniquely, and each such choice allows the same $27!$ orders for the others."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Write the ranks as $a,a+d,a+2d$ with $d$ a positive integer."
+          },
+          {
+            "code": "A1",
+            "text": "The possible gaps are $1$ to $14$, with $30-2d$ choices of $a$ for each."
+          },
+          {
+            "code": "M1",
+            "text": "Sum $\\sum_{d=1}^{14}(30-2d)=210$."
+          },
+          {
+            "code": "A1",
+            "text": "The probability is $210/\\binom{30}3=3/58$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "There are $d-1$ runners in between, so $d\\ge8$."
+          },
+          {
+            "code": "M1",
+            "text": "There are $\\sum_{d=8}^{14}(30-2d)=56$ such triples."
+          },
+          {
+            "code": "A1",
+            "text": "The conditional probability is $56/210=4/15$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AA topical adaptation",
+      "paper": 2,
+      "page": 84,
+      "question": 913
+    },
+    "verification": {
+      "method": "Independent solution and course-level review",
+      "notes": "Extend an ordered finish condition to three runners whose ranks form an arithmetic sequence. Exactly 210 of the 4060 increasing triples have equal gaps, and 56 of these have gap at least 8."
+    },
+    "status": "published"
+  }
+]
