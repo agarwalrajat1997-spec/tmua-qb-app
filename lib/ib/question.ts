@@ -142,7 +142,7 @@ const chemistryQuestion = commonQuestion.extend({
   syllabusCode: z.string().regex(/^[SR][1-3]\.[1-5]$/), level: z.enum(["sl", "ahl"]),
   questionType: z.enum(["multiple-choice", "structured", "data-based"]), calculator: z.literal(true),
   options: z.array(z.object({ label: optionLabel, text })).length(4).optional(), correctOption: optionLabel.optional(),
-  source: z.object({ document: z.literal("Independent syllabus-authored practice"), question: z.number().int().positive() }),
+  source: z.object({ document: z.enum(["Independent syllabus-authored practice", "Adapted chemistry practice (2025 syllabus)"]), question: z.number().int().positive() }),
 });
 const biologyQuestion = commonQuestion.extend({
   id: z.string().regex(/^ib-bio-[abcd]-\d{3}$/), subject: z.literal("biology"),
