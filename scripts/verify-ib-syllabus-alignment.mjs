@@ -36,7 +36,15 @@ for (const c of h.model.IB_COLLECTIONS) {
     }
   }
 }
-assert.equal(seen.size,Object.keys(index.questionCollections).length);
+// Historical review links remain indexed but must not count as practice.
+const archivedIds = Object.keys(read('content/ib/chemistry-retired.json'));
+for (const id of archivedIds) {
+  assert(!seen.has(id), id+' unexpectedly available in practice');
+  const prior = await content.getIbQuestion(id,'hl');
+  assert.equal(prior?.subject,'chemistry',id+' missing from historical review');
+  assert.equal(index.questionCollections[id],prior.collectionId,id);
+}
+assert.equal(seen.size+archivedIds.length,Object.keys(index.questionCollections).length);
 assert.equal((await content.getIbQuestion('ib-aihl-na-702')).level,'ahl');
 for(const id of ['ib-econ-ma-101','ib-econ-ma-102']){
   const q=await content.getIbQuestion(id,'sl');assert.equal(q.syllabusCode,'3.6');assert.equal(q.level,'sl');
