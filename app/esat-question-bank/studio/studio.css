@@ -12,3 +12,29 @@
 }
 .esat-studio .upload-tool:enabled:hover { background: #ffebbc; }
 .esat-studio .upload-tool:disabled { opacity: .55; }
+.esat-studio .writing-footer > span { font-size: 11px; color: #566273; max-width: 340px; }
+.esat-studio .writing-footer .text-button { color: var(--burgundy); text-decoration: underline; min-height: 40px; }
+.esat-studio .cloud-detail:not(:empty) {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px;
+  padding: 4px 14px; line-height: 1.45; color: #566273;
+}
+.esat-studio .cloud-detail small { font-size: inherit; }
+/* Keep every row of tools reachable and give the editor its own line when
+   the maths preview appears. The writing panel already scrolls vertically. */
+.esat-studio .board-tools, .esat-studio .board-review-status, .esat-studio .typed-working { flex-shrink: 0; }
+@media (max-width: 920px) {
+  .esat-studio .typed-working:not(.source-on-board) {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+    gap: 6px 10px; padding: 8px 12px;
+  }
+  .esat-studio .typed-working label { font-size: 11px; color: #566273; padding: 0; }
+  .esat-studio .typed-working textarea {
+    grid-column: 1 / -1; grid-row: 2; width: 100%; min-width: 0;
+    font-size: 16px; line-height: 1.35; min-height: 50px;
+  }
+  .esat-studio .typed-preview { margin: 0; grid-column: 2; grid-row: 1; overflow-wrap: anywhere; }
+  .esat-studio .typed-preview .math-html { overflow-x: auto; max-height: 110px; }
+  .esat-studio .canvas-stage, .esat-studio .canvas-wrap { min-height: 210px; }
+  .esat-studio .writing-footer { gap: 8px; padding: 6px 10px; justify-content: space-between; flex-wrap: wrap; min-height: 54px; }
+  .esat-studio .writing-footer .check-working { margin-left: auto; }
+}

@@ -7,6 +7,7 @@ import {
 } from "react";
 import {
   FileText,
+  PenLine,
   Plus,
   LockKeyhole,
   Sparkles,
@@ -19,6 +20,7 @@ import {
   type Feedback,
 } from "../types";
 import { notebooks } from "../lib/notebooks";
+import { latestContinuation } from "../lib/notebook-store";
 import { InkBoard, type BoardHandle } from "./InkBoard";
 import { MathHtml, MathText } from "./MathHtml";
 import { scheduleFeedbackWarmup } from "../lib/warm-feedback";
@@ -67,9 +69,10 @@ export function NotebookWorkspace({
     board = useRef<BoardHandle>(null);
   const [error, setError] = useState("");
   const [methods, setMethods] = useState<StudentMethod[]>([]);
-  const [reviewAction, setReviewAction] = useState<"check" | "retry" | null>(
+  const [reviewAction, setReviewAction] = useState<"check" | "retry" | "continue" | null>(
     null,
   );
+  const [revision, setRevision] = useState<number>();
   const subscribe = useCallback(
     (fn: () => void) => notebooks.subscribe(scope, fn),
     [scope],
@@ -106,7 +109,10 @@ export function NotebookWorkspace({
     notebook?.pads.at(-1);
   const solutionActive =
     !isMock && notebook?.active === "solution" && notebook.solutionUnlocked;
-  useEffect(() => setError(""), [scope, notebook?.active]);
+  useEffect(() => {
+    setError("");
+    setRevision(undefined);
+  }, [scope, notebook?.active]);
   const retryConfirmed =
     pad?.recovery?.requestId === pad?.requestId &&
     pad?.recovery?.status === "failed" &&
@@ -114,6 +120,7 @@ export function NotebookWorkspace({
   const pending =
     pad && ["preparing", "queued", "reviewing"].includes(pad.status);
   const locked = readOnly || (!!pad && pad.status !== "draft");
+  const esatPractice = question.exam === "esat" && !isMock && !readOnly;
   const boardKey = `board:${pad?.storageKey ?? scope}`;
   const notebookKey = `notebook:${scope}`;
   const cloudState = useSyncExternalStore(
@@ -147,7 +154,7 @@ export function NotebookWorkspace({
     }
   }, [pad?.status, boardKey, scope]);
   function submit() {
-    if (isMock || !pad || pad.status !== "draft") return;
+    if (isMock || readOnly || !online || !pad || pad.status !== "draft") return;
     if (!aiReady) {
       onConnect();
       return;
@@ -178,6 +185,12 @@ export function NotebookWorkspace({
         ),
       pad.id,
     );
+  }
+  function continueWorking() {
+    if (!esatPractice || !pad || reviewAction) return;
+    setError("");
+    setReviewAction("continue");
+    run(notebooks.continueWorking(scope, pad.id).finally(() => setReviewAction(null)));
   }
   function retryReview() {
     if (isMock || readOnly || !online || !pad || reviewAction) return;
@@ -225,6 +238,14 @@ export function NotebookWorkspace({
         {error || "Opening your saved pad…"}
       </div>
     );
+  const canContinue = esatPractice && !solutionActive &&
+    (pad.status === "complete" || pad.status === "failed");
+  const latest = canContinue ? latestContinuation(notebook, pad.id) : pad.id;
+  const previous = esatPractice && pad.continuedFrom
+    ? notebook.pads.find((p) => p.id === pad.continuedFrom?.id)
+    : undefined;
+  const unavailable = esatPractice && !solutionActive && revision === undefined;
+  const unchanged = !!previous && revision === pad.continuedFrom?.revision;
   return (
     <div className="notebook-workspace">
       <div
@@ -340,6 +361,7 @@ export function NotebookWorkspace({
           phoneUploadQuestion={!isMock && question.content_version ? { qid: question.qid, contentVersion: question.content_version } : undefined}
           ref={board}
           readOnly={locked}
+          restoreMode={esatPractice ? (locked || previous ? "saved" : "draft") : undefined}
           feedback={isMock ? null : (pad.feedback ?? null)}
           checking={!!pending}
           reviewStage={
@@ -350,7 +372,7 @@ export function NotebookWorkspace({
               : undefined
           }
           reviewError={pad.error}
-          onRevision={noRevision}
+          onRevision={esatPractice ? setRevision : noRevision}
           onStatus={onStatus}
           allowReview={!isMock}
           animateFeedback={pad.status === "complete"}
@@ -376,7 +398,14 @@ export function NotebookWorkspace({
         />
       )}
       <div className="writing-footer">
-        <span>
+        {!solutionActive && previous && !locked ? (
+          <button
+            className="text-button"
+            onClick={() => run(notebooks.select(scope, previous.id))}
+          >
+            {previous.feedback ? "Previous feedback" : "Previous submission"}
+          </button>
+        ) : !unavailable && <span>
           <ShieldCheck size={15} />
           {isMock
             ? "Independent working · AI is off during tests"
@@ -384,14 +413,29 @@ export function NotebookWorkspace({
                   ["preparing", "queued", "reviewing"].includes(p.status),
                 )
               ? "Review continues while you use other pads or questions."
+              : canContinue
+                ? "Your submitted work stays on this pad. Continue on an editable copy."
               : locked
                 ? "Submitted working is saved and read-only."
                 : syncLabel(cloudState)}
-        </span>
-        {!solutionActive && (
+        </span>}
+        {canContinue ? (
           <button
             className="primary check-working"
-            disabled={isMock || locked || !online}
+            disabled={!!reviewAction || (unavailable && latest === pad.id)}
+            onClick={continueWorking}
+          >
+            <PenLine size={17} />
+            {reviewAction === "continue"
+              ? "Opening…"
+              : latest !== pad.id && notebook.pads.find((p) => p.id === latest)?.status !== "draft"
+                ? "View latest pad"
+                : "Continue working"}
+          </button>
+        ) : !solutionActive && (
+          <button
+            className="primary check-working"
+            disabled={isMock || locked || !online || unchanged || unavailable}
             onClick={submit}
           >
             {locked ? <LockKeyhole size={15} /> : <Sparkles size={17} />}{" "}
@@ -401,7 +445,7 @@ export function NotebookWorkspace({
                 : "Reviewing…"
               : locked
                 ? "Submitted"
-                : "Submit working"}
+                : previous ? "Recheck my working" : "Submit working"}
           </button>
         )}
         {solutionActive && (
@@ -464,7 +508,8 @@ export function NotebookWorkspace({
           </div>
         )}
       <div className="cloud-detail" role="status">
-        {locked ? syncLabel(cloudState) : ""}
+        {!solutionActive && !locked && unchanged && "Edit your working to recheck it. "}
+        {!unavailable && (locked || previous) ? syncLabel(cloudState) : ""}
         {cloudState === "conflict" && (
           <>
             {" "}
