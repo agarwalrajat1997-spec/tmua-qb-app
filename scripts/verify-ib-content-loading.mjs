@@ -76,12 +76,12 @@ assert.equal(h.model.IB_COLLECTIONS.filter(c=>c.subject!=='psychology').length,4
 assert.equal(h.model.IB_COLLECTIONS.filter(c=>c.subject==='psychology').length,7);
 assert.equal(bankImports().length,67,'52 established banks, twelve Chemistry chunks, a fiscal-policy chunk and two AA Functions chunks');
 assert.equal(seenRetired.size,Object.keys(retired).length);
-assert.equal(total,6267);
-assert.equal(total-content.getIbSummary('hl').psychology.questions,6027,'non-Psychology banks including the targeted science and economics questions');
+assert.equal(total,6519);
+assert.equal(total-content.getIbSummary('hl').psychology.questions,6279,'non-Psychology banks including the targeted science and economics questions');
 assert.equal((await content.getIbQuestions('aa-sl-functions')).length,160);
 assert.equal((await content.getIbQuestions('functions')).length,269);
-assert.equal(content.getIbSummary('hl').chemistry.questions,720);
-assert.equal(content.getIbSummary('sl').chemistry.questions,406);
+assert.equal(content.getIbSummary('hl').chemistry.questions,972);
+assert.equal(content.getIbSummary('sl').chemistry.questions,564);
 assert.equal(content.getIbSummary('hl').psychology.questions,240);
 assert.equal(content.getIbSummary('sl').psychology.questions,180);
 
