@@ -178,11 +178,10 @@ export async function POST(request: Request) {
       user.id,
     );
 
-    const nextKey = ERASABLE_NOTEPAD_CAMPAIGN_KEYS.find(
-      (key) => !dismissedKeys.has(key),
-    );
-
-    if (nextKey) {
+    const target = body.total === 1 || body.total === 2
+      ? body.total : dismissedKeys.size + 1;
+    for (const nextKey of ERASABLE_NOTEPAD_CAMPAIGN_KEYS.slice(0, target)) {
+      if (dismissedKeys.has(nextKey)) continue;
       const { error } = await supabase
         .from("student_popup_receipts")
         .insert({

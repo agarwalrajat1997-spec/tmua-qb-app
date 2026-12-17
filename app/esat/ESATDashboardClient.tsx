@@ -1,5 +1,6 @@
 "use client";
 
+import NotepadBanner from "../_components/NotepadBanner";
 import React, { useEffect, useMemo, useState } from "react";
 import { supabaseBrowser } from "@/utils/supabase/browser";
 import { isMissingSession, withServiceTimeout, SERVICE_RETRY_MESSAGE } from "@/lib/auth/service-recovery";
@@ -555,6 +556,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
         </aside>
 
         <main className={styles.main}>
+          {!showNoAccess && <NotepadBanner />}
           {!showNoAccess ? <EsatPredictionStrip /> : null}
 
           {showNoAccess ? (

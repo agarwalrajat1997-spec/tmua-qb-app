@@ -306,6 +306,7 @@ async function dashboardScenario(failure, accessRows = [], section = '') {
     'next/dynamic': { default: loader => { assert.equal(typeof loader, 'function'); return function LazyQuestionBank() {}; } },
     'next/navigation': { useRouter: () => ({ replace: value => redirects.push(value) }) },
     '@/utils/supabase/browser': { supabaseBrowser: () => dashboardDb },
+    '../_components/NotepadBanner': { default() {} },
     './dashboard.module.css': { default: {} }, './TmuaPredictionStrip': { default() {} },
     '../_components/tour/PortalTour': { usePortalTour: () => ({ pending: false }) },
     './OneToOneSessions': { default: 'OneToOneSessions' },

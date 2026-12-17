@@ -1,5 +1,6 @@
 "use client";
 
+import { count, remember, key } from "@/lib/notepad-dismissals";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import styles from "./erasable-notepad-popup.module.css";
@@ -7,8 +8,7 @@ import { isTmuaFinalReminderActive } from "@/lib/tmua-final-reminder";
 import { isEsatFinalReminderActive } from "@/lib/esat-final-reminder";
 import { ERASABLE_NOTEPAD_AMAZON_URL } from "@/lib/erasable-notepad-popup";
 
-const PROMO_IMAGE_URL =
-  "/announcements/erasable-notepad-amazon-announcement.webp?v=20261102-image-refresh-v2";
+const PROMO_IMAGE_URL = "https://media.thrivingscholars.com/products/erasable-notepad/erasable-practice-notepad-kit.png";
 
 const PORTAL_ROUTE_PREFIXES = [
   "/dashboard",
@@ -60,10 +60,7 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const dismissedThisViewRef = useRef(false);
-  const savingRef = useRef(false);
   const [visible, setVisible] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState(false);
 
   useEffect(() => {
     const eligibleRoute =
@@ -75,6 +72,7 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
       return;
     }
 
+    if (count() >= 2) return;
     if (popupInstanceActive) return;
     popupInstanceActive = true;
 
@@ -92,6 +90,7 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
         return;
       }
 
+      if (count() >= 2) { setVisible(false); return; }
       // Exam reminders take priority while they are active. Recheck rather than
       // permanently suppressing this campaign for the current page visit.
       if (isTmuaFinalReminderActive() || isEsatFinalReminderActive()) {
@@ -136,7 +135,8 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
           return;
         }
         if (!cancelled && !dismissedThisViewRef.current) {
-          setVisible(payload.show === true);
+          const total = remember(payload.dismissals ?? 0);
+          setVisible(payload.show === true && total < 2);
         }
       } catch {
         // An optional announcement must never block the portal.
@@ -167,6 +167,10 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
       }, 1100);
     }
 
+    const sync = (event: StorageEvent) => {
+      if (event.key === key && count() >= 2) setVisible(false);
+    };
+    window.addEventListener("storage", sync);
     schedule();
     window.addEventListener("focus", schedule);
     window.addEventListener("online", schedule);
@@ -174,6 +178,7 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
 
     return () => {
       cancelled = true;
+      window.removeEventListener("storage", sync);
       popupInstanceActive = false;
       clearTimeout(timer);
       window.removeEventListener("focus", schedule);
@@ -198,41 +203,17 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
     };
   }, [visible]);
 
-  async function dismiss() {
-    if (savingRef.current || dismissedThisViewRef.current) return;
-
-    savingRef.current = true;
-    setSaving(true);
-    setSaveError(false);
-
-    try {
-      const result = await fetch("/api/student/erasable-notepad-popup", {
-        method: "POST",
-        credentials: "same-origin",
-        cache: "no-store",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "dismiss" }),
-        signal: AbortSignal.timeout(15_000),
-      });
-
-      const payload = (await result.json().catch(() => null)) as
-        | PopupPayload
-        | null;
-
-      if (!result.ok || payload?.dismissed !== true) {
-        throw new Error("Dismissal was not saved");
-      }
-
-      // One dismissal is recorded per page view. A refresh or later visit may
-      // show the second and final announcement.
-      dismissedThisViewRef.current = true;
-      setVisible(false);
-    } catch {
-      setSaveError(true);
-    } finally {
-      savingRef.current = false;
-      setSaving(false);
-    }
+  function dismiss() {
+    if (dismissedThisViewRef.current) return;
+    dismissedThisViewRef.current = true;
+    const total = remember(count() + 1);
+    setVisible(false);
+    // Save immediately in this browser, then mirror the count for signed-in students.
+    void fetch("/api/student/erasable-notepad-popup", {
+      method: "POST", credentials: "same-origin", keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "dismiss", total }),
+    }).catch(() => {});
   }
 
   if (!visible) return null;
@@ -248,7 +229,7 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
         event.preventDefault();
         void dismiss();
       }}
-      aria-busy={saving}
+
     >
       <article className={styles.card}>
         <button
@@ -258,7 +239,7 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
           onClick={() => {
             void dismiss();
           }}
-          disabled={saving}
+
         >
           <span aria-hidden="true">×</span>
         </button>
@@ -268,9 +249,9 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
           <img
             className={styles.mainImage}
             src={PROMO_IMAGE_URL}
-            alt="Comparison of an official exam erasable booklet and the Thriving Scholars erasable mock-practice notepad"
-            width={500}
-            height={500}
+            alt="Thriving Scholars erasable notepad and marker"
+            width={941}
+            height={1672}
             loading="eager"
             decoding="async"
           />
@@ -282,12 +263,11 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
           </p>
 
           <h2 id="erasable-notepad-popup-title">
-            Make mock practice feel closer to test day.
+            Erasable practice notepad
           </h2>
 
           <p id="erasable-notepad-popup-description" className={styles.lead}>
-            Practise TMUA, ESAT and TARA working on a reusable erasable grid
-            notepad inspired by the official exam-writing experience.
+            Practise your TMUA, ESAT or TARA working on reusable grid sheets.
           </p>
 
           <ul className={styles.features}>
@@ -303,25 +283,21 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
           </ul>
 
           <div className={styles.amazonRow}>
-            <strong>Buy on Amazon UK</strong>
-            <span>★★★★★</span>
+            <del>£28.99</del><strong>£19.99</strong>
           </div>
 
           <a
             className={styles.cta}
             href={ERASABLE_NOTEPAD_AMAZON_URL}
+            onClick={dismiss}
             target="_blank"
             rel="noopener noreferrer"
           >
-            View the erasable practice notepad
+            View on Amazon UK
             <span aria-hidden="true">↗</span>
           </a>
 
-          {saveError ? (
-            <p className={styles.error} role="alert">
-              Couldn’t save that. Please try closing again when you’re online.
-            </p>
-          ) : null}
+          
 
           <div className={styles.footerRow}>
             <span>Available directly from Amazon UK</span>
@@ -330,9 +306,9 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
               onClick={() => {
                 void dismiss();
               }}
-              disabled={saving}
+
             >
-              {saving ? "Saving…" : "Not now"}
+              Not now
             </button>
           </div>
         </div>

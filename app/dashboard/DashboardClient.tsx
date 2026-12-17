@@ -1,5 +1,6 @@
 "use client";
 
+import NotepadBanner from "../_components/NotepadBanner";
 import React, { useEffect, useMemo, useState } from "react";
 import OneToOneSessions from './OneToOneSessions';
 import { useRouter } from "next/navigation";
@@ -761,6 +762,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
         </aside>
 
         <main className={styles.main}>
+          {!showNoAccess && <NotepadBanner />}
         <TmuaPredictionStrip />
           {accessLoading ? (
             <div className={styles.card}>

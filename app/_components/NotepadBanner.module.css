@@ -1,0 +1,13 @@
+.banner { display:flex; gap:12px; align-items:center; padding:11px 16px; margin:0 0 14px; background:#5b0e0e; color:#fff9ed; font:inherit; font-size:14px; text-decoration:none; border-radius:12px; line-height:1.35; }
+.banner svg,.price { color:#ffe09d; flex-shrink:0; }
+.price { margin-left:auto; white-space:nowrap; font-weight:800; font-size:17px; }
+.price del { color:#eed0c8; font-size:13px; font-weight:400; margin-right:5px; }
+.action { border:1px solid #d3ad7a99; border-radius:20px; padding:5px 11px; white-space:nowrap; font-size:12px; font-weight:600; }
+.banner:hover .action { background:#ffe09d; color:#5b0e0e; }
+.banner:focus-visible { outline:3px solid #b47c24; outline-offset:3px; }
+@media(max-width:650px) {
+  .banner { display:grid; grid-template-columns:1fr auto; gap:3px 8px; padding:10px 12px; font-size:13px; }
+  .banner svg { display:none; }
+  .price { grid-row:2; margin:0; font-size:15px; }
+  .action { grid-area:1/2/3/3; padding:5px 8px; font-size:11px; }
+}
