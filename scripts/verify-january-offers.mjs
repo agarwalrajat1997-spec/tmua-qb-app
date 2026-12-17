@@ -67,7 +67,6 @@ function renderLogin(next, selected = { tests: true, bank: true }) {
     '@/lib/auth/login-destination': { safeLoginDestination: value => value || '/dashboard' },
     '@/lib/auth/login-error': { loginErrorMessage: () => 'Error' },
     '@/lib/january-offer': offer,
-    '../components/JanuaryAccessOffer': { __esModule: true, default: Banner },
     './login.module.css': css,
   }, { window: { open: (...args) => opened.push(args) } }).default;
   const tree = Login({ uiMark: 'offer-test' });
@@ -88,6 +87,7 @@ function renderLogin(next, selected = { tests: true, bank: true }) {
 
 for (const next of ['/esat', '/esat-question-bank', '/esat-practice-tests/tests/esat-mock-01/index.html']) {
   const { html, opened } = renderLogin(next);
+  assert.doesNotMatch(html, /Holiday Offer/i);
   assert.match(html, /Complete ESAT Access/);
   assert.match(html, /Get Complete Access for £119/);
   assert.match(html, /<s>£149<\/s>/);
@@ -95,6 +95,7 @@ for (const next of ['/esat', '/esat-question-bank', '/esat-practice-tests/tests/
   assert.equal(opened[0][0], offer.JANUARY_ESAT_CHECKOUT, 'Preserve entire ESAT URL, including any promotion query');
 }
 const tmua = renderLogin('/dashboard?view=tmua');
+assert.doesNotMatch(tmua.html, /Holiday Offer/i);
 assert.match(tmua.html, /£119/);
 assert.match(tmua.html, /<s>£149<\/s> standard bundle/);
 assert.match(tmua.html, /Save £30 on full access/);
@@ -122,4 +123,4 @@ for (const [file, programme] of [
 }
 assert.doesNotMatch(readFileSync('app/layout.tsx', 'utf8'), /JanuaryAccessOffer/,
   'Offer is not globally injected into active tests, SAT or AMC');
-console.log('PASS: Login offers retain £119 / £149, Holiday Offer, isolated exam checkout routes and unchanged £89 standalone products; signed-in TMUA and ESAT dashboards have no acquisition offer.');
+console.log('PASS: Login offers retain £119 / £149 without banners, isolated exam checkout routes and unchanged £89 standalone products; signed-in TMUA and ESAT dashboards have no acquisition offer.');

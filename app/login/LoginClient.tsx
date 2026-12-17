@@ -6,7 +6,6 @@ import { supabaseBrowser } from "@/utils/supabase/browser";
 import { safeLoginDestination } from "@/lib/auth/login-destination";
 import { loginErrorMessage } from "@/lib/auth/login-error";
 import { JANUARY_TMUA_CHECKOUT, JANUARY_ESAT_CHECKOUT, JANUARY_OFFER_PRICE, JANUARY_USUAL_PRICE, JANUARY_OFFER_SITTING } from "@/lib/january-offer";
-import JanuaryAccessOffer from "../components/JanuaryAccessOffer";
 import styles from "./login.module.css";
 
 type Props = { uiMark: string };
@@ -212,8 +211,6 @@ export default function LoginClient({ uiMark }: Props) {
         </div>
       </header>
 
-      <JanuaryAccessOffer programme={isEsat ? "esat" : "tmua"} />
-
       <main className={styles.main}>
         <div className={styles.grid}>
           <section className={`${styles.card} ${styles.leftCard}`}>
@@ -316,10 +313,6 @@ export default function LoginClient({ uiMark }: Props) {
             {isEsat ? (
               <>
                 <div className={styles.esatOffer}>
-                  <div className={styles.offerBadge}>
-                    Holiday Offer
-                  </div>
-
                   <div className={styles.esatOfferTitle}>
                     Complete ESAT Access
                   </div>
