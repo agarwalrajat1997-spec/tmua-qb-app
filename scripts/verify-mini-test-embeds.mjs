@@ -9,8 +9,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => readFileSync(resolve(root, file), 'utf8').replace(/\r\n/g, '\n');
 const cssAddition = '<!-- Website embedding only; original test and report code below is unchanged. -->\n'
   + '<link rel="stylesheet" href="/mini-test-embed.css">\n';
+const planStyles = '<link rel="stylesheet" href="/mini-test-practice.css">\n';
+const planScript = '<script defer src="/mini-test-practice.js"></script>\n';
 const jsAddition = '<script defer src="/mini-test-embed.js"></script>\n';
-// Normalised hashes of the user-supplied originals. Removing only the two
+// Normalised hashes of the user-supplied originals. Removing only the four
 // additive embed hooks must recover the entire original file byte for byte.
 const originalHashes = {
   tmua: '1751af36b7c73419927ad06a8aca65acc964967b5ae2d389f358aa66ca19d6e1',
@@ -20,7 +22,9 @@ for (const exam of ['tmua', 'esat']) {
   const html = read(`public/${exam}-mini-test/index.html`);
   assert.equal(html.split(cssAddition).length, 2);
   assert.equal(html.split(jsAddition).length, 2);
-  const restored = html.replace(cssAddition, '').replace(jsAddition, '');
+  assert.equal(html.split(planStyles).length, 2);
+  assert.equal(html.split(planScript).length, 2);
+  const restored = html.replace(cssAddition, '').replace(jsAddition, '').replace(planStyles, '').replace(planScript, '');
   assert.equal(createHash('sha256').update(restored).digest('hex'), originalHashes[exam],
     `${exam}: original questions, solutions, timing, scoring, styling and email code remain unchanged`);
   const script = restored.match(/<script>\n([\s\S]*?)<\/script>/)?.[1];
@@ -38,6 +42,34 @@ for (const exam of ['tmua', 'esat']) {
     assert.ok(script.includes(field), `${exam}: email report retains ${field}`);
   }
   assert.match(script, /if\(DEMO\|\|SETTINGS\.disableEmail\)\{emailStatus\(\);return\}/);
+}
+
+
+const plan = read('public/mini-test-practice.js');
+new vm.Script(plan);
+assert.doesNotMatch(plan, /\b(?:fetch|XMLHttpRequest|emailjs|sessionStorage|localStorage)\b/);
+for (const exam of ['tmua', 'esat']) {
+  const html = read('public/' + exam + '-mini-test/index.html');
+  const helpers = html.split('\n').filter(line => /^const (escapeHtml|readableTime|EXAM)=/.test(line)).join('\n');
+  const render = vm.runInNewContext(helpers + '\n' + plan.slice(plan.indexOf('function practicePlan'), plan.indexOf('  const results =')) + '\npracticePlan');
+  const questions = [
+    { id: 'a', number: 1, seconds: 120, topic: 'Algebra', result: 'Unanswered' },
+    { id: 'b', number: 2, seconds: 70, topic: 'Angles < 90°', result: 'Incorrect' },
+    { id: 'c', number: 3, seconds: 50, topic: 'Graphs', result: 'Correct' },
+  ];
+  const report = { email: 'private@example.com', attemptId: 'secret', sections: [{ name: 'Module', questions }] };
+  const card = render(report);
+  assert.ok(card.indexOf('review-b') < card.indexOf('review-a'));
+  assert.match(card, /Angles &lt; 90°/);
+  assert.doesNotMatch(card, /review-c"|private|secret/);
+  const course = 'https://www.thrivingscholars.com/' + exam;
+  assert.deepEqual([...card.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [
+    course + '#free-trial', course + '#january-offer', course + '?share=parent#january-offer',
+  ]);
+  questions.forEach(q => q.result = 'Correct');
+  assert.match(render(report), /Every answer correct[\s\S]*review-a/);
+  questions.forEach(q => q.result = 'Unanswered');
+  assert.match(render(report), /Start with one question/);
 }
 
 const bridge = read('public/mini-test-embed.js');

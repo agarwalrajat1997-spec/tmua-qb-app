@@ -78,6 +78,11 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
 
     let cancelled = false;
     let inFlight = false;
+    // Give students an uninterrupted first question. The existing bank event
+    // fires only after a checked answer is saved, not for a view or bookmark.
+    const esatBank = pathname === "/esat-question-bank" || pathname === "/esat-question-bank/";
+    let waitingForAnswer = esatBank;
+    if (esatBank) setVisible(false);
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     async function check() {
@@ -159,13 +164,19 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
 
     function schedule() {
       clearTimeout(timer);
-      if (cancelled || dismissedThisViewRef.current) return;
+      if (waitingForAnswer || cancelled || dismissedThisViewRef.current) return;
 
       // Let the dashboard and any higher-priority announcement settle first.
       timer = setTimeout(() => {
         void check();
-      }, 1100);
+      }, esatBank ? 12_000 : 1100);
     }
+
+    function afterAnswer() {
+      waitingForAnswer = false;
+      schedule();
+    }
+    if (esatBank) window.addEventListener("ts-esat-attempt-saved", afterAnswer, { once: true });
 
     const sync = (event: StorageEvent) => {
       if (event.key === key && count() >= 2) setVisible(false);
@@ -179,6 +190,7 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
     return () => {
       cancelled = true;
       window.removeEventListener("storage", sync);
+      window.removeEventListener("ts-esat-attempt-saved", afterAnswer);
       popupInstanceActive = false;
       clearTimeout(timer);
       window.removeEventListener("focus", schedule);

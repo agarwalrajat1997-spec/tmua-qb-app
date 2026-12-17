@@ -1,0 +1,17 @@
+.next-practice { border-left:4px solid #821d2c; margin:20px 0 }
+.next-practice h2 { font-size:21px; line-height:1.25; margin:0 0 9px }
+.next-practice p { line-height:1.55 }
+.review-choices { display:grid; gap:7px; margin:15px 0 0 }
+.review-choices button,.review-choices p { display:flex; align-items:center; gap:10px; text-align:left; padding:10px 12px; background:var(--soft); border:1px solid var(--line); border-radius:7px; font:inherit; font-size:14px; color:var(--ink); min-height:44px }
+.review-choices button { cursor:pointer }
+.review-choices button:hover { border-color:currentColor }
+.review-choices span { flex:1; overflow-wrap:anywhere; font-weight:600 }
+.review-choices small { font-size:13px }
+.continue-practice { display:flex; align-items:center; gap:4px 19px; flex-wrap:wrap; margin:17px 0 8px }
+.continue-practice a { color:var(--ink); font-weight:650; font-size:14px; padding:12px 0; text-underline-offset:3px }
+.continue-practice a:first-child { background:#711525; color:white; border-radius:7px; padding:12px 16px; text-decoration:none }
+.next-practice p.practice-scope { font-size:13px }
+.next-practice :focus-visible { outline:3px solid currentColor; outline-offset:3px }
+.review-answer { scroll-margin-top:100px }
+@media(max-width:540px) { .next-practice { padding:16px 13px } .continue-practice a:first-child { width:100%; text-align:center } .review-choices button { flex-wrap:wrap } }
+@media print { .continue-practice, .practice-scope, .review-choices b { display:none } .next-practice { break-inside:avoid } }

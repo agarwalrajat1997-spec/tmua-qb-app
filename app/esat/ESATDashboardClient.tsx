@@ -878,6 +878,23 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
               </div>
 
               <div className={styles.card}>
+                <div className={styles.cardTitle}>Start a practice session</div>
+                <div className={styles.muted} style={{ marginTop: 6 }}>
+                  Choose one module and a topic. Try five questions, then review your answers.
+                </div>
+                <div style={{ marginTop: 12 }}>
+                  <a
+                    className={`${styles.btn} ${styles.btnPrimary}`}
+                    href="/esat-question-bank"
+                    style={{ display: "inline-flex", justifyContent: "center", textDecoration: "none" }}
+                  >
+                    Open ESAT Question Bank
+                  </a>
+                </div>
+                <PastPaperPracticeLink />
+              </div>
+
+              <div className={styles.card}>
                 <div className={styles.cardTitle}>Your ESAT Question Bank roadmap</div>
                 <div className={styles.muted} style={{ marginTop: 6, marginBottom: 14, lineHeight: 1.55 }}>
                   The bank works across every ESAT pathway. Choose only the modules required for your application,
@@ -968,21 +985,6 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
                   </div>
                 </div>
               </details>
-
-              <div className={styles.card}>
-                <div className={styles.cardTitle}>Open the ESAT Question Bank</div>
-                <div className={styles.muted}>Your access is enabled. Open the bank to choose your modules and start a focused practice session.</div>
-
-                <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
-                  <button
-                    className={`${styles.btn} ${styles.btnPrimary}`}
-                    onClick={() => (window.location.href = "/esat-question-bank")}
-                  >
-                    Open ESAT Question Bank
-                  </button>
-                </div>
-                <PastPaperPracticeLink />
-              </div>
             </>
           ) : active === "resources" ? (
             <>

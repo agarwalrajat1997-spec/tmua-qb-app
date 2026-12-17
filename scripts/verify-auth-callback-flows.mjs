@@ -72,6 +72,19 @@ response = await runCallback('/auth/callback?token_hash=synthetic-hash&type=magi
 assert.equal(new URL(response.headers.get('location')).pathname, '/login');
 assert.equal(new URL(response.headers.get('location')).searchParams.get('e'), 'invalid_or_consumed_link');
 assert.doesNotMatch(response.headers.get('location'), /synthetic/);
+assert.equal(new URL(response.headers.get('location')).searchParams.get('next'), '/esat?section=question-bank');
+
+// A stale trial email must retry in ESAT, including links with a module or tab.
+for (const next of ['/esat', '/esat?section=bank', '/esat-question-bank?module=physics']) {
+  for (const token of ['code=synthetic-code', 'token_hash=synthetic-hash&type=magiclink']) {
+    response = await runCallback(`/auth/callback?${token}&next=${encodeURIComponent(next)}`);
+    const retry = new URL(response.headers.get('location'));
+    assert.equal(retry.pathname, '/login');
+    assert.equal(retry.searchParams.get('next'), next);
+    assert.equal(retry.searchParams.get('e'), 'invalid_or_consumed_link');
+    assert.doesNotMatch(retry.href, /synthetic|token_hash|code=/);
+  }
+}
 modeError = null;
 
 // IB returns to its own portal and keeps the selected subject on an expired link.

@@ -46,6 +46,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:28px;max-width:62
 </style>
 <!-- Website embedding only; original test and report code below is unchanged. -->
 <link rel="stylesheet" href="/mini-test-embed.css">
+<link rel="stylesheet" href="/mini-test-practice.css">
 </head>
 <body>
 <header class="brandbar" id="brandbar"><div class="brandname"><b class="brandmark">TS</b>Thriving <span>Scholars</span></div><div class="brandtag">ESAT · Mini practice test</div></header>
@@ -167,5 +168,6 @@ drawSetup();
 if(DEMO){state=makeState('preview@example.com',EXAM==='TMUA'?'tmua':'engineering');if(PREVIEW==='exam'){startSection()}else{state.modules.forEach(m=>{const now=Date.now(),qs=questionsFor(m);state.timings[m]={startedAt:now-qs.length*60000,endedAt:now,reason:'Submitted',reviewMs:0,awayMs:0};qs.forEach((q,i)=>{state.answers[q.id]=i===1?(q.answer==='A'?'B':'A'):q.answer;state.questionMs[q.id]=60000})});state.phase='results';state.submittedAt=Date.now();renderResults()}}
 </script>
 <script defer src="/mini-test-embed.js"></script>
+<script defer src="/mini-test-practice.js"></script>
 </body>
 </html>

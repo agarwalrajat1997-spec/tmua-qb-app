@@ -37,10 +37,12 @@ export async function GET(req: Request) {
   const isIb = destinationPath === "/ib" || destinationPath.startsWith("/ib/");
   const isAmc = destinationPath === "/amc" || destinationPath.startsWith("/amc/") ||
     destinationPath.startsWith("/amc-");
+  const isEsat = destinationPath === "/esat" || destinationPath.startsWith("/esat/") ||
+    destinationPath.startsWith("/esat-");
   function retryUrl(error: string) {
     const retry = new URL(isAmc ? "/amc-login" : isIb ? "/ib-login" : "/login", url.origin);
     retry.searchParams.set("e", error);
-    if (isIb || isAmc) retry.searchParams.set("next", next);
+    if (isIb || isAmc || isEsat) retry.searchParams.set("next", next);
     return retry;
   }
 
