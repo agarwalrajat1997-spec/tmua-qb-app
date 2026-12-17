@@ -293,7 +293,7 @@
   }
   function pdfLinks() {
     if(!CFG.solutionPdfUrl || !/^https:\/\//i.test(CFG.solutionPdfUrl))return '';
-    return `<details class="pdf-area" id="solution-pdf"><summary>View the complete ${revised ? 'October Mock Test' : esc(pathwayName())} solution book (PDF)</summary>${revised ? '<p class="small-note">The book covers all five modules. Choose your three modules from the contents page. For shuffled attempts, use the original question numbers.</p>' : ''}<iframe class="pdf-preview" data-pdf-url="${esc(CFG.solutionPdfUrl)}" title="${esc(pathwayName())} solution book"></iframe><a class="pdf-open-link" href="${esc(CFG.solutionPdfUrl)}" target="_blank" rel="noopener noreferrer">Open solution book in a new tab</a></details>`;
+    return `<details class="pdf-area" id="solution-pdf"><summary>View the complete ${revised ? 'October Mock Test' : esc(pathwayName())} solution book (PDF)</summary>${revised ? '<p class="small-note">The book covers all five modules. Choose your three modules from the contents page. For shuffled attempts, use the original question numbers.</p><p><a class="pdf-open-link" href="/esat-practice-tests/papers/esat-october-2026-questions.pdf" target="_blank" rel="noopener noreferrer">Download the question paper (PDF)</a></p>' : ''}<iframe class="pdf-preview" data-pdf-url="${esc(CFG.solutionPdfUrl)}" title="${esc(pathwayName())} solution book"></iframe><a class="pdf-open-link" href="${esc(CFG.solutionPdfUrl)}" target="_blank" rel="noopener noreferrer">Open solution book in a new tab</a></details>`;
   }
   function solutionMarkup(mi) {
     const index=state.presentationOrder ? state.presentationOrder[mi] : mi;

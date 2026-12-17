@@ -288,6 +288,7 @@ for(const folder of fs.readdirSync(root).filter(f=>f.startsWith('esat-october-20
   assert.deepEqual(submitted.incorrect,questions.flatMap((q,i)=>q.correct?[]:[i+1]));
   if(revised){
     assert.equal(submitted.mock_edition,'october-2026-r2');
+    assert.ok(h.elements.get('app').innerHTML.includes('/esat-practice-tests/papers/esat-october-2026-questions.pdf'));
     assert.equal(report.testTitle,'ESAT October Mock Test');
     assert.equal(h.context.TS_ESAT_PORTAL.emailParams(report,h.data.config).solution_link,
       'https://apps.thrivingscholars.com/esat-practice-tests/solutions/esat-october-2026-solutions.pdf');

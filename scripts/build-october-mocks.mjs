@@ -165,15 +165,15 @@ function esat(pathway) {
   pack.title = 'ESAT October Mock Test';
   pack.config = { ...pack.config, ...parse(page, 'owner-settings'), solutionPdfUrl:host + esatFolder + suffix, solutionPdfUrls:{} };
   page = page.replaceAll('ESAT Practice Test 2026', pack.title)
-    .replace(/(esat-october-2026-(?:runtime|portal)\.js)\?v=[^"]+/g,'$1?v=20261217-r2');
+    .replace(/(esat-october-2026-(?:runtime|portal)\.js)\?v=[^"]+/g,'$1?v=20261217-r2b');
   page = embed(page, 'owner-settings', pack.config);
   page = embed(page, 'test-data', pack);
   assert.equal(parse(page, 'owner-settings').solutionPdfUrl, pack.config.solutionPdfUrl);
-  assert.equal((page.match(/\?v=20261217-r2/g) || []).length,2);
+  assert.equal((page.match(/\?v=20261217-r2b/g) || []).length,2);
   output(path + '/october-mock.html', page);
 }
 
-for (const file of [tmuaFolder + suffix, tmuaFolder + '-questions.pdf', esatFolder + suffix]) {
+for (const file of [tmuaFolder + suffix, tmuaFolder + '-questions.pdf', esatFolder + suffix, '/esat-practice-tests/papers/esat-october-2026-questions.pdf']) {
   const pdf = readFileSync('public' + file);
   assert.ok(pdf.length > 10000 && pdf.subarray(0,5).toString() === '%PDF-', file);
 }
