@@ -1,4 +1,5 @@
 import "server-only";
+import { moderateChemistry } from "./chemistry-moderation";
 import { applySyllabusAmendments } from "./syllabus-amendments";
 import { IB_BANK_LOADERS } from "./bank-loaders";
 import { collectionForQuestion } from "./content-index";
@@ -34,7 +35,7 @@ function loadBank(id: string): Promise<Bank> | undefined {
   let promise = banks.get(id);
   if (!promise) {
     promise = IB_BANK_LOADERS[id as keyof typeof IB_BANK_LOADERS]().then(module => {
-      const all = module.default.map(value => chemistryCopy(applySyllabusAmendments(ibQuestionSchema.parse(value))));
+      const all = module.default.map(value => moderateChemistry(chemistryCopy(applySyllabusAmendments(ibQuestionSchema.parse(value)))));
       if (all.some(q => q.collectionId !== id) || new Set(all.map(q => q.id)).size !== all.length) throw new Error("Invalid IB bank identity");
       // Keep old links and attempt reviews resolvable while omitting retired items from practice.
       const published = all.filter(q => q.status === "published");

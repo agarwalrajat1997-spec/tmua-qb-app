@@ -1,3 +1,5 @@
+import { ChemistryAction } from "../../components/ChemistryPractice";
+import chemStyles from "../../components/ChemistryPractice.module.css";
 import type { Metadata } from "next";
 import Link from "@/app/ib/components/IbLink";
 import { notFound } from "next/navigation";
@@ -25,6 +27,6 @@ export default async function QuestionPage({ params, searchParams }: { params: P
   return <ExamShell email={user.email} subject={q.subject} courseLevel={courseLevel} mathsTopicId={q.topicId} courseLinks={{ sl: ibCourseHref(ibHasCourseChoice(q.subject) && q.level === "ahl" ? bankPath : pathname, q.subject, "sl"), hl: ibCourseHref(pathname, q.subject, "hl") }}>
     <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href={ibHref(q.subject, "questions", courseLevel)}>Question bank</Link><span>/</span><Link href={ibCourseHref(bankPath, q.subject, courseLevel)}>{collection.title}</Link><span>/</span><span>Question {q.number}</span></nav>
     <ExamInstructions subject={q.subject} />
-    <article className={styles.questionCard}><header className={styles.questionHeader}><div><h1 className={styles.questionNumber}>Question {q.number}</h1><span className={styles.subtopic}>{q.subtopic}</span></div><QuestionBadges question={q} /></header><div className={styles.questionContent}><QuestionBody question={q} /><aside className={styles.questionActions}><Link href={ibCourseHref(`/ib/mark-scheme/${q.id}`, q.subject, courseLevel)} target="_blank" rel="noopener noreferrer" className={styles.schemeButton}>Mark scheme ↗<span className={styles.srOnly}> (opens in a new tab)</span></Link><span>Written solution<br />with mark allocations</span></aside></div></article>
+    <article className={styles.questionCard}><header className={styles.questionHeader}><div><h1 className={styles.questionNumber}>Question {q.number}</h1><span className={styles.subtopic}>{q.subtopic}</span></div><QuestionBadges question={q} /></header><div className={styles.questionContent}><QuestionBody question={q} /><aside className={styles.questionActions+(q.subject==="chemistry"?" "+chemStyles.chemAside:"")}><Link href={ibCourseHref(`/ib/mark-scheme/${q.id}`, q.subject, courseLevel)} target="_blank" rel="noopener noreferrer" className={styles.schemeButton}>Mark scheme ↗<span className={styles.srOnly}> (opens in a new tab)</span></Link><span>Written solution<br />with mark allocations</span>{q.subject==="chemistry"&&<ChemistryAction key={q.id+courseLevel} id={q.id} account={user.id} course={courseLevel} sl={q.level==="sl"} code={q.syllabusCode} mc={q.questionType==="multiple-choice"} />}</aside></div></article>
   </ExamShell>;
 }

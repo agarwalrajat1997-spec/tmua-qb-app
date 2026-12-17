@@ -1,3 +1,6 @@
+import { ChemistryAction, ChemistryTools } from "../../components/ChemistryPractice";
+import chemStyles from "../../components/ChemistryPractice.module.css";
+import { gradeSeven, paperName, timedSelection } from "@/lib/ib/chemistry-practice";
 import type { Metadata } from "next";
 import Link from "@/app/ib/components/IbLink";
 import { notFound } from "next/navigation";
@@ -38,6 +41,7 @@ export default async function QuestionBank({ params, searchParams }: { params: P
     for (const value of queryValues(raw[key])) if (value) paramsForLogin.append(key, value);
   }
   if (courseChoice) paramsForLogin.set("course", courseLevel);
+  if(collection.subject==="chemistry" && /^\d{13}-(10|15|25|40|60)$/.test(single(raw.test)))paramsForLogin.set("test",single(raw.test));
   const pathname = "/ib/question-bank/" + collection.id;
   const baseHref = ibCourseHref(pathname, collection.subject, courseLevel);
   const user = await requireIbUser(pathname + (paramsForLogin.size ? "?" + paramsForLogin : ""));
@@ -51,7 +55,9 @@ export default async function QuestionBank({ params, searchParams }: { params: P
   const groups = ibTopicGroups(collection, all, courseLevel);
   const legacyGroups = ibLegacyTopicGroups(collection.id, all, courseLevel);
   const search = single(raw.q).trim().slice(0, 160);
-  const difficulty = selectedValues(raw.difficulty, ["easy", "medium", "hard"]);
+  const chemistry = collection.subject === "chemistry";
+  const test = chemistry && /^\d{13}-(10|15|25|40|60)$/.test(single(raw.test)) ? single(raw.test) : "";
+  const difficulty = selectedValues(raw.difficulty, chemistry ? ["easy","medium","hard","challenge"] : ["easy", "medium", "hard"]);
   const calculator = selectedValues(raw.calculator, science ? [] : ["yes", "no"]);
   // Preserve exact legacy links; applying the form carries them as explicit category choices.
   const subtopic = selectedValues(raw.subtopic, subtopics);
@@ -75,7 +81,7 @@ export default async function QuestionBank({ params, searchParams }: { params: P
   const allowedTypes = psychology ? ["short-response", "scenario-response", "extended-response", "research-methods", "data-response"] : science && !humanities ? ["multiple-choice", "structured", "data-based"] : [];
   const type = selectedValues(raw.type, allowedTypes);
   const filtered = all.filter(q => {
-    if (difficulty.length && !difficulty.includes(q.difficulty)) return false;
+    if (difficulty.length && !difficulty.includes(q.difficulty) && !(difficulty.includes("challenge") && q.subject==="chemistry" && gradeSeven(q))) return false;
     if (!isScienceQuestion(q) && style.length && !style.includes(q.examStyle ?? "")) return false;
     if (calculator.length && !calculator.includes(q.calculator ? "yes" : "no")) return false;
     if (selectedCategories.length && !selectedGroups.some(group => questionInTopicGroup(q, group))
@@ -84,7 +90,7 @@ export default async function QuestionBank({ params, searchParams }: { params: P
     const scienceTerms = isScienceQuestion(q) ? q.syllabusCode + " " + (q.options?.map(option => option.text).join(" ") ?? "") : q.syllabusCode ?? "";
     return !search || [q.number, q.id, q.title, q.subtopic, q.stem, q.parts.map(p => p.prompt).join(" "), scienceTerms].join(" ").toLowerCase().includes(search.toLowerCase());
   });
-  const matches = collection.subject === "math-aa-sl" || collection.subject === "math-ai-sl" ? variedPracticeOrder(filtered) : filtered;
+  const matches = test ? timedSelection(filtered,test) : collection.subject === "math-aa-sl" || collection.subject === "math-ai-sl" ? variedPracticeOrder(filtered) : filtered;
   const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
   const requestedPage = Number(single(raw.page) || 1);
   const page = Number.isSafeInteger(requestedPage) ? Math.min(pages, Math.max(1, requestedPage)) : 1;
@@ -115,10 +121,10 @@ export default async function QuestionBank({ params, searchParams }: { params: P
       {courseChoice ? <input type="hidden" name="course" value={courseLevel} /> : null}
       <label className={styles.searchFilter}>Search questions<AutoSearchInput search={search} /></label>
       <MultiSelectFilter name="category" label={psychology ? "Content areas" : "Study categories"} options={categoryOptions} selected={selectedCategories} allLabel="All categories" wide />
-      <MultiSelectFilter name="difficulty" label="Difficulty" selected={difficulty} allLabel="All difficulties" options={[{ value: "easy", label: "Easy" }, { value: "medium", label: "Medium" }, { value: "hard", label: "Hard" }]} />
+      <MultiSelectFilter name="difficulty" label="Difficulty" selected={difficulty} allLabel="All difficulties" options={[{ value: "easy", label: "Easy" }, { value: "medium", label: "Medium" }, { value: "hard", label: "Hard" }, ...(chemistry?[{value:"challenge",label:"Grade 7 challenge"}]:[])]} />
       {science ? <>
         <MultiSelectFilter name="level" label="Course content" selected={level} allLabel={courseLevel === "sl" ? "All SL content" : "SL + additional HL"} options={[{ value: coreLevel, label: "SL content" }, ...(courseLevel === "hl" ? [{ value: "ahl", label: "Additional HL" }] : [])]} />
-        {humanities ? <><MultiSelectFilter name="style" label="Exam paper" selected={style} allLabel="All papers" options={allowedStyles.map(value => ({ value, label: "Paper " + value.slice(-1) }))} />{psychology ? <MultiSelectFilter name="type" label="Response type" selected={type} allLabel="All response types" options={allowedTypes.map(value => ({ value, label: ({ "short-response": "Short response", "scenario-response": "Scenario response", "extended-response": "Extended response", "research-methods": "Research methods", "data-response": "Data response" } as Record<string, string>)[value] }))} /> : null}</> : <MultiSelectFilter name="type" label="Question type" selected={type} allLabel="All question types" options={[{ value: "multiple-choice", label: "Multiple choice" }, { value: "structured", label: "Structured" }, { value: "data-based", label: "Data-based" }]} />}
+        {humanities ? <><MultiSelectFilter name="style" label="Exam paper" selected={style} allLabel="All papers" options={allowedStyles.map(value => ({ value, label: "Paper " + value.slice(-1) }))} />{psychology ? <MultiSelectFilter name="type" label="Response type" selected={type} allLabel="All response types" options={allowedTypes.map(value => ({ value, label: ({ "short-response": "Short response", "scenario-response": "Scenario response", "extended-response": "Extended response", "research-methods": "Research methods", "data-response": "Data response" } as Record<string, string>)[value] }))} /> : null}</> : <MultiSelectFilter name="type" label="Question type" selected={type} allLabel="All question types" options={[{ value: "multiple-choice", label: chemistry?"Paper 1A · Multiple choice":"Multiple choice" }, { value: "structured", label: chemistry?"Paper 2 · Structured":"Structured" }, { value: "data-based", label: chemistry?"Paper 1B · Data-based":"Data-based" }]} />}
       </> : <>
         <MultiSelectFilter name="style" label="Response style" selected={style} allLabel="All response styles" options={allowedStyles.map(value => ({ value, label: ({ "short-response": "Short response", "extended-response": "Extended response", "problem-solving": "Problem solving" } as Record<string, string>)[value] }))} />
         <MultiSelectFilter name="calculator" label="Calculator" selected={calculator} allLabel="All questions" options={[{ value: "no", label: "No calculator" }, { value: "yes", label: "Calculator" }]} />
@@ -130,12 +136,13 @@ export default async function QuestionBank({ params, searchParams }: { params: P
         ...Object.entries({ difficulty, level, type, style, calculator }).flatMap(([key, values]) => values.map(value => ({ key, value, label: `${key === "style" ? "Response" : key === "level" ? "Content" : key.charAt(0).toUpperCase() + key.slice(1)}: ${value === "ahl" ? "Additional HL" : value.replaceAll("-", " ")}` })))
       ].map(item => <Link key={`${item.key}:${item.value}`} href={filterHref(item.key === "category" ? { category: selectedCategories.filter(value => value !== item.value), syllabus: [], subtopic: [] } : { [item.key]: ({ difficulty, level, type, style, calculator } as Record<string, string[]>)[item.key].filter(value => value !== item.value) })} aria-label={`Remove ${item.label}`}>{item.label} <span aria-hidden="true">×</span></Link>)}
     </div> : null}
+    {chemistry&&<ChemistryTools key={filterHref({})+test} account={user.id} course={courseLevel} seed={test} practice={filterHref({})} back={filterHref({})} hasMatches={matches.length>0} rows={test?visible.map(q=>({id:q.id,code:q.syllabusCode||"",marks:q.marks,mc:q.subject==="chemistry"&&q.questionType==="multiple-choice",sl:q.level==="sl"})):[]} />}
     <div className={styles.resultsLine}><span>{matches.length ? ((page - 1) * PAGE_SIZE + 1) + "–" + Math.min(page * PAGE_SIZE, matches.length) + " of " + matches.length + " questions" : "No matching questions"}</span><span>Mark schemes open in a new tab ↗</span></div>
     <div className={styles.questionList}>{visible.map(question => {
       const q = questionPrompt(question);
       return <article className={styles.questionCard} id={q.id} key={q.id}>
-        <header className={styles.questionHeader}><div><Link href={ibCourseHref("/ib/questions/" + q.id, q.subject, courseLevel)} className={styles.questionNumber}>Question {q.number}</Link><span className={styles.subtopic}>{q.subtopic}</span></div><QuestionBadges question={q} /></header>
-        <div className={styles.questionContent}><QuestionBody question={q} /><aside className={styles.questionActions}><Link href={ibCourseHref("/ib/mark-scheme/" + q.id, q.subject, courseLevel)} target="_blank" rel="noopener noreferrer" className={styles.schemeButton}>Mark scheme <span aria-hidden="true">↗</span><span className={styles.srOnly}> for question {q.number} (opens in a new tab)</span></Link><span>Written solution<br />with mark allocations</span></aside></div>
+        <header className={styles.questionHeader}><div><Link href={ibCourseHref("/ib/questions/" + q.id, q.subject, courseLevel)} className={styles.questionNumber}>Question {q.number}</Link><span className={styles.subtopic}>{q.subtopic}{question.subject==="chemistry"?" · "+paperName(question)+(gradeSeven(question)?" · Grade 7":""):""}</span></div><QuestionBadges question={q} /></header>
+        <div className={styles.questionContent}><QuestionBody question={q} /><aside data-chem-timed={test?"yes":undefined} className={styles.questionActions+(q.subject==="chemistry"?" "+chemStyles.chemAside:"")}><Link href={ibCourseHref("/ib/mark-scheme/" + q.id, q.subject, courseLevel)} target="_blank" rel="noopener noreferrer" className={styles.schemeButton}>Mark scheme <span aria-hidden="true">↗</span><span className={styles.srOnly}> for question {q.number} (opens in a new tab)</span></Link><span>Written solution<br />with mark allocations</span>{q.subject==="chemistry"&&<ChemistryAction key={q.id+courseLevel} id={q.id} account={user.id} course={courseLevel} sl={q.level==="sl"} code={q.syllabusCode} mc={q.questionType==="multiple-choice"} />}</aside></div>
       </article>;
     })}</div>
     {!matches.length ? <section className={styles.noResults}><h2>No questions match these filters.</h2><p>Try another keyword, difficulty or category.</p><Link href={baseHref}>Clear filters</Link></section> : null}
