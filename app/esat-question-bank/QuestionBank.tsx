@@ -1,5 +1,7 @@
 'use client';
 
+import { answersChecked, mockSet, type MockSet } from '@/lib/mock-practice';
+import MockSetComplete from '../components/MockSetComplete';
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { BookOpen, Bookmark, ChevronLeft, Clock3, Lightbulb, Sparkles, X } from 'lucide-react';
 import { MathHtml } from '@/src/tmua-studio/components/MathHtml';
@@ -101,6 +103,7 @@ function Solution({ q }: { q: ESATDetail }) {
 export default function ESATQuestionBank({ embedded = false }: { embedded?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const [questions, setQuestions] = useState<ESATQuestion[]>([]);
+  const [followup, setFollowup] = useState<MockSet<ESATQuestion>>();
   const [viewer, setViewer] = useState('');
   const [progress, setProgress] = useState<ProgressMap>({});
   // Keep the current practice pool stable while checking an answer. Reapply
@@ -179,6 +182,15 @@ export default function ESATQuestionBank({ embedded = false }: { embedded?: bool
       const requested = embedded ? null : new URLSearchParams(window.location.search).get('qid');
       const linked = requested ? data.questions.find(q => q.qid === requested || q.id === requested || q.aliases?.includes(requested)) : undefined;
       if (linked) { setFilters({ ...initialFilters, module: linked.paper, search: linked.qid }); setPractice(true); setPage(0); }
+      else if (!embedded) {
+        const key = new URLSearchParams(window.location.search).get('followup');
+        const set = mockSet('esat', key, data.questions, restored.progress, id => hasAttempt(restored.progress[id]));
+        if (set) {
+          setFollowup(set);
+          setFilters({ ...initialFilters, module: set.questions[0].paper });
+          setPractice(true);
+        }
+      }
       setViewer(data.user_id); setQuestions(data.questions); setProgress(restored.progress); setFilterProgress(restored.progress); currentProgress.current = restored.progress;
       setSync(restored.warnings.join(' ') || (restored.syncState === 'offline' ? 'Account sync is pending. Your work is retained on this device.' : ''));
       try { setTimerVisible(localStorage.getItem(`ts-esat-timers:v1:${data.user_id}`) === 'true'); } catch { /* Optional preference. */ }
@@ -229,9 +241,10 @@ export default function ESATQuestionBank({ embedded = false }: { embedded?: bool
     return [...groups.values()].sort((a, b) => modules.indexOf(a.paper) - modules.indexOf(b.paper) || compareTopics(a.topic, b.topic));
   }, [moduleQuestions, modules]);
   const filtered = useMemo(() => {
+    if (followup) return followup.questions;
     const result = filterESATQuestions(questions, filterProgress, filters);
     return sort === 'random' ? result.sort((a, b) => (shuffle[a.qid] || 0) - (shuffle[b.qid] || 0)) : result;
-  }, [questions, filterProgress, filters, sort, shuffle]);
+  }, [followup, questions, filterProgress, filters, sort, shuffle]);
   const safePage = Math.min(page, Math.max(0, Math.ceil(filtered.length / PAGE_SIZE) - 1));
   const visible = filtered.slice(safePage * PAGE_SIZE, (safePage + 1) * PAGE_SIZE);
   const visibleKeys = visible.map(q => q.qid).join('|');
@@ -249,19 +262,21 @@ export default function ESATQuestionBank({ embedded = false }: { embedded?: bool
     window.addEventListener('scroll', schedule, { capture: true, passive: true }); window.addEventListener('resize', schedule); schedule();
     return () => { observer.disconnect(); cancelAnimationFrame(raf); window.removeEventListener('scroll', schedule, true); window.removeEventListener('resize', schedule); };
   }, [visibleKeys, practice, loading]);
-  function changeFilters(patch: Partial<ESATFilters>) { setFilterProgress(currentProgress.current); setFilters(f => ({ ...f, ...patch })); setPage(0); }
+  function changeFilters(patch: Partial<ESATFilters>) { setFollowup(undefined); setFilterProgress(currentProgress.current); setFilters(f => ({ ...f, ...patch })); setPage(0); }
   function openTopic(key = 'all', status = 'all') {
+    setFollowup(undefined);
     setFilterProgress(currentProgress.current);
     setFilters(f => ({ ...initialFilters, module: f.module, topic: key, status })); setPage(0); setPractice(true);
     requestAnimationFrame(() => { heading.current?.focus(); heading.current?.scrollIntoView({ block: 'start' }); });
   }
-  function selectModule(module: string) { setFilterProgress(currentProgress.current); setFilters({ ...initialFilters, module }); setPage(0); setPractice(false); }
+  function selectModule(module: string) { setFollowup(undefined); setFilterProgress(currentProgress.current); setFilters({ ...initialFilters, module }); setPage(0); setPractice(false); }
   const saved = moduleQuestions.filter(q => progress[q.qid]?.flagged).length;
   const attempted = moduleQuestions.filter(q => hasAttempt(progress[q.qid])).length;
   const correct = moduleQuestions.filter(q => progress[q.qid]?.status === 'correct').length;
   const review = moduleQuestions.filter(q => ['wrong', 'incorrect'].includes(progress[q.qid]?.status || '')).length;
   const selectedTopic = topics.find(t => t.key === filters.topic);
   const subtopics = [...new Set(moduleQuestions.filter(q => filters.topic === 'all' || topicKey(q) === filters.topic).map(q => q.subtopic).filter(Boolean))].sort(compareTopics);
+  const checkedCount = followup ? answersChecked(followup, progress) : 0;
   return <div ref={root} className={`ts-qb-preview tmua-bank-root esat-bank-root ${embedded ? "bank-embedded" : ""}`}>
     {!embedded && <><a className="skip" href="#esat-bank-main">Skip to question bank</a>
     <header className="portal-header"><a className="portal-brand" href="/esat">Thriving Scholars</a><span className="portal-subtitle">ESAT STUDENT PORTAL</span><div className="portal-account"><a className="esat-dashboard-link" href="/esat">Dashboard</a><a className="logout-btn" href="/api/logout">Logout</a></div></header>
@@ -273,16 +288,24 @@ export default function ESATQuestionBank({ embedded = false }: { embedded?: bool
       {error && <div className="bank-error" role="alert"><p>{error}</p><button className="btn" onClick={() => setRetry(n => n + 1)}>Retry loading</button><a className="btn" href="/esat-login">Sign in</a></div>}
       {!loading && !error && <section className="qb-view">
         <div className="practice-topline">{practice ? <button className="text-link" onClick={() => { setPractice(false); changeFilters({ search: '', topic: 'all', status: 'all' }); }}>All topics</button> : <span className="view-label">YOUR ESAT PRACTICE</span>}<span className="bank-sync" role="status">{sync}</span></div>
+        {followup ? <>
+          <div className="page-heading"><div><h1>{followup.label}</h1><p>After your mock · Check each answer, then review the worked solutions.</p></div></div>
+          <div className="results-bar"><span role="status">{checkedCount} of 5 checked</span><button className="text-link" onClick={() => openTopic()}>Browse all questions</button></div>
+        </> : <>
         <div className="page-heading"><div><h1 ref={heading} tabIndex={-1}>{practice ? selectedTopic ? topicLabel(selectedTopic.topic) : 'All questions' : 'QUESTION BANK'}</h1><p>{practice ? `${filters.module === 'all' ? 'All ESAT modules' : moduleLabel(filters.module)} · Work at your own pace, then review your approach.` : 'Choose a module, explore its topics, and build your confidence one question at a time.'}</p></div><button className="btn" onClick={() => openTopic('all', 'saved')}><Bookmark className="icon small" />Saved {saved}</button></div>
         <nav className="esat-modules" aria-label="ESAT modules">{modules.map(module => <button key={module} className={filters.module === module ? 'active' : ''} aria-pressed={filters.module === module} onClick={() => selectModule(module)}><span>{moduleLabel(module)}</span><small>{questions.filter(q => q.paper === module).length} questions</small></button>)}<button className={filters.module === 'all' ? 'active' : ''} aria-pressed={filters.module === 'all'} onClick={() => selectModule('all')}><span>All modules</span><small>Mixed practice</small></button></nav>
+        </>}
         {!practice ? <><div className="esat-overview-summary"><div><strong>{moduleQuestions.length}</strong><span>questions</span></div><div><strong>{attempted}</strong><span>practised</span></div><div><strong>{correct}</strong><span>correct</span></div><button onClick={() => openTopic('all', 'review')}><strong>{review}</strong><span>needs review</span></button><button className="btn primary" onClick={() => openTopic()}>Browse questions</button></div><div className="esat-topic-heading"><h2>{filters.module === 'all' ? 'All module topics' : `${moduleLabel(filters.module)} topics`}</h2><p>Questions progress from Level 1 to Level 5.</p></div><div className="topic-overview-grid">{topics.map(t => {
           const done = t.questions.filter(q => hasAttempt(progress[q.qid])).length;
           const description = [...new Set(t.questions.map(q => q.subtopic).filter(Boolean))].slice(0, 3).map(topicLabel).join(' · ');
           return <article className="topic-tile" key={t.key}><div className="topic-tile-head"><span className="esat-topic-module">{moduleLabel(t.paper)}</span><span className="topic-count">{t.questions.length} questions</span></div><h3><button className="topic-open" onClick={() => openTopic(t.key)}>{topicLabel(t.topic)}</button></h3><p className="topic-description">{description || 'Focused practice with worked solutions.'}</p><div className="topic-progress-meta"><span>{done} / {t.questions.length} practised</span><span>{Math.round(done / t.questions.length * 100)}%</span></div><div className="progress-track" role="progressbar" aria-label={`${moduleLabel(t.paper)} ${topicLabel(t.topic)} practised`} aria-valuemin={0} aria-valuemax={t.questions.length} aria-valuenow={done}><span style={{ width: `${done / t.questions.length * 100}%` }} /></div><div className="topic-tile-foot"><button className="topic-open" onClick={() => openTopic(t.key)}>Open topic</button></div></article>;
         })}</div>{!topics.length && <div className="esat-empty">No questions are available for this module yet. Choose another module.</div>}</> : <>
+          {!followup && <>
           <div className="filter-panel" aria-label="Filter questions"><div className="field"><label htmlFor="esat-topic">Topic</label><select id="esat-topic" value={filters.topic} onChange={e => changeFilters({ topic: e.target.value, subtopic: 'all' })}><option value="all">All topics</option>{topics.map(t => <option key={t.key} value={t.key}>{filters.module === 'all' ? `${moduleLabel(t.paper)} · ` : ''}{topicLabel(t.topic)}</option>)}</select></div><div className="field"><label htmlFor="esat-subtopic">Subtopic</label><select id="esat-subtopic" value={filters.subtopic} onChange={e => changeFilters({ subtopic: e.target.value })}><option value="all">All subtopics</option>{subtopics.map(s => <option key={s} value={s}>{topicLabel(s)}</option>)}</select></div><div className="field"><label htmlFor="esat-level">Difficulty</label><select id="esat-level" value={filters.difficulty} onChange={e => changeFilters({ difficulty: e.target.value })}><option value="all">All levels</option>{[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>Level {n}</option>)}</select></div><div className="field"><label htmlFor="esat-progress">Progress</label><select id="esat-progress" value={filters.status} onChange={e => changeFilters({ status: e.target.value })}>{[['all', 'All questions'], ['unattempted', 'Not attempted'], ['attempted', 'Attempted'], ['correct', 'Correct'], ['review', 'Needs review'], ['saved', 'Saved']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div><div className="field"><label htmlFor="esat-search">Search</label><input id="esat-search" type="search" placeholder="Topic, skill or question ID" value={filters.search} onChange={e => changeFilters({ search: e.target.value })} /></div></div>
           <div className="results-bar"><span>{filtered.length ? `${safePage * PAGE_SIZE + 1}–${Math.min((safePage + 1) * PAGE_SIZE, filtered.length)} of ${filtered.length} questions` : 'No matching questions'}</span><div className="esat-sort"><label htmlFor="esat-sort">Order</label><select id="esat-sort" value={sort} onChange={e => { setSort(e.target.value); setPage(0); if (e.target.value === 'random') setShuffle(Object.fromEntries(questions.map(q => [q.qid, Math.random()]))); }}><option value="difficulty">Easiest to hardest</option><option value="random">Random order</option></select><button className="text-link" onClick={() => { changeFilters({ ...initialFilters, module: filters.module, topic: filters.topic }); setSort('difficulty'); }}>Clear filters</button></div></div>
+          </>}
           {visible.map(q => <QuestionCard key={`${viewer}:${q.qid}`} q={q} progress={progress[q.qid]} getDetail={getDetail} save={save} showSolution={q => void showSolution(q)} showStudio={setStudioQ} reportQuestion={reportQuestion} clock={clock(q)} timerVisible={timerVisible} toggleTimer={toggleTimer} />)}
+          {followup && checkedCount === 5 && <MockSetComplete exam="esat" correct={followup.questions.filter(q => progress[q.qid]?.status === 'correct').length} />}
           {!filtered.length && <div className="esat-empty"><h2>No questions match these filters</h2><p>Try another difficulty, progress status or search term.</p><button className="btn" onClick={() => openTopic()}>Show all questions in this module</button></div>}
           {filtered.length > PAGE_SIZE && <nav className="bank-pagination" aria-label="Question pages"><button className="btn" disabled={safePage === 0} onClick={() => { setPage(safePage - 1); heading.current?.scrollIntoView(); heading.current?.focus(); }}>Previous</button><span>Page {safePage + 1} of {Math.ceil(filtered.length / PAGE_SIZE)}</span><button className="btn" disabled={(safePage + 1) * PAGE_SIZE >= filtered.length} onClick={() => { setPage(safePage + 1); heading.current?.scrollIntoView(); heading.current?.focus(); }}>Next</button></nav>}
         </>}
