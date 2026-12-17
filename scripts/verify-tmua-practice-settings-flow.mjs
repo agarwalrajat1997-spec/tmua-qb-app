@@ -5,7 +5,8 @@ import ts from 'typescript';
 
 const root='public/practice-tests/tests/';
 const topicFiles=['p1-mock-01-algebra-sequences-functions-geometry.html','p1-mock-02-graphs-trig-logs.html','p1-mock-03-calculus.html','p1-mock-05-all-topics.html','p2-mock-04-logic-proofs.html','p2-mock-06-all-topics.html'];
-const files=[...topicFiles,'full-mock-01-all-topics.html','full-mock-02-all-topics.html','tmua-2024-2025-challenging-mock/index.html','tmua-2026-predictive-paper/index.html'];
+const octoberFile='tmua-october-2026/index.html';
+const files=[...(fs.existsSync(root+octoberFile)?[octoberFile]:[]),...topicFiles,'full-mock-01-all-topics.html','full-mock-02-all-topics.html','tmua-2024-2025-challenging-mock/index.html','tmua-2026-predictive-paper/index.html'];
 const clean=value=>JSON.parse(JSON.stringify(value));
 const noop=()=>{};
 // Rendering is exercised separately in the browser and the existing official-paper DOM suite.
@@ -16,7 +17,7 @@ function visualStubs(source,names){
   for(const[a,b,text]of edits.sort((x,y)=>y[0]-x[0]))source=source.slice(0,a)+text+source.slice(b);return source;
 }
 function fixture(file,storage=new Map()){
-  const html=fs.readFileSync(root+file,'utf8'),predictive=file.includes('predictive'),topic=topicFiles.includes(file),challenge=file.includes('challenging');
+  const html=fs.readFileSync(root+file,'utf8'),predictive=file.includes('predictive')||file===octoberFile,topic=topicFiles.includes(file),challenge=file.includes('challenging');
   const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
   for(const match of scripts)if(!match[1].includes('application/json'))new vm.Script(match[2],{filename:file});
   let controller=scripts.map(m=>m[2]).find(s=>s.includes(predictive?'const defaultPack':topic?'const QUESTIONS':'const questions'));
@@ -122,6 +123,11 @@ for(const file of files)for(const multiplier of [1,1.25,1.5])for(const order of 
   let report;
   if(h.kind==='predictive')report=clean(h.context.__flow.buildReport());
   else{assert.equal(h.requests.length,1,label);report=h.requests[0].payload;}
+  if(file===octoberFile){
+    assert.equal(report.mock_edition,'october-2026-r2');
+    assert.equal(report.test_title,'TMUA October Mock Test');
+    assert.equal(h.context.__flow.snapshot().pack.settings.solutionBookUrl,'https://apps.thrivingscholars.com/practice-tests/solutions/tmua-october-2026-solutions.pdf');
+  }
   assert.deepEqual(report.answers,expected,label);assert.deepEqual(report.correct_answers,keys,label);assert.deepEqual(report.flags,expectedFlags,label);assert.deepEqual(report.time_spent,expectedTimes.map(value=>Math.round(value*10)/10),label);
   assert.deepEqual(report.practice_settings,metadata,label);assert.equal(report.score,expected.filter((a,i)=>a===keys[i]).length,label);
   if(h.kind==='challenge'){
@@ -173,12 +179,12 @@ for(const file of [...topicFiles,'tmua-2024-2025-challenging-mock/index.html'])f
   if(h.kind==='challenge')verifyChallengingEmail(h,h.requests[0].payload);
 }
 // Predictive reload keeps exactly the same permutation, time allowance, canonical answer and timers.
-for(const multiplier of [1,1.25,1.5]){
-  const file='tmua-2026-predictive-paper/index.html',h=fixture(file),metadata=settings(40,multiplier,'randomised');h.options().restore(metadata);h.start();
+for(const file of files.filter(f=>f===octoberFile||f.includes('predictive')))for(const multiplier of [1,1.25,1.5]){
+  const h=fixture(file),metadata=settings(40,multiplier,'randomised');h.options().restore(metadata);h.start();
   const first=h.current();h.answer(h.keys()[first]);h.advance(7);h.next();h.context.__flow.persist();const saved=clean(h.context.__flow.snapshot().state);
   const resumed=fixture(file,h.storage);resumed.context.__flow.resume();assert.deepEqual(clean(resumed.context.__flow.snapshot().state),saved);assert.deepEqual(clean(resumed.options().metadata()),metadata);
   resumed.advance(4500*multiplier+50);resumed.context.__flow.syncClock();assert.equal(resumed.context.__flow.snapshot().state.paperIndex,1);assert.equal(resumed.current(),metadata.question_order[20]);
   const prior=fixture(file,h.storage);const entry=[...prior.storage.entries()][0];const legacy=JSON.parse(entry[1]);delete legacy.state.practiceSettings;prior.storage.set(entry[0],JSON.stringify(legacy));const old=fixture(file,prior.storage);assert.equal(old.options().metadata().time_multiplier,1,'Historical attempts default to standard time');
 }
-console.log(`TMUA practice settings: ${completed} complete real-controller submissions, ${expired} timer-expiry flows, ${guarded} late-input guards and 3 predictive reloads verified across all 10 new tests.`);
+console.log(`TMUA practice settings: ${completed} complete real-controller submissions, ${expired} timer-expiry flows, ${guarded} late-input guards and reloads verified across all ${files.length} tests.`);
 console.log('Challenging TMUA email: all 40 question results verified across 12 standard/extra-time, sequential/shuffled and expiry flows; no real email sent.');
