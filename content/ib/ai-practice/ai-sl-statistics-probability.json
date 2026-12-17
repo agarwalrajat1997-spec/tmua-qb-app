@@ -1,0 +1,1924 @@
+[
+  {
+    "id": "ib-aisl-sp-901",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 901,
+    "title": "The filling line",
+    "subtopic": "Sampling and reliability",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "4.1",
+    "examStyle": "short-response",
+    "stem": "Four nozzles fill jars in a repeating order A, B, C, D. The jars are numbered 1 to 480, starting with nozzle A. An inspector selects a random integer from 1 to 12, then takes that jar and every twelfth jar thereafter. The random integer is 7.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Identify the nozzles represented in this sample and find its size. Explain your answers.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Each jar had the same probability of selection. Explain why the inspector might still obtain a poor estimate of the overall mean fill mass.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "Describe a random procedure that retains the sample size and guarantees that all four nozzles are equally represented.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Jar 7 is from C. The step of 12 is exactly three cycles of four."
+          },
+          {
+            "code": "A1",
+            "text": "Only C is represented."
+          },
+          {
+            "code": "A1",
+            "text": "There are $480/12=40$ jars in the sample."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Each jar corresponds to exactly one of 12 possible starts, giving probability $1/12$."
+          },
+          {
+            "code": "R1",
+            "text": "If the nozzles deliver different mean masses, any one sample measures just one nozzle and can miss the others systematically."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Make one list per nozzle, containing all 120 jar numbers associated with that nozzle."
+          },
+          {
+            "code": "A1",
+            "text": "Use a random number generator to choose 10 distinct entries from each list."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 901
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The numbers 7, 19, …, 475 give 40 positions, each with remainder 3 on division by 4. Each nozzle has 120 jars."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-sp-902",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 902,
+    "title": "Recovering a distance histogram",
+    "subtopic": "Sampling and descriptive statistics",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "4.2",
+    "examStyle": "extended-response",
+    "stem": "A walking group records the distances of 60 walks. The histogram has lost two bars, labelled $u$ and $v$ in increasing order of distance. Each class includes its lower boundary and excludes its upper boundary. The mean estimated from class midpoints was exactly 24 km.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find $u$ and $v$, showing how both pieces of information about the 60 walks are used.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "Assuming the observations are uniformly distributed within each class, estimate how many walks covered at least 25 km.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "Without the uniformity assumption, give the least and greatest possible numbers of walks covering at least 25 km. Justify both bounds.",
+        "marks": 2
+      },
+      {
+        "label": "d",
+        "prompt": "The organiser claims that at least 40% of the walks covered 25 km or more. Decide whether the histogram alone establishes this claim.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The known frequencies total 30, so $u+v=30$."
+          },
+          {
+            "code": "M1",
+            "text": "Use midpoints 5, 15, 25, 35 and 45."
+          },
+          {
+            "code": "M1",
+            "text": "$8(5)+15u+18(25)+35v+4(45)=60(24)$."
+          },
+          {
+            "code": "A1",
+            "text": "$15u+35v=770$ gives $u=14$ and $v=16$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Include all 20 walks in the last two classes and half of the 18 in the middle class."
+          },
+          {
+            "code": "A1",
+            "text": "$20+9=29$ walks."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The least is 20 if all 18 middle-class observations are below 25 km."
+          },
+          {
+            "code": "A1",
+            "text": "The greatest is 38 if all 18 are at or above 25 km."
+          }
+        ]
+      },
+      {
+        "part": "d",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The claim requires at least $0.40(60)=24$ walks."
+          },
+          {
+            "code": "R1",
+            "text": "No. Both 20 and 38 are possible. The midpoint estimate does not fix how the middle class is split."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 902
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Frequencies 8, 14, 18, 16 and 4 sum to 60 and give weighted total 1440 km. The threshold requires four observations from the middle class."
+    },
+    "status": "published",
+    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 465 258\" role=\"img\" aria-label=\"Distance histogram with two missing bars\"><rect width=\"465\" height=\"258\" fill=\"#ffffff\"/><g font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#18324a\"><text x=\"64\" y=\"22\" text-anchor=\"start\">Frequency</text><text x=\"246\" y=\"246\" text-anchor=\"middle\">Distance (km)</text><path d=\"M61 202L431 202\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"50\" y=\"207\" text-anchor=\"end\">0</text><path d=\"M61 170L431 170\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"50\" y=\"175\" text-anchor=\"end\">4</text><path d=\"M61 138L431 138\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"50\" y=\"143\" text-anchor=\"end\">8</text><path d=\"M61 106L431 106\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"50\" y=\"111\" text-anchor=\"end\">12</text><path d=\"M61 74L431 74\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"50\" y=\"79\" text-anchor=\"end\">16</text><path d=\"M61 42L431 42\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"50\" y=\"47\" text-anchor=\"end\">20</text><rect x=\"61\" y=\"138\" width=\"74\" height=\"64\" fill=\"#c4dff5\" stroke=\"#285a7f\" stroke-width=\"1.6\"/><text x=\"98\" y=\"131\" text-anchor=\"middle\">8</text><text x=\"172\" y=\"133\" text-anchor=\"middle\">u</text><rect x=\"209\" y=\"58\" width=\"74\" height=\"144\" fill=\"#c4dff5\" stroke=\"#285a7f\" stroke-width=\"1.6\"/><text x=\"246\" y=\"51\" text-anchor=\"middle\">18</text><text x=\"320\" y=\"133\" text-anchor=\"middle\">v</text><rect x=\"357\" y=\"170\" width=\"74\" height=\"32\" fill=\"#c4dff5\" stroke=\"#285a7f\" stroke-width=\"1.6\"/><text x=\"394\" y=\"163\" text-anchor=\"middle\">4</text><text x=\"61\" y=\"222\" text-anchor=\"middle\">0</text><text x=\"135\" y=\"222\" text-anchor=\"middle\">10</text><text x=\"209\" y=\"222\" text-anchor=\"middle\">20</text><text x=\"283\" y=\"222\" text-anchor=\"middle\">30</text><text x=\"357\" y=\"222\" text-anchor=\"middle\">40</text><text x=\"431\" y=\"222\" text-anchor=\"middle\">50</text><path d=\"M61 36L61 202\" stroke=\"#18324a\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M61 202L435 202\" stroke=\"#18324a\" stroke-width=\"1.5\" fill=\"none\"/></g></svg>"
+  },
+  {
+    "id": "ib-aisl-sp-903",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 903,
+    "title": "The transposed digits",
+    "subtopic": "Boxplots and outliers",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "4.3",
+    "examStyle": "short-response",
+    "stem": "Twelve repairs took the following times in minutes, in ascending order: $10,11,11,12,13,14,15,16,17,17,18,62$. The last entry should have been 26. Use medians of the lower and upper halves for quartiles.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Determine whether the correction changes the classification of the largest observation using the $1.5\\times\\mathrm{IQR}$ rule.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Find the changes in the mean and the median, in minutes.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "Calculate by what percentage the population standard deviation of these twelve times falls after correction.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Both orderings have $Q_1=(11+12)/2=11.5$ and $Q_3=17$."
+          },
+          {
+            "code": "A1",
+            "text": "The upper fence is $17+1.5(17-11.5)=25.25$ minutes."
+          },
+          {
+            "code": "R1",
+            "text": "Both 62 and 26 exceed 25.25, so the largest observation remains an outlier."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The sum falls by $62-26=36$, reducing the mean by $36/12=3$ minutes."
+          },
+          {
+            "code": "A1",
+            "text": "The median remains $(14+15)/2=14.5$ minutes, so its change is zero."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $\\sigma_x$ for each list. The original value is 13.5093 and the corrected value is 4.18330 minutes."
+          },
+          {
+            "code": "A1",
+            "text": "$100(13.5093-4.18330)/13.5093=69.0\\%$ to three significant figures."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 903
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The means before and after correction are 18 and 15 minutes. The corresponding variances are 182.5 and 17.5 square minutes."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-sp-904",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 904,
+    "title": "A cart’s odometer",
+    "subtopic": "Regression prediction and extrapolation",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "4.4",
+    "examStyle": "short-response",
+    "stem": "A park models the percentage charge $y$ remaining in a battery-powered cart using the recorded distance $x$ in km since its last charge. The regression line of $y$ on $x$ is $y=82-2.4x$. The sample mean of $y$ is 58%. Recorded distances range from 3 to 18 km. The odometer was incorrectly reset and every recorded distance is exactly 1.5 km too high.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the original mean recorded distance.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Write the regression line in terms of corrected distance $T$. Explain whether the correlation coefficient changes.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "A route is approved only if the predicted charge remaining exceeds 60%. Find the range of approved corrected distances within the sample range.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The line passes through $(\\bar x,\\bar y)$ so $58=82-2.4\\bar x$."
+          },
+          {
+            "code": "A1",
+            "text": "$\\bar x=10$ km."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$x=T+1.5$, so $y=82-2.4(T+1.5)$."
+          },
+          {
+            "code": "A1",
+            "text": "$y=78.4-2.4T$."
+          },
+          {
+            "code": "R1",
+            "text": "A common shift leaves all distance deviations from their mean unchanged. The correlation is unchanged."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $78.4-2.4T>60$, obtaining $T<23/3$."
+          },
+          {
+            "code": "A1",
+            "text": "Intersect with $[1.5,16.5]$ to give $1.5\\leq T<23/3$ in km."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 904
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Substituting corrected mean 8.5 into the new line restores 58%. At 23/3 km the forecast is exactly 60%."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-sp-905",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 905,
+    "title": "An extra zero in the archive",
+    "subtopic": "Spearman rank correlation",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "4.10",
+    "examStyle": "short-response",
+    "stem": "A conservator compares the width $x$ of a print in cm with the time $y$ in minutes needed to scan it. In order, $x=(2,4,5,7,8,10,11)$ and $y=(5,6,8,10,9,12,150)$. The last time should be 15 minutes.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find Pearson’s $r$ before and after correcting the final time.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Calculate Spearman’s coefficient for the original data and explain exactly what happens to it after correction.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "The scanner records whole minutes. Find the smallest possible final time that would preserve every original rank. Justify your answer.",
+        "marks": 1
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the paired data first with $(11,150)$ and then with $(11,15)$."
+          },
+          {
+            "code": "A1",
+            "text": "Before correction $r=0.615$."
+          },
+          {
+            "code": "A1",
+            "text": "After correction $r=0.959$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The ascending ranks are $(1,2,3,4,5,6,7)$ and $(1,2,3,5,4,6,7)$."
+          },
+          {
+            "code": "A1",
+            "text": "Their correlation gives $r_s=0.964$."
+          },
+          {
+            "code": "R1",
+            "text": "Both 150 and 15 are larger than 12. No rank changes, so the coefficient is unchanged."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The largest of the first six times is 12 minutes. To keep rank 7 without a tie the final time must be at least 13 minutes, so the minimum is 13."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 905
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The rank differences have sum of squares 2, giving 27/28. Direct covariance calculations yield Pearson coefficients 0.615107 and 0.959317."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-sp-906",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 906,
+    "title": "Where the path needs repairs",
+    "subtopic": "Chi-square goodness-of-fit test",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 11,
+    "syllabusCode": "4.11",
+    "examStyle": "extended-response",
+    "stem": "Four sections of a trail are 2, 3, 4 and 1 km long, respectively. A survey locates 100 surface defects. The counts in section order are 15, 24, 45 and 16. Treat defect locations as independent. The parks team tests whether defects occur at the same rate per kilometre in all sections.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "State the null and alternative hypotheses and determine the expected frequencies.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "Carry out a chi-square goodness-of-fit test at the 5% level. Give the statistic, degrees of freedom, $p$-value and decision.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "An audit shows that two defects recorded in the first section were actually in the third. Determine whether the decision changes, giving numerical evidence.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$H_0$ assigns probabilities $(0.2,0.3,0.4,0.1)$ in proportion to section lengths."
+          },
+          {
+            "code": "A1",
+            "text": "$H_1$ states that at least one of the probabilities differs from that specified."
+          },
+          {
+            "code": "M1",
+            "text": "Multiply each length divided by 10 by the sample size 100."
+          },
+          {
+            "code": "A1",
+            "text": "Expected frequencies are $(20,30,40,10)$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Calculate $\\sum (O-E)^2/E=25/20+36/30+25/40+36/10$."
+          },
+          {
+            "code": "A1",
+            "text": "$\\chi^2=6.675$ with $4-1=3$ degrees of freedom."
+          },
+          {
+            "code": "A1",
+            "text": "Upper-tail $p=0.0830$."
+          },
+          {
+            "code": "R1",
+            "text": "As $p>0.05$, there is insufficient evidence that the per-kilometre rates differ."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Test $(13,24,47,16)$ with the same expected frequencies and degrees of freedom."
+          },
+          {
+            "code": "A1",
+            "text": "$\\chi^2=8.475$ and $p=0.0372$."
+          },
+          {
+            "code": "R1",
+            "text": "The decision changes. Reject the common-rate model at 5% since $0.0372<0.05$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 906
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The two affected contributions increase by 1.20 and 0.60. Their sum raises 6.675 to 8.475, crossing the 5% critical value 7.815."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-sp-907",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 907,
+    "title": "A direction chosen afterwards",
+    "subtopic": "Pooled two-sample t-test",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.11",
+    "examStyle": "short-response",
+    "stem": "A studio randomly selects 12 recordings made with microphone A and 15 independent recordings made with microphone B. Their mean noise levels in dB are 34.2 and 32.2, respectively, with sample standard deviations 2.6 and 3.0. Assume normal populations with equal unknown variance. Before collecting data, the studio decided to test for any difference at the 5% level.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "State the hypotheses and identify the appropriate test.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Use the summary data to obtain the test statistic and $p$-value. State the conclusion in context.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "After seeing the means, an engineer reports $p=0.0401$ and recommends B as quieter. Explain how this value was obtained and why it cannot justify the recommendation under the planned test.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$H_0:\\mu_A=\\mu_B$ and $H_1:\\mu_A\\ne\\mu_B$ for the population mean noise levels."
+          },
+          {
+            "code": "A1",
+            "text": "Use a two-tailed pooled two-sample $t$-test on independent samples."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Enter $(34.2,2.6,12)$ and $(32.2,3.0,15)$ as mean, sample standard deviation and size, with pooling."
+          },
+          {
+            "code": "A1",
+            "text": "$t=1.8241$ for A minus B, with 25 degrees of freedom. Accept the opposite sign with reversed order."
+          },
+          {
+            "code": "A1",
+            "text": "Two-tailed $p=0.0801$."
+          },
+          {
+            "code": "R1",
+            "text": "There is insufficient evidence of different mean noise levels since $p>0.05$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The engineer used the single upper tail for $\\mu_A>\\mu_B$, half the two-tailed probability."
+          },
+          {
+            "code": "R1",
+            "text": "The direction was selected after seeing the data. The agreed test allows either difference, so comparing the favourable one-sided value with 0.05 changes the decision rule."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 907
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Pooled variance is 8.0144 and the standard error is 1.09643 dB. The Student distribution gives upper-tail area 0.0400566."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-sp-908",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 908,
+    "title": "Repair desks and case mix",
+    "subtopic": "Chi-square independence test",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 11,
+    "syllabusCode": "4.11",
+    "examStyle": "extended-response",
+    "stem": "A random sample of 140 independent repair jobs is classified by desk and complexity. At desk A, 9 of 10 routine jobs and 24 of 60 complex jobs were completed on time. At desk B, 48 of 60 routine jobs and 3 of 10 complex jobs were completed on time.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Ignoring complexity, construct a contingency table of desk against on-time or late completion. Which desk had the larger overall percentage completed on time?",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Use an uncorrected chi-square test of independence at the 5% level for the table in part (a). Include hypotheses and numerical evidence.",
+        "marks": 5
+      },
+      {
+        "label": "c",
+        "prompt": "A supervisor says the test shows that moving a job from A to B improves its chance of being on time. Assess the claim by analysing the two types of job separately.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Desk A had $9+24=33$ on time and $70-33=37$ late."
+          },
+          {
+            "code": "A1",
+            "text": "Desk B had $48+3=51$ on time and 19 late."
+          },
+          {
+            "code": "A1",
+            "text": "Desk B had $51/70=72.9\\%$ on time compared with $33/70=47.1\\%$ for A."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$H_0$ states that desk and on-time status are independent. Under $H_1$ they are associated."
+          },
+          {
+            "code": "M1",
+            "text": "Both desks have expected counts $70(84)/140=42$ on time and 28 late."
+          },
+          {
+            "code": "A1",
+            "text": "$\\chi^2=2(81/42+81/28)=9.64$, with one degree of freedom."
+          },
+          {
+            "code": "A1",
+            "text": "$p=0.00190$."
+          },
+          {
+            "code": "R1",
+            "text": "Reject independence as $p<0.05$. There is evidence of an association in the combined data."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "Routine on-time rates are $90\\%$ at A and $80\\%$ at B."
+          },
+          {
+            "code": "A1",
+            "text": "Complex on-time rates are $40\\%$ at A and $30\\%$ at B."
+          },
+          {
+            "code": "R1",
+            "text": "A has a higher rate in each category but a much larger share of complex jobs. The combined association cannot establish the claimed benefit of switching desks."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 908
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "On-time and late column totals are 84 and 56. The four absolute deviations from expected counts are 9. Both within-category differences favour A by 10 percentage points."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-sp-909",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 909,
+    "title": "The missing quiet days",
+    "subtopic": "Frequency-table mean and standard deviation",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "4.3",
+    "examStyle": "short-response",
+    "stem": "A museum reports the number of audio guides repaired per day. There were five days with 1 repair, six with 2, three with 3 and two with 4. The software excluded every open day on which there were no repairs.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the mean and population standard deviation of the 16 displayed daily counts.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "The true mean across all open days is at most 1.8 repairs per day. Find the least possible number of excluded days.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "For this least number, check the manager’s claim that adding the excluded days reduces both the mean and the population standard deviation.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use values $(1,2,3,4)$ with frequencies $(5,6,3,2)$."
+          },
+          {
+            "code": "A1",
+            "text": "Mean $=34/16=2.125$ repairs per day."
+          },
+          {
+            "code": "A1",
+            "text": "Population standard deviation $=0.992$ repairs per day."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "For $n$ excluded days the mean is $34/(16+n)$, so $16+n\\geq34/1.8$."
+          },
+          {
+            "code": "A1",
+            "text": "$n\\geq2.888\\ldots$, hence at least 3 days."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Add the value 0 with frequency 3. The new mean is $34/19=1.79$ and the new population standard deviation is $1.20$."
+          },
+          {
+            "code": "R1",
+            "text": "The claim is false. The mean falls while the standard deviation increases."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 909
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The sum of squares stays at 88. Using 88/19 minus the square of 34/19 gives variance 1.42936 for the corrected counts."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-sp-910",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 910,
+    "title": "Heating and cooling the gallery",
+    "subtopic": "Pearson correlation and linear regression",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.4",
+    "examStyle": "short-response",
+    "stem": "A gallery records the following daily energy use $y$ in kWh for seven outdoor temperatures $x$ in °C. The paired values are shown in the scatter diagram. For $x=12,14,16,18,20,22,24$, the corresponding values of $y$ are $22,16,12,11,12,16,22$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find Pearson’s correlation coefficient and the regression line of $y$ on $x$ using all seven days.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "A technician says temperature has no relationship with energy use. Evaluate this statement using the diagram.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "For temperatures from 12°C to 18°C only, fit a new regression line and predict energy use at 15°C. Explain why this local prediction is more defensible than applying the new line at 23°C.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the seven ordered pairs. The positive and negative cross-products about the means cancel."
+          },
+          {
+            "code": "A1",
+            "text": "$r=0$ and the fitted slope is zero."
+          },
+          {
+            "code": "A1",
+            "text": "$y=111/7$ or $y=15.9$ to three significant figures."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The observations follow a U-shaped pattern, with lowest use near 18°C and higher use on both sides."
+          },
+          {
+            "code": "R1",
+            "text": "A zero Pearson coefficient describes the absence of linear association and can occur with this curved relationship."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Fit the first four pairs to obtain $y=43-1.85x$."
+          },
+          {
+            "code": "A1",
+            "text": "At 15°C the estimate is $43-1.85(15)=15.25$ kWh."
+          },
+          {
+            "code": "R1",
+            "text": "The first four points show a decreasing trend within their range. At 23°C the observed trend is increasing, so the decreasing line is unsuitable."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 910
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The mean temperature is 18°C. The local line passes through (15,15.25) and predicts only 0.45 kWh at 23°C."
+    },
+    "status": "published",
+    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 265\" role=\"img\" aria-label=\"Energy use against outdoor temperature\"><rect width=\"440\" height=\"265\" fill=\"#ffffff\"/><g font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#18324a\"><text x=\"58\" y=\"20\" text-anchor=\"start\">Energy (kWh)</text><text x=\"225\" y=\"252\" text-anchor=\"middle\">Temperature (°C)</text><path d=\"M57 210L409 210\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"46\" y=\"215\" text-anchor=\"end\">10</text><path d=\"M57 186L409 186\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"46\" y=\"191\" text-anchor=\"end\">12</text><path d=\"M57 162L409 162\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"46\" y=\"167\" text-anchor=\"end\">14</text><path d=\"M57 138L409 138\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"46\" y=\"143\" text-anchor=\"end\">16</text><path d=\"M57 114L409 114\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"46\" y=\"119\" text-anchor=\"end\">18</text><path d=\"M57 90L409 90\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"46\" y=\"95\" text-anchor=\"end\">20</text><path d=\"M57 66L409 66\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"46\" y=\"71\" text-anchor=\"end\">22</text><path d=\"M80 40L80 210\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"80\" y=\"231\" text-anchor=\"middle\">12</text><circle cx=\"80\" cy=\"66\" r=\"5\" fill=\"#176895\"/><path d=\"M131 40L131 210\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"131\" y=\"231\" text-anchor=\"middle\">14</text><circle cx=\"131\" cy=\"138\" r=\"5\" fill=\"#176895\"/><path d=\"M182 40L182 210\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"182\" y=\"231\" text-anchor=\"middle\">16</text><circle cx=\"182\" cy=\"186\" r=\"5\" fill=\"#176895\"/><path d=\"M233 40L233 210\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"233\" y=\"231\" text-anchor=\"middle\">18</text><circle cx=\"233\" cy=\"198\" r=\"5\" fill=\"#176895\"/><path d=\"M284 40L284 210\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"284\" y=\"231\" text-anchor=\"middle\">20</text><circle cx=\"284\" cy=\"186\" r=\"5\" fill=\"#176895\"/><path d=\"M335 40L335 210\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"335\" y=\"231\" text-anchor=\"middle\">22</text><circle cx=\"335\" cy=\"138\" r=\"5\" fill=\"#176895\"/><path d=\"M386 40L386 210\" stroke=\"#d4e0eb\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"386\" y=\"231\" text-anchor=\"middle\">24</text><circle cx=\"386\" cy=\"66\" r=\"5\" fill=\"#176895\"/><path d=\"M57 40L57 210\" stroke=\"#18324a\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M57 210L410 210\" stroke=\"#18324a\" stroke-width=\"1.5\" fill=\"none\"/></g></svg>"
+  },
+  {
+    "id": "ib-aisl-sp-911",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 911,
+    "title": "A rehearsal scheduler",
+    "subtopic": "Probability",
+    "difficulty": "easy",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "4.5",
+    "examStyle": "short-response",
+    "stem": "A film club trials a scheduling app. For each team it picks one rehearsal day from Monday, Tuesday and Wednesday, and independently one filming day from Tuesday, Wednesday, Thursday and Friday of the same week. Each list is sampled uniformly. A clash occurs if filming is on or before the rehearsal day.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Represent the sample space as a table. Hence find the probability of a clash.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "In 160 runs there were 33 clashes. Find the experimental probability and compare the observed number with the theoretical expected number.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "A developer concludes that the app cannot be making uniform independent selections. Comment.",
+        "marks": 1
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use a row for each of the three rehearsal days and a column for each of the four filming days, or transpose."
+          },
+          {
+            "code": "A1",
+            "text": "Mark the clashes as (Tue, Tue), (Wed, Tue) and (Wed, Wed), with rehearsal first."
+          },
+          {
+            "code": "A1",
+            "text": "The 12 pairs are equally likely, so the probability is $3/12=0.25$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The experimental probability is $33/160=0.20625$."
+          },
+          {
+            "code": "M1",
+            "text": "The expected count is $160(0.25)=40$."
+          },
+          {
+            "code": "A1",
+            "text": "There were seven fewer clashes than expected."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "Random counts can vary between trials. A difference from 40 alone does not establish a fault."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 911
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Counting valid days by filming day gives 1 + 2 + 3 + 3 = 9 of the 12 outcomes."
+    },
+    "status": "published",
+    "markSchemeDiagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 468 189\"><text x=\"290\" y=\"20\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">Filming</text><text x=\"171\" y=\"49\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">Tue</text><text x=\"251\" y=\"49\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">Wed</text><text x=\"331\" y=\"49\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">Thu</text><text x=\"411\" y=\"49\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">Fri</text><text x=\"62\" y=\"49\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">Rehearsal</text><text x=\"62\" y=\"82\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">Mon</text><text x=\"62\" y=\"120\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">Tue</text><text x=\"62\" y=\"158\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">Wed</text><rect x=\"134\" y=\"60\" width=\"74\" height=\"32\" rx=\"3\" fill=\"#e2f3f2\"/><text x=\"171\" y=\"82\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#172e44\">Valid</text><rect x=\"214\" y=\"60\" width=\"74\" height=\"32\" rx=\"3\" fill=\"#e2f3f2\"/><text x=\"251\" y=\"82\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#172e44\">Valid</text><rect x=\"294\" y=\"60\" width=\"74\" height=\"32\" rx=\"3\" fill=\"#e2f3f2\"/><text x=\"331\" y=\"82\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#172e44\">Valid</text><rect x=\"374\" y=\"60\" width=\"74\" height=\"32\" rx=\"3\" fill=\"#e2f3f2\"/><text x=\"411\" y=\"82\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#172e44\">Valid</text><rect x=\"134\" y=\"98\" width=\"74\" height=\"32\" rx=\"3\" fill=\"#fae6d9\"/><text x=\"171\" y=\"120\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#172e44\">Clash</text><rect x=\"214\" y=\"98\" width=\"74\" height=\"32\" rx=\"3\" fill=\"#e2f3f2\"/><text x=\"251\" y=\"120\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#172e44\">Valid</text><rect x=\"294\" y=\"98\" width=\"74\" height=\"32\" rx=\"3\" fill=\"#e2f3f2\"/><text x=\"331\" y=\"120\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#172e44\">Valid</text><rect x=\"374\" y=\"98\" width=\"74\" height=\"32\" rx=\"3\" fill=\"#e2f3f2\"/><text x=\"411\" y=\"120\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#172e44\">Valid</text><rect x=\"134\" y=\"136\" width=\"74\" height=\"32\" rx=\"3\" fill=\"#fae6d9\"/><text x=\"171\" y=\"158\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#172e44\">Clash</text><rect x=\"214\" y=\"136\" width=\"74\" height=\"32\" rx=\"3\" fill=\"#fae6d9\"/><text x=\"251\" y=\"158\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#172e44\">Clash</text><rect x=\"294\" y=\"136\" width=\"74\" height=\"32\" rx=\"3\" fill=\"#e2f3f2\"/><text x=\"331\" y=\"158\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#172e44\">Valid</text><rect x=\"374\" y=\"136\" width=\"74\" height=\"32\" rx=\"3\" fill=\"#e2f3f2\"/><text x=\"411\" y=\"158\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#172e44\">Valid</text></svg>"
+  },
+  {
+    "id": "ib-aisl-sp-912",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 912,
+    "title": "A change of route",
+    "subtopic": "Venn and conditional probability",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "4.6",
+    "examStyle": "short-response",
+    "stem": "Commuters use either rail or bus. The tree shows the travel mode and punctuality of a randomly selected trip, with $p$ the probability of arriving on time by bus. Overall, 89% of trips are on time.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find $p$.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Given that a trip is late, find the probability that it was by bus.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "The operator wants at least 92% of trips to be on time by shifting trips from bus to rail. Assume the punctuality rates by mode stay the same. What minimum fraction of current bus trips must switch?",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Sum the two on-time paths to obtain $0.60(0.95)+0.40p=0.89$."
+          },
+          {
+            "code": "A1",
+            "text": "Hence $p=0.80$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The probability of a late bus trip is $0.40(1-0.80)=0.08$."
+          },
+          {
+            "code": "A1",
+            "text": "Divide by the late-trip probability to obtain $0.08/0.11=8/11$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "If $x$ is the fraction of current bus trips moved, the increase in punctuality is $0.40x(0.95-0.80)$."
+          },
+          {
+            "code": "A1",
+            "text": "Require $0.06x\\geq0.92-0.89$, giving $x\\geq0.5$."
+          },
+          {
+            "code": "R1",
+            "text": "At least half of current bus trips must move, equivalent to 20% of all trips."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 912
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The late-trip branches contribute 0.03 and 0.08, so the total is 0.11."
+    },
+    "status": "published",
+    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 240\"><line x1=\"50\" x2=\"180\" y1=\"120\" y2=\"65\" stroke=\"#334f66\" stroke-width=\"2\"/><line x1=\"50\" x2=\"180\" y1=\"120\" y2=\"175\" stroke=\"#334f66\" stroke-width=\"2\"/><line x1=\"234\" x2=\"392\" y1=\"65\" y2=\"24\" stroke=\"#334f66\" stroke-width=\"2\"/><line x1=\"234\" x2=\"392\" y1=\"65\" y2=\"101\" stroke=\"#334f66\" stroke-width=\"2\"/><line x1=\"234\" x2=\"392\" y1=\"175\" y2=\"139\" stroke=\"#334f66\" stroke-width=\"2\"/><line x1=\"234\" x2=\"392\" y1=\"175\" y2=\"216\" stroke=\"#334f66\" stroke-width=\"2\"/><text x=\"27\" y=\"125\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">Trip</text><text x=\"101\" y=\"78\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">0.60</text><text x=\"101\" y=\"173\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">0.40</text><text x=\"205\" y=\"71\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">Rail</text><text x=\"205\" y=\"181\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">Bus</text><text x=\"304\" y=\"33\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">0.95</text><text x=\"304\" y=\"108\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">0.05</text><text x=\"304\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">p</text><text x=\"304\" y=\"217\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">1 − p</text><text x=\"441\" y=\"29\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">On time</text><text x=\"441\" y=\"106\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">Late</text><text x=\"441\" y=\"144\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">On time</text><text x=\"441\" y=\"221\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">Late</text></svg>"
+  },
+  {
+    "id": "ib-aisl-sp-913",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 913,
+    "title": "Reach of two public notices",
+    "subtopic": "Probability",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.6",
+    "examStyle": "short-response",
+    "stem": "A council estimates that 67% of residents read its printed notice and 54% see its online notice. Treat the percentages as exact. Let $x$ be the probability that a randomly selected resident sees both notices. No information on the overlap is available.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the smallest and largest possible values of $x$. Justify both bounds.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "The target is for at least 91% of residents to see a notice. Determine the values of $x$ for which this is met.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "An analyst assumes the two events are independent. Calculate the predicted reach and decide whether this model would meet the target.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The probability of seeing at least one notice is $1.21-x$."
+          },
+          {
+            "code": "A1",
+            "text": "This is at most 1, so $x\\geq0.21$."
+          },
+          {
+            "code": "R1",
+            "text": "The overlap can contain at most all online readers. This gives $x\\leq0.54$, attainable if they all read the print notice too."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Require $1.21-x\\geq0.91$."
+          },
+          {
+            "code": "A1",
+            "text": "Combining with the feasible bounds gives $0.21\\leq x\\leq0.30$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Independence gives $x=0.67(0.54)=0.3618$."
+          },
+          {
+            "code": "A1",
+            "text": "Reach is $1.21-0.3618=0.8482$, or 84.82%."
+          },
+          {
+            "code": "R1",
+            "text": "This misses 91%. Without the independence assumption the available data allow either outcome."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 913
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The extreme tables for print only, online only, both and neither are (46, 33, 21, 0) and (13, 0, 54, 33) in percent."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-sp-914",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 914,
+    "title": "Kayaks on the lake",
+    "subtopic": "Discrete random variables and expectation",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "4.7",
+    "examStyle": "extended-response",
+    "stem": "A kiosk hires kayaks for the day at EUR 6 each before seeing demand. Each kayak can be rented to one customer for EUR 18. Demand $D$ is the number of customers wanting one kayak each. Excess customers leave. There are no other costs.\n\n| $d$ | 1 | 2 | 3 | 4 | 5 |\n| --- | --- | --- | --- | --- | --- |\n| $P(D=d)$ | 0.10 | 0.28 | 0.32 | 0.18 | 0.12 |",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "For three kayaks, write down the probability distribution of the number rented and find the expected daily profit.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "A fourth kayak costs the same daily hire fee. Decide whether it increases expected profit.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "For each customer turned away, the kiosk must now pay EUR 2 to another operator to arrange an alternative. Find the expected number turned away with three kayaks and explain how this fee affects the choice between three and four kayaks.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The probabilities for 1 and 2 rentals are $0.10$ and $0.28$."
+          },
+          {
+            "code": "A1",
+            "text": "The probability of 3 rentals is $0.32+0.18+0.12=0.62$."
+          },
+          {
+            "code": "M1",
+            "text": "Expected rentals are $0.10+2(0.28)+3(0.62)=2.52$."
+          },
+          {
+            "code": "A1",
+            "text": "Expected profit is $18(2.52)-3(6)=27.36$ euros."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The fourth kayak is rented with probability $0.18+0.12=0.30$."
+          },
+          {
+            "code": "A1",
+            "text": "It adds $18(0.30)=5.40$ euros in expected revenue."
+          },
+          {
+            "code": "R1",
+            "text": "Expected profit falls by EUR 0.60, so keep three rather than four."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "With three kayaks the expected number turned away is $1(0.18)+2(0.12)=0.42$ per day."
+          },
+          {
+            "code": "M1",
+            "text": "A fourth kayak prevents one referral when $D\\geq4$. The expected saving is $2(0.30)=0.60$ euros."
+          },
+          {
+            "code": "R1",
+            "text": "The saving exactly offsets the EUR 0.60 loss, so the two options give equal expected profits."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 914
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The successive gains in expected profit from kayaks 1 through 5 are EUR 12, 10.20, 5.16, −0.60 and −3.84."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-sp-915",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 915,
+    "title": "Two attempts at the entry gate",
+    "subtopic": "Discrete random variables and expectation",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "4.7",
+    "examStyle": "extended-response",
+    "stem": "Every visitor tries a three-second ticket scan, successful with probability 0.72. Only those who fail go to a second scanner for seven more seconds. Of those visitors, 80% succeed. Everyone still unsuccessful needs a further 40 seconds with a member of staff. Ignore walking and queueing time.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Give the probability distribution of the total time $T$ in seconds, and calculate its mean.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "The gate opens for 750 visitors. How many are expected to need staff assistance?",
+        "marks": 1
+      },
+      {
+        "label": "c",
+        "prompt": "An alternative gate takes exactly eight seconds per visitor. Compare the two gates for mean time and for the proportion taking longer than 12 seconds.",
+        "marks": 2
+      },
+      {
+        "label": "d",
+        "prompt": "During peak hours the second-scan success rate changes to $q$. All other times and rates stay the same. Find the smallest $q$ that keeps the mean at most eight seconds.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$P(T=3)=0.72$ and $P(T=10)=0.28(0.80)=0.224$."
+          },
+          {
+            "code": "A1",
+            "text": "$P(T=50)=0.28(0.20)=0.056$."
+          },
+          {
+            "code": "M1",
+            "text": "Form $3(0.72)+10(0.224)+50(0.056)$."
+          },
+          {
+            "code": "A1",
+            "text": "The mean is $7.20$ seconds."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The expected count is $750(0.056)=42$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The scanning system saves $8-7.2=0.8$ seconds on average."
+          },
+          {
+            "code": "R1",
+            "text": "The fixed-time gate has no visits over 12 seconds, whereas 5.6% exceed 12 seconds at the scanners."
+          }
+        ]
+      },
+      {
+        "part": "d",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Model the mean as $3+7(0.28)+40(0.28)(1-q)$."
+          },
+          {
+            "code": "A1",
+            "text": "Require $4.96+11.2(1-q)\\leq8$."
+          },
+          {
+            "code": "A1",
+            "text": "Hence $q\\geq1-3.04/11.2=51/70$, so the minimum is about $0.729$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 915
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Adding expected stage times gives 3 + 7(0.28) + 40(0.056) = 7.2 seconds."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-sp-916",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 916,
+    "title": "Two places at a demonstration",
+    "subtopic": "Binomial probabilities",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 11,
+    "syllabusCode": "4.8",
+    "examStyle": "extended-response",
+    "stem": "For each class of 16, an app independently invites each student to demonstrate an experiment with probability $p$. Everyone invited takes part. Exactly two invitations let the experiment run immediately. With fewer than two, the teacher finds extra volunteers. With more than two, the teacher draws lots.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "For $p=0.10$ and then for $p=0.15$, calculate the probability that the experiment runs immediately. Which setting gives the higher probability?",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Use a graph or table of $P(X=2)$ for $0\\leq p\\leq1$ to find the optimal $p$ and the greatest probability of running immediately. Here $X$ is the number invited.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "At this optimum, find the probabilities of the two types of intervention. Which takes place more often?",
+        "marks": 3
+      },
+      {
+        "label": "d",
+        "prompt": "A colleague thinks setting the expected number of invitations to two guarantees an immediate start most of the time. Evaluate this claim.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $X\\sim B(16,p)$ and evaluate the binomial probability at $X=2$."
+          },
+          {
+            "code": "A1",
+            "text": "For $0.10$ the probability is $0.27452\\ldots$, and for $0.15$ it is $0.27748\\ldots$."
+          },
+          {
+            "code": "R1",
+            "text": "The $0.15$ setting gives a slightly higher probability."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Graph or tabulate the binomial probability of exactly two invitations as $p$ varies."
+          },
+          {
+            "code": "A1",
+            "text": "The maximum occurs at $p=0.125$."
+          },
+          {
+            "code": "A1",
+            "text": "The maximum probability is $0.2891439\\ldots$, about $0.289$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "For $X\\sim B(16,0.125)$ evaluate $P(X\\leq1)$ and $1-P(X\\leq2)$."
+          },
+          {
+            "code": "A1",
+            "text": "The teacher seeks volunteers with probability $0.388$ and draws lots with probability $0.323$."
+          },
+          {
+            "code": "R1",
+            "text": "Seeking extra volunteers occurs more often."
+          }
+        ]
+      },
+      {
+        "part": "d",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "At the optimum the expected number is $16(0.125)=2$."
+          },
+          {
+            "code": "R1",
+            "text": "Even at this best setting more than 70% of classes need intervention. The mean is a long-run average."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 916
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "At the optimum the probabilities of 0, 1 and 2 invitations are 0.118067, 0.269868 and 0.289144 respectively."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-sp-917",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 917,
+    "title": "A morning of field photography",
+    "subtopic": "Binomial probabilities",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 11,
+    "syllabusCode": "4.8",
+    "examStyle": "extended-response",
+    "stem": "A photographer takes ten pictures in one morning. The whole morning is clear with probability 0.70 and overcast otherwise. Given the weather, the pictures are independently usable with probability 0.85 in clear conditions or 0.45 in overcast conditions. A magazine needs at least eight usable pictures.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the probability that a single picture is usable.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Find the probability of meeting the magazine’s requirement for each weather condition, and hence overall.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "The editor models the ten pictures as independent using the single-picture probability from part (a). Find the resulting probability of meeting the requirement and explain why the two predictions differ.",
+        "marks": 3
+      },
+      {
+        "label": "d",
+        "prompt": "The photographer can instead visit on ten separate mornings with independent weather and take one picture each time. The editor wants at least a 50% chance of success. Recommend a schedule.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Weight the two conditional probabilities by the weather probabilities."
+          },
+          {
+            "code": "A1",
+            "text": "$0.70(0.85)+0.30(0.45)=0.73$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "In each case use $1-P(X\\leq7)$ for the appropriate binomial distribution."
+          },
+          {
+            "code": "A1",
+            "text": "Clear weather gives $X\\sim B(10,0.85)$ and probability $0.820196\\ldots$."
+          },
+          {
+            "code": "A1",
+            "text": "Overcast weather gives $X\\sim B(10,0.45)$ and probability $0.0273918\\ldots$."
+          },
+          {
+            "code": "A1",
+            "text": "The overall probability is $0.70(0.820196\\ldots)+0.30(0.0273918\\ldots)=0.582$ to three significant figures."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $Y\\sim B(10,0.73)$ and calculate $1-P(Y\\leq7)$."
+          },
+          {
+            "code": "A1",
+            "text": "This gives $0.466$, lower than the first prediction."
+          },
+          {
+            "code": "R1",
+            "text": "All pictures share the same weather. One usable picture makes clear weather more likely and raises the chance that another is usable."
+          }
+        ]
+      },
+      {
+        "part": "d",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The independent model applies to the separate visits, as they no longer share one weather outcome."
+          },
+          {
+            "code": "R1",
+            "text": "Use the single morning since $0.582>0.50$ but $0.466<0.50$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 917
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The unconditional mean of 7.3 photos agrees for both models. Only the weather-dependent model gives a success probability of 0.582355."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-sp-918",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 918,
+    "title": "A speed display that rounds",
+    "subtopic": "Normal interval probabilities",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "4.9",
+    "examStyle": "short-response",
+    "stem": "The actual speed $V$ of a passing cyclist is modelled by a normal distribution with mean 50 km/h and standard deviation 6 km/h on a downhill section. A display rounds speed to the nearest whole km/h. It flashes only if the displayed number exceeds 55.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Determine the actual speed boundary for a flash and calculate the probability of a flash.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Given that the display reads 55, find the probability that the actual speed exceeds 55 km/h.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "Explain why this conditional probability is below one half.",
+        "marks": 1
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The smallest flashing display is 56, so the boundary is 55.5 km/h. Ties have probability zero."
+          },
+          {
+            "code": "M1",
+            "text": "Evaluate the upper normal tail at $55.5$ using mean 50 and standard deviation 6."
+          },
+          {
+            "code": "A1",
+            "text": "The probability is $0.179659\\ldots\\approx0.180$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $54.5\\leq V<55.5$ for display 55, with probability $0.0469687\\ldots$."
+          },
+          {
+            "code": "A1",
+            "text": "The relevant overlap is $55<V<55.5$ with probability $0.0226697\\ldots$."
+          },
+          {
+            "code": "A1",
+            "text": "The required ratio is $0.0226697\\ldots/0.0469687\\ldots=0.483$ to three significant figures."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The density falls throughout this interval above the mean, so the upper half has a smaller area than the lower half."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 918
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The probability of a real speed above 55 is 0.202328, which exceeds the flash probability by 0.022670."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-sp-919",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 919,
+    "title": "Setting a filling machine",
+    "subtopic": "Normal interval probabilities",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.9",
+    "examStyle": "short-response",
+    "stem": "A machine fills spice pouches. Fill mass is normal, with standard deviation 4 g. A pouch under 194 g costs 90 cents to refill, one over 207 g costs 35 cents to trim, and all others incur no extra cost. The machine can be set to a mean of 200 g or 201 g.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "At the 200 g setting, find the probabilities of refilling and trimming.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Without further normal probability calculations, explain why both settings give the same proportion needing extra work.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "Find the expected extra cost per pouch at each setting. Recommend a setting and calculate the expected saving for 20000 pouches to the nearest euro, where 100 cents equal one euro.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Evaluate the normal tails below 194 and above 207 with mean 200 and standard deviation 4."
+          },
+          {
+            "code": "A1",
+            "text": "The refill probability is $0.0668072\\ldots$ and the trim probability is $0.0400592\\ldots$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "At 200 g the boundaries are 6 g below and 7 g above the mean. At 201 g these distances reverse."
+          },
+          {
+            "code": "R1",
+            "text": "Normal symmetry and unchanged spread swap the tail probabilities, preserving their sum."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Multiply each tail probability by its associated cost, using unrounded values."
+          },
+          {
+            "code": "A1",
+            "text": "At 200 g, $90(0.0668072\\ldots)+35(0.0400592\\ldots)=7.41472\\ldots$ cents."
+          },
+          {
+            "code": "A1",
+            "text": "At 201 g the swapped probabilities give $5.94358\\ldots$ cents."
+          },
+          {
+            "code": "R1",
+            "text": "Choose 201 g to reduce expected cost by $20000(7.41472\\ldots-5.94358\\ldots)/100\\approx294$ euros."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 919
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The two means reflect across 200.5 g, giving equal rework rates of 0.106866 and an expected saving of 1.47114 cents per pouch."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-sp-920",
+    "subject": "math-ai-sl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-sl-statistics-probability",
+    "number": 920,
+    "title": "Four drones at a light show",
+    "subtopic": "Inverse normal calculations",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "4.9",
+    "examStyle": "extended-response",
+    "stem": "Four drones must remain airborne for an entire performance. The usable flight times are independent and normally distributed with mean 42 minutes and standard deviation 3.5 minutes. A performance succeeds if and only if all four remain airborne until the end.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "If one drone has probability $p$ of completing the show, find the minimum $p$ for the show to succeed with probability at least 0.95. Give six decimal places.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Allowing fractional minutes, find the longest permissible show length. Give your result in minutes to two decimal places.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "The organiser can book only whole minutes. Verify the longest feasible booking by calculating the show success probabilities for two consecutive durations.",
+        "marks": 3
+      },
+      {
+        "label": "d",
+        "prompt": "A colleague proposes using the fifth percentile of one flight time. Evaluate the proposal.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Independence gives $p^4\\geq0.95$."
+          },
+          {
+            "code": "A1",
+            "text": "The minimum is $0.95^{1/4}=0.987259$ to six decimal places."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the lower-tail probability $1-0.95^{1/4}=0.0127415\\ldots$."
+          },
+          {
+            "code": "M1",
+            "text": "Find this quantile by inverse normal with mean 42 and standard deviation 3.5."
+          },
+          {
+            "code": "A1",
+            "text": "The limit is $34.18099\\ldots$, or 34.18 minutes."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "For duration $t$ compute $[1-P(T\\leq t)]^4$ using one flight time $T$."
+          },
+          {
+            "code": "A1",
+            "text": "At 34 and 35 minutes the probabilities are $0.956$ and $0.912$ respectively."
+          },
+          {
+            "code": "R1",
+            "text": "Success probability decreases with duration, so 34 minutes is the longest booking meeting the target."
+          }
+        ]
+      },
+      {
+        "part": "d",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Each drone then completes the show with probability $0.95$, giving $0.95^4=0.81450625$."
+          },
+          {
+            "code": "R1",
+            "text": "The resulting success probability of about 81.5% falls short of the 95% target."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 920
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "At 34 minutes the joint survival probability is 0.956197 and at 35 it is 0.912058."
+    },
+    "status": "published"
+  }
+]

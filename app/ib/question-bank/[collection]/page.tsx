@@ -46,19 +46,27 @@ export default async function QuestionBank({ params, searchParams }: { params: P
   const baseHref = ibCourseHref(pathname, collection.subject, courseLevel);
   const user = await requireIbUser(pathname + (paramsForLogin.size ? "?" + paramsForLogin : ""));
   const [all, slQuestions, hlQuestions] = await Promise.all([getIbQuestions(id, courseLevel), getIbQuestions(id, "sl"), getIbQuestions(id, "hl")]);
-  const subtopics = [...new Set(all.flatMap(ibSubtopicAliases))].sort();
   const isAA = collection.subject.startsWith("math-aa-");
-  const syllabusTopics = isAA
-    ? [...new Set(all.flatMap(q => q.syllabusCode ? [q.syllabusCode] : []))]
+  const isAI = collection.subject.startsWith("math-ai-");
+  const biology = collection.subject === "biology";
+  const seriesKey = isAI ? "applied" : "topical";
+  const series = (biology || isAA || isAI) && single(raw.series) === seriesKey ? seriesKey : "";
+  const seriesSource = isAI ? "AI applied practice" : isAA ? "AA topical adaptation" : "Adapted biology practice (2025 syllabus)";
+  const seriesCount = biology || isAA || isAI ? all.filter(q => q.source.document === seriesSource).length : 0;
+  const applied = series === "applied";
+  const available = applied ? all.filter(q => q.source.document === seriesSource) : all;
+  const subtopics = [...new Set(available.flatMap(ibSubtopicAliases))].sort();
+  const syllabusTopics = isAA || isAI
+    ? [...new Set(available.flatMap(q => q.syllabusCode ? [q.syllabusCode] : []))]
       .sort((a,b)=>a.localeCompare(b,"en",{numeric:true})).map(code=>({code,title:"Syllabus statement"}))
     : ibSyllabusSubtopics(collection.subject, collection.topicId, courseLevel);
-  const groups = ibTopicGroups(collection, all, courseLevel);
-  const legacyGroups = ibLegacyTopicGroups(collection.id, all, courseLevel);
+  const groups = ibTopicGroups(collection, available, courseLevel);
+  const legacyGroups = ibLegacyTopicGroups(collection.id, available, courseLevel);
   const search = single(raw.q).trim().slice(0, 160);
   const chemistry = collection.subject === "chemistry";
   const test = chemistry && /^\d{13}-(10|15|25|40|60)$/.test(single(raw.test)) ? single(raw.test) : "";
   const difficulty = selectedValues(raw.difficulty, chemistry ? ["easy","medium","hard","challenge"] : ["easy", "medium", "hard"]);
-  const calculator = selectedValues(raw.calculator, science ? [] : ["yes", "no"]);
+  const calculator = selectedValues(raw.calculator, science || applied ? [] : ["yes", "no"]);
   // Preserve exact legacy links; applying the form carries them as explicit category choices.
   const subtopic = selectedValues(raw.subtopic, subtopics);
   const syllabus = selectedValues(raw.syllabus, syllabusTopics.map(topic => topic.code));
@@ -76,16 +84,12 @@ export default async function QuestionBank({ params, searchParams }: { params: P
   ];
   const allowedLevels = courseChoice ? courseLevel === "sl" ? [coreLevel] : [coreLevel, "ahl"] : [];
   const level = selectedValues(raw.level, allowedLevels);
-  const allowedStyles = psychology ? psychologyPaperStyles(courseLevel, collection.topicId) : humanities ? courseLevel === "sl" ? ["paper-1", "paper-2"] : ["paper-1", "paper-2", "paper-3"] : collection.subject === "math-aa-hl" || collection.subject === "math-ai-hl" ? ["short-response", "extended-response", "problem-solving"] : ["short-response", "extended-response"];
+  const allowedStyles = psychology ? psychologyPaperStyles(courseLevel, collection.topicId) : humanities ? courseLevel === "sl" ? ["paper-1", "paper-2"] : ["paper-1", "paper-2", "paper-3"] : collection.subject === "math-aa-hl" || (collection.subject === "math-ai-hl" && !applied) ? ["short-response", "extended-response", "problem-solving"] : ["short-response", "extended-response"];
   const style = selectedValues(raw.style, !science || humanities ? allowedStyles : []);
   const allowedTypes = psychology ? ["short-response", "scenario-response", "extended-response", "research-methods", "data-response"] : science && !humanities ? ["multiple-choice", "structured", "data-based"] : [];
   const type = selectedValues(raw.type, allowedTypes);
-  const biology = collection.subject === "biology";
-  const series = (biology || isAA) && single(raw.series) === "topical" ? "topical" : "";
-  const topicalSource = isAA ? "AA topical adaptation" : "Adapted biology practice (2025 syllabus)";
-  const topicalCount = biology || isAA ? all.filter(q => q.source.document === topicalSource).length : 0;
-  const filtered = all.filter(q => {
-    if (series && q.source.document !== topicalSource) return false;
+  const filtered = available.filter(q => {
+    if (series && q.source.document !== seriesSource) return false;
     if (difficulty.length && !difficulty.includes(q.difficulty) && !(difficulty.includes("challenge") && q.subject==="chemistry" && gradeSeven(q))) return false;
     if (!isScienceQuestion(q) && style.length && !style.includes(q.examStyle ?? "")) return false;
     if (calculator.length && !calculator.includes(q.calculator ? "yes" : "no")) return false;
@@ -118,13 +122,13 @@ export default async function QuestionBank({ params, searchParams }: { params: P
 
   return <ExamShell email={user.email} subject={collection.subject} courseLevel={courseLevel} mathsTopicId={collection.topicId} courseLinks={{ sl: filterHref({ course: "sl", level: level.filter(value => value !== "ahl"), syllabus: syllabus.filter(code => slCodes.includes(code)), subtopic: subtopic.filter(title => slQuestions.some(q => q.subtopic === title)), category: categoriesForCourse("sl"), style: slStyles }), hl: filterHref({ course: "hl", category: categoriesForCourse("hl") }) }}>
     <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href={ibHref(collection.subject, "questions", courseLevel)}>Question bank</Link><span>/</span><span>{collection.title}</span></nav>
-    <nav className={styles.themeNav} aria-label={`${courseLabel.replace(/ (SL|HL)$/, "")} ${psychology ? "content areas" : science ? "themes" : "topics"}`}>{IB_COLLECTIONS.filter(item => item.subject === collection.subject && ibTopicVisible(collection.subject, item.topicId, courseLevel)).map(item => <Link key={item.id} href={ibCourseHref("/ib/question-bank/" + item.id, collection.subject, courseLevel)} aria-current={item.id === id ? "page" : undefined}><b>{item.code}</b> {item.title}</Link>)}</nav>
+    <nav className={styles.themeNav} aria-label={`${courseLabel.replace(/ (SL|HL)$/, "")} ${psychology ? "content areas" : science ? "themes" : "topics"}`}>{IB_COLLECTIONS.filter(item => item.subject === collection.subject && ibTopicVisible(collection.subject, item.topicId, courseLevel)).map(item => <Link key={item.id} href={applied ? ibFilterHref("/ib/question-bank/" + item.id, {series}) : ibCourseHref("/ib/question-bank/" + item.id, collection.subject, courseLevel)} aria-current={item.id === id ? "page" : undefined}><b>{item.code}</b> {item.title}</Link>)}</nav>
     <div className={styles.bankHeading}><div><span className={styles.overline}>IB {courseLabel.toUpperCase()} · {psychology ? "CONTENT AREA" : science ? "THEME" : "TOPIC"} {collection.code}</span><h1>{collection.title}{!/[.!?]$/.test(collection.title) ? <span>.</span> : null}</h1><p>{collection.description}</p></div><div className={styles.bankCount}><strong>{all.length}</strong><span>questions</span></div></div>
     <ExamInstructions subject={collection.subject} />
     <p className={styles.filterHint}>Choose one or more options in each filter. Related {psychology ? "content areas" : "subtopics"} are grouped into {groups.length} {psychology ? "content groups" : "study categories"}.</p>
-    {topicalCount > 0 && <nav className={styles.themeNav} aria-label={isAA ? "Mathematics AA question sets" : "Biology question sets"}>
+    {seriesCount > 0 && <nav className={styles.themeNav} aria-label={isAI ? "Mathematics AI question sets" : isAA ? "Mathematics AA question sets" : "Biology question sets"}>
       <Link href={filterHref({series: ""})} aria-current={!series ? "page" : undefined}>All questions · {all.length}</Link>
-      <Link href={filterHref({series: "topical"})} aria-current={series ? "page" : undefined}>{isAA ? "Paper 1 & 2 adaptations" : "Topical adaptations"} · {topicalCount}</Link>
+      <Link href={filterHref({series: seriesKey})} aria-current={series ? "page" : undefined}>{isAI ? "Applied practice" : isAA ? "Paper 1 & 2 adaptations" : "Topical adaptations"} · {seriesCount}</Link>
     </nav>}
     <AutoFilterForm key={collection.id + courseLevel + series} className={`${styles.filters} ${styles.physicsFilters}`} action={pathname}>
       {series && <input type="hidden" name="series" value={series} />}
@@ -137,7 +141,7 @@ export default async function QuestionBank({ params, searchParams }: { params: P
         {humanities ? <><MultiSelectFilter name="style" label="Exam paper" selected={style} allLabel="All papers" options={allowedStyles.map(value => ({ value, label: "Paper " + value.slice(-1) }))} />{psychology ? <MultiSelectFilter name="type" label="Response type" selected={type} allLabel="All response types" options={allowedTypes.map(value => ({ value, label: ({ "short-response": "Short response", "scenario-response": "Scenario response", "extended-response": "Extended response", "research-methods": "Research methods", "data-response": "Data response" } as Record<string, string>)[value] }))} /> : null}</> : <MultiSelectFilter name="type" label="Question type" selected={type} allLabel="All question types" options={[{ value: "multiple-choice", label: chemistry || biology?"Paper 1A · Multiple choice":"Multiple choice" }, { value: "structured", label: chemistry || biology?"Paper 2 · Structured":"Structured" }, { value: "data-based", label: chemistry || biology?"Paper 1B · Data-based":"Data-based" }]} />}
       </> : <>
         <MultiSelectFilter name="style" label="Response style" selected={style} allLabel="All response styles" options={allowedStyles.map(value => ({ value, label: ({ "short-response": "Short response", "extended-response": "Extended response", "problem-solving": "Problem solving" } as Record<string, string>)[value] }))} />
-        <MultiSelectFilter name="calculator" label="Calculator" selected={calculator} allLabel="All questions" options={[{ value: "no", label: "No calculator" }, { value: "yes", label: "Calculator" }]} />
+        {!applied && <MultiSelectFilter name="calculator" label="Calculator" selected={calculator} allLabel="All questions" options={[{ value: "no", label: "No calculator" }, { value: "yes", label: "Calculator" }]} />}
       </>}
       <div className={styles.filterActions}><Link href={baseHref} className={styles.reset}>Reset</Link></div>
     </AutoFilterForm>
@@ -151,7 +155,7 @@ export default async function QuestionBank({ params, searchParams }: { params: P
     <div className={styles.questionList}>{visible.map(question => {
       const q = questionPrompt(question);
       return <article className={styles.questionCard} id={q.id} key={q.id}>
-        <header className={styles.questionHeader}><div><Link href={ibCourseHref("/ib/questions/" + q.id, q.subject, courseLevel)} className={styles.questionNumber}>Question {q.number}</Link><span className={styles.subtopic}>{q.subtopic}{isAA && question.source.document===topicalSource ? (q.calculator ? " · Paper 2 practice" : " · Paper 1 practice") : ""}{question.subject==="biology" && question.source.document==="Adapted biology practice (2025 syllabus)" ? " · Topical adaptation" : ""}{question.subject==="chemistry"?" · "+paperName(question)+(gradeSeven(question)?" · Grade 7":""):""}</span></div><QuestionBadges question={q} /></header>
+        <header className={styles.questionHeader}><div><Link href={ibCourseHref("/ib/questions/" + q.id, q.subject, courseLevel)} className={styles.questionNumber}>Question {q.number}</Link><span className={styles.subtopic}>{q.subtopic}{(q.subject === "math-ai-sl" || q.subject === "math-ai-hl") && question.source.document===seriesSource ? (q.examStyle === "short-response" ? " · Paper 1 practice" : " · Paper 2 practice") : ""}{isAA && question.source.document===seriesSource ? (q.calculator ? " · Paper 2 practice" : " · Paper 1 practice") : ""}{question.subject==="biology" && question.source.document==="Adapted biology practice (2025 syllabus)" ? " · Topical adaptation" : ""}{question.subject==="chemistry"?" · "+paperName(question)+(gradeSeven(question)?" · Grade 7":""):""}</span></div><QuestionBadges question={q} /></header>
         <div className={styles.questionContent}><QuestionBody question={q} /><aside data-chem-timed={test?"yes":undefined} className={styles.questionActions+(q.subject==="chemistry"?" "+chemStyles.chemAside:"")}><Link href={ibCourseHref("/ib/mark-scheme/" + q.id, q.subject, courseLevel)} target="_blank" rel="noopener noreferrer" className={styles.schemeButton}>Mark scheme <span aria-hidden="true">↗</span><span className={styles.srOnly}> for question {q.number} (opens in a new tab)</span></Link><span>Written solution<br />with mark allocations</span>{q.subject==="chemistry"&&<ChemistryAction key={q.id+courseLevel} id={q.id} account={user.id} course={courseLevel} sl={q.level==="sl"} code={q.syllabusCode} mc={q.questionType==="multiple-choice"} />}</aside></div>
       </article>;
     })}</div>

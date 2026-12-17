@@ -111,11 +111,14 @@ const mathsAaSlQuestion = commonQuestion.extend({ ...mathsSlFields,
   id: z.string().regex(/^ib-aasl-(?:na|fn|gt|sp|ca)-\d{3}$/), subject: z.literal("math-aa-sl"),
   collectionId: z.enum(["aa-sl-number-algebra", "aa-sl-functions", "aa-sl-geometry-trigonometry", "aa-sl-statistics-probability", "aa-sl-calculus"]),
 });
-const mathsAiSlQuestion = commonQuestion.extend({ ...mathsSlFields,
+const mathsAiSource = mathsSlFields.source.extend({
+  document: z.enum(["Independent syllabus-authored practice", "AI applied practice"]),
+});
+const mathsAiSlQuestion = commonQuestion.extend({ ...mathsSlFields, source: mathsAiSource,
   id: z.string().regex(/^ib-aisl-(?:na|fn|gt|sp|ca)-\d{3}$/), subject: z.literal("math-ai-sl"), calculator: z.literal(true),
   collectionId: z.enum(["ai-sl-number-algebra", "ai-sl-functions", "ai-sl-geometry-trigonometry", "ai-sl-statistics-probability", "ai-sl-calculus"]),
 });
-const mathsAiHlQuestion = commonQuestion.extend({ ...mathsSlFields,
+const mathsAiHlQuestion = commonQuestion.extend({ ...mathsSlFields, source: mathsAiSource,
   id: z.string().regex(/^ib-aihl-(?:na|fn|gt|sp|ca)-\d{3}$/), subject: z.literal("math-ai-hl"), calculator: z.literal(true), level: z.enum(["sl", "ahl"]),
   examStyle: z.enum(["short-response", "extended-response", "problem-solving"]),
   collectionId: z.enum(["ai-hl-number-algebra", "ai-hl-functions", "ai-hl-geometry-trigonometry", "ai-hl-statistics-probability", "ai-hl-calculus"]),
@@ -215,6 +218,14 @@ export const ibQuestionSchema = z.discriminatedUnion("subject", [mathsQuestion, 
       if (!q.syllabusCode || !q.level || !q.examStyle || q.examStyle === "problem-solving") fail("AA topical practice requires a mapped Paper 1 or 2 question");
     }
     const topicNumber = { "number-algebra": 1, functions: 2, "geometry-trigonometry": 3, "statistics-probability": 4, calculus: 5 }[q.topicId];
+    if ((q.subject === "math-ai-sl" || q.subject === "math-ai-hl") && q.source.document === "AI applied practice") {
+      const [unit, statement] = q.syllabusCode.split(".").map(Number);
+      const slEnd = [0, 8, 6, 6, 11, 8][topicNumber];
+      const hlEnd = [0, 15, 10, 16, 19, 18][topicNumber];
+      const sl = q.subject === "math-ai-sl";
+      if (unit !== topicNumber || (sl ? statement < 1 || statement > slEnd : statement <= slEnd || statement > hlEnd)) fail("AI practice must match its course and topic");
+      if (q.level !== (sl ? "sl" : "ahl")) fail("AI practice has the wrong level");
+    }
     // Legacy HL collections include mixed-topic problems, such as optimisation in geometry.
     if ((q.subject === "math-aa-sl" || q.subject === "math-ai-sl") && q.syllabusCode && !q.syllabusCode.startsWith(topicNumber + ".")) fail("Maths syllabus code must belong to its topic");
     const suffix = q.collectionId === "calculus-1" ? "c1" : q.collectionId === "calculus-2" ? "c2" : ({ "number-algebra": "na", functions: "fn", "geometry-trigonometry": "gt", "statistics-probability": "sp", calculus: "ca" }[q.topicId]);

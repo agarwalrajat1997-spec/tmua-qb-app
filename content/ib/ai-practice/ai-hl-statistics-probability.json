@@ -1,0 +1,1941 @@
+[
+  {
+    "id": "ib-aihl-sp-901",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 901,
+    "title": "Two forms of a safety quiz",
+    "subtopic": "Valid and reliable data collection",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.12",
+    "examStyle": "short-response",
+    "stem": "A workshop wants to measure whether participants can safely operate a lathe. Six participants each take two versions of a written quiz, in random order. Their scores out of 20, in participant order, are $A=(8,10,12,14,16,18)$ and $B=(10,12,14,16,18,20)$. A score of at least 14 passes. In an independent practical assessment only participants 5 and 6 qualify.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Name the reliability check being attempted and calculate the correlation between the two forms.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Calculate the percentage of participants given the same pass or fail decision by the two quizzes. Explain why a perfect correlation is insufficient to establish that the quizzes can be used interchangeably.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "Treat the practical assessment as the external standard. Name the type of validity being investigated and identify which written form agrees more often with this standard.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "This is a parallel-forms reliability check."
+          },
+          {
+            "code": "M1",
+            "text": "Each score satisfies $B=A+2$."
+          },
+          {
+            "code": "A1",
+            "text": "Pearson’s correlation is $+1$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "A passes participants 4 to 6. B passes participants 3 to 6."
+          },
+          {
+            "code": "A1",
+            "text": "Agreement is $5/6=83.3\\%$."
+          },
+          {
+            "code": "R1",
+            "text": "The two-point upward shift preserves the ranking and correlation but changes the decision for participant 3."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "Criterion-related validity."
+          },
+          {
+            "code": "A1",
+            "text": "A agrees for five participants and B for four, so A agrees more often in this sample."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 901
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The approval sets are {4,5,6}, {3,4,5,6} and {5,6}. Exactly one candidate changes written classification, and the practical pass set is a subset of both written sets."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-902",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 902,
+    "title": "Grouping the cycling distances",
+    "subtopic": "Chi-square independence test",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 11,
+    "syllabusCode": "4.12",
+    "examStyle": "extended-response",
+    "stem": "A random sample of 120 independent cycling trips is classified by bicycle type and distance. The four distance bands, in km, are $[0,2)$, $[2,5)$, $[5,10)$ and $[10,\\infty)$. The counts are $(27,18,14,1)$ for conventional bikes and $(13,20,22,5)$ for electric bikes. Before collecting data, the analyst decided to retain as many bands as possible, merging adjacent bands if necessary so that every expected count exceeds 5.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Calculate the expected frequencies under independence for the original table. Explain which bands must be merged under the stated rule.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Use the revised table to test at 5% whether distance band and bicycle type are independent. Include the hypotheses, test statistic, degrees of freedom and $p$-value.",
+        "marks": 6
+      },
+      {
+        "label": "c",
+        "prompt": "An editor writes that electric bicycles make riders travel at least 10 km more frequently. Give two limitations of this interpretation of the test.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Each bicycle type accounts for 60 of 120 trips. The column totals are 40, 38, 36 and 6."
+          },
+          {
+            "code": "A1",
+            "text": "Each row has expected counts $(20,19,18,3)$."
+          },
+          {
+            "code": "R1",
+            "text": "The final column has expected counts 3. It can merge only with its neighbour, producing a single band of at least 5 km."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$H_0$ states that type and revised band are independent. $H_1$ states that they are associated."
+          },
+          {
+            "code": "M1",
+            "text": "The observed rows become $(27,18,15)$ and $(13,20,27)$, each with expected row $(20,19,21)$."
+          },
+          {
+            "code": "M1",
+            "text": "Calculate $2(49/20+1/19+36/21)$."
+          },
+          {
+            "code": "A1",
+            "text": "$\\chi^2=8.434$ with $(2-1)(3-1)=2$ degrees of freedom."
+          },
+          {
+            "code": "A1",
+            "text": "Upper-tail $p=0.0147$."
+          },
+          {
+            "code": "R1",
+            "text": "Reject independence since $0.0147<0.05$. There is evidence of association for the revised bands."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The test used a combined category beginning at 5 km and does not isolate the 10 km threshold."
+          },
+          {
+            "code": "R1",
+            "text": "This is an observational study. Riders planning longer trips might choose electric bicycles, so causation is unsupported."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 902
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The expected rows each sum to 60. The chi-square upper tail with two degrees of freedom is exp(−8.433834586/2), giving 0.014744."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-903",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 903,
+    "title": "Three sockets on a test board",
+    "subtopic": "Fitted-parameter goodness of fit",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 11,
+    "syllabusCode": "4.12",
+    "examStyle": "extended-response",
+    "stem": "Each of 200 independently sampled boards has three sockets. The number of sockets passing a test on a board is $X$. The observed frequencies for $X=0,1,2,3$ are $40,76,58,26$. The manufacturer proposes a binomial model with three trials and one common, unspecified pass probability $p$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "State the hypotheses for a goodness-of-fit test and obtain the estimate of $p$ from all socket results.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Find the four expected frequencies and carry out the test at 5%. Retain full precision when calculating the statistic.",
+        "marks": 5
+      },
+      {
+        "label": "c",
+        "prompt": "A colleague obtains a $p$-value of about 0.101 from the same statistic. Explain this discrepancy. Use the pattern of the counts to suggest one manufacturing feature worth investigating.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$H_0$ states that $X$ follows a binomial distribution with three trials and a common $p$. Under $H_1$ this model does not fit."
+          },
+          {
+            "code": "M1",
+            "text": "The total number passing is $76+2(58)+3(26)=270$."
+          },
+          {
+            "code": "A1",
+            "text": "$\\hat p=270/(3\\times200)=0.45$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "For $k=0,1,2,3$ compute $200\\binom{3}{k}(0.45)^k(0.55)^{3-k}$."
+          },
+          {
+            "code": "A1",
+            "text": "The expected counts are $33.275,81.675,66.825,18.225$."
+          },
+          {
+            "code": "M1",
+            "text": "Compute $\\sum(O-E)^2/E$ with $4-1-1=2$ degrees of freedom since one probability was fitted."
+          },
+          {
+            "code": "A1",
+            "text": "$\\chi^2=6.23581$, giving $p$-value $0.0442$."
+          },
+          {
+            "code": "R1",
+            "text": "Reject the model at 5%. The distribution of passes per board shows evidence of a departure from the fitted binomial."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Three degrees of freedom give $P(\\chi^2_3\\geq 6.23581)=0.100685$."
+          },
+          {
+            "code": "R1",
+            "text": "This treats the socket probability as fixed in advance, overlooking its estimation from these boards."
+          },
+          {
+            "code": "R1",
+            "text": "Both extreme counts exceed expectation. Shared wiring faults or differences in quality between boards could make sockets on the same board tend to pass or fail together."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 903
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Both expected and observed counts sum to 200 and produce 270 socket passes. The four chi-square contributions are 1.35915, 0.39431, 1.16544 and 3.31691."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-904",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 904,
+    "title": "Dosing a greenhouse crop",
+    "subtopic": "Nonlinear least-squares regression",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.13",
+    "examStyle": "short-response",
+    "stem": "A greenhouse tests seven nutrient concentrations $x=0,1,2,3,4,5,6$ grams per litre. The corresponding crop yields $y$ in kilograms per plot are $15,26,36,40,39,33,22$. The dosing pump can be set only in steps of 0.5 grams per litre within the tested range.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Fit a quadratic least-squares regression of $y$ on $x$. Give coefficients to four significant figures and retain unrounded values for subsequent calculations.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "The manager requires a predicted yield of at least 34 kg per plot. Find the least and greatest permitted pump settings that meet this requirement.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "Decide which available setting maximises the predicted yield. Support your answer numerically.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Fit $y=ax^2+bx+c$ to all seven pairs using technology."
+          },
+          {
+            "code": "A1",
+            "text": "$y=-2.381x^2+15.64x+14.17$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve the fitted quadratic equal to 34."
+          },
+          {
+            "code": "A1",
+            "text": "Intersections occur at $x=1.71617\\ldots$ and $4.85383\\ldots$."
+          },
+          {
+            "code": "R1",
+            "text": "The curve opens downwards, so eligible settings lie between the roots, inclusive."
+          },
+          {
+            "code": "A1",
+            "text": "The smallest setting is 2.0 and the largest is 4.5 grams per litre."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The continuous maximum is at $-b/(2a)=3.285$."
+          },
+          {
+            "code": "A1",
+            "text": "The parabola is symmetric about this point. The nearest setting is 3.5 grams per litre, so it gives the highest predicted yield."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 904
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The exact least-squares coefficients are −50/21, 219/14 and 85/6. The model yields 39.667 at 3 and 39.75 at 3.5 grams per litre."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-905",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 905,
+    "title": "Timing a packing team",
+    "subtopic": "Nonlinear model comparison investigation",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 12,
+    "syllabusCode": "4.13",
+    "examStyle": "extended-response",
+    "stem": "A packing supervisor studies how the time $y$ in minutes to finish a batch depends on the number $x$ of workers. For $x=1,2,3,4,5,6,7$, the observed times are $31,20,16,13,11,10,9$ minutes. A power model $P(x)=ax^b$ is proposed. A second model, derived from a separate workflow study, is $W(x)=3.5+42/(x+0.5)$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Obtain the power model using linear regression of $\\ln y$ on $\\ln x$. Give $a$ and $b$ to four significant figures.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Using unrounded coefficients, compare the models by the sum of squared residuals on the original time scale for the seven observations.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "The supervisor needs predictions for larger teams. Two further observations, excluded from fitting, give 8.5 minutes for 8 workers and 7.5 minutes for 10 workers. For these two observations calculate the largest absolute error of each model and recommend a model for teams of 8 to 10.",
+        "marks": 5
+      },
+      {
+        "label": "d",
+        "prompt": "The batch must spend at least 3.5 minutes on a conveyor, regardless of the team size. Which model respects this restriction for all positive team sizes? Justify your answer.",
+        "marks": 1
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $\\ln y=\\ln a+b\\ln x$ with the seven transformed pairs."
+          },
+          {
+            "code": "A1",
+            "text": "The slope gives $b=-0.6372$."
+          },
+          {
+            "code": "A1",
+            "text": "Exponentiating the intercept gives $a=31.26$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "For each model sum $(y_i-\\widehat y_i)^2$ in minutes squared, using the original values."
+          },
+          {
+            "code": "A1",
+            "text": "For $P$, the sum is $0.358\\,\\text{min}^2$."
+          },
+          {
+            "code": "A1",
+            "text": "For $W$, the sum is $0.648\\,\\text{min}^2$. On this criterion $P$ fits more closely."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The predictions of $P$ are 8.31005 and 7.20869 minutes."
+          },
+          {
+            "code": "A1",
+            "text": "The larger absolute error of $P$ is $0.291$ minutes."
+          },
+          {
+            "code": "M1",
+            "text": "The predictions of $W$ are 8.44118 and 7.50000 minutes."
+          },
+          {
+            "code": "A1",
+            "text": "The larger absolute error of $W$ is $0.0588$ minutes."
+          },
+          {
+            "code": "R1",
+            "text": "Recommend $W$ on this evidence because it gives the smaller worst error in the intended range. Only two new observations are available, so further checks would be useful."
+          }
+        ]
+      },
+      {
+        "part": "d",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "$W(x)>3.5$ for all positive $x$. Since $b<0$, $P(x)$ tends to zero and eventually falls below 3.5."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 905
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The power coefficients are 31.26234216 and −0.63716533. At 10 workers the workflow forecast is exactly 7.5 minutes and the power forecast misses by 0.291313 minutes."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-906",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 906,
+    "title": "A repeating storage cycle",
+    "subtopic": "Nonlinear least-squares regression",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.13",
+    "examStyle": "short-response",
+    "stem": "A reservoir follows a repeating 24-hour operating schedule. For $t=0,3,6,9,12,15,18,21$ hours after midnight the recorded volumes $V$, in thousands of cubic metres, are $12,10,11,15,21,23,22,17$. The engineers propose $S(t)=16.5-6.5\\cos(\\pi(t-3)/12)$, with angles in radians. A cubic regression on the same data has a residual sum of squares of 1.91.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the residual at $t=9$ for model $S$, using observed minus predicted. Interpret its sign.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Calculate the sum of squared residuals for $S$. Which model fits the observed day more closely by this criterion?",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "Obtain the cubic regression using technology. Use both models to forecast the volume at 03:00 on the following day. Recommend one for that time and explain your choice.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$S(9)=16.5-6.5\\cos(\\pi/2)=16.5$."
+          },
+          {
+            "code": "A1",
+            "text": "The residual is $15-16.5=-1.5$, so the model overestimates the stored volume by 1500 cubic metres."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Sum $[V_i-S(t_i)]^2$ over all eight pairs, without rounding the predictions."
+          },
+          {
+            "code": "A1",
+            "text": "$SS_{\\rm res}=4.15$ in squared volume units."
+          },
+          {
+            "code": "R1",
+            "text": "The cubic has the smaller sum, $1.91<4.15$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Fitting $V=at^3+bt^2+ct+d$ gives approximately $V=-0.0118780t^3+0.343074t^2-1.74339t+12.0758$."
+          },
+          {
+            "code": "A1",
+            "text": "At $t=27$ the cubic predicts $-18.7$ while $S(27)=10$, in thousands of cubic metres."
+          },
+          {
+            "code": "R1",
+            "text": "Choose $S$ because the cubic gives an impossible negative volume and $S$ respects the daily repetition."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 906
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The sinusoidal residuals at 3 and 15 hours are zero. The 24-hour shift leaves S unchanged. The cubic forecast at 27 hours is −18.690476."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-907",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 907,
+    "title": "Restoring a deleted observation",
+    "subtopic": "Random variables and variance",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.14",
+    "examStyle": "short-response",
+    "stem": "A random sample contains nine shell lengths measured in millimetres. One record is accidentally deleted. For the remaining eight lengths the software reports mean $30.5$ and variance $25.25$ using divisor 8. A separate, accurate record gives the mean of all nine as $30.0$. You may use $\\frac{1}{n}\\sum (x_i-\\bar x)^2=\\frac{1}{n}\\sum x_i^2-\\bar x^2$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the deleted length.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Recover the sum of the squares of the eight retained lengths. Then find the unbiased estimate of the population variance using all nine lengths.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "The equipment is recalibrated so that each original length $x$ is replaced by $1.02x-0.4$. Find the resulting unbiased variance estimate.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Subtract the total for eight from the original total, $9(30)-8(30.5)$."
+          },
+          {
+            "code": "A1",
+            "text": "The deleted length is 26 mm."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "For eight lengths use $25.25=\\sum x_i^2/8-30.5^2$."
+          },
+          {
+            "code": "A1",
+            "text": "The retained sum of squares is $8(25.25+30.5^2)=7644$."
+          },
+          {
+            "code": "M1",
+            "text": "Restore $26^2$ and centre about the nine-item mean. The total squared deviation is $7644+26^2-9(30)^2=220$."
+          },
+          {
+            "code": "A1",
+            "text": "Divide by $9-1$ to obtain $27.5\\,\\text{mm}^2$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "A constant shift changes no deviations, while multiplying lengths by 1.02 multiplies squared deviations by $1.02^2$."
+          },
+          {
+            "code": "A1",
+            "text": "$27.5(1.02)^2=28.611\\,\\text{mm}^2$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 907
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The eight lengths 21, 26, 29, 31, 31, 32, 36, 38 reproduce the summaries. Restoring another 26 gives a corrected sum of squared deviations of 220."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-908",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 908,
+    "title": "A missing confidence label",
+    "subtopic": "Known-SD confidence interval",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.16",
+    "examStyle": "short-response",
+    "stem": "A laboratory report gives a symmetric two-sided confidence interval $(47.6,52.4)$ mg for the population mean mass of a sample type. The label showing the confidence level is missing. These endpoints are exact. The interval used 36 independent observations from a normal population with known standard deviation 7.2 mg.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Recover the sample mean and standard error.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Determine the confidence level of the reported interval. Give your answer as a percentage to two decimal places.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "A certification scheme requires the entire 99% two-sided interval from this sample to be inside the range 47 to 53 mg. Does the sample qualify?",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The midpoint gives $\\bar x=(47.6+52.4)/2=50.0$ mg."
+          },
+          {
+            "code": "A1",
+            "text": "The standard error is $7.2/\\sqrt{36}=1.2$ mg."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The margin is 2.4 mg, giving standard normal critical value $2.4/1.2=2$."
+          },
+          {
+            "code": "M1",
+            "text": "Find the central probability $P(-2<Z<2)$ for $Z\\sim N(0,1)$."
+          },
+          {
+            "code": "A1",
+            "text": "$0.9544997\\ldots$ gives $95.45\\%$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the 0.995 standard normal quantile $2.57583$ to obtain $50\\pm2.57583(1.2)$."
+          },
+          {
+            "code": "A1",
+            "text": "The interval is approximately $(46.909,53.091)$ mg."
+          },
+          {
+            "code": "R1",
+            "text": "It extends beyond both limits, so certification cannot be granted."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 908
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The original interval has half-width equal to two standard errors. The 99% half-width is 3.090995 mg, which exceeds the permitted 3 mg."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-909",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 909,
+    "title": "Timing the same operators twice",
+    "subtopic": "t confidence interval",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "4.16",
+    "examStyle": "extended-response",
+    "stem": "Eight randomly selected operators complete a task using both a standard and a modified tool, with order randomised. In operator order the standard times in seconds are $(45,42,39,54,48,41,47,51)$ and the modified times are $(44,38,40,52,41,41,43,46)$. Assume the time savings are independent between operators and normally distributed with unknown variance.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Define the saving as standard time minus modified time. Calculate the sample mean and sample standard deviation of the savings.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Construct a 95% two-sided confidence interval for the population mean saving. Explain why the observations should be kept in pairs.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "A production plan counts on a mean saving of at least 30 minutes per 1000 tasks. Convert the interval to minutes per 1000 tasks and decide whether the whole interval supports this plan.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Form the paired savings $(1,4,-1,2,7,0,4,5)$ seconds."
+          },
+          {
+            "code": "A1",
+            "text": "The mean saving is $22/8=2.75$ seconds."
+          },
+          {
+            "code": "A1",
+            "text": "The sample standard deviation is $s=2.71241\\ldots$ seconds."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use a $t$ interval with $8-1=7$ degrees of freedom on the savings."
+          },
+          {
+            "code": "M1",
+            "text": "$2.75\\pm2.36462(2.71241/\\sqrt8)$."
+          },
+          {
+            "code": "A1",
+            "text": "The interval is $(0.482,5.02)$ seconds, to three significant figures."
+          },
+          {
+            "code": "R1",
+            "text": "The same operator uses both tools. Taking differences compares like with like and allows for operator-specific speed."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Multiply both unrounded endpoints by $1000/60$."
+          },
+          {
+            "code": "A1",
+            "text": "The interval is approximately $(8.04,83.6)$ minutes per 1000 tasks."
+          },
+          {
+            "code": "R1",
+            "text": "No. The lower endpoint is well below 30 minutes, even though the estimated mean saving is $45.8$ minutes per 1000 tasks."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 909
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The savings sum to 22 and their squares sum to 112, giving sample variance 51.5/7. The transformed bounds are 8.03954 and 83.6271 minutes."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-910",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 910,
+    "title": "Choosing an inspection plan",
+    "subtopic": "Binomial hypothesis tests",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 12,
+    "syllabusCode": "4.18",
+    "examStyle": "extended-response",
+    "stem": "A warehouse flags a scanner for servicing when too few independent scans succeed. It tests $H_0:p=0.80$ against $H_1:p<0.80$, where $p$ is the success probability. Plan A uses 25 trials and flags the scanner if at most 16 succeed. Plan B uses 40 trials and flags the scanner if at most 27 succeed. Each trial costs 5 credits. Either plan must have a false alarm probability below 5%.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "For each plan, calculate the probability of a Type I error. State whether each plan meets the false alarm requirement.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "For a scanner with $p=0.60$, determine the probability that each plan fails to flag it. Name this type of error.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "For scanners with $p=0.60$, each missed fault costs an additional $C$ credits. All other costs are ignored. Find the range of $C$ for which plan B has the smaller expected total cost per scanner. Give the break-even value to the nearest credit.",
+        "marks": 3
+      },
+      {
+        "label": "d",
+        "prompt": "Explain why this calculation alone does not give the cheaper policy for a fleet containing both healthy and faulty scanners.",
+        "marks": 1
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Under $H_0$, use $X_A\\sim\\mathrm{B}(25,0.80)$ and $X_B\\sim\\mathrm{B}(40,0.80)$."
+          },
+          {
+            "code": "A1",
+            "text": "$P(X_A\\leq16)=0.0468$."
+          },
+          {
+            "code": "A1",
+            "text": "$P(X_B\\leq27)=0.0432$."
+          },
+          {
+            "code": "R1",
+            "text": "Both probabilities are below 0.05, so both plans meet the requirement."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use success probability 0.60 and complement each lower tail, retaining the given cut-offs."
+          },
+          {
+            "code": "A1",
+            "text": "Plan A gives $P(X_A\\geq17)=0.273531\\ldots$."
+          },
+          {
+            "code": "A1",
+            "text": "Plan B gives $P(X_B\\geq28)=0.128510\\ldots$."
+          },
+          {
+            "code": "A1",
+            "text": "Failing to flag this scanner is a Type II error."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Plan A costs $125+0.273531\\ldots C$ in expectation and B costs $200+0.128510\\ldots C$."
+          },
+          {
+            "code": "M1",
+            "text": "B costs less if $(0.273531\\ldots-0.128510\\ldots)C>75$."
+          },
+          {
+            "code": "A1",
+            "text": "$C>517.16\\ldots$ credits, with a break-even value of 517 credits to the nearest credit. Accept $C\\geq518$ for integer costs."
+          }
+        ]
+      },
+      {
+        "part": "d",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The cost comparison assumes all scanners have $p=0.60$. A fleet comparison also needs the proportions in each condition and any costs of unnecessary servicing."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 910
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Direct binomial sums give miss probabilities 0.27353145 and 0.12850968. At C = 1200 the respective expected costs are 453.24 and 354.21 credits."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-911",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 911,
+    "title": "Blending two harvests",
+    "subtopic": "Random variables and variance",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "4.14",
+    "examStyle": "extended-response",
+    "stem": "The independent annual yields $X$ and $Y$ of two crops have means 42 and 40 tonnes per hectare and standard deviations 6 and 9 tonnes per hectare respectively. A farm plants a fraction $w$ of its area with crop X and the rest with crop Y. Its yield per hectare is $Z=wX+(1-w)Y$, where $0\\leq w\\leq1$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find expressions in $w$ for the mean and variance of $Z$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Find the value of $w$ that minimises the standard deviation and the corresponding expected yield.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "The farm now requires an expected yield of at least 41.6 tonnes per hectare. Find the minimum standard deviation under this constraint and justify your choice of planting fraction.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$E(Z)=42w+40(1-w)=40+2w$."
+          },
+          {
+            "code": "M1",
+            "text": "Square the weights in the variance sum because the yields are independent."
+          },
+          {
+            "code": "A1",
+            "text": "$\\operatorname{Var}(Z)=36w^2+81(1-w)^2$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Minimise the variance $117w^2-162w+81$ by graph or the vertex formula."
+          },
+          {
+            "code": "A1",
+            "text": "$w=162/234=9/13$ is inside the allowed interval."
+          },
+          {
+            "code": "A1",
+            "text": "The expected yield is $40+18/13\\approx41.4$ tonnes per hectare."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $40+2w\\geq41.6$ to get $w\\geq0.8$."
+          },
+          {
+            "code": "R1",
+            "text": "The variance increases to the right of $9/13$, so the best feasible choice is $w=0.8$."
+          },
+          {
+            "code": "M1",
+            "text": "Substitute to obtain $\\sqrt{36(0.8)^2+81(0.2)^2}$."
+          },
+          {
+            "code": "A1",
+            "text": "The minimum standard deviation is $5.13$ tonnes per hectare."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 911
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Completing the square gives variance 117(w − 9/13)² + 324/13, so the unconstrained minimum SD is about 4.9923."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-912",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 912,
+    "title": "A shared cutting error",
+    "subtopic": "Random variables and variance",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.14",
+    "examStyle": "short-response",
+    "stem": "The length error in millimetres of strip $i$ from one batch is $X_i=C+E_i$. The machine setting error $C$ is common to every strip in the batch. The individual errors $E_i$ are mutually independent, identically distributed and independent of $C$. All errors have mean zero. The variance of one strip’s error is 25 mm$^2$. The variance of the sum of the errors of two strips from the same batch is 68 mm$^2$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find $\\operatorname{Var}(C)$ and $\\operatorname{Var}(E_i)$.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "A frame uses five strips end to end from the same batch. Find the standard deviation of its total length error.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "Explain the advantage of taking one strip from each of five independent batches, using a calculation.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Let the two variances be $c$ and $e$. Independence gives $c+e=25$."
+          },
+          {
+            "code": "M1",
+            "text": "Write $X_1+X_2=2C+E_1+E_2$."
+          },
+          {
+            "code": "A1",
+            "text": "Hence $4c+2e=68$."
+          },
+          {
+            "code": "A1",
+            "text": "Solving gives $c=9$ and $e=16$ in square millimetres."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The error is $5C+\\sum_{i=1}^{5}E_i$, with variance $25(9)+5(16)=305$."
+          },
+          {
+            "code": "A1",
+            "text": "The standard deviation is $\\sqrt{305}\\approx17.5$ mm."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "Independent batches give a standard deviation of $\\sqrt{5(25)}\\approx11.2$ mm."
+          },
+          {
+            "code": "R1",
+            "text": "The shared error no longer accumulates five times in the same direction, reducing the spread."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 912
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Covariance implicit in the two-strip total is (68 − 50)/2 = 9, leaving individual variance 16."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-913",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 913,
+    "title": "Splitting repair costs",
+    "subtopic": "Discrete expectation and variance",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.14",
+    "examStyle": "short-response",
+    "stem": "A courier estimates the daily damage bill $X$ in euros as shown. Under contract A the courier pays the first EUR 20 of the bill, or the entire bill if smaller. Under contract B the courier pays only the amount above EUR 20, plus a fixed daily fee $f$ even if no damage occurs. There are no other charges. You may use $\\operatorname{Var}(Y)=E(Y^2)-[E(Y)]^2$.\n\n| $x$ | 0 | 8 | 20 | 50 |\n| --- | --- | --- | --- | --- |\n| $P(X=x)$ | 0.55 | 0.25 | 0.15 | 0.05 |",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the fee $f$ for which the expected daily costs are equal.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "At this fee, choose the contract with lower variance. Justify your choice.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "The courier cannot pay more than EUR 25 on any day. Does this change the decision?",
+        "marks": 1
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The A payments are $0,8,20,20$ and the B payments before the fee are $0,0,0,30$."
+          },
+          {
+            "code": "A1",
+            "text": "The mean under A is $8(0.25)+20(0.20)=6$ euros."
+          },
+          {
+            "code": "A1",
+            "text": "The mean under B is $30(0.05)+f=1.5+f$, giving $f=4.50$ euros."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the second moment less the squared mean for each variable."
+          },
+          {
+            "code": "A1",
+            "text": "Under A, variance is $64(0.25)+400(0.20)-6^2=60$ in squared euros."
+          },
+          {
+            "code": "A1",
+            "text": "Under B, the fixed fee leaves variance unchanged at $900(0.05)-1.5^2=42.75$ in squared euros."
+          },
+          {
+            "code": "R1",
+            "text": "Choose B for its smaller variance."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "Yes. B can cost EUR 34.50, whereas A caps daily cost at EUR 20. Only A meets this condition."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 913
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Mean A and mean B before the fee sum to 7.50 euros, the original expected bill."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-914",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 914,
+    "title": "Clearance in a sliding joint",
+    "subtopic": "Linear combinations of normal variables",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "4.15",
+    "examStyle": "extended-response",
+    "stem": "The inside width $X$ of a channel and the width $Y$ of a slider are independent and normal, in millimetres. Their respective means are 104 and 100 and standard deviations are 0.25 and 0.45. A joint fits if the clearance $X-Y$ lies between 3 and 5 mm.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the distribution of the clearance and the probability of a fit.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "Only the slider standard deviation can change. Find its largest value $\\sigma$ for which at least 98% of joints fit. Give four decimal places.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "The machine accepts only increments of 0.01 mm. Recommend the largest permissible setting. Explain the risk in rounding to the nearest increment.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The difference is normal with mean $104-100=4$ and variance $0.25^2+0.45^2$."
+          },
+          {
+            "code": "A1",
+            "text": "$X-Y\\sim N(4,0.265)$ with second parameter the variance."
+          },
+          {
+            "code": "M1",
+            "text": "Evaluate the normal probability between 3 and 5 with standard deviation $\\sqrt{0.265}$."
+          },
+          {
+            "code": "A1",
+            "text": "The probability is $0.947932\\ldots\\approx0.948$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "Symmetry places 1% in each tail at the limiting value. More spread reduces the central probability."
+          },
+          {
+            "code": "M1",
+            "text": "With the 99th standard normal percentile $2.3263479\\ldots$, set $1=2.3263479\\ldots\\sqrt{0.25^2+\\sigma^2}$."
+          },
+          {
+            "code": "A1",
+            "text": "Solving gives $\\sigma=\\sqrt{1/(2.3263479\\ldots)^2-0.25^2}$."
+          },
+          {
+            "code": "A1",
+            "text": "The limit is $0.3497$ mm to four decimal places."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The largest feasible setting is $0.34$ mm."
+          },
+          {
+            "code": "R1",
+            "text": "Rounding to $0.35$ mm exceeds the limit. Its fit probability is about $0.979926$, below $0.98$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 914
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The largest possible slider standard deviation is about 0.349683 mm. Setting it to 0.35 mm gives probability 0.9799255."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-915",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 915,
+    "title": "Closing the trail before dusk",
+    "subtopic": "Central limit theorem",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.15",
+    "examStyle": "short-response",
+    "stem": "A crew inspects consecutive trail sections. Individual inspection times are positive, independent and identically distributed, with a right-skewed distribution of mean 14.5 minutes and standard deviation 9 minutes. The crew has 1700 minutes of inspection time over several days. Let $S_n$ be the total time for $n$ sections.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Give a suitable approximate distribution for $S_n$ for large $n$. Justify your answer.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Estimate the maximum number of sections that can be planned with at least a 95% probability of finishing. Show how you identified the boundary.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "A storm may slow every inspection in the same valley. Identify a model assumption at risk and explain one consequence.",
+        "marks": 1
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Independent times give mean $14.5n$ and variance $81n$ for the sum."
+          },
+          {
+            "code": "R1",
+            "text": "The central limit theorem gives approximate normality for this large sum, even though the individual times are skewed."
+          },
+          {
+            "code": "A1",
+            "text": "$S_n$ is approximately $N(14.5n,81n)$ with second parameter the variance."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Search for the largest integer $n$ with normal probability below 1700 of at least $0.95$, using standard deviation $9\\sqrt n$."
+          },
+          {
+            "code": "A1",
+            "text": "For $n=106$, the probability is about $0.961$."
+          },
+          {
+            "code": "A1",
+            "text": "For $n=107$, it is about $0.945$."
+          },
+          {
+            "code": "R1",
+            "text": "Choose 106. Adding another positive inspection time cannot improve the chance of finishing."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "Weather can make times positively dependent, so summing individual variances may understate the variability of total time."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 915
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The 95th percentile at n = 106 is approximately 1689.4 minutes. At n = 107 it exceeds 1700 minutes."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-916",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 916,
+    "title": "A staggered swimming start",
+    "subtopic": "Linear combinations of normal variables",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "4.15",
+    "examStyle": "short-response",
+    "stem": "For two swimmers, independent finishing times from their own starts are $A\\sim N(75,3^2)$ and $B\\sim N(71,2^2)$ in seconds. A starts first and B starts $h$ seconds later. Start delays must be whole numbers of seconds. Assume a delay does not change either swimming time.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the distribution of $D=A-B$ and express the event that A wins in terms of $D$ and $h$.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Find the smallest permitted delay giving A at least a 40% chance of winning. Justify the integer choice.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "At this delay, calculate the probability that the swimmers finish within two seconds of one another.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The difference is normal with mean $75-71$ and variance $3^2+2^2$."
+          },
+          {
+            "code": "A1",
+            "text": "$D\\sim N(4,13)$ with variance 13, and A wins if $D<h$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Calculate the 40th percentile of $N(4,13)$ using standard deviation $\\sqrt{13}$, or check consecutive integers."
+          },
+          {
+            "code": "A1",
+            "text": "The percentile is $3.08654\\ldots$ seconds."
+          },
+          {
+            "code": "R1",
+            "text": "Use $h=4$ seconds as 3 gives only $0.391$ whereas 4 gives $0.500$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Require $|D-4|\\leq2$, or $2\\leq D\\leq6$."
+          },
+          {
+            "code": "A1",
+            "text": "Evaluating the normal interval probability gives $0.420900\\ldots\\approx0.421$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 916
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The continuous threshold for a 40% chance is 3.08654 seconds, between the two tested settings."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-917",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 917,
+    "title": "Recovering a missing fleet report",
+    "subtopic": "Markov chains",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 6,
+    "syllabusCode": "4.19",
+    "examStyle": "short-response",
+    "stem": "A bicycle fleet is distributed across three stations. The column vector $s_t$ gives the probabilities of a bicycle being at A, B and C, in that order, at hour $t$. The model is $s_{t+1}=Ts_t$, with $T=\\begin{pmatrix}0.60&0.20&0.10\\\\0.30&0.50&0.20\\\\0.10&0.30&0.70\\end{pmatrix}$. Treat all reported probabilities as exact.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "The opening report is lost but $s_2=(0.303,0.326,0.371)^{\\mathsf T}$. Recover $s_0$ and state the predicted proportion at B after one hour.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "On a different day a report gives $(0.32,0.46,0.22)^{\\mathsf T}$ one hour after opening. Determine whether any opening distribution could give this report under the same model.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $T^2s_0=s_2$ or calculate $(T^2)^{-1}s_2$."
+          },
+          {
+            "code": "A1",
+            "text": "$s_0=(0.45,0.20,0.35)^{\\mathsf T}$."
+          },
+          {
+            "code": "A1",
+            "text": "$Ts_0=(0.345,0.305,0.350)^{\\mathsf T}$, so 30.5% are predicted at B."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Apply $T^{-1}$ to the proposed report, or solve the three simultaneous equations."
+          },
+          {
+            "code": "A1",
+            "text": "The unique opening vector would be $(10/35,27/35,-2/35)^{\\mathsf T}$."
+          },
+          {
+            "code": "R1",
+            "text": "Its C probability is negative. No valid opening distribution gives this report, even though the report itself sums to one."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 917
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The matrix determinant is 0.14. Two transitions from (0.45, 0.20, 0.35) give (0.303, 0.326, 0.371)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-918",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 918,
+    "title": "Visiting a wetland refuge",
+    "subtopic": "Three-state Markov investigation",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "4.19",
+    "examStyle": "extended-response",
+    "stem": "A tagged bird moves daily among a marsh M, a lake L and a refuge R. Each evening it occupies one location. In order M, L, R its column transition matrix is $T=\\begin{pmatrix}0.50&0.30&0.20\\\\0.30&0.40&0.35\\\\0.20&0.30&0.45\\end{pmatrix}$. On evening zero it is in M.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the probability that the bird is in R on evening three.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "To track birds that have never visited R, keep only paths through M and L. Write down the two-by-two matrix $Q$ obtained by deleting the R row and column. Explain why its columns should not be rescaled to sum to one.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "Find the probability that the first visit to R occurs on evening three.",
+        "marks": 3
+      },
+      {
+        "label": "d",
+        "prompt": "Given that the bird visited R on at least one of evenings one to three, find the probability that it is outside R on evening three.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Compute $T^3(1,0,0)^{\\mathsf T}$."
+          },
+          {
+            "code": "A1",
+            "text": "The vector is $(0.348,0.348,0.304)^{\\mathsf T}$, giving $0.304$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$Q=\\begin{pmatrix}0.50&0.30\\\\0.30&0.40\\end{pmatrix}$."
+          },
+          {
+            "code": "R1",
+            "text": "The missing mass represents birds visiting R. Rescaling would discard the probability of leaving the tracked group."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The probabilities for still unvisited paths ending at M and L on evening two are $Q^2(1,0)^{\\mathsf T}=(0.34,0.27)^{\\mathsf T}$."
+          },
+          {
+            "code": "M1",
+            "text": "Multiply each by its one-step probability of reaching R and add."
+          },
+          {
+            "code": "A1",
+            "text": "$0.34(0.20)+0.27(0.30)=0.149$."
+          }
+        ]
+      },
+      {
+        "part": "d",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$Q^3(1,0)^{\\mathsf T}=(0.251,0.210)^{\\mathsf T}$, giving probability $1-0.461=0.539$ of any visit."
+          },
+          {
+            "code": "A1",
+            "text": "The probability of visiting but being outside on evening three is $0.539-0.304=0.235$."
+          },
+          {
+            "code": "A1",
+            "text": "The conditional probability is $0.235/0.539\\approx0.436$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 918
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Survival outside R through evenings one, two and three has probability 0.800, 0.610 and 0.461 respectively. The first-visit probabilities sum to 0.539."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-919",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 919,
+    "title": "Day and night on a charging dock",
+    "subtopic": "Two-state Markov investigation",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 11,
+    "syllabusCode": "4.19",
+    "examStyle": "extended-response",
+    "stem": "At dawn and dusk a portable battery is classified as ready or low. The daytime and overnight column transition matrices in that order of states are $D=\\begin{pmatrix}0.85&0.35\\\\0.15&0.65\\end{pmatrix}$ and $N=\\begin{pmatrix}0.40&0.20\\\\0.60&0.80\\end{pmatrix}$ respectively. This cycle repeats.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Form the transition matrix from dawn to the next dawn. Explain the order of multiplication.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Find the exact long-run probabilities that a battery is ready at dawn and at dusk.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "A technician selects a long-run inspection time randomly, with dawn and dusk equally likely. Find the probability of a ready battery. Given that it is ready, find the probability the inspection was at dusk.",
+        "marks": 3
+      },
+      {
+        "label": "d",
+        "prompt": "The technician wants to forecast all future dawn inspections starting from the mixed ready probability. Explain the problem with this choice.",
+        "marks": 1
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "For a dawn vector $s$, dusk has vector $Ds$ and the next dawn has vector $N(Ds)$."
+          },
+          {
+            "code": "M1",
+            "text": "Multiply $ND$."
+          },
+          {
+            "code": "A1",
+            "text": "$ND=\\begin{pmatrix}0.37&0.27\\\\0.63&0.73\\end{pmatrix}$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Let the dawn probability be $a$. Solve $a=0.37a+0.27(1-a)$."
+          },
+          {
+            "code": "A1",
+            "text": "$0.90a=0.27$, so $a=0.30$."
+          },
+          {
+            "code": "M1",
+            "text": "Apply the daytime transition to the dawn distribution."
+          },
+          {
+            "code": "A1",
+            "text": "Dusk readiness is $0.85(0.30)+0.35(0.70)=0.50$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The ready probability is $(0.30+0.50)/2=0.40$."
+          },
+          {
+            "code": "M1",
+            "text": "The probability of dusk and ready together is $0.50(0.50)=0.25$."
+          },
+          {
+            "code": "A1",
+            "text": "The conditional probability is $0.25/0.40=0.625$."
+          }
+        ]
+      },
+      {
+        "part": "d",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The mixed probability 0.40 describes randomly timed inspections. Dawn inspections use 0.30 in the long run because the two half-day transitions differ."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 919
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Applying the daytime map to 0.30 gives 0.50 and applying the night map to 0.50 returns 0.30."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-sp-920",
+    "subject": "math-ai-hl",
+    "topicId": "statistics-probability",
+    "collectionId": "ai-hl-statistics-probability",
+    "number": 920,
+    "title": "Simplifying a queue model",
+    "subtopic": "Markov chains",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "4.19",
+    "examStyle": "short-response",
+    "stem": "An attraction records visitors every five minutes as waiting W, riding R or outside O. Its column transition matrix in this order is $T=\\begin{pmatrix}0.60&0.25&0.20\\\\0.25&0.60&0.40\\\\0.15&0.15&0.40\\end{pmatrix}$. A dashboard groups W and R into a single state called In. State O becomes Out.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Explain why the probability of moving from In to Out does not depend on the waiting and riding proportions within In. Draw the resulting two-state transition diagram, including self-transitions.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "A visitor is currently inside. Find the probability that they are outside after 15 minutes.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "A new policy changes the R column to $(0.25,0.45,0.30)^{\\mathsf T}$. Show numerically why a single fixed exit probability for In can no longer work for every mix of visitors.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "Both W and R have probability 0.15 of moving to O. Every mix within In therefore has the same exit probability."
+          },
+          {
+            "code": "A1",
+            "text": "Draw In to Out with probability 0.15 and In to itself with 0.85."
+          },
+          {
+            "code": "A1",
+            "text": "Draw Out to In with probability $0.20+0.40=0.60$ and Out to itself with 0.40."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $\\begin{pmatrix}0.85&0.60\\\\0.15&0.40\\end{pmatrix}^3(1,0)^{\\mathsf T}$."
+          },
+          {
+            "code": "A1",
+            "text": "The second component is $0.196875$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Compare two possible mixes, for example all waiting and all riding."
+          },
+          {
+            "code": "A1",
+            "text": "All waiting gives 0.15, whereas all riding now gives 0.30."
+          },
+          {
+            "code": "R1",
+            "text": "The same dashboard state can now give different exit probabilities. The hidden mix is needed."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 920
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Three transitions from W give (0.399, 0.404125, 0.196875). The reduced chain gives 0.196875 outside."
+    },
+    "status": "published",
+    "markSchemeDiagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 475 166\"><path d=\"M 102 65 C 8 -9, 8 146, 102 101 M 373 65 C 467 -9, 467 146, 373 101\" fill=\"none\" stroke=\"#334f66\" stroke-width=\"2\"/><line x1=\"161\" x2=\"314\" y1=\"66\" y2=\"66\" stroke=\"#334f66\" stroke-width=\"2\"/><line x1=\"314\" x2=\"161\" y1=\"100\" y2=\"100\" stroke=\"#334f66\" stroke-width=\"2\"/><path d=\"M 314 66 l -11 -6 v12 z M 161 100 l 11 -6 v12 z M 102 101 l -13 0 l 5 10 z M 373 101 l 13 0 l -5 10 z\" fill=\"#334f66\"/><circle cx=\"130\" cy=\"83\" r=\"34\" fill=\"#def2f3\" stroke=\"#334f66\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"83\" r=\"34\" fill=\"#fae6d9\" stroke=\"#334f66\" stroke-width=\"2\"/><text x=\"130\" y=\"89\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">In</text><text x=\"345\" y=\"89\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">Out</text><text x=\"237\" y=\"51\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">0.15</text><text x=\"237\" y=\"125\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">0.60</text><text x=\"60\" y=\"32\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">0.85</text><text x=\"416\" y=\"32\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172e44\">0.40</text></svg>"
+  }
+]

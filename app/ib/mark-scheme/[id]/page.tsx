@@ -43,6 +43,9 @@ export default async function MarkScheme({ params, searchParams }: { params: Pro
         </section>)}
         <QuestionDiagram svg={q.markSchemeDiagramSvg} url={q.markSchemeDiagramUrl} caption={`Worked solution diagram for question ${q.number}`} credit={q.markSchemeDiagramCaption} />
         {q.subject==="chemistry"&&examiner(q).map(note=><p key={note} className={styles.markNote}>{note}</p>)}
+        {(q.subject === "math-ai-sl" || q.subject === "math-ai-hl") && q.source.document === "AI applied practice" && <p className={styles.markNote}>
+          AI {q.subject === "math-ai-sl" ? "SL" : "HL"} practice · {q.syllabusCode} · Show the model or calculator inputs and keep full precision until the final step.
+        </p>}
         {(q.subject === "math-aa-sl" || q.subject === "math-aa-hl") && "paper" in q.source && <p className={styles.markNote}>
           AA {q.subject === "math-aa-sl" ? "SL" : "HL"} practice · {q.syllabusCode} · Adapted from the AA HL Paper {q.source.paper} collection, PDF page {q.source.page}. The worked solution and marks apply to this version.
         </p>}

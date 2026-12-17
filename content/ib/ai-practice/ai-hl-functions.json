@@ -1,0 +1,1311 @@
+[
+  {
+    "id": "ib-aihl-fn-901",
+    "subject": "math-ai-hl",
+    "topicId": "functions",
+    "collectionId": "ai-hl-functions",
+    "number": 901,
+    "title": "Operating ranges on a coating line",
+    "subtopic": "Composite functions in context",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "2.7",
+    "examStyle": "short-response",
+    "stem": "A valve setting $x$ from 0 to 9 produces a flow $F(x)=16-(x-4)^2/2$ litres per minute. A coating model $C(f)=2\\sqrt{f-8}$ gives thickness in millimetres, but is certified only for flows $8\\le f\\le14$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Obtain $(C\\circ F)(x)$ and find the whole set of settings covered by the certification.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "The valve is initially set to 7. Find the closest certified setting giving thickness 4 mm.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "Explain why checking only that the composite formula gives a real value is insufficient.",
+        "marks": 1
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$(C\\circ F)(x)=2\\sqrt{8-(x-4)^2/2}$."
+          },
+          {
+            "code": "M1",
+            "text": "Impose $8\\le16-(x-4)^2/2\\le14$."
+          },
+          {
+            "code": "A1",
+            "text": "This gives $4\\le(x-4)^2\\le16$."
+          },
+          {
+            "code": "A1",
+            "text": "The settings are $[0,2]\\cup[6,8]$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $2\\sqrt{f-8}=4$, giving $f=12$."
+          },
+          {
+            "code": "A1",
+            "text": "The settings are $4\\pm\\sqrt8$, so the closer one is $4+\\sqrt8$ or about $6.83$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "For example, $x=4$ gives a real thickness but the flow of 16 exceeds the certified maximum."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 901
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The four domain boundaries give flows 8, 14, 14, 8. Both preimages of 4 mm have flow 12."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-fn-902",
+    "subject": "math-ai-hl",
+    "topicId": "functions",
+    "collectionId": "ai-hl-functions",
+    "number": 902,
+    "title": "Reversing a lens on an optical bench",
+    "subtopic": "Composite and inverse functions",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 11,
+    "syllabusCode": "2.7",
+    "examStyle": "extended-response",
+    "stem": "In an optical model an object at distance $x>120$ mm from a lens forms a sharp image on the opposite side at distance $f(x)=120x/(x-120)$ mm. The lens thickness is negligible.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Show algebraically that $f^{-1}=f$ and explain its physical meaning.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "The rail can accommodate at most 540 mm between object and screen. Find the complete interval of feasible object distances.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "Magnification is $f(x)/x$. Find the range of magnifications on this rail and explain why both endpoints are attainable.",
+        "marks": 3
+      },
+      {
+        "label": "d",
+        "prompt": "Find the object distance for unit magnification and hence the unused rail length at that setting.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Rearrange $y(x-120)=120x$ to give $x(y-120)=120y$."
+          },
+          {
+            "code": "A1",
+            "text": "Then $x=120y/(y-120)$ and the range of $f$ is $(120,\\infty)$ since $f(x)=120+14400/(x-120)$."
+          },
+          {
+            "code": "R1",
+            "text": "The inverse has the same rule and domain, so exchanging object and screen preserves focus."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Require $x+120x/(x-120)\\le540$ with $x>120$."
+          },
+          {
+            "code": "A1",
+            "text": "This reduces to $x^2-540x+64800\\le0$."
+          },
+          {
+            "code": "A1",
+            "text": "The roots are 180 and 360, giving $180\\le x\\le360$ mm."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the decreasing function $120/(x-120)$ on the feasible interval."
+          },
+          {
+            "code": "A1",
+            "text": "The range is $[0.5,2]$."
+          },
+          {
+            "code": "R1",
+            "text": "At either extreme the pair of distances is 180 and 360 mm in opposite orders, using exactly 540 mm."
+          }
+        ]
+      },
+      {
+        "part": "d",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $120/(x-120)=1$, giving $x=240$ mm."
+          },
+          {
+            "code": "A1",
+            "text": "Both distances equal 240 mm, leaving $540-480=60$ mm unused."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 902
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Direct composition simplifies to $f(f(x))=x$. The endpoint magnifications are reciprocals and the fixed point is 240 mm."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-fn-903",
+    "subject": "math-ai-hl",
+    "topicId": "functions",
+    "collectionId": "ai-hl-functions",
+    "number": 903,
+    "title": "Recovering light levels from an image file",
+    "subtopic": "Inverse and restricted domain",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "2.7",
+    "examStyle": "short-response",
+    "stem": "A camera converts a relative light level $x\\in[0,1]$ into $g(x)=255\\sqrt{x}$, then rounds to the nearest integer, rounding halves up. The file stores only that integer.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the inverse of the unrounded rule and its domain.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "A file contains the integer 160. Determine the exact interval of possible light levels.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "An engineer claims that increasing the stored integer from 80 to 160 doubles the width of the possible light-level interval. Evaluate the claim and explain why the same formula for width fails at 255.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Rearrange $y=255\\sqrt{x}$ for non-negative $y$."
+          },
+          {
+            "code": "A1",
+            "text": "$g^{-1}(y)=(y/255)^2$ for $0\\le y\\le255$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $159.5\\le g(x)<160.5$."
+          },
+          {
+            "code": "A1",
+            "text": "As $g$ is increasing, $(159.5/255)^2\\le x<(160.5/255)^2$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "For an interior code $n$ the width is $((n+0.5)^2-(n-0.5)^2)/255^2$."
+          },
+          {
+            "code": "A1",
+            "text": "This equals $2n/255^2$, so doubling from 80 to 160 does double the width."
+          },
+          {
+            "code": "R1",
+            "text": "The upper endpoint at code 255 is capped at $x=1$, truncating the interval."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 903
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "At code 160 the bounds are about 0.391238 and 0.396159. Their difference is $320/65025$."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-fn-904",
+    "subject": "math-ai-hl",
+    "topicId": "functions",
+    "collectionId": "ai-hl-functions",
+    "number": 904,
+    "title": "Reconstructing a reversed audio envelope",
+    "subtopic": "Composite transformations",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "2.8",
+    "examStyle": "extended-response",
+    "stem": "The graph shows the envelope $f(t)$ of an eight-second audio clip. An editor plays the clip backwards at twice the original speed, starting at clock time $t=3$ seconds. The editor then multiplies each envelope value by a positive factor and adds a fixed offset. The resulting envelope $g$ ranges from 1 to 4.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find a formula for $g(t)$ in terms of $f$, including the clock-time domain.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Find the time of the maximum of $g$ and give the interval of its horizontal section.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "A second editor adds the same offset before applying the same vertical scale factor. For how long is this second version strictly above 2?",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Original time decreases from 8 to 0 at two seconds per clock second, giving $8-2(t-3)$."
+          },
+          {
+            "code": "A1",
+            "text": "The vertical scale factor is $(4-1)/6=1/2$ with offset 1."
+          },
+          {
+            "code": "A1",
+            "text": "$g(t)=1+\\frac12 f(14-2t)$ on $3\\le t\\le7$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Map each source time $u$ to $t=(14-u)/2$."
+          },
+          {
+            "code": "A1",
+            "text": "The maximum at $u=2$ moves to $t=6$ s."
+          },
+          {
+            "code": "A1",
+            "text": "The horizontal section $5\\le u\\le6$ maps to $4\\le t\\le4.5$ s."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The second version is $\\frac12(f(14-2t)+1)$, requiring $f(u)>3$."
+          },
+          {
+            "code": "A1",
+            "text": "On the rising segment $f=3$ at $u=1$."
+          },
+          {
+            "code": "A1",
+            "text": "On the falling segment $6-\\frac43(u-2)=3$ gives $u=4.25$."
+          },
+          {
+            "code": "A1",
+            "text": "The duration is $(4.25-1)/2=1.625$ s."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 904
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The transformed vertices in time order are $(3,1),(4,2),(4.5,2),(6,4),(7,1)$. The second version lowers each by 0.5."
+    },
+    "status": "published",
+    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 355\" role=\"img\" aria-label=\"Amplitude against Source time (s)\"><rect width=\"680\" height=\"355\" fill=\"white\"/><g font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#172f4f\"><path d=\"M68.0 48V298\" stroke=\"#d2dee9\"/><text x=\"68.0\" y=\"318\" text-anchor=\"middle\">0</text><path d=\"M138.0 48V298\" stroke=\"#d2dee9\"/><text x=\"138.0\" y=\"318\" text-anchor=\"middle\">1</text><path d=\"M208.0 48V298\" stroke=\"#d2dee9\"/><text x=\"208.0\" y=\"318\" text-anchor=\"middle\">2</text><path d=\"M278.0 48V298\" stroke=\"#d2dee9\"/><text x=\"278.0\" y=\"318\" text-anchor=\"middle\">3</text><path d=\"M348.0 48V298\" stroke=\"#d2dee9\"/><text x=\"348.0\" y=\"318\" text-anchor=\"middle\">4</text><path d=\"M418.0 48V298\" stroke=\"#d2dee9\"/><text x=\"418.0\" y=\"318\" text-anchor=\"middle\">5</text><path d=\"M488.0 48V298\" stroke=\"#d2dee9\"/><text x=\"488.0\" y=\"318\" text-anchor=\"middle\">6</text><path d=\"M558.0 48V298\" stroke=\"#d2dee9\"/><text x=\"558.0\" y=\"318\" text-anchor=\"middle\">7</text><path d=\"M628.0 48V298\" stroke=\"#d2dee9\"/><text x=\"628.0\" y=\"318\" text-anchor=\"middle\">8</text><path d=\"M68 298.0H628\" stroke=\"#d2dee9\"/><text x=\"56\" y=\"303.0\" text-anchor=\"end\">0</text><path d=\"M68 262.2857142857143H628\" stroke=\"#d2dee9\"/><text x=\"56\" y=\"267.2857142857143\" text-anchor=\"end\">1</text><path d=\"M68 226.57142857142856H628\" stroke=\"#d2dee9\"/><text x=\"56\" y=\"231.57142857142856\" text-anchor=\"end\">2</text><path d=\"M68 190.85714285714286H628\" stroke=\"#d2dee9\"/><text x=\"56\" y=\"195.85714285714286\" text-anchor=\"end\">3</text><path d=\"M68 155.14285714285714H628\" stroke=\"#d2dee9\"/><text x=\"56\" y=\"160.14285714285714\" text-anchor=\"end\">4</text><path d=\"M68 119.42857142857142H628\" stroke=\"#d2dee9\"/><text x=\"56\" y=\"124.42857142857142\" text-anchor=\"end\">5</text><path d=\"M68 83.71428571428572H628\" stroke=\"#d2dee9\"/><text x=\"56\" y=\"88.71428571428572\" text-anchor=\"end\">6</text><path d=\"M68 48.0H628\" stroke=\"#d2dee9\"/><text x=\"56\" y=\"53.0\" text-anchor=\"end\">7</text><path d=\"M68 48V298H628\" fill=\"none\" stroke=\"#172f4f\" stroke-width=\"2\"/><text x=\"348\" y=\"344\" text-anchor=\"middle\">Source time (s)</text><text x=\"16\" y=\"30\">Amplitude</text><path d=\"M292 25h34\" stroke=\"#006761\" stroke-width=\"3\" /><text fill=\"#006761\" x=\"335\" y=\"30\">Envelope</text><polyline points=\"68.0,298.0 208.0,83.71428571428572 418.0,226.57142857142856 488.0,226.57142857142856 628.0,298.0\" stroke=\"#006761\" fill=\"none\" stroke-width=\"3\" /><circle cx=\"68.0\" cy=\"298.0\" r=\"4\" fill=\"#006761\"/><circle cx=\"208.0\" cy=\"83.71428571428572\" r=\"4\" fill=\"#006761\"/><circle cx=\"418.0\" cy=\"226.57142857142856\" r=\"4\" fill=\"#006761\"/><circle cx=\"488.0\" cy=\"226.57142857142856\" r=\"4\" fill=\"#006761\"/><circle cx=\"628.0\" cy=\"298.0\" r=\"4\" fill=\"#006761\"/></g></svg>"
+  },
+  {
+    "id": "ib-aihl-fn-905",
+    "subject": "math-ai-hl",
+    "topicId": "functions",
+    "collectionId": "ai-hl-functions",
+    "number": 905,
+    "title": "Retiming a water release",
+    "subtopic": "Graph transformations",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 6,
+    "syllabusCode": "2.8",
+    "examStyle": "short-response",
+    "stem": "A pump releases water at a rate $f(t)$ litres per minute for $0\\le t\\le30$, with peak rate 48 and total volume 900 litres. Its graph is stretched horizontally by a factor $p$ about the vertical axis and vertically by a factor $q$ about the horizontal axis. Both factors are positive. The new release starts at minute 12.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Write the new rate in terms of $f,p,q$ and state the time interval.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Explain why releasing the same total volume requires $pq=1$.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "The peak must be at most 32 litres per minute and the release must end by minute 60. Find every possible $p$ for the same total volume.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The original time is $(t-12)/p$."
+          },
+          {
+            "code": "A1",
+            "text": "$g(t)=qf((t-12)/p)$ on $12\\le t\\le12+30p$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "R1",
+            "text": "The area under the rate graph gives volume, and each width is multiplied by $p$ and height by $q$."
+          },
+          {
+            "code": "A1",
+            "text": "Thus $900pq=900$, giving $pq=1$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $48/p\\le32$ and $12+30p\\le60$."
+          },
+          {
+            "code": "A1",
+            "text": "The joint interval is $1.5\\le p\\le1.6$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 905
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The limiting durations are 45 and 48 minutes with peaks 32 and 30 respectively, and both use the same volume."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-fn-906",
+    "subject": "math-ai-hl",
+    "topicId": "functions",
+    "collectionId": "ai-hl-functions",
+    "number": 906,
+    "title": "When to staff a registration desk",
+    "subtopic": "Logistic investigation",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "2.9",
+    "examStyle": "extended-response",
+    "stem": "The cumulative number of completed registrations after $t$ days is modelled by $N(t)=1200/(1+e^{-0.4(t-8)})$ for $0\\le t\\le16$. A support team works a single four-day shift, beginning at the start of a whole day $s$, where $s\\in\\{0,1,\\ldots,12\\}$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Show that $N(8-u)+N(8+u)=1200$ whenever both arguments lie in the domain. Interpret this result in relation to the limiting total in the formula.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Determine the start day that captures the largest increase in registrations. Give the increase to the nearest whole registration.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "A three-person team can handle 115 registrations per day. Unused capacity cannot be carried forward. Decide whether the total shift capacity and each individual day’s capacity are sufficient.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Write the sum as $1200/(1+e^{0.4u})+1200/(1+e^{-0.4u})$."
+          },
+          {
+            "code": "A1",
+            "text": "Multiply numerator and denominator of the second fraction by $e^{0.4u}$ to obtain a common denominator and a sum of 1200."
+          },
+          {
+            "code": "R1",
+            "text": "The registrations completed $u$ days before day 8 equal the shortfall from 1200 at $u$ days after day 8."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $D(s)=N(s+4)-N(s)$, evaluating at integer starts from 0 through 12."
+          },
+          {
+            "code": "A1",
+            "text": "For $s=0$ to 6 the approximate differences are 155, 209, 272, 339, 398, 441 and 456, with the later values in reverse order or equivalent technology evidence."
+          },
+          {
+            "code": "A1",
+            "text": "The maximum is at $s=6$, with approximately $828-372=456$ registrations."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The total capacity $4(115)=460$ exceeds the predicted total increase."
+          },
+          {
+            "code": "M1",
+            "text": "Find $N(t+1)-N(t)$ for $t=6,7,8,9$."
+          },
+          {
+            "code": "A1",
+            "text": "The individual increases are about $110,118,118,110$."
+          },
+          {
+            "code": "R1",
+            "text": "The two middle days both exceed 115, so daily capacity is insufficient even though the total is enough."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 906
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The central four-day gain is $827.9694-372.0306=455.9388$ and each of the two middle days adds about 118.425."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-fn-907",
+    "subject": "math-ai-hl",
+    "topicId": "functions",
+    "collectionId": "ai-hl-functions",
+    "number": 907,
+    "title": "Where to install a wind sensor",
+    "subtopic": "Natural logarithmic model",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "2.9",
+    "examStyle": "short-response",
+    "stem": "Over heights $10\\le h\\le90$ metres a wind profile is modelled by $v(h)=a+b\\ln h$ in metres per second, with $b>0$. The endpoint speeds are 6.1 and 10.1 metres per second. A sensor should record the arithmetic mean of these two speeds.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Determine $a$ and $b$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "A technician proposes placing the sensor at height 50 m. Calculate the reading predicted there and assess the proposal.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "Find the required height and explain why the same height would still work if $a$ and $b$ changed but the aim remained to match the mean of the new endpoint speeds.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Subtract the endpoint equations to obtain $4=b\\ln9$."
+          },
+          {
+            "code": "A1",
+            "text": "$b=4/\\ln9\\approx1.82$."
+          },
+          {
+            "code": "A1",
+            "text": "$a=6.1-(4/\\ln9)\\ln10\\approx1.91$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $6.1+(4/\\ln9)\\ln5$."
+          },
+          {
+            "code": "A1",
+            "text": "The reading would be $9.03$ m/s, exceeding the target of $8.10$ m/s."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Require $\\ln h=(\\ln10+\\ln90)/2$."
+          },
+          {
+            "code": "A1",
+            "text": "$h=\\sqrt{10(90)}=30$ m."
+          },
+          {
+            "code": "R1",
+            "text": "The additive constant cancels and both sides divide by the same non-zero $b$, so only the two endpoint heights matter."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 907
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The height ratios $30/10$ and $90/30$ are both 3, so the two predicted speed differences must match."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-fn-908",
+    "subject": "math-ai-hl",
+    "topicId": "functions",
+    "collectionId": "ai-hl-functions",
+    "number": 908,
+    "title": "A fading display with two pigments",
+    "subtopic": "Half-life model",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "2.9",
+    "examStyle": "short-response",
+    "stem": "After a light is switched off, two pigments contribute independently to the brightness of a screen. Their initial contributions are 80 and 40 units, with half-lives of 4 and 8 minutes respectively. Assume exponential decay and additive brightness.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Write a rule for total brightness $B(t)$ after $t$ minutes and determine when the contributions are equal.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Find the time for the total to fall to half its initial value.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "A designer treats your answer as a fixed half-life for the entire display. Test the claim numerically at twice that time and explain the discrepancy.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$B(t)=80(1/2)^{t/4}+40(1/2)^{t/8}$."
+          },
+          {
+            "code": "M1",
+            "text": "Set the two terms equal, giving $2(1/2)^{t/8}=1$."
+          },
+          {
+            "code": "A1",
+            "text": "They are equal at 8 minutes, each contributing 20 units."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $B(t)=60$, for example by setting $u=2^{-t/8}$, so $80u^2+40u=60$."
+          },
+          {
+            "code": "A1",
+            "text": "$u=(\\sqrt{13}-1)/4$ or equivalent numerical solution, giving $t=4.95$ minutes."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Calculate $B(2t)$ using the unrounded first halving time."
+          },
+          {
+            "code": "A1",
+            "text": "The result is about $31.4$ units, above the 30 units implied by a constant half-life."
+          },
+          {
+            "code": "R1",
+            "text": "The more slowly decaying pigment makes up an increasing share, so the fractional loss over a fixed interval decreases."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 908
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "At 4 and 5 minutes the totals are about 68.28 and 59.57. At 8 minutes each pigment has faded to 20 units."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-fn-909",
+    "subject": "math-ai-hl",
+    "topicId": "functions",
+    "collectionId": "ai-hl-functions",
+    "number": 909,
+    "title": "Staggering two ventilation cycles",
+    "subtopic": "Sinusoidal parameters",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "2.9",
+    "examStyle": "extended-response",
+    "stem": "Two ventilation units draw $A(t)=30+12\\sin(\\pi(t-4)/12)$ and $B(t)=22+8\\sin(\\pi(t-12)/12)$ kilowatts, where $t$ is hours after midnight and $0\\le t\\le24$. A controller may delay the second cycle by $d$ hours by replacing 12 inside $t-12$ by $12+d$, with $0\\le d\\le12$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the times of the two separate maxima before any delay. Determine the maximum combined demand before the change and the time at which it occurs.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "By considering the instant when A is greatest, show that the maximum combined demand can never be less than 56 kW.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "Determine a delay that attains this lower bound. Justify that the combined demand does not exceed 56 kW at any other time.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the first positive sine peak at an argument of $\\pi/2$, allowing a full period."
+          },
+          {
+            "code": "A1",
+            "text": "The separate peaks are at $t=10$ and $t=18$."
+          },
+          {
+            "code": "M1",
+            "text": "Find the maximum of $A+B$ over $[0,24]$."
+          },
+          {
+            "code": "A1",
+            "text": "It is $62.6$ kW at $t=12.7$ hours approximately."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "At $t=10$, A draws 42 kW and B can never draw less than $22-8=14$ kW."
+          },
+          {
+            "code": "R1",
+            "text": "The combined demand at this instant is at least 56 kW, so the daily maximum must be at least as large."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Arrange for the peak times to differ by half a cycle, so $18+d-10=12$."
+          },
+          {
+            "code": "A1",
+            "text": "$d=4$ hours."
+          },
+          {
+            "code": "R1",
+            "text": "The sine arguments now differ by $\\pi$, so the sine terms have opposite signs."
+          },
+          {
+            "code": "A1",
+            "text": "The total becomes $52+4\\sin(\\pi(t-4)/12)$, whose maximum is exactly 56 kW."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 909
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Before delay the amplitude of the sum about 52 is $\\sqrt{12^2+8^2+2(12)(8)\\cos(2\\pi/3)}=\\sqrt{112}$."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-fn-910",
+    "subject": "math-ai-hl",
+    "topicId": "functions",
+    "collectionId": "ai-hl-functions",
+    "number": 910,
+    "title": "A drone approaches a height limit",
+    "subtopic": "Piecewise model investigation",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "2.9",
+    "examStyle": "short-response",
+    "stem": "A drone flight simulator requests the height $H(t)=4+12t-t^2$ metres for $0\\le t\\le12$ seconds. The automatic limiter follows the requested height whenever it is at most 31 m and holds the drone at 31 m otherwise. The simulated actual height is $P(t)$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Write $P$ as a piecewise function with all intervals specified.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "The controller records a single sample every 0.5 s including both endpoints. How many samples equal 31 m?",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "The limit is increased so the actual height equals the new limit for exactly four seconds. Determine the new limit.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $4+12t-t^2=31$."
+          },
+          {
+            "code": "A1",
+            "text": "The intersections occur at $t=3,9$ and the request exceeds 31 between them."
+          },
+          {
+            "code": "A1",
+            "text": "$P(t)=4+12t-t^2$ for $0\\le t<3$ or $9<t\\le12$, and $P(t)=31$ for $3\\le t\\le9$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Count the half-second steps over 6 seconds, including the first reading."
+          },
+          {
+            "code": "A1",
+            "text": "There are $6/0.5+1=13$ samples."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "By symmetry the four-second interval is $[4,8]$."
+          },
+          {
+            "code": "A1",
+            "text": "$H(4)=4+48-16=36$ m, the new limit."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 910
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The form $40-(t-6)^2$ gives plateau lengths $2\\sqrt{40-31}=6$ and $2\\sqrt{40-36}=4$."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-fn-911",
+    "subject": "math-ai-hl",
+    "topicId": "functions",
+    "collectionId": "ai-hl-functions",
+    "number": 911,
+    "title": "Scaling the vibration of a stretched cord",
+    "subtopic": "Log-log linearization",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "2.10",
+    "examStyle": "extended-response",
+    "stem": "A laboratory changes the vibrating length $x$ of a cord, in metres, and measures frequency $f$ in hertz. The laboratory tests the model $f=ax^b$.\n\n| $x$ | 1 | 2 | 4 | 8 | 16 |\n|---|---|---|---|---|---|\n| $f$ | 16.1 | 11.0 | 8.2 | 5.5 | 4.0 |",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Using linear regression of $\\log_{10}f$ on $\\log_{10}x$, find $a$ and $b$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "A second laboratory records length $z$ in centimetres. Without refitting, find the new power model and the new intercept on a base-10 log-log graph. Explain why the fitted slope is unchanged.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "An assistant uses the first laboratory's coefficients with the numerical length in centimetres. Determine the factor by which the prediction must be multiplied to correct it. Does the factor depend on the length?",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use log-transformed pairs from all five columns."
+          },
+          {
+            "code": "A1",
+            "text": "The fitted line is $\\log_{10}f=1.203003-0.501798\\log_{10}x$ approximately."
+          },
+          {
+            "code": "A1",
+            "text": "$b\\approx-0.502$ and $a=10^{1.203003}\\approx16.0$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Substitute $x=z/100$ to obtain $f=a100^{-b}z^b$."
+          },
+          {
+            "code": "A1",
+            "text": "Using unrounded parameters, $f\\approx160.916z^{-0.501798}$."
+          },
+          {
+            "code": "A1",
+            "text": "The new intercept is $\\log_{10}a-2b\\approx2.21$."
+          },
+          {
+            "code": "R1",
+            "text": "Changing the length unit adds 2 to each horizontal coordinate on the log-log graph, leaving all differences unchanged."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Form the ratio $a(z/100)^b/(az^b)$."
+          },
+          {
+            "code": "A1",
+            "text": "The correction factor is $100^{-b}\\approx10.1$."
+          },
+          {
+            "code": "R1",
+            "text": "The $z^b$ terms cancel, so it does not depend on length."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 911
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "At 4 m and 400 cm both correct rules give about 7.96 Hz. Using 400 in the metre rule gives only about 0.789 Hz."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-fn-912",
+    "subject": "math-ai-hl",
+    "topicId": "functions",
+    "collectionId": "ai-hl-functions",
+    "number": 912,
+    "title": "Tracing a change of filter",
+    "subtopic": "Semi-log exponential interpretation",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "2.10",
+    "examStyle": "short-response",
+    "stem": "On a semi-log plot the horizontal axis gives time $t$ in hours and the vertical coordinate is $y=\\log_{10}C$, where $C$ is the concentration of dye in milligrams per litre. The graph consists of two straight segments through $(0,3),(4,2.6),(10,1.4)$. A new filter is fitted at $t=4$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Calculate the two gradients and give a formula for $C$ in terms of $t$ on each section.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "The technician claims the percentage removed each hour has doubled. Evaluate the claim.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "Assuming the first trend would otherwise have continued, by what factor is the predicted concentration at hour 10 larger without the change?",
+        "marks": 1
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $(2.6-3)/4$ and $(1.4-2.6)/6$."
+          },
+          {
+            "code": "A1",
+            "text": "The gradients are $-0.1$ and $-0.2$."
+          },
+          {
+            "code": "A1",
+            "text": "$C=10^{3-0.1t}$ for $0\\le t\\le4$ and $C=10^{2.6-0.2(t-4)}$ for $4\\le t\\le10$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Convert the gradients into hourly factors $10^{-0.1}$ and $10^{-0.2}$."
+          },
+          {
+            "code": "A1",
+            "text": "The percentage removals are $20.6\\%$ and $36.9\\%$ approximately."
+          },
+          {
+            "code": "R1",
+            "text": "The second is less than twice the first. Doubling the magnitude of the gradient squares the fraction remaining."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The ratio is $10^{2.0-1.4}=10^{0.6}\\approx3.98$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 912
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The two rules both give $10^{2.6}$ at hour 4. The actual and counterfactual final concentrations are approximately 25.12 and 100."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-fn-913",
+    "subject": "math-ai-hl",
+    "topicId": "functions",
+    "collectionId": "ai-hl-functions",
+    "number": 913,
+    "title": "Combining the noise of several machines",
+    "subtopic": "Linearisation and model evaluation",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "2.10",
+    "examStyle": "short-response",
+    "stem": "A sound level $L$ in decibels is related to a dimensionless intensity $I$ by $L=10\\log_{10}I$. Independent intensities add. At a fixed measurement point the background level is 84 dB. Each identical machine, measured alone without background noise, produces 76 dB.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the ratio of the background intensity to that of one machine.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "The hall sets a maximum combined level of 88 dB at this point. Find the greatest number of machines that can run at once.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "The background intensity is halved. A supervisor expects the allowable number of machines to double. Test this prediction.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $I=10^{L/10}$."
+          },
+          {
+            "code": "A1",
+            "text": "The ratio is $10^{8.4-7.6}\\approx6.31$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Require $10^{8.4}+n10^{7.6}\\le10^{8.8}$."
+          },
+          {
+            "code": "A1",
+            "text": "$n\\le(10^{8.8}-10^{8.4})/10^{7.6}=9.539\\ldots$."
+          },
+          {
+            "code": "A1",
+            "text": "At most 9 machines can run."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $(10^{8.8}-0.5(10^{8.4}))/10^{7.6}=12.694\\ldots$."
+          },
+          {
+            "code": "A1",
+            "text": "Only 12 machines can run, fewer than 18, because the intensity limit stays fixed."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 913
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "With the original background, nine and ten machines give about 87.85 and 88.12 dB respectively."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-fn-914",
+    "subject": "math-ai-hl",
+    "topicId": "functions",
+    "collectionId": "ai-hl-functions",
+    "number": 914,
+    "title": "Estimating a ceiling from three readings",
+    "subtopic": "Logistic models",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "2.9",
+    "examStyle": "extended-response",
+    "stem": "An expanding patch of vegetation has area $A(t)=L/(1+Ce^{-kt})$ square metres, where $t$ is time in months and $L,C,k$ are positive. Treat the measured areas $A(0)=300$, $A(2)=600$, $A(4)=900$ as exact.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Let $Y(t)=1/A(t)$. Express $Y$ in terms of $L,C,k,t$ and show that $\\frac{Y(4)-Y(2)}{Y(2)-Y(0)}=e^{-2k}$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Hence determine $k,C,L$.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "A surveyor predicts a further 300 square metres of growth in the next two months. Evaluate this prediction numerically and explain why the previous equal increases do not establish a linear model.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$Y(t)=1/L+(C/L)e^{-kt}$."
+          },
+          {
+            "code": "M1",
+            "text": "The first difference is $(C/L)(e^{-2k}-1)$ and the next is $(C/L)e^{-2k}(e^{-2k}-1)$."
+          },
+          {
+            "code": "R1",
+            "text": "Cancelling the common non-zero factors leaves $e^{-2k}$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $(1/900-1/600)/(1/600-1/300)=1/3$."
+          },
+          {
+            "code": "A1",
+            "text": "$k=(\\ln3)/2\\approx0.549$ per month."
+          },
+          {
+            "code": "M1",
+            "text": "Use $L=300(1+C)=600(1+C/3)$."
+          },
+          {
+            "code": "A1",
+            "text": "$C=3$ and $L=1200$ square metres."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Compute $A(6)=1200/(1+3/27)$."
+          },
+          {
+            "code": "A1",
+            "text": "The new area is 1080 square metres, an increase of 180 square metres."
+          },
+          {
+            "code": "R1",
+            "text": "The extra 300 would reach the limiting area at a finite time, which the logistic rule cannot do. Three equally spaced observations can fit both rules."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 914
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The fitted model has $Ce^{-kt}$ equal to 3, 1, one third and one ninth at the four times, giving the three measurements and the forecast."
+    },
+    "status": "published"
+  }
+]

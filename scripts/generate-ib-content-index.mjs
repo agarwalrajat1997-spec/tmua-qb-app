@@ -75,7 +75,14 @@ for(const spec of source.filter(s=>s.path.startsWith('@/content/ib/math-aa-'))){
  assert.ok(rows.length && rows.every(q=>q.collectionId===spec.id && q.status==='published' && q.source.document==='AA topical adaptation'),spec.id);
  adaptedAA.push(...rows);
 }
-const questions=[...assessmentPractice,...source.flatMap(s=>JSON.parse(readFileSync(s.path.slice(2),'utf8')).map(q=>ibQuestionSchema.parse(q))),...additions,...chemistryPractice,...fiscal,...functionsPractice,...formatPractice,...adaptedChemistry,...adaptedBiology,...adaptedAA];
+const appliedAI=[];
+for(const spec of source.filter(s=>s.path.startsWith('@/content/ib/math-ai-'))){
+ spec.adaptedPath='@/content/ib/ai-practice/'+spec.id+'.json';
+ const rows=JSON.parse(readFileSync(spec.adaptedPath.slice(2),'utf8')).map(q=>ibQuestionSchema.parse(q));
+ assert.ok(rows.length && rows.every(q=>q.collectionId===spec.id && q.status==='published' && q.source.document==='AI applied practice'),spec.id);
+ appliedAI.push(...rows);
+}
+const questions=[...assessmentPractice,...source.flatMap(s=>JSON.parse(readFileSync(s.path.slice(2),'utf8')).map(q=>ibQuestionSchema.parse(q))),...additions,...chemistryPractice,...fiscal,...functionsPractice,...formatPractice,...adaptedChemistry,...adaptedBiology,...adaptedAA,...appliedAI];
 const index=JSON.stringify(buildIbContentIndex(questions))+'\n';
 function withFormatPractice(spec){
  const paths=[spec.path,spec.additionPath,spec.practicePath,spec.id==='economics-macroeconomics'&&fiscalPath,spec.formatPath,spec.adaptedPath].filter(Boolean);

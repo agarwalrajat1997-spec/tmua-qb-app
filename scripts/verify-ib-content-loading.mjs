@@ -57,7 +57,7 @@ for (const {keep,remove,reason} of maths) {
 }
 const retired = new Set([...Object.keys(chemistry),...replacements.keys()]);
 const {applySyllabusAmendments}=h.load('lib/ib/syllabus-amendments.ts');
-const allMaths = [], activeMaths = [], aaTopical = [];
+const allMaths = [], activeMaths = [], aaTopical = [], aiPractice = [];
 const seenRetired = new Set();
 let total=0;
 for(const collection of h.model.IB_COLLECTIONS){
@@ -73,8 +73,10 @@ for(const collection of h.model.IB_COLLECTIONS){
  const formatPractice=existsSync(formatPath)?JSON.parse(readFileSync(formatPath,'utf8')):[];
  const adapted=collection.subject==='biology'?JSON.parse(readFileSync('content/ib/biology-topical/'+collection.id+'.json','utf8')):collection.subject==='chemistry'?JSON.parse(readFileSync('content/ib/chemistry-adapted/'+collection.id+'.json','utf8')):[];
  const aa=collection.subject.startsWith('math-aa-')?JSON.parse(readFileSync('content/ib/aa-topical/'+collection.id+'.json','utf8')):[];
+ const ai=collection.subject.startsWith('math-ai-')?JSON.parse(readFileSync('content/ib/ai-practice/'+collection.id+'.json','utf8')):[];
  aaTopical.push(...aa);
- const expected=[...JSON.parse(readFileSync(file,'utf8')),...enrichment,...chemistryPractice,...fiscal,...fnPractice,...assessmentPractice,...formatPractice,...adapted,...aa].filter(q=>q.status==='published');
+ aiPractice.push(...ai);
+ const expected=[...JSON.parse(readFileSync(file,'utf8')),...enrichment,...chemistryPractice,...fiscal,...fnPractice,...assessmentPractice,...formatPractice,...adapted,...aa,...ai].filter(q=>q.status==='published');
  const actual=await content.getIbQuestions(collection.id,'hl');
  for (const q of expected.filter(q=>retired.has(q.id))) {
    if (replacements.has(q.id)) {
@@ -104,9 +106,10 @@ for(const collection of h.model.IB_COLLECTIONS){
 }
 assert.equal(h.model.IB_COLLECTIONS.filter(c=>c.subject!=='psychology').length,45,'all established banks remain');
 assert.equal(h.model.IB_COLLECTIONS.filter(c=>c.subject==='psychology').length,7);
-assert.equal(bankImports().length,82,'52 established banks, eleven AA topical chunks, four topical Biology chunks, twelve Chemistry chunks, a fiscal-policy chunk and two AA Functions chunks');
+assert.equal(bankImports().length,92,'52 established banks, ten AI practice chunks, eleven AA topical chunks, four topical Biology chunks, twelve Chemistry chunks, a fiscal-policy chunk and two AA Functions chunks');
 assert.equal(seenRetired.size,retired.size);
-assert.equal(allMaths.length,2961+aaTopical.length);
+assert.equal(aiPractice.length,160);
+assert.equal(allMaths.length,2961+aaTopical.length+aiPractice.length);
 assert.equal(activeMaths.length,allMaths.length-replacements.size);
 for(const subject of new Set(allMaths.map(q=>q.subject))){
  const visible=activeMaths.filter(q=>q.subject===subject);
@@ -124,8 +127,8 @@ for(const subject of new Set(allMaths.map(q=>q.subject))){
    templates.set(key,q.id);
  }
 }
-assert.equal(total,7105+aaTopical.length-replacements.size);
-assert.equal(total-content.getIbSummary('hl').psychology.questions,6865+aaTopical.length-replacements.size,'non-Psychology banks including the targeted science and economics questions');
+assert.equal(total,7105+aaTopical.length+aiPractice.length-replacements.size);
+assert.equal(total-content.getIbSummary('hl').psychology.questions,6865+aaTopical.length+aiPractice.length-replacements.size,'non-Psychology banks including the targeted science and economics questions');
 for(const [id,n] of [['aa-sl-functions',160],['functions',269]]) {
  const removed=allMaths.filter(q=>q.collectionId===id && replacements.has(q.id)).length;
  assert.equal((await content.getIbQuestions(id)).length,n+aaTopical.filter(q=>q.collectionId===id).length-removed);

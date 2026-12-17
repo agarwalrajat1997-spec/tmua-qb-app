@@ -73,7 +73,7 @@ for(const c of seed.model.IB_COLLECTIONS.filter(c=>c.subject.startsWith("math-aa
  }
 }
 assert.deepEqual([counts.sl,counts.hl,counts.paper1,counts.paper2],[93,76,85,84]);
-for(const [subject,total] of Object.entries({"math-aa-hl":1167,"math-aa-sl":358,"math-ai-sl":193,"math-ai-hl":218})){
+for(const [subject,total] of Object.entries({"math-aa-hl":1167,"math-aa-sl":358,"math-ai-sl":273,"math-ai-hl":298})){
  assert.equal(api.getIbSummary()[subject].questions,total);
 }
 console.log("AA topical practice verified",counts);

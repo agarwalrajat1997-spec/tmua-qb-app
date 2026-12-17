@@ -1,0 +1,1377 @@
+[
+  {
+    "id": "ib-aihl-ca-901",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 901,
+    "title": "Scanning a mural",
+    "subtopic": "Implicit related rates",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "5.9",
+    "examStyle": "short-response",
+    "stem": "A projector is 30 m from a long straight wall. Its beam makes an angle $\\theta$ with the perpendicular to the wall. At $t$ seconds, $\\theta=0.08t$ radians for $0\\le t\\le12$. The light spot is $x$ metres along the wall from the foot of the perpendicular.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Form an equation relating $x$ and $\\theta$. Hence express the spot speed in terms of $\\theta$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "The camera can track the spot only while its speed is at most $3.75$ m/s. Determine how long tracking lasts and how far the spot has moved at the end of that time.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$\\tan\\theta=x/30$."
+          },
+          {
+            "code": "M1",
+            "text": "Use $\\dfrac{dx}{dt}=30\\sec^2\\theta\\,\\dfrac{d\\theta}{dt}$."
+          },
+          {
+            "code": "A1",
+            "text": "The speed is $2.4\\sec^2\\theta$ metres per second."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $2.4(1+\\tan^2\\theta)=3.75$ to get $\\tan\\theta=0.75$ in the given range."
+          },
+          {
+            "code": "A1",
+            "text": "$t=\\arctan(0.75)/0.08=8.04$ seconds."
+          },
+          {
+            "code": "A1",
+            "text": "$x=30(0.75)=22.5$ m."
+          },
+          {
+            "code": "R1",
+            "text": "The speed increases throughout the sweep since $\\tan\\theta$ increases from zero, so tracking ends here."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 901
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The final sight line is 37.5 m long, giving cos θ = 0.8 and a speed of 2.4 divided by 0.64."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-ca-902",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 902,
+    "title": "Filtering a suspension",
+    "subtopic": "Quotient rule",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "5.9",
+    "examStyle": "short-response",
+    "stem": "A filter removes liquid and some solid material. At time $t$ minutes, for $0\\le t\\le15$, the remaining mass of solids is $S(t)=12-0.2t$ kg and the remaining total mass is $M(t)=60-2t+0.05t^2$ kg. The solids fraction by mass is $F(t)$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find $F'(t)$ and calculate the rate at which the solids percentage is changing at 10 minutes, in percentage points per minute.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "A customer requires at least 22.3% solids. Determine whether any permitted filtration time can meet this requirement.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$F=S/M$, so $F'=(S'M-SM')/M^2$."
+          },
+          {
+            "code": "A1",
+            "text": "$F'(t)=\\dfrac{12-1.2t+0.01t^2}{(60-2t+0.05t^2)^2}$."
+          },
+          {
+            "code": "M1",
+            "text": "Evaluate $100F'(10)=100/45^2$."
+          },
+          {
+            "code": "A1",
+            "text": "The concentration is increasing by $0.0494$ percentage points per minute."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Set the numerator equal to zero, giving $t=60\\pm\\sqrt{2400}$."
+          },
+          {
+            "code": "A1",
+            "text": "Only $11.0102\\ldots$ minutes lies in range."
+          },
+          {
+            "code": "R1",
+            "text": "The positive denominator and numerator sign change from positive to negative give the global maximum there."
+          },
+          {
+            "code": "A1",
+            "text": "$100F=22.2474\\ldots\\%$, below 22.3%, so the requirement cannot be met."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 902
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "At the optimum the relative rates of change S′/S and M′/M agree. The endpoint fractions are 0.2 and 9/41.25."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-ca-903",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 903,
+    "title": "Oscillating indicator needle",
+    "subtopic": "Product rule and tangent",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "5.9",
+    "examStyle": "extended-response",
+    "stem": "A needle deflects through an angle $D(t)=10e^{-0.2t}\\sin(2t)$ degrees at time $t\\ge0$ seconds after a disturbance. The argument of the sine is in radians.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the equation of the tangent to the graph of $D$ at $t=0$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Determine the time and value of the first positive maximum deflection.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "A peak is any local maximum of the magnitude of the deflection, on either side of zero. Find the first peak whose magnitude is less than 40% of the first peak. State its peak number and time.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the product and chain rules."
+          },
+          {
+            "code": "A1",
+            "text": "$D'(t)=10e^{-0.2t}(2\\cos(2t)-0.2\\sin(2t))$."
+          },
+          {
+            "code": "A1",
+            "text": "$D(0)=0$ and $D'(0)=20$, so the tangent is $D=20t$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $\\tan(2t)=10$ for the first positive root."
+          },
+          {
+            "code": "A1",
+            "text": "$t=\\tfrac12\\arctan(10)=0.736$ seconds."
+          },
+          {
+            "code": "R1",
+            "text": "The gradient changes from positive to negative and the deflection is $8.59^\\circ$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Successive stationary times are $\\pi/2$ seconds apart, with equal absolute sine factors."
+          },
+          {
+            "code": "A1",
+            "text": "The ratio of successive magnitudes is $e^{-0.2(\\pi/2)}=e^{-0.1\\pi}$."
+          },
+          {
+            "code": "M1",
+            "text": "Numbering from 1, solve $e^{-0.1\\pi(n-1)}<0.4$, giving $n-1>2.9166\\ldots$."
+          },
+          {
+            "code": "A1",
+            "text": "Peak 4 at $\\tfrac12\\arctan(10)+3\\pi/2=5.45$ seconds."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 903
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The third and fourth peak magnitudes are about 53.35% and 38.97% of the first respectively."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-ca-904",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 904,
+    "title": "Closing a floodgate",
+    "subtopic": "Second derivative and concavity",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "5.10",
+    "examStyle": "short-response",
+    "stem": "The opening area in square metres of a floodgate during closure is $A(t)=2(4-t^2)^2$, where $0\\le t\\le2$ minutes. The actuator can reduce the area at a rate of at most 24 square metres per minute.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find $A'(t)$ and $A''(t)$. Describe how the concavity changes during closure.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "Decide whether this actuator can follow the proposed closure profile for the full two minutes.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$A'(t)=-8t(4-t^2)$."
+          },
+          {
+            "code": "A1",
+            "text": "$A''(t)=24t^2-32$."
+          },
+          {
+            "code": "M1",
+            "text": "Solve $A''(t)=0$ in the interval to get $t=2/\\sqrt3$."
+          },
+          {
+            "code": "R1",
+            "text": "The second derivative is negative before this time and positive afterwards, so the graph changes from concave down to concave up."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Maximise $-A'(t)$ by considering the change from decreasing to increasing in $A'$ and the endpoint rates of zero."
+          },
+          {
+            "code": "A1",
+            "text": "The greatest reduction rate is $-A'(2/\\sqrt3)=128/(3\\sqrt3)=24.6$ square metres per minute."
+          },
+          {
+            "code": "R1",
+            "text": "This exceeds 24, so the proposed closure cannot be achieved."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 904
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The average closing rate is 16 square metres per minute, which alone would miss the overload."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-ca-905",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 905,
+    "title": "Staggering an electricity tariff",
+    "subtopic": "Trigonometric integration",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "5.11",
+    "examStyle": "short-response",
+    "stem": "A workshop draws power $P(t)=2+\\sin(\\pi t/12)$ kW, for time $t$ hours after midnight over a 24-hour day. Electricity costs 0.30 euros per kWh before noon and 0.18 euros per kWh from noon onwards.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "By integration, find the energy consumed in each half of the day. Give exact values in kWh.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "A supplier offers a flat tariff of 0.25 euros per kWh. Decide which tariff costs less for this day and give the saving to the nearest cent.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Integrate $P$ over $[0,12]$ and $[12,24]$."
+          },
+          {
+            "code": "A1",
+            "text": "An antiderivative is $2t-(12/\\pi)\\cos(\\pi t/12)$."
+          },
+          {
+            "code": "A1",
+            "text": "Before noon $24+24/\\pi$ kWh."
+          },
+          {
+            "code": "A1",
+            "text": "After noon $24-24/\\pi$ kWh."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The two-rate bill is $0.30(24+24/\\pi)+0.18(24-24/\\pi)=12.4367\\ldots$ euros."
+          },
+          {
+            "code": "A1",
+            "text": "The flat tariff costs $0.25(48)=12$ euros."
+          },
+          {
+            "code": "R1",
+            "text": "The flat tariff saves 0.44 euros despite exceeding the arithmetic mean of the two rates."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 905
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The sinusoidal parts cancel over a full day. More power is used in the higher-price half."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-ca-906",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 906,
+    "title": "Powder collection tray",
+    "subtopic": "Integration by substitution",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "5.11",
+    "examStyle": "short-response",
+    "stem": "A circular tray of radius 5 cm catches powder. The mass in the annulus between radii $a$ and $b$ centimetres is $\\int_a^b16r e^{-0.08r^2}\\,dr$ grams. A circular insert at the centre can lift out a portion of the powder.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Use a substitution to find the mass of powder within radius $R$, where $0<R\\le5$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "The insert must lift exactly 75 g. Determine its radius and the mass left on the tray.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Put $u=-0.08r^2$, so $16r\\,dr=-100\\,du$."
+          },
+          {
+            "code": "A1",
+            "text": "Evaluate $[-100e^u]_0^{-0.08R^2}$."
+          },
+          {
+            "code": "A1",
+            "text": "The mass is $100(1-e^{-0.08R^2})$ grams."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $e^{-0.08R^2}=0.25$."
+          },
+          {
+            "code": "A1",
+            "text": "$R=\\sqrt{\\ln(4)/0.08}=4.16$ cm, within the tray."
+          },
+          {
+            "code": "M1",
+            "text": "The entire tray catches $100(1-e^{-2})$ grams."
+          },
+          {
+            "code": "A1",
+            "text": "Remaining mass $100(1-e^{-2})-75=11.5$ g."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 906
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Differentiating the cumulative mass recovers the radial density. The insert removes less than the total 86.4665 g."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-ca-907",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 907,
+    "title": "Turning a wooden handle",
+    "subtopic": "Volume of revolution investigation",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "5.12",
+    "examStyle": "extended-response",
+    "stem": "A solid handle is turned by rotating the region under $y=\\sqrt{9+x}$, $0\\le x\\le8$, about the $x$-axis. All distances are in centimetres. A cylindrical bore of radius $r$ is drilled along the axis through the whole handle. The wood has density $0.75$ grams per cubic centimetre.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the volume of the handle before drilling.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "For a 2 cm bore radius, find the mass remaining and the percentage of the original volume removed.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "The handle must weigh at most 165 g. The radial wall thickness must be at least 0.90 cm everywhere. Find the full interval of possible bore radii, and identify every suitable drill radius available in steps of 0.05 cm.",
+        "marks": 5
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the disc integral $\\pi\\int_0^8(\\sqrt{9+x})^2\\,dx$."
+          },
+          {
+            "code": "A1",
+            "text": "$\\pi[9x+x^2/2]_0^8=104\\pi$ cubic centimetres."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Subtract the bore volume $8\\pi(2)^2$ to obtain $72\\pi$ cubic centimetres."
+          },
+          {
+            "code": "A1",
+            "text": "The mass is $54\\pi=169.646\\ldots$ g, or $170$ g."
+          },
+          {
+            "code": "A1",
+            "text": "Percentage removed $100(32/104)=30.8\\%$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $0.75\\pi(104-8r^2)\\le165$."
+          },
+          {
+            "code": "A1",
+            "text": "$r\\ge\\sqrt{13-165/(6\\pi)}=2.06069\\ldots$ cm."
+          },
+          {
+            "code": "R1",
+            "text": "The smallest outer radius occurs at $x=0$ and equals 3 cm."
+          },
+          {
+            "code": "A1",
+            "text": "Therefore $\\sqrt{13-165/(6\\pi)}\\le r\\le2.10$ cm."
+          },
+          {
+            "code": "A1",
+            "text": "Only the 2.10 cm drill is suitable."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 907
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "At radius 2.10 the mass is about 162 g. At 2.05 it exceeds 165 g, so rounding the lower bound down would be unsafe."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-ca-908",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 908,
+    "title": "Filling a spherical reservoir",
+    "subtopic": "Integration and volume",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "5.12",
+    "examStyle": "extended-response",
+    "stem": "A sphere of internal radius 6 dm is filled from below. The vertical coordinate $y$ is measured upwards from the base. An internal cross-section through the vertical axis satisfies $x^2+(y-6)^2=36$. Each cubic decimetre holds one litre.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Using rotation about the $y$-axis, show that the volume in litres at depth $h$ dm is $V(h)=\\pi(6h^2-h^3/3)$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "A pump delivers 18 litres per minute. When the depth is 4 dm, find the rate at which the depth is increasing and the remaining time to reach half capacity.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "A technician estimates this remaining time by assuming the rate of depth increase stays at its value at 4 dm. Find the estimate and explain the direction of its error.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Rearrange to get the squared disc radius $x^2=12y-y^2$."
+          },
+          {
+            "code": "M1",
+            "text": "Set up $\\pi\\int_0^h(12y-y^2)\\,dy$."
+          },
+          {
+            "code": "A1",
+            "text": "Evaluate $\\pi[6y^2-y^3/3]_0^h$ to obtain the stated result."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$18=\\pi(12h-h^2)\\,dh/dt$."
+          },
+          {
+            "code": "A1",
+            "text": "At $h=4$, $dh/dt=18/(32\\pi)=0.179$ dm per minute."
+          },
+          {
+            "code": "M1",
+            "text": "Half capacity is reached at $h=6$ by symmetry, so use $[V(6)-V(4)]/18$."
+          },
+          {
+            "code": "A1",
+            "text": "$(144\\pi-224\\pi/3)/18=12.1$ minutes."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Divide the 2 dm increase by $18/(32\\pi)$."
+          },
+          {
+            "code": "A1",
+            "text": "The estimate is $11.2$ minutes."
+          },
+          {
+            "code": "R1",
+            "text": "This is too short because the cross-sectional area increases towards the middle and the same flow produces a smaller rate of depth increase."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 908
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "At 12 dm the formula gives 288π litres, the full volume of a sphere of radius 6 dm."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-ca-909",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 909,
+    "title": "Cart spacing on a test track",
+    "subtopic": "Kinematics",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "5.13",
+    "examStyle": "short-response",
+    "stem": "Two carts move in the same direction on one straight track. The leading cart travels at 10 m/s and starts 15 m ahead of the trailing cart. The trailing cart has velocity $v(t)=18-2t$ m/s for $0\\le t\\le8$ seconds. Model each cart as a point and consider their predicted paths up to any first contact.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find an expression for the gap between the carts before contact. Determine when contact first occurs.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "The initial lead is changed to $d$ metres. Find the smallest $d$ that would keep the gap at least 3 m throughout the eight seconds.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Integrate the trailing velocity to get $18t-t^2$ metres travelled."
+          },
+          {
+            "code": "A1",
+            "text": "The gap is $15+10t-(18t-t^2)=15-8t+t^2$."
+          },
+          {
+            "code": "M1",
+            "text": "Solve $(t-3)(t-5)=0$."
+          },
+          {
+            "code": "A1",
+            "text": "First contact is at 3 seconds. The later root is outside the pre-contact model."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$g'(t)=2t-8$ vanishes at $t=4$, when the speeds are equal."
+          },
+          {
+            "code": "R1",
+            "text": "The gap decreases then increases, so its minimum is $d-16$."
+          },
+          {
+            "code": "A1",
+            "text": "$d-16\\ge3$ requires at least 19 m."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 909
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "During the first four seconds the excess speed falls linearly from 8 to 0 m/s, accounting for 16 m of lost lead."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-ca-910",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 910,
+    "title": "Coasting a test sled",
+    "subtopic": "Kinematic chain rule",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "5.13",
+    "examStyle": "short-response",
+    "stem": "A test sled enters a braking zone at 20 m/s and moves along a straight track. Its acceleration in SI units is $a=-0.04v^2$ while the speed $v$ is positive. Displacement $s$ is measured in metres from the entrance.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Using $a=v\\,dv/ds$, find the speed as a function of $s$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "The sled must slow to 5 m/s before the end of a 36 m braking zone. Determine whether it does and calculate how long it takes to reach 5 m/s.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Divide by positive $v$ to get $dv/ds=-0.04v$."
+          },
+          {
+            "code": "M1",
+            "text": "Separate and integrate to obtain $\\ln v=-0.04s+C$."
+          },
+          {
+            "code": "A1",
+            "text": "The entry condition gives $v=20e^{-0.04s}$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $20e^{-0.04s}=5$."
+          },
+          {
+            "code": "A1",
+            "text": "$s=\\ln(4)/0.04=34.7$ m, so the zone is long enough."
+          },
+          {
+            "code": "M1",
+            "text": "Integrate $dt=-dv/(0.04v^2)$ from speed 20 to speed 5."
+          },
+          {
+            "code": "A1",
+            "text": "The time is $25(1/5-1/20)=3.75$ seconds."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 910
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The independent time solution v = 20/(1 + 0.8t) gives 5 m/s at t = 3.75."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-ca-911",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 911,
+    "title": "Drainage before maintenance",
+    "subtopic": "Differential equations",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "5.14",
+    "examStyle": "short-response",
+    "stem": "Liquid depth $h$ in a vessel is measured in metres and time $t$ in minutes. While liquid remains, the rate at which the depth falls is proportional to $\\sqrt h$. Initially the depth is 9 m and after 10 minutes it is 4 m. There is no inflow.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Form and solve a differential equation for the depth, using both measurements.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "When is the vessel empty? A technician evaluates the squared formula at 40 minutes and predicts liquid in the vessel. Explain the error.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Write $dh/dt=-k\\sqrt h$, with $k>0$."
+          },
+          {
+            "code": "M1",
+            "text": "Separate to obtain $2\\sqrt h=-kt+C$."
+          },
+          {
+            "code": "A1",
+            "text": "$h(0)=9$ gives $C=6$ and $h(10)=4$ gives $k=0.2$."
+          },
+          {
+            "code": "A1",
+            "text": "$h=(3-0.1t)^2$ while $3-0.1t\\ge0$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The vessel empties at 30 minutes."
+          },
+          {
+            "code": "R1",
+            "text": "The unsquared equation requires $\\sqrt h=3-0.1t\\ge0$, which fails at 40 minutes."
+          },
+          {
+            "code": "R1",
+            "text": "With no inflow the vessel remains empty, while the extended formula would give increasing depth."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 911
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The depth at 20 minutes is 1 m and its derivative is −0.2 m per minute, consistent with the drain law."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-ca-912",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 912,
+    "title": "Expanding a scan radius",
+    "subtopic": "Separable growth equation",
+    "difficulty": "medium",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 6,
+    "syllabusCode": "5.14",
+    "examStyle": "short-response",
+    "stem": "A scanner covers a circular region of radius $r$ cm. The radial growth rate is directly proportional to elapsed time $t$ seconds and inversely proportional to the current radius. The radius is 5 cm at the start and 7 cm after 4 seconds.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Set up and solve the differential equation for $r(t)$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "A processor handles at most 60 square centimetres of new scan area per second. Find when this limit is first reached and establish whether doubling elapsed time doubles the rate of area coverage.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$dr/dt=kt/r$, so $r\\,dr=kt\\,dt$."
+          },
+          {
+            "code": "A1",
+            "text": "Integration gives $r^2=kt^2+C$ with $C=25$."
+          },
+          {
+            "code": "A1",
+            "text": "$49=16k+25$ gives $k=1.5$, so $r=\\sqrt{25+1.5t^2}$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$A(t)=\\pi r^2=\\pi(25+1.5t^2)$."
+          },
+          {
+            "code": "A1",
+            "text": "$A'(t)=3\\pi t$, so the limit is reached at $20/\\pi=6.37$ seconds."
+          },
+          {
+            "code": "R1",
+            "text": "Yes, $A'(2t)=6\\pi t=2A'(t)$, even though the radius itself is not proportional to time."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 912
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Differentiating area directly gives 2πr times kt/r, again equal to 3πt."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-ca-913",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 913,
+    "title": "Restoring a wetland colony",
+    "subtopic": "Slope-field interpretation",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "5.15",
+    "examStyle": "short-response",
+    "stem": "The slope field models the size $y$ of a colony, in hundreds of plants, at time $t$ in years. Two proposed models are $y'=0.25y(y-2)(4-y)$ and $y'=0.25y(2-y)(4-y)$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Identify which equation fits the field, giving evidence at two different population levels.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Use the field to identify all equilibrium sizes and describe the long-term outcome for starting populations just above and just below 200 plants.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "A survey estimates 170 plants with an uncertainty of 10 plants either way. Determine the smallest whole number of plants to add immediately to guarantee eventual growth towards 400 under the model.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "At $y=1$ the segments slope downwards and at $y=3$ they slope upwards."
+          },
+          {
+            "code": "A1",
+            "text": "The first equation gives $-0.75$ and $+0.75$ respectively, matching both slopes."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "Horizontal segments occur at 0, 200 and 400 plants."
+          },
+          {
+            "code": "R1",
+            "text": "Just below 200, the population falls towards zero."
+          },
+          {
+            "code": "R1",
+            "text": "Just above 200, the population increases towards 400, so the equilibrium at 200 is unstable."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The lowest initial population is 160, so require $160+n>200$."
+          },
+          {
+            "code": "A1",
+            "text": "Add at least 41 plants."
+          },
+          {
+            "code": "R1",
+            "text": "Adding only 40 could leave the colony exactly at the unstable equilibrium."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 913
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The field is constant along each horizontal row. At y = 5 the predicted gradient is −3.75, directing larger populations towards 400."
+    },
+    "status": "published",
+    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 330\" width=\"470\" height=\"330\"><rect width=\"470\" height=\"330\" fill=\"white\"/><line x1=\"50.00\" y1=\"291.00\" x2=\"435.00\" y2=\"291.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"30\" y=\"296\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">0</text><line x1=\"50.00\" y1=\"241.00\" x2=\"435.00\" y2=\"241.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"30\" y=\"246\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">1</text><line x1=\"50.00\" y1=\"191.00\" x2=\"435.00\" y2=\"191.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"30\" y=\"196\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">2</text><line x1=\"50.00\" y1=\"141.00\" x2=\"435.00\" y2=\"141.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"30\" y=\"146\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">3</text><line x1=\"50.00\" y1=\"91.00\" x2=\"435.00\" y2=\"91.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"30\" y=\"96\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">4</text><line x1=\"50.00\" y1=\"41.00\" x2=\"435.00\" y2=\"41.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"30\" y=\"46\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">5</text><line x1=\"105.00\" y1=\"291.00\" x2=\"105.00\" y2=\"41.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"105\" y=\"314\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">1</text><line x1=\"160.00\" y1=\"291.00\" x2=\"160.00\" y2=\"41.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"160\" y=\"314\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">2</text><line x1=\"215.00\" y1=\"291.00\" x2=\"215.00\" y2=\"41.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"215\" y=\"314\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">3</text><line x1=\"270.00\" y1=\"291.00\" x2=\"270.00\" y2=\"41.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"270\" y=\"314\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">4</text><line x1=\"325.00\" y1=\"291.00\" x2=\"325.00\" y2=\"41.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"325\" y=\"314\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">5</text><line x1=\"380.00\" y1=\"291.00\" x2=\"380.00\" y2=\"41.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"380\" y=\"314\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">6</text><line x1=\"435.00\" y1=\"291.00\" x2=\"435.00\" y2=\"41.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"435\" y=\"314\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">7</text><line x1=\"50.00\" y1=\"20.00\" x2=\"50.00\" y2=\"291.00\" stroke=\"#234562\" stroke-width=\"1.5\"/><line x1=\"50.00\" y1=\"291.00\" x2=\"448.00\" y2=\"291.00\" stroke=\"#234562\" stroke-width=\"1.5\"/><text x=\"33\" y=\"20\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">y</text><text x=\"452\" y=\"310\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">t</text><line x1=\"68.50\" y1=\"291.00\" x2=\"86.50\" y2=\"291.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"96.00\" y1=\"291.00\" x2=\"114.00\" y2=\"291.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"123.50\" y1=\"291.00\" x2=\"141.50\" y2=\"291.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"151.00\" y1=\"291.00\" x2=\"169.00\" y2=\"291.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"178.50\" y1=\"291.00\" x2=\"196.50\" y2=\"291.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"206.00\" y1=\"291.00\" x2=\"224.00\" y2=\"291.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"233.50\" y1=\"291.00\" x2=\"251.50\" y2=\"291.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"261.00\" y1=\"291.00\" x2=\"279.00\" y2=\"291.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"288.50\" y1=\"291.00\" x2=\"306.50\" y2=\"291.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"316.00\" y1=\"291.00\" x2=\"334.00\" y2=\"291.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"343.50\" y1=\"291.00\" x2=\"361.50\" y2=\"291.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"371.00\" y1=\"291.00\" x2=\"389.00\" y2=\"291.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"398.50\" y1=\"291.00\" x2=\"416.50\" y2=\"291.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"426.00\" y1=\"291.00\" x2=\"444.00\" y2=\"291.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"69.77\" y1=\"261.39\" x2=\"85.23\" y2=\"270.61\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"97.27\" y1=\"261.39\" x2=\"112.73\" y2=\"270.61\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"124.77\" y1=\"261.39\" x2=\"140.23\" y2=\"270.61\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"152.27\" y1=\"261.39\" x2=\"167.73\" y2=\"270.61\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"179.77\" y1=\"261.39\" x2=\"195.23\" y2=\"270.61\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"207.27\" y1=\"261.39\" x2=\"222.73\" y2=\"270.61\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"234.77\" y1=\"261.39\" x2=\"250.23\" y2=\"270.61\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"262.27\" y1=\"261.39\" x2=\"277.73\" y2=\"270.61\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"289.77\" y1=\"261.39\" x2=\"305.23\" y2=\"270.61\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"317.27\" y1=\"261.39\" x2=\"332.73\" y2=\"270.61\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"344.77\" y1=\"261.39\" x2=\"360.23\" y2=\"270.61\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"372.27\" y1=\"261.39\" x2=\"387.73\" y2=\"270.61\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"399.77\" y1=\"261.39\" x2=\"415.23\" y2=\"270.61\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"427.27\" y1=\"261.39\" x2=\"442.73\" y2=\"270.61\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"70.06\" y1=\"235.93\" x2=\"84.94\" y2=\"246.07\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"97.56\" y1=\"235.93\" x2=\"112.44\" y2=\"246.07\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"125.06\" y1=\"235.93\" x2=\"139.94\" y2=\"246.07\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"152.56\" y1=\"235.93\" x2=\"167.44\" y2=\"246.07\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"180.06\" y1=\"235.93\" x2=\"194.94\" y2=\"246.07\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"207.56\" y1=\"235.93\" x2=\"222.44\" y2=\"246.07\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"235.06\" y1=\"235.93\" x2=\"249.94\" y2=\"246.07\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"262.56\" y1=\"235.93\" x2=\"277.44\" y2=\"246.07\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"290.06\" y1=\"235.93\" x2=\"304.94\" y2=\"246.07\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"317.56\" y1=\"235.93\" x2=\"332.44\" y2=\"246.07\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"345.06\" y1=\"235.93\" x2=\"359.94\" y2=\"246.07\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"372.56\" y1=\"235.93\" x2=\"387.44\" y2=\"246.07\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"400.06\" y1=\"235.93\" x2=\"414.94\" y2=\"246.07\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"427.56\" y1=\"235.93\" x2=\"442.44\" y2=\"246.07\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"69.22\" y1=\"212.47\" x2=\"85.78\" y2=\"219.53\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"96.72\" y1=\"212.47\" x2=\"113.28\" y2=\"219.53\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"124.22\" y1=\"212.47\" x2=\"140.78\" y2=\"219.53\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"151.72\" y1=\"212.47\" x2=\"168.28\" y2=\"219.53\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"179.22\" y1=\"212.47\" x2=\"195.78\" y2=\"219.53\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"206.72\" y1=\"212.47\" x2=\"223.28\" y2=\"219.53\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"234.22\" y1=\"212.47\" x2=\"250.78\" y2=\"219.53\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"261.72\" y1=\"212.47\" x2=\"278.28\" y2=\"219.53\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"289.22\" y1=\"212.47\" x2=\"305.78\" y2=\"219.53\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"316.72\" y1=\"212.47\" x2=\"333.28\" y2=\"219.53\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"344.22\" y1=\"212.47\" x2=\"360.78\" y2=\"219.53\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"371.72\" y1=\"212.47\" x2=\"388.28\" y2=\"219.53\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"399.22\" y1=\"212.47\" x2=\"415.78\" y2=\"219.53\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"426.72\" y1=\"212.47\" x2=\"443.28\" y2=\"219.53\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"68.50\" y1=\"191.00\" x2=\"86.50\" y2=\"191.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"96.00\" y1=\"191.00\" x2=\"114.00\" y2=\"191.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"123.50\" y1=\"191.00\" x2=\"141.50\" y2=\"191.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"151.00\" y1=\"191.00\" x2=\"169.00\" y2=\"191.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"178.50\" y1=\"191.00\" x2=\"196.50\" y2=\"191.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"206.00\" y1=\"191.00\" x2=\"224.00\" y2=\"191.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"233.50\" y1=\"191.00\" x2=\"251.50\" y2=\"191.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"261.00\" y1=\"191.00\" x2=\"279.00\" y2=\"191.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"288.50\" y1=\"191.00\" x2=\"306.50\" y2=\"191.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"316.00\" y1=\"191.00\" x2=\"334.00\" y2=\"191.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"343.50\" y1=\"191.00\" x2=\"361.50\" y2=\"191.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"371.00\" y1=\"191.00\" x2=\"389.00\" y2=\"191.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"398.50\" y1=\"191.00\" x2=\"416.50\" y2=\"191.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"426.00\" y1=\"191.00\" x2=\"444.00\" y2=\"191.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"69.22\" y1=\"169.53\" x2=\"85.78\" y2=\"162.47\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"96.72\" y1=\"169.53\" x2=\"113.28\" y2=\"162.47\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"124.22\" y1=\"169.53\" x2=\"140.78\" y2=\"162.47\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"151.72\" y1=\"169.53\" x2=\"168.28\" y2=\"162.47\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"179.22\" y1=\"169.53\" x2=\"195.78\" y2=\"162.47\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"206.72\" y1=\"169.53\" x2=\"223.28\" y2=\"162.47\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"234.22\" y1=\"169.53\" x2=\"250.78\" y2=\"162.47\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"261.72\" y1=\"169.53\" x2=\"278.28\" y2=\"162.47\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"289.22\" y1=\"169.53\" x2=\"305.78\" y2=\"162.47\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"316.72\" y1=\"169.53\" x2=\"333.28\" y2=\"162.47\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"344.22\" y1=\"169.53\" x2=\"360.78\" y2=\"162.47\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"371.72\" y1=\"169.53\" x2=\"388.28\" y2=\"162.47\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"399.22\" y1=\"169.53\" x2=\"415.78\" y2=\"162.47\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"426.72\" y1=\"169.53\" x2=\"443.28\" y2=\"162.47\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"70.06\" y1=\"146.07\" x2=\"84.94\" y2=\"135.93\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"97.56\" y1=\"146.07\" x2=\"112.44\" y2=\"135.93\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"125.06\" y1=\"146.07\" x2=\"139.94\" y2=\"135.93\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"152.56\" y1=\"146.07\" x2=\"167.44\" y2=\"135.93\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"180.06\" y1=\"146.07\" x2=\"194.94\" y2=\"135.93\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"207.56\" y1=\"146.07\" x2=\"222.44\" y2=\"135.93\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"235.06\" y1=\"146.07\" x2=\"249.94\" y2=\"135.93\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"262.56\" y1=\"146.07\" x2=\"277.44\" y2=\"135.93\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"290.06\" y1=\"146.07\" x2=\"304.94\" y2=\"135.93\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"317.56\" y1=\"146.07\" x2=\"332.44\" y2=\"135.93\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"345.06\" y1=\"146.07\" x2=\"359.94\" y2=\"135.93\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"372.56\" y1=\"146.07\" x2=\"387.44\" y2=\"135.93\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"400.06\" y1=\"146.07\" x2=\"414.94\" y2=\"135.93\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"427.56\" y1=\"146.07\" x2=\"442.44\" y2=\"135.93\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"69.77\" y1=\"120.61\" x2=\"85.23\" y2=\"111.39\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"97.27\" y1=\"120.61\" x2=\"112.73\" y2=\"111.39\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"124.77\" y1=\"120.61\" x2=\"140.23\" y2=\"111.39\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"152.27\" y1=\"120.61\" x2=\"167.73\" y2=\"111.39\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"179.77\" y1=\"120.61\" x2=\"195.23\" y2=\"111.39\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"207.27\" y1=\"120.61\" x2=\"222.73\" y2=\"111.39\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"234.77\" y1=\"120.61\" x2=\"250.23\" y2=\"111.39\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"262.27\" y1=\"120.61\" x2=\"277.73\" y2=\"111.39\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"289.77\" y1=\"120.61\" x2=\"305.23\" y2=\"111.39\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"317.27\" y1=\"120.61\" x2=\"332.73\" y2=\"111.39\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"344.77\" y1=\"120.61\" x2=\"360.23\" y2=\"111.39\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"372.27\" y1=\"120.61\" x2=\"387.73\" y2=\"111.39\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"399.77\" y1=\"120.61\" x2=\"415.23\" y2=\"111.39\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"427.27\" y1=\"120.61\" x2=\"442.73\" y2=\"111.39\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"68.50\" y1=\"91.00\" x2=\"86.50\" y2=\"91.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"96.00\" y1=\"91.00\" x2=\"114.00\" y2=\"91.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"123.50\" y1=\"91.00\" x2=\"141.50\" y2=\"91.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"151.00\" y1=\"91.00\" x2=\"169.00\" y2=\"91.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"178.50\" y1=\"91.00\" x2=\"196.50\" y2=\"91.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"206.00\" y1=\"91.00\" x2=\"224.00\" y2=\"91.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"233.50\" y1=\"91.00\" x2=\"251.50\" y2=\"91.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"261.00\" y1=\"91.00\" x2=\"279.00\" y2=\"91.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"288.50\" y1=\"91.00\" x2=\"306.50\" y2=\"91.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"316.00\" y1=\"91.00\" x2=\"334.00\" y2=\"91.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"343.50\" y1=\"91.00\" x2=\"361.50\" y2=\"91.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"371.00\" y1=\"91.00\" x2=\"389.00\" y2=\"91.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"398.50\" y1=\"91.00\" x2=\"416.50\" y2=\"91.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"426.00\" y1=\"91.00\" x2=\"444.00\" y2=\"91.00\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"71.95\" y1=\"58.91\" x2=\"83.05\" y2=\"73.09\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"99.45\" y1=\"58.91\" x2=\"110.55\" y2=\"73.09\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"126.95\" y1=\"58.91\" x2=\"138.05\" y2=\"73.09\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"154.45\" y1=\"58.91\" x2=\"165.55\" y2=\"73.09\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"181.95\" y1=\"58.91\" x2=\"193.05\" y2=\"73.09\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"209.45\" y1=\"58.91\" x2=\"220.55\" y2=\"73.09\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"236.95\" y1=\"58.91\" x2=\"248.05\" y2=\"73.09\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"264.45\" y1=\"58.91\" x2=\"275.55\" y2=\"73.09\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"291.95\" y1=\"58.91\" x2=\"303.05\" y2=\"73.09\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"319.45\" y1=\"58.91\" x2=\"330.55\" y2=\"73.09\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"346.95\" y1=\"58.91\" x2=\"358.05\" y2=\"73.09\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"374.45\" y1=\"58.91\" x2=\"385.55\" y2=\"73.09\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"401.95\" y1=\"58.91\" x2=\"413.05\" y2=\"73.09\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"429.45\" y1=\"58.91\" x2=\"440.55\" y2=\"73.09\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"74.97\" y1=\"32.36\" x2=\"80.03\" y2=\"49.64\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"102.47\" y1=\"32.36\" x2=\"107.53\" y2=\"49.64\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"129.97\" y1=\"32.36\" x2=\"135.03\" y2=\"49.64\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"157.47\" y1=\"32.36\" x2=\"162.53\" y2=\"49.64\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"184.97\" y1=\"32.36\" x2=\"190.03\" y2=\"49.64\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"212.47\" y1=\"32.36\" x2=\"217.53\" y2=\"49.64\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"239.97\" y1=\"32.36\" x2=\"245.03\" y2=\"49.64\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"267.47\" y1=\"32.36\" x2=\"272.53\" y2=\"49.64\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"294.97\" y1=\"32.36\" x2=\"300.03\" y2=\"49.64\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"322.47\" y1=\"32.36\" x2=\"327.53\" y2=\"49.64\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"349.97\" y1=\"32.36\" x2=\"355.03\" y2=\"49.64\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"377.47\" y1=\"32.36\" x2=\"382.53\" y2=\"49.64\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"404.97\" y1=\"32.36\" x2=\"410.03\" y2=\"49.64\" stroke=\"#0d7480\" stroke-width=\"2\"/><line x1=\"432.47\" y1=\"32.36\" x2=\"437.53\" y2=\"49.64\" stroke=\"#0d7480\" stroke-width=\"2\"/></svg>"
+  },
+  {
+    "id": "ib-aihl-ca-914",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 914,
+    "title": "Switching off a heater",
+    "subtopic": "Euler method investigation",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "5.16",
+    "examStyle": "short-response",
+    "stem": "A dimensionless temperature excess $u$ in a heating model satisfies $\\dfrac{du}{dt}=p-\\tfrac12u^2$, with $t$ in minutes. An Euler simulation uses step size 0.5 minutes. Its first two entries are $u(0)=2$ and $u(0.5)\\approx3$. The latter is the exact value of the first numerical update. Power $p$ is constant for $0\\le t<1$ and zero for $t\\ge1$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Determine the power setting used during the first minute and the Euler estimate of $u(1)$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Calculate the next Euler estimate. Explain why using the earlier power for this step would be incorrect.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "Starting at $u=2.75$ when the heater is switched off, find the range of positive Euler step sizes $h$ for which the next numerical temperature excess remains strictly positive.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $3=2+0.5(p-0.5(2)^2)$."
+          },
+          {
+            "code": "A1",
+            "text": "$p=4$."
+          },
+          {
+            "code": "A1",
+            "text": "$u(1)\\approx3+0.5(4-0.5(3)^2)=2.75$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the new setting to calculate $2.75-0.25(2.75)^2$."
+          },
+          {
+            "code": "A1",
+            "text": "$u(1.5)\\approx0.859375$."
+          },
+          {
+            "code": "R1",
+            "text": "The interval starts at the switch, so its initial slope must use $p=0$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Require $2.75-\\tfrac12 h(2.75)^2>0$."
+          },
+          {
+            "code": "A1",
+            "text": "$0<h<2/2.75=8/11$ minutes."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 914
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The boundary step 8/11 sends the numerical state exactly to zero, while a one-minute step gives a negative value."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-ca-915",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 915,
+    "title": "Exchange between two chambers",
+    "subtopic": "Coupled systems and phase portraits",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 11,
+    "syllabusCode": "5.17",
+    "examStyle": "extended-response",
+    "stem": "Two connected chambers contain a conserved tracer. Their tracer masses $x$ and $y$ in grams satisfy $x'=-0.2x+0.1y$ and $y'=0.2x-0.1y$, with time in minutes. Initially $(x,y)=(60,15)$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Show that the phase path lies on a straight line and determine the equilibrium on that line.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "Determine the two eigenvalues of the coefficient matrix. Explain the significance of the zero eigenvalue in this physical model.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "Find the exact functions $x(t)$ and $y(t)$. How long does it take for both masses to be within 1 g of their limiting values, including equality?",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Add the differential equations to obtain $(x+y)'=0$."
+          },
+          {
+            "code": "A1",
+            "text": "The initial values give $x+y=75$."
+          },
+          {
+            "code": "M1",
+            "text": "At equilibrium $y=2x$."
+          },
+          {
+            "code": "A1",
+            "text": "The equilibrium on this line is $(25,50)$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $(-0.2-\\lambda)(-0.1-\\lambda)-0.02=0$."
+          },
+          {
+            "code": "A1",
+            "text": "$\\lambda=0,-0.3$."
+          },
+          {
+            "code": "R1",
+            "text": "The zero mode preserves the equilibrium component. Every point on $y=2x$ is stationary, with total mass selecting the applicable equilibrium."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Substitute $y=75-x$ to obtain $x'=-0.3(x-25)$ or use the decaying eigenvector $(1,-1)$."
+          },
+          {
+            "code": "A1",
+            "text": "$x=25+35e^{-0.3t}$ and $y=50-35e^{-0.3t}$."
+          },
+          {
+            "code": "M1",
+            "text": "Both absolute errors are $35e^{-0.3t}$, so set this equal to 1."
+          },
+          {
+            "code": "A1",
+            "text": "$t=\\ln(35)/0.3=11.9$ minutes."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 915
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "At the initial point the rates are −10.5 and +10.5 g per minute. The solution preserves 75 g exactly."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aihl-ca-916",
+    "subject": "math-ai-hl",
+    "topicId": "calculus",
+    "collectionId": "ai-hl-calculus",
+    "number": 916,
+    "title": "Calibrating a door closer",
+    "subtopic": "Exact second-order investigation",
+    "difficulty": "hard",
+    "level": "ahl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "5.18",
+    "examStyle": "extended-response",
+    "stem": "A door angle $x(t)$ in degrees relative to the closed position is modelled by $x''+ax'+bx=0$, with time in seconds. Testing identifies two independent displacement modes $e^{-t}$ and $e^{-3t}$. Initially $x(0)=30$ and $x'(0)=-120$ degrees per second.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Determine $a$ and $b$ and write the model as a pair of first-order differential equations.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Determine the displacement function and the first time the door reaches the closed position.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "For the same starting angle, the initial angular velocity is changed to $-u$, where $u\\ge0$. Find the largest $u$ for which the model predicts no movement past the closed position at any finite time.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Substitute the two modes, giving $1-a+b=0$ and $9-3a+b=0$."
+          },
+          {
+            "code": "A1",
+            "text": "$a=4$ and $b=3$."
+          },
+          {
+            "code": "A1",
+            "text": "With $v=x'$, the system is $x'=v$, $v'=-3x-4v$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $x=Ae^{-t}+Be^{-3t}$, with $A+B=30$ and $-A-3B=-120$."
+          },
+          {
+            "code": "A1",
+            "text": "$x=-15e^{-t}+45e^{-3t}$."
+          },
+          {
+            "code": "M1",
+            "text": "Set $x=0$ to get $e^{2t}=3$."
+          },
+          {
+            "code": "A1",
+            "text": "The first closure is at $\\tfrac12\\ln3=0.549$ seconds."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The new coefficients are $A=(90-u)/2$ and $B=(u-30)/2$."
+          },
+          {
+            "code": "R1",
+            "text": "If $u>90$, the slower mode has negative coefficient, so the angle eventually becomes negative."
+          },
+          {
+            "code": "A1",
+            "text": "At $u=90$ the angle is $30e^{-3t}>0$, so the greatest permitted value is $90$ degrees per second."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 916
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The original solution yields x′(0) = 15 − 135 = −120. At the limiting speed only the rapidly decaying mode remains."
+    },
+    "status": "published"
+  }
+]

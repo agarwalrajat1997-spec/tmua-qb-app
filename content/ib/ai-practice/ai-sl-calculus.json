@@ -1,0 +1,1384 @@
+[
+  {
+    "id": "ib-aisl-ca-901",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 901,
+    "title": "Cold room alarm",
+    "subtopic": "Numerical rate of change",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 6,
+    "syllabusCode": "5.1",
+    "examStyle": "short-response",
+    "stem": "A temperature sensor records a reading every 20 seconds, rounded to the nearest $0.1^\\circ\\mathrm{C}$. The alarm uses an estimate of the instantaneous cooling rate at 40 seconds. It sounds if this rate exceeds $0.45^\\circ\\mathrm{C}$ per minute.\n\n|Time (s)|20|40|60|\n|---|---|---|---|\n|Temperature ($^\\circ\\mathrm{C}$)|6.2|6.0|5.9|",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Estimate the derivative of temperature at 40 seconds using the readings on either side. Would this trigger the alarm?",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Find lower and upper bounds for the cooling rate estimated from the unrounded readings. Explain why a more precise sensor might change the decision.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the difference at 60 and 20 seconds divided by $40/60$ minutes."
+          },
+          {
+            "code": "A1",
+            "text": "$(5.9-6.2)/(40/60)=-0.45^\\circ\\mathrm{C}$ per minute."
+          },
+          {
+            "code": "R1",
+            "text": "The cooling rate equals the threshold, so the alarm stays silent."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Bound the fall by $6.15-5.95$ and $6.25-5.85$ degrees."
+          },
+          {
+            "code": "A1",
+            "text": "The bounds are $0.30$ and $0.60^\\circ\\mathrm{C}$ per minute."
+          },
+          {
+            "code": "R1",
+            "text": "A fall of $0.35^\\circ\\mathrm{C}$ is possible and gives $0.525$ per minute, enough to trigger the alarm."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 901
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "A fall of 0.30 degrees in two thirds of a minute scales to 0.45 degrees per minute."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-ca-902",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 902,
+    "title": "Clipboard synchronisation",
+    "subtopic": "Increasing and decreasing intervals",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "5.2",
+    "examStyle": "short-response",
+    "stem": "The graph shows the rate $S'(t)$ of change of the memory occupied by a synchronisation process, in MB per second. Time $t$ is measured in seconds. Straight segments join successive points.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "For how many seconds is the occupied memory decreasing? Explain.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "At what time does the process free memory most rapidly? State this rate of freeing memory.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "Using triangle areas, determine whether the occupied memory ever exceeds its value at $t=4$ during the rest of the graph.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Read where the rate graph is below the time axis, $4<t<7$."
+          },
+          {
+            "code": "A1",
+            "text": "The duration is $3$ seconds."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Locate the lowest point of the rate graph."
+          },
+          {
+            "code": "A1",
+            "text": "At $t=5$ seconds it frees $2$ MB per second."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "From 4 to 7 it loses $\\tfrac12(3)(2)=3$ MB."
+          },
+          {
+            "code": "A1",
+            "text": "From 7 to 9 it regains only $\\tfrac12(2)(2)=2$ MB."
+          },
+          {
+            "code": "R1",
+            "text": "No. It decreases then increases, finishing 1 MB below the value at 4 seconds."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 902
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The total signed change from 4 to 9 is minus 1 MB, and the only interior turning point there is a minimum."
+    },
+    "status": "published",
+    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 516 300\" width=\"516\" height=\"300\"><rect width=\"516\" height=\"300\" fill=\"white\"/><line x1=\"60.00\" y1=\"255.00\" x2=\"474.00\" y2=\"255.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"44\" y=\"260\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">-2</text><line x1=\"60.00\" y1=\"217.00\" x2=\"474.00\" y2=\"217.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"44\" y=\"222\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">-1</text><line x1=\"60.00\" y1=\"179.00\" x2=\"474.00\" y2=\"179.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"44\" y=\"184\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">0</text><line x1=\"60.00\" y1=\"141.00\" x2=\"474.00\" y2=\"141.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"44\" y=\"146\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">1</text><line x1=\"60.00\" y1=\"103.00\" x2=\"474.00\" y2=\"103.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"44\" y=\"108\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">2</text><line x1=\"60.00\" y1=\"65.00\" x2=\"474.00\" y2=\"65.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"44\" y=\"70\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">3</text><line x1=\"106.00\" y1=\"255.00\" x2=\"106.00\" y2=\"65.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"106\" y=\"279\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">1</text><line x1=\"152.00\" y1=\"255.00\" x2=\"152.00\" y2=\"65.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"152\" y=\"279\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">2</text><line x1=\"198.00\" y1=\"255.00\" x2=\"198.00\" y2=\"65.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"198\" y=\"279\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">3</text><line x1=\"244.00\" y1=\"255.00\" x2=\"244.00\" y2=\"65.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"244\" y=\"279\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">4</text><line x1=\"290.00\" y1=\"255.00\" x2=\"290.00\" y2=\"65.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"290\" y=\"279\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">5</text><line x1=\"336.00\" y1=\"255.00\" x2=\"336.00\" y2=\"65.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"336\" y=\"279\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">6</text><line x1=\"382.00\" y1=\"255.00\" x2=\"382.00\" y2=\"65.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"382\" y=\"279\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">7</text><line x1=\"428.00\" y1=\"255.00\" x2=\"428.00\" y2=\"65.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"428\" y=\"279\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">8</text><line x1=\"474.00\" y1=\"255.00\" x2=\"474.00\" y2=\"65.00\" stroke=\"#d4dfe9\" stroke-width=\"1\"/><text x=\"474\" y=\"279\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">9</text><line x1=\"60.00\" y1=\"42.00\" x2=\"60.00\" y2=\"255.00\" stroke=\"#234562\" stroke-width=\"1.5\"/><line x1=\"60.00\" y1=\"179.00\" x2=\"489.00\" y2=\"179.00\" stroke=\"#234562\" stroke-width=\"1.5\"/><text x=\"60\" y=\"24\" text-anchor=\"start\" font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#18354b\">S′(t)  (MB/s)</text><text x=\"508\" y=\"165\" text-anchor=\"end\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">t (s)</text><line x1=\"60.00\" y1=\"141.00\" x2=\"152.00\" y2=\"65.00\" stroke=\"#0d7480\" stroke-width=\"3\"/><line x1=\"152.00\" y1=\"65.00\" x2=\"244.00\" y2=\"179.00\" stroke=\"#0d7480\" stroke-width=\"3\"/><line x1=\"244.00\" y1=\"179.00\" x2=\"290.00\" y2=\"255.00\" stroke=\"#0d7480\" stroke-width=\"3\"/><line x1=\"290.00\" y1=\"255.00\" x2=\"382.00\" y2=\"179.00\" stroke=\"#0d7480\" stroke-width=\"3\"/><line x1=\"382.00\" y1=\"179.00\" x2=\"474.00\" y2=\"103.00\" stroke=\"#0d7480\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"141\" r=\"3.6\" fill=\"#0d7480\"/><circle cx=\"152\" cy=\"65\" r=\"3.6\" fill=\"#0d7480\"/><circle cx=\"244\" cy=\"179\" r=\"3.6\" fill=\"#0d7480\"/><circle cx=\"290\" cy=\"255\" r=\"3.6\" fill=\"#0d7480\"/><circle cx=\"382\" cy=\"179\" r=\"3.6\" fill=\"#0d7480\"/><circle cx=\"474\" cy=\"103\" r=\"3.6\" fill=\"#0d7480\"/></svg>"
+  },
+  {
+    "id": "ib-aisl-ca-903",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 903,
+    "title": "Studio light meter",
+    "subtopic": "Differentiation of integer negative powers",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "5.3",
+    "examStyle": "short-response",
+    "stem": "A lamp gives illuminance $L(x)=A x^{-2}+B$ lux at a distance of $x$ metres, for $2\\le x\\le12$. Measurements give $L(5)=41$ and $L'(5)=-14.4$ lux per metre.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find $A$ and $B$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "The photographer doubles the distance from 5 to 10 metres. Assess the claim that this reduces both the meter reading and the magnitude of its gradient to a quarter of their original values.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Differentiate to get $L'(x)=-2Ax^{-3}$."
+          },
+          {
+            "code": "A1",
+            "text": "$-2A/125=-14.4$ gives $A=900$."
+          },
+          {
+            "code": "A1",
+            "text": "$B=41-900/25=5$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Compare the new reading and gradient with the measured values."
+          },
+          {
+            "code": "A1",
+            "text": "$L(10)=14$ lux, greater than $41/4$ because the background remains."
+          },
+          {
+            "code": "A1",
+            "text": "$L'(10)=-1.8$ lux per metre."
+          },
+          {
+            "code": "R1",
+            "text": "The gradient magnitude is one eighth of the original. Neither claim holds."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 903
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The lamp contribution falls from 36 to 9 lux, while the background stays at 5 lux."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-ca-904",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 904,
+    "title": "Fade between audio channels",
+    "subtopic": "Polynomial differentiation",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "5.3",
+    "examStyle": "short-response",
+    "stem": "The gain $G$ of a mixer is constant at 1 before a fade and constant at 3 after it. During the fade $G(t)=1+at^2+bt^3$ for $0\\le t\\le2$, where $t$ is in seconds. Gain and gradient must match the constant settings at both ends.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Explain why the model already meets both conditions at the start.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Determine $a$ and $b$.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "For how long is the gain rising at more than $1.2$ units per second?",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$G(0)=1$."
+          },
+          {
+            "code": "A1",
+            "text": "$G'(t)=2at+3bt^2$ gives $G'(0)=0$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Set $G(2)=3$, so $4a+8b=2$."
+          },
+          {
+            "code": "M1",
+            "text": "Set $G'(2)=0$, so $4a+12b=0$."
+          },
+          {
+            "code": "A1",
+            "text": "$a=1.5$ and $b=-0.5$."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $3t-1.5t^2=1.2$."
+          },
+          {
+            "code": "A1",
+            "text": "The boundary times are $1\\pm\\sqrt{0.2}$ seconds."
+          },
+          {
+            "code": "R1",
+            "text": "The downward-opening parabola is above the threshold between the roots, for $0.894$ seconds."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 904
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The midpoint gain is 2 and the midpoint rate is 1.5. The gain is symmetric about the midpoint under a half turn."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-ca-905",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 905,
+    "title": "Mounting a curved console",
+    "subtopic": "Normal equations",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 6,
+    "syllabusCode": "5.4",
+    "examStyle": "short-response",
+    "stem": "The side profile of a console is $y=0.1x^2$, with both coordinates in metres. A straight brace starts at $P$ where $x=3$ and runs downwards along the normal to the profile until it meets the floor $y=0$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the equation of the line containing the brace.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "The existing floor socket is at $(3.50,0)$. It can move by at most 30 mm along the floor. Can it accept the brace? Justify your answer.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "At $P=(3,0.9)$ the tangent gradient is $0.2(3)=0.6$."
+          },
+          {
+            "code": "A1",
+            "text": "The normal gradient is $-1/0.6=-5/3$."
+          },
+          {
+            "code": "A1",
+            "text": "$y-0.9=-\\tfrac53(x-3)$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Set $y=0$ to obtain $x=3+0.9(3/5)$."
+          },
+          {
+            "code": "A1",
+            "text": "The required position is $3.54$ m, a shift of $40$ mm."
+          },
+          {
+            "code": "R1",
+            "text": "No, the shift exceeds the available travel by 10 mm."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 905
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The brace direction (0.54, −0.90) is perpendicular to (1, 0.60) by zero scalar product."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-ca-906",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 906,
+    "title": "A cable clearing a roof",
+    "subtopic": "Tangent equations",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "5.4",
+    "examStyle": "short-response",
+    "stem": "A roof edge follows $y=1+0.04x^2$ for $0\\le x\\le8$, in metres. A straight cable from the origin must lie at or below the roof edge and touch it at an interior point. The cable continues to a vertical post at $x=8$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Let the contact point have horizontal coordinate $a$. Write two expressions for the cable gradient.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Find the height at which the cable is attached to the post.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "Verify algebraically that the cable satisfies the clearance condition along its entire length.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the origin and the contact point to obtain $(1+0.04a^2)/a$."
+          },
+          {
+            "code": "A1",
+            "text": "At tangency the gradient is also $0.08a$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Equate gradients to obtain $0.04a^2=1$."
+          },
+          {
+            "code": "A1",
+            "text": "$a=5$ since the contact must be on the roof."
+          },
+          {
+            "code": "A1",
+            "text": "The line is $y=0.4x$, giving height $3.20$ m."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Subtract cable height from roof height to obtain $1+0.04x^2-0.4x$."
+          },
+          {
+            "code": "R1",
+            "text": "This equals $0.04(x-5)^2\\ge0$ throughout, with equality only at $x=5$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 906
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The post clearance is 0.36 m, the same as the clearance at x = 2 by symmetry."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-ca-907",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 907,
+    "title": "Cutting a weighted rope",
+    "subtopic": "Definite integration",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "5.5",
+    "examStyle": "short-response",
+    "stem": "A 12 m training rope has mass per unit length $m(x)=50+0.6x^2$ grams per metre, where $x$ is distance in metres from its light end. A sleeve is to be fitted over a 3 m section.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the mass of the first 3 m and of the last 3 m of rope.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "The sleeve should cover exactly 240 g of rope. At what distance from the light end should the sleeve begin? Explain why the position is unique.",
+        "marks": 4
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Integrate $m$ on $[0,3]$ and $[9,12]$ using $50x+0.2x^3$."
+          },
+          {
+            "code": "A1",
+            "text": "First section $155.4$ g."
+          },
+          {
+            "code": "A1",
+            "text": "Last section $349.8$ g."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "For a start at $s$, set $\\int_s^{s+3}(50+0.6x^2)\\,dx=240$ with $0\\le s\\le9$."
+          },
+          {
+            "code": "A1",
+            "text": "$1.8s^2+5.4s+155.4=240$."
+          },
+          {
+            "code": "A1",
+            "text": "$s=(-3+\\sqrt{197})/2=5.52$ m to three significant figures."
+          },
+          {
+            "code": "R1",
+            "text": "The other root is negative, so there is only one feasible position."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 907
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Moving the sleeve towards the heavy end always replaces a lighter portion with a heavier one."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-ca-908",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 908,
+    "title": "Solar inverter limit",
+    "subtopic": "Interpreting a definite integral",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "5.5",
+    "examStyle": "extended-response",
+    "stem": "Over an eight-hour test a solar array could supply $P(t)=6-0.25(t-4)^2$ kW, where $t$ is hours after the start. An inverter delivers all the available power up to a maximum of 5 kW. Integrating power with respect to time gives energy in kWh.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Determine the time interval during which available power exceeds the inverter limit.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Calculate the energy available from the array over the test.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "Find the energy actually delivered. Give the percentage of available energy lost.",
+        "marks": 4
+      },
+      {
+        "label": "d",
+        "prompt": "A replacement inverter can deliver 6 kW and costs 190 euros more. Each extra kWh earns 0.24 euros. Determine the least number of identical tests needed to recover this cost.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $6-0.25(t-4)^2=5$."
+          },
+          {
+            "code": "A1",
+            "text": "The interval is $2<t<6$ hours."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Write $\\int_0^8(6-0.25(t-4)^2)\\,dt$."
+          },
+          {
+            "code": "A1",
+            "text": "$112/3$ kWh or $37.3$ kWh."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use $\\int_0^2P(t)\\,dt+5(6-2)+\\int_6^8P(t)\\,dt$."
+          },
+          {
+            "code": "A1",
+            "text": "Delivered energy is $104/3$ kWh or $34.7$ kWh."
+          },
+          {
+            "code": "M1",
+            "text": "Divide the loss of $8/3$ kWh by $112/3$ kWh."
+          },
+          {
+            "code": "A1",
+            "text": "The loss is $7.14\\%$."
+          }
+        ]
+      },
+      {
+        "part": "d",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Extra revenue per test is $(8/3)(0.24)=0.64$ euros."
+          },
+          {
+            "code": "A1",
+            "text": "$190/0.64=296.875$, so at least 297 tests are needed."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 908
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The integral of the clipped cap from 2 to 6 is 8/3 kWh, also the increase with the larger inverter."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-ca-909",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 909,
+    "title": "Acoustic panels",
+    "subtopic": "Area and contextual calculation",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 6,
+    "syllabusCode": "5.5",
+    "examStyle": "short-response",
+    "stem": "A theatre wall is bounded by the floor $y=0$, the lines $x=0$, $x=6$ and the ceiling $y=3+0.5x-0.08x^2$. Distances are in metres. A rectangular doorway 1.2 m wide and 2.1 m high starts at the floor between $x=1$ and $x=2.2$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the area of the wall excluding the doorway.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Panels are sold in packs of eight, each panel measuring 60 cm by 40 cm. The installer expects 12% of purchased material to be wasted. Using area alone, find the least number of packs required and explain why adding 12% to the net wall area is an unreliable method.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Write $\\int_0^6(3+0.5x-0.08x^2)\\,dx$."
+          },
+          {
+            "code": "A1",
+            "text": "The gross area is $18+9-5.76=21.24$ square metres."
+          },
+          {
+            "code": "A1",
+            "text": "Subtract $1.2(2.1)$ to get $18.72$ square metres."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Each pack gives $8(0.6)(0.4)(0.88)=1.6896$ usable square metres."
+          },
+          {
+            "code": "A1",
+            "text": "$18.72/1.6896=11.0795\\ldots$, so 12 packs are needed."
+          },
+          {
+            "code": "R1",
+            "text": "Waste is a fraction of the amount purchased. Adding 12% gives only $1.12(0.88)=0.9856$ of the area needed after waste, before pack rounding."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 909
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Eleven packs provide only 18.5856 usable square metres. The door fits beneath the ceiling since its minimum height is 3 m."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-ca-910",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 910,
+    "title": "Insulation thickness",
+    "subtopic": "Antiderivative with a boundary condition",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 6,
+    "syllabusCode": "5.5",
+    "examStyle": "short-response",
+    "stem": "A model relates the thermal resistance index $R$ of a wall to its insulation thickness $x$ in centimetres. For $2\\le x\\le20$, $R'(x)=18x^{-2}-6x^{-3}$ and $R(2)=3.75$.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find an expression for $R(x)$.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Only whole centimetres of insulation may be specified. Find the least permitted thickness for which the index is at least 10.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Increase each power by one and divide by the new exponent."
+          },
+          {
+            "code": "A1",
+            "text": "$R(x)=-18/x+3/x^2+C$."
+          },
+          {
+            "code": "A1",
+            "text": "$3.75=-9+0.75+C$, so $C=12$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $12-18/x+3/x^2=10$ to get $2x^2-18x+3=0$."
+          },
+          {
+            "code": "A1",
+            "text": "The root in the model domain is $x=8.8301\\ldots$."
+          },
+          {
+            "code": "R1",
+            "text": "Since $R'(x)=(18x-6)/x^3>0$ throughout, specify 9 cm."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 910
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The index rises from 9.796875 at 8 cm to about 10.037 at 9 cm."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-ca-911",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 911,
+    "title": "Buffer storage at a mill",
+    "subtopic": "Global extrema on a bounded domain",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 10,
+    "syllabusCode": "5.6",
+    "examStyle": "extended-response",
+    "stem": "The mass of grain in a buffer bin, in tonnes, is modelled by $B(t)=b+2t^3-18t^2+30t$, for $0\\le t\\le6$ hours. The initial mass $b$ may be chosen before production begins. The bin can hold 70 tonnes.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find and classify all interior stationary points of the mass function. Give the mass at each in terms of $b$.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "Determine the full range of $b$ for which the bin never overflows or runs below zero.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "A manager wants at least four tonnes of spare capacity and at least four tonnes of grain at all times. Find the smallest bin capacity that allows both requirements and the initial mass to use with that capacity.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$B'(t)=6t^2-36t+30=6(t-1)(t-5)$."
+          },
+          {
+            "code": "A1",
+            "text": "The stationary times are 1 and 5 hours."
+          },
+          {
+            "code": "R1",
+            "text": "The sign changes from positive to negative at 1 and negative to positive at 5."
+          },
+          {
+            "code": "A1",
+            "text": "The local maximum is $b+14$ tonnes and the local minimum is $b-50$ tonnes."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Compare with $B(0)=b$ and $B(6)=b-36$."
+          },
+          {
+            "code": "A1",
+            "text": "The global minimum gives $b-50\\ge0$."
+          },
+          {
+            "code": "A1",
+            "text": "The global maximum gives $b+14\\le70$, hence $50\\le b\\le56$ tonnes."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The unavoidable range of masses spans $(b+14)-(b-50)=64$ tonnes."
+          },
+          {
+            "code": "A1",
+            "text": "Minimum capacity $64+4+4=72$ tonnes."
+          },
+          {
+            "code": "A1",
+            "text": "Set $b-50=4$, giving $b=54$ tonnes and a peak of 68 tonnes."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 911
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "At 54 tonnes initially the values at times 0, 1, 5 and 6 are 54, 68, 4 and 18 respectively."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-ca-912",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 912,
+    "title": "Meter calibration curve",
+    "subtopic": "Stationary point classification",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "5.6",
+    "examStyle": "short-response",
+    "stem": "A digital meter displays $D(x)=x^3-6x^2+kx$ for a sensor input $0\\le x\\le4$. A valid calibration requires $D'(x)\\ge0$ on the entire interval.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Determine the smallest possible $k$ for a valid calibration.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "With this value of $k$, determine whether a stationary point makes the same reading possible at two different inputs. Justify your answer.",
+        "marks": 2
+      },
+      {
+        "label": "c",
+        "prompt": "An engineer also requires $D(4)=18$. Decide whether this can be achieved with a valid calibration and, if so, determine the minimum gradient.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Find $D'(x)=3x^2-12x+k$."
+          },
+          {
+            "code": "M1",
+            "text": "Complete the square to obtain $3(x-2)^2+k-12$ or locate the minimum of the quadratic graph."
+          },
+          {
+            "code": "A1",
+            "text": "The minimum is $k-12$ at $x=2$, so $k_{\\min}=12$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "The only stationary point is $(2,8)$."
+          },
+          {
+            "code": "R1",
+            "text": "The derivative is positive on both sides, so the reading increases through the stationary point and never repeats."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $64-96+4k=18$ to get $k=12.5$."
+          },
+          {
+            "code": "A1",
+            "text": "This is valid, with minimum gradient $0.5$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 912
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "At k = 12 the display equals (x − 2) cubed plus 8, which is one-to-one."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-ca-913",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 913,
+    "title": "Scheduled freight crossing",
+    "subtopic": "Optimisation",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 11,
+    "syllabusCode": "5.7",
+    "examStyle": "extended-response",
+    "stem": "A high-speed cargo catamaran travels 256 km at a constant speed $v$ km/h with $40\\le v\\le80$. Crew costs are 64 euros per hour, energy costs for the crossing are $0.032v^2$ euros and there is a fixed port fee of 50 euros.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Form a total cost function $C(v)$ and find the speed minimising it on the given interval. Justify your choice using calculus.",
+        "marks": 5
+      },
+      {
+        "label": "b",
+        "prompt": "The crossing may take at most four hours. The governor permits only multiples of 5 km/h. Determine the least-cost speed under these restrictions and calculate the cost to the nearest cent.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "An express slot requires arrival in at most 3.7 hours and pays a bonus of four euros. Would taking the slot improve the net return if all other revenue is unchanged?",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The crossing takes $256/v$ hours."
+          },
+          {
+            "code": "A1",
+            "text": "$C(v)=16384/v+0.032v^2+50$."
+          },
+          {
+            "code": "M1",
+            "text": "$C'(v)=-16384/v^2+0.064v=0$ gives $v^3=256000$."
+          },
+          {
+            "code": "A1",
+            "text": "$v=63.496\\ldots$ km/h, or $63.5$ km/h."
+          },
+          {
+            "code": "R1",
+            "text": "The sign of the derivative is the sign of $v^3-256000$, changing from negative to positive only once."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The deadline requires $v\\ge256/4=64$."
+          },
+          {
+            "code": "R1",
+            "text": "Cost is increasing above 64, so select the smallest allowed setting, 65 km/h."
+          },
+          {
+            "code": "A1",
+            "text": "$C(65)=437.26$ euros to the nearest cent."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "$256/3.7=69.189\\ldots$ implies the new choice is 70 km/h."
+          },
+          {
+            "code": "A1",
+            "text": "$C(70)=440.86$ euros, an increase of $3.60$ euros to the nearest cent."
+          },
+          {
+            "code": "R1",
+            "text": "Yes, the bonus exceeds this increase, improving the net return by about 40 cents."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 913
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Speeds 65 and 70 give times of 3.93846 and 3.65714 hours. Their unrounded cost difference is 3.59560 euros."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-ca-914",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 914,
+    "title": "Linking a sensor to a path",
+    "subtopic": "Optimisation",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 8,
+    "syllabusCode": "5.7",
+    "examStyle": "short-response",
+    "stem": "A park path follows $y=x^2/4$ for $0\\le x\\le6$, in metres. A straight cable will connect a sensor at $(6,0)$ to a point $(x,y)$ on the path. The installation also requires 0.30 m of spare cable at each end.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Write the square of the straight-line distance as a function of $x$. Explain why it is sufficient to minimise this function.",
+        "marks": 3
+      },
+      {
+        "label": "b",
+        "prompt": "Using calculus, find the path coordinates giving the shortest cable.",
+        "marks": 3
+      },
+      {
+        "label": "c",
+        "prompt": "Cable is sold in multiples of 0.25 m. Find the least length to purchase.",
+        "marks": 2
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Use the squared horizontal and vertical separations."
+          },
+          {
+            "code": "A1",
+            "text": "$F(x)=(x-6)^2+x^4/16$."
+          },
+          {
+            "code": "R1",
+            "text": "Taking the square root preserves order for non-negative values, and the spare length is constant."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Set $F'(x)=2(x-6)+x^3/4=0$."
+          },
+          {
+            "code": "A1",
+            "text": "The unique real root of $x^3+8x-48=0$ gives the point $(2.91,2.12)$ to three significant figures."
+          },
+          {
+            "code": "R1",
+            "text": "The derivative increases from negative to positive, giving the global minimum on the path."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "The shortest straight length is $\\sqrt{F(2.912328\\ldots)}=3.7456\\ldots$ m, so the total requirement is $4.3456\\ldots$ m."
+          },
+          {
+            "code": "A1",
+            "text": "Round up to the next quarter metre, $4.50$ m."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 914
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The cable slope at the optimal point is about −0.687 while the path gradient is about 1.456. Their product is −1."
+    },
+    "status": "published",
+    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 310\" width=\"400\" height=\"310\"><rect width=\"400\" height=\"310\" fill=\"white\"/><path d=\"M 85 260 Q 160 260 235 35\" fill=\"none\" stroke=\"#234562\" stroke-width=\"2.5\"/><line x1=\"85.00\" y1=\"260.00\" x2=\"320.00\" y2=\"260.00\" stroke=\"#234562\" stroke-width=\"1.5\"/><line x1=\"85.00\" y1=\"260.00\" x2=\"85.00\" y2=\"14.00\" stroke=\"#234562\" stroke-width=\"1.5\"/><text x=\"70\" y=\"278\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">0</text><text x=\"235\" y=\"280\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">6</text><text x=\"69\" y=\"41\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">9</text><text x=\"72\" y=\"15\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">y</text><text x=\"336\" y=\"265\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">x</text><line x1=\"85.00\" y1=\"35.00\" x2=\"235.00\" y2=\"35.00\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"235.00\" y1=\"35.00\" x2=\"235.00\" y2=\"260.00\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"235.00\" y1=\"260.00\" x2=\"185.00\" y2=\"160.00\" stroke=\"#007b83\" stroke-width=\"2.5\"/><circle cx=\"235\" cy=\"260\" r=\"4\" fill=\"#007b83\"/><circle cx=\"185\" cy=\"160\" r=\"4\" fill=\"#007b83\"/><text x=\"167\" y=\"150\" text-anchor=\"end\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">(x, y)</text><text x=\"251\" y=\"249\" text-anchor=\"start\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">sensor</text><text x=\"225\" y=\"210\" text-anchor=\"start\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">cable</text><text x=\"246\" y=\"50\" text-anchor=\"start\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#18354b\">path</text></svg>"
+  },
+  {
+    "id": "ib-aisl-ca-915",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 915,
+    "title": "Positioning a refill point",
+    "subtopic": "Optimisation",
+    "difficulty": "medium",
+    "level": "sl",
+    "calculator": true,
+    "marks": 7,
+    "syllabusCode": "5.7",
+    "examStyle": "short-response",
+    "stem": "Three teams work along a straight 100 m corridor at distances 10 m, 45 m and 90 m from one end. They make 8, 4 and 6 trips respectively to a shared refill point each day. A designer uses the sum of the squared one-way distances over all trips as a measure of inconvenience. The point is to be at distance $x$ metres from the same end.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Write down the inconvenience function $I(x)$. Using calculus, find the value of $x$ that minimises it.",
+        "marks": 4
+      },
+      {
+        "label": "b",
+        "prompt": "The middle team now makes $n$ trips instead of four. Can any positive value of $n$ make 45 m the exact optimum? Explain.",
+        "marks": 3
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "A1",
+            "text": "$I(x)=8(x-10)^2+4(x-45)^2+6(x-90)^2$."
+          },
+          {
+            "code": "M1",
+            "text": "Expand and differentiate to get $I'(x)=36x-1600$."
+          },
+          {
+            "code": "A1",
+            "text": "$x=1600/36=44.4$ m to three significant figures."
+          },
+          {
+            "code": "R1",
+            "text": "The derivative changes from negative to positive there, giving a minimum on $[0,100]$."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "At $x=45$ the middle contribution to $I'$ is $2n(45-45)=0$."
+          },
+          {
+            "code": "A1",
+            "text": "The other contributions sum to $16(35)+12(-45)=20$."
+          },
+          {
+            "code": "R1",
+            "text": "No. The derivative at this interior point cannot be zero for any $n$."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 915
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "The original optimum equals the weighted mean (80 + 180 + 540)/18."
+    },
+    "status": "published"
+  },
+  {
+    "id": "ib-aisl-ca-916",
+    "subject": "math-ai-sl",
+    "topicId": "calculus",
+    "collectionId": "ai-sl-calculus",
+    "number": 916,
+    "title": "Thinning an orchard",
+    "subtopic": "Cubic optimisation in context",
+    "difficulty": "hard",
+    "level": "sl",
+    "calculator": true,
+    "marks": 11,
+    "syllabusCode": "5.7",
+    "examStyle": "extended-response",
+    "stem": "An orchard has 50 trees. If $n$ trees are removed, each remaining tree is predicted to yield $9+1.2n-0.035n^2$ kg of fruit in the following season. The model applies for $0\\le n\\le20$. Removing a tree costs 6 euros. Fruit sells for 2 euros per kg and other costs are fixed.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Show that the total yield in kg is $Y(n)=0.035n^3-2.95n^2+51n+450$.",
+        "marks": 2
+      },
+      {
+        "label": "b",
+        "prompt": "Use calculus to determine the whole number of trees to remove for the greatest total yield.",
+        "marks": 4
+      },
+      {
+        "label": "c",
+        "prompt": "Determine the number to remove for the greatest financial return in the following season. Quantify the benefit compared with maximising yield.",
+        "marks": 5
+      }
+    ],
+    "markScheme": [
+      {
+        "part": "a",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Multiply the predicted yield per tree by $50-n$."
+          },
+          {
+            "code": "A1",
+            "text": "The quadratic coefficient is $-1.75-1.2=-2.95$ and the linear coefficient is $60-9=51$, giving the stated cubic."
+          }
+        ]
+      },
+      {
+        "part": "b",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Solve $Y'(n)=0.105n^2-5.9n+51=0$."
+          },
+          {
+            "code": "A1",
+            "text": "The roots are $10.6703\\ldots$ and $45.5202\\ldots$, of which only the first is admissible."
+          },
+          {
+            "code": "R1",
+            "text": "The derivative changes from positive to negative, so compare 10 and 11."
+          },
+          {
+            "code": "A1",
+            "text": "$Y(10)=700$ and $Y(11)=700.635$, so remove 11 trees."
+          }
+        ]
+      },
+      {
+        "part": "c",
+        "steps": [
+          {
+            "code": "M1",
+            "text": "Net return excluding fixed costs is $P(n)=2Y(n)-6n$."
+          },
+          {
+            "code": "M1",
+            "text": "Solve $P'(n)=2Y'(n)-6=0$."
+          },
+          {
+            "code": "A1",
+            "text": "The only root in range is $n=9.868\\ldots$ and the derivative changes from positive to negative."
+          },
+          {
+            "code": "A1",
+            "text": "Compare $P(9)=1337.13$ and $P(10)=1340$, so remove 10 trees."
+          },
+          {
+            "code": "A1",
+            "text": "$P(11)=1335.27$, hence the benefit is 4.73 euros."
+          }
+        ]
+      }
+    ],
+    "source": {
+      "document": "AI applied practice",
+      "question": 916
+    },
+    "verification": {
+      "method": "Solution check and review of course level",
+      "notes": "Moving from ten to eleven removals gains 0.635 kg, worth 1.27 euros, but costs another 6 euros."
+    },
+    "status": "published"
+  }
+]
