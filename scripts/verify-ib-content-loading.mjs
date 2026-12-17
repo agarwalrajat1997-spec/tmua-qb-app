@@ -43,6 +43,8 @@ timer=performance.now();
 for(let i=0;i<1000;i++)await content.getIbQuestions('physics-space-time-motion','sl');
 const collectionLookupAverageMs=(performance.now()-timer)/1000;
 
+const retired = JSON.parse(readFileSync('content/ib/chemistry-retired.json','utf8'));
+const seenRetired = new Set();
 let total=0;
 for(const collection of h.model.IB_COLLECTIONS){
  const file=`content/ib/${collection.subject}/${collection.subject==='math-aa-hl'?collection.id:collection.topicId}.json`;
@@ -58,20 +60,28 @@ for(const collection of h.model.IB_COLLECTIONS){
  const adapted=collection.subject==='chemistry'?JSON.parse(readFileSync('content/ib/chemistry-adapted/'+collection.id+'.json','utf8')):[];
  const expected=[...JSON.parse(readFileSync(file,'utf8')),...enrichment,...chemistryPractice,...fiscal,...fnPractice,...assessmentPractice,...formatPractice,...adapted].filter(q=>q.status==='published');
  const actual=await content.getIbQuestions(collection.id,'hl');
- assert.deepEqual(Array.from(actual,q=>q.id),expected.map(q=>q.id),'question order preserved');
- assert.deepEqual(Array.from(await content.getIbQuestions(collection.id,'sl'),q=>q.id),expected.filter(q=>h.model.questionAvailableForCourse(q,'sl')).map(q=>q.id));
+ for (const q of expected.filter(q=>Object.hasOwn(retired,q.id))) {
+   assert.equal(q.subject,'chemistry');
+   assert.equal((await content.getIbQuestion(q.id))?.id,q.id,'past attempts retain their question');
+   assert.ok(!actual.some(item=>item.id===q.id));
+   seenRetired.add(q.id);
+ }
+ const active=expected.filter(q=>!Object.hasOwn(retired,q.id));
+ assert.deepEqual(Array.from(actual,q=>q.id),active.map(q=>q.id),'question order preserved');
+ assert.deepEqual(Array.from(await content.getIbQuestions(collection.id,'sl'),q=>q.id),active.filter(q=>h.model.questionAvailableForCourse(q,'sl')).map(q=>q.id));
  for(const q of actual)assert.equal(await content.getIbQuestion(q.id),q,'generated ID index resolves every published question');
  total+=actual.length;
 }
 assert.equal(h.model.IB_COLLECTIONS.filter(c=>c.subject!=='psychology').length,45,'all established banks remain');
 assert.equal(h.model.IB_COLLECTIONS.filter(c=>c.subject==='psychology').length,7);
 assert.equal(bankImports().length,67,'52 established banks, twelve Chemistry chunks, a fiscal-policy chunk and two AA Functions chunks');
-assert.equal(total,6563);
-assert.equal(total-content.getIbSummary('hl').psychology.questions,6323,'non-Psychology banks including the targeted science and economics questions');
+assert.equal(seenRetired.size,Object.keys(retired).length);
+assert.equal(total,6267);
+assert.equal(total-content.getIbSummary('hl').psychology.questions,6027,'non-Psychology banks including the targeted science and economics questions');
 assert.equal((await content.getIbQuestions('aa-sl-functions')).length,160);
 assert.equal((await content.getIbQuestions('functions')).length,269);
-assert.equal(content.getIbSummary('hl').chemistry.questions,1016);
-assert.equal(content.getIbSummary('sl').chemistry.questions,617);
+assert.equal(content.getIbSummary('hl').chemistry.questions,720);
+assert.equal(content.getIbSummary('sl').chemistry.questions,406);
 assert.equal(content.getIbSummary('hl').psychology.questions,240);
 assert.equal(content.getIbSummary('sl').psychology.questions,180);
 

@@ -14,6 +14,9 @@ import { IB_COURSES, ibIsMathSubject, ibSyllabusSubtopics, ibTopicVisible, ibTop
 import { IB_COLLECTIONS, questionAvailableForCourse, type IbQuestion } from "./question";
 import { ibTopicGroups } from "./topic-groups";
 
+import retiredChemistry from "@/content/ib/chemistry-retired.json";
+const retiredIds = new Set(Object.keys(retiredChemistry));
+
 /** Build-time navigation metadata. Never include prompts, diagrams or answers. */
 export function buildIbContentIndex(all: IbQuestion[]) {
   if (new Set(all.map(q => q.id)).size !== all.length) throw new Error("Duplicate IB question IDs");
@@ -21,7 +24,7 @@ export function buildIbContentIndex(all: IbQuestion[]) {
   function summary(course: IbCourseLevel): IbSummary {
     const result = {} as IbSummary;
     for (const subject of Object.keys(IB_COURSES) as IbSubject[]) {
-      const questions = published.filter(q => q.subject === subject && questionAvailableForCourse(q, course));
+      const questions = published.filter(q => q.subject === subject && !retiredIds.has(q.id) && questionAvailableForCourse(q, course));
       result[subject] = {
         questions: questions.length,
         mocks: subject === "business-management" ? businessPapers(course).length : subject === "psychology" ? psychologyMocks.filter(t=>t.course===course && t.status==="published").reduce((sum,t)=>sum+t.papers.filter(p=>p.status==="published").length,0) : subject === "economics" ? economicsMocks.filter(t => t.course === course && t.status === "published").reduce((sum,t) => sum+t.papers.filter(p => p.status === "published").length,0) : subject === "biology" ? biologyMocks.filter(t => t.course === course && t.status === "published").reduce((sum,t) => sum+t.papers.filter(p => p.status === "published").length,0) : subject === "chemistry" ? chemistryMocks.filter(t => t.course === course && t.status === "published").reduce((sum,t) => sum+t.papers.filter(p => p.status === "published").length,0) : subject === "physics-hl" ? physicsMocks.filter(t => t.course === course && t.status === "published").reduce((sum, t) => sum + t.papers.filter(p => p.status === "published").length, 0) : subject === "math-aa-hl" || subject === "math-aa-sl" ? mathsMocks.filter(t => t.course === (subject === "math-aa-sl" ? "sl" : "hl") && t.status === "published").length : subject === "math-ai-sl" ? aiSlMathsMocks.filter(t => t.status === "published").length : subject === "math-ai-hl" ? [...aiMathsMocks,...extraAi].filter(t => t.status === "published").length : (manifest.mockTests as { subject: string; status: string }[]).filter(t => t.subject === subject && t.status === "published").length,
