@@ -24,11 +24,11 @@ const offer = load('lib/january-offer.ts');
 assert.equal(offer.JANUARY_OFFER_PRICE, 119);
 assert.equal(offer.JANUARY_USUAL_PRICE, 149);
 assert.equal(offer.JANUARY_USUAL_PRICE - offer.JANUARY_OFFER_PRICE, 30);
-assert.equal(offer.JANUARY_OFFER_LIMIT, 50);
 assert.equal(offer.JANUARY_OFFER_SITTING, 'January 2027');
 assert.notEqual(offer.JANUARY_TMUA_CHECKOUT, offer.JANUARY_ESAT_CHECKOUT);
 for (const programme of ['tmua', 'esat']) {
   const url = new URL(offer.januaryCheckout(programme));
+  assert.equal(url.searchParams.get('prefilled_promo_code'), 'HOLIDAY119');
   assert.equal(url.protocol, 'https:');
   assert.equal(url.hostname, 'buy.stripe.com');
 }
@@ -44,8 +44,8 @@ for (const programme of ['tmua', 'esat']) {
   assert.ok(html.includes(`Full ${programme.toUpperCase()} access`));
   assert.match(html, /£119/);
   assert.match(html, /<s>£149<\/s>/);
-  assert.match(html, /January 2027/);
-  assert.match(html, /First 50 purchases across TMUA and ESAT combined/);
+  assert.match(html, /Holiday Offer/);
+  assert.doesNotMatch(html, /first 50|while available/i);
   assert.match(html, /Question Bank \+ Practice Test Series/);
   assert.doesNotMatch(html, /Your existing access is unchanged/);
   assert.ok(html.includes(offer.januaryCheckout(programme).replaceAll('&', '&amp;')));
@@ -91,7 +91,7 @@ for (const next of ['/esat', '/esat-question-bank', '/esat-practice-tests/tests/
   assert.match(html, /Complete ESAT Access/);
   assert.match(html, /Get Complete Access for £119/);
   assert.match(html, /<s>£149<\/s>/);
-  assert.match(html, /First 50 purchases across TMUA and ESAT combined/);
+  assert.doesNotMatch(html, /first 50|while available/i);
   assert.equal(opened[0][0], offer.JANUARY_ESAT_CHECKOUT, 'Preserve entire ESAT URL, including any promotion query');
 }
 const tmua = renderLogin('/dashboard?view=tmua');
@@ -122,4 +122,4 @@ for (const [file, programme] of [
 }
 assert.doesNotMatch(readFileSync('app/layout.tsx', 'utf8'), /JanuaryAccessOffer/,
   'Offer is not globally injected into active tests, SAT or AMC');
-console.log('PASS: Login offers retain £119 / £149, combined 50-purchase terms, isolated exam checkout routes and unchanged £89 standalone products; signed-in TMUA and ESAT dashboards have no acquisition offer.');
+console.log('PASS: Login offers retain £119 / £149, Holiday Offer, isolated exam checkout routes and unchanged £89 standalone products; signed-in TMUA and ESAT dashboards have no acquisition offer.');

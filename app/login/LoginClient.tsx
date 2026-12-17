@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { supabaseBrowser } from "@/utils/supabase/browser";
 import { safeLoginDestination } from "@/lib/auth/login-destination";
 import { loginErrorMessage } from "@/lib/auth/login-error";
-import { JANUARY_TMUA_CHECKOUT, JANUARY_ESAT_CHECKOUT, JANUARY_OFFER_PRICE, JANUARY_USUAL_PRICE, JANUARY_OFFER_LIMIT, JANUARY_OFFER_SITTING } from "@/lib/january-offer";
+import { JANUARY_TMUA_CHECKOUT, JANUARY_ESAT_CHECKOUT, JANUARY_OFFER_PRICE, JANUARY_USUAL_PRICE, JANUARY_OFFER_SITTING } from "@/lib/january-offer";
 import JanuaryAccessOffer from "../components/JanuaryAccessOffer";
 import styles from "./login.module.css";
 
@@ -317,7 +317,7 @@ export default function LoginClient({ uiMark }: Props) {
               <>
                 <div className={styles.esatOffer}>
                   <div className={styles.offerBadge}>
-                    {JANUARY_OFFER_SITTING.toUpperCase()} OFFER
+                    Holiday Offer
                   </div>
 
                   <div className={styles.esatOfferTitle}>
@@ -342,7 +342,7 @@ export default function LoginClient({ uiMark }: Props) {
                   </div>
 
                   <div className={styles.esatOfferText}>
-                    First {JANUARY_OFFER_LIMIT} purchases across TMUA and ESAT combined.
+                    One year of full ESAT access.
                   </div>
                 </div>
 
@@ -447,7 +447,7 @@ export default function LoginClient({ uiMark }: Props) {
 
                 <div className={styles.bundleNote}>
                   Full access includes the TMUA Question Bank and Practice Test Series.
-                  The &pound;119 offer is for the first {JANUARY_OFFER_LIMIT} purchases across TMUA and ESAT combined.
+                  One payment of &pound;119 gives you one year of full access.
                 </div>
               </>
             )}
