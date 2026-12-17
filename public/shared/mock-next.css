@@ -17,6 +17,9 @@
 .ts-mock-next > p { color: #53474a; margin: 6px 0; font: inherit; }
 .ts-mock-next > a {
   display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  text-align: center;
   margin: 10px 0 6px;
   border-radius: 9px;
   padding: 12px 17px;
@@ -27,5 +30,15 @@
 }
 .ts-mock-next > a:hover { background: #45131d; color: white; }
 .ts-mock-next > a:focus-visible { outline: 3px solid #ad741b; outline-offset: 3px; }
-.ts-mock-next > small { display: block; font-size: 13px; color: #645558; }
+.ts-mock-next > a.ts-mock-review {
+  background: transparent;
+  color: #601b29;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ts-mock-next > a.ts-mock-review:hover { color: #45131d; }
+@media (max-width: 540px) {
+  .ts-mock-next > a { display: block; margin: 10px 0 0; padding: 12px; }
+  .ts-mock-next > a.ts-mock-review { margin-top: 0; }
+}
 @media print { .ts-mock-next { display: none; } }

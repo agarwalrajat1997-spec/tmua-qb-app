@@ -13,21 +13,6 @@ import styles from "../dashboard/TmuaPredictionStrip.module.css";
 
 const PREPARATION_RANK_MODEL_NAME = "ESAT Preparation Rank";
 
-// Display calibration mirrors the existing TMUA preparation strip.
-// A rank is displayed only when the server supplies an available cohort rank.
-const PREPARATION_RANK_DISPLAY_MULTIPLIER = 2.0000;
-const PREPARATION_COHORT_DISPLAY_MULTIPLIER = 3.0000;
-
-function calibratedDisplayInteger(
-  value: number,
-  multiplier: number,
-): number {
-  return Math.max(
-    1,
-    Math.round(value * multiplier),
-  );
-}
-
 type PredictorOverview = {
   modelVersion: string;
   status: "predicted" | "insufficient_evidence";
@@ -166,28 +151,12 @@ export default function EsatPredictionStrip() {
 
   const preparationRank = overview?.preparationRank ?? null;
 
-  const hasRank =
-    preparationRank?.rank !== null &&
-    preparationRank?.rank !== undefined &&
-    preparationRank.cohortSize > 0;
-
-  const displayedRank = hasRank
-    ? calibratedDisplayInteger(
-        preparationRank.rank as number,
-        PREPARATION_RANK_DISPLAY_MULTIPLIER,
-      )
-    : null;
-
-  const displayedCohortSize = hasRank
-    ? calibratedDisplayInteger(
-        preparationRank.cohortSize,
-        PREPARATION_COHORT_DISPLAY_MULTIPLIER,
-      )
-    : null;
-
+  const rank = preparationRank?.rank;
+  const cohortSize = preparationRank?.cohortSize;
   const rankText =
-    displayedRank !== null && displayedCohortSize !== null
-      ? `#${displayedRank} out of ${displayedCohortSize} active users.`
+    typeof rank === "number" && Number.isSafeInteger(rank) && rank > 0 &&
+    typeof cohortSize === "number" && Number.isSafeInteger(cohortSize) && rank <= cohortSize
+      ? `#${rank} out of ${cohortSize} active users.`
       : null;
 
   const preparationMeta = rankText

@@ -18,20 +18,17 @@ export default function MockSetComplete({ exam, correct }: { exam: 'tmua' | 'esa
   }, [exam]);
 
   const full = exam.toUpperCase();
-  const number = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('nextMock') === '2' ? 2 : 1;
-  const next = exam === 'tmua' ? '/practice-tests/tests/full-mock-0' + number + '-all-topics.html' : '/esat?section=practice';
-  const preview = exam === 'tmua' ? 'TMUA Full Mock ' + number + ' · Two papers of 20 questions, 75 minutes each.'
-    : 'ESAT · Choose your three modules and practise with 40 minutes per module.';
+  const next = exam === 'tmua' ? '/dashboard?view=tmua&section=practice' : '/esat?section=practice';
   return <section className={styles.card} aria-label="Practice set complete">
     <span className={styles.label}>Practice set complete</span>
     <h2 role="status">{correct} of 5 correct</h2>
-    <p>{correct === 5 ? 'Try a timed mock to check your pace.' : 'Review the worked solutions above, then try the questions you missed without hints.'}</p>
+    {correct !== 5 && <p>Review the questions you missed, then try them again without hints.</p>}
     {access?.bank && (access.practice || access.trial) && <>
-      <p className={styles.preview}><strong>Next mock</strong> {preview}</p>
+      {access.practice && <p className={styles.preview}>Check your recommended test and timing before you begin.</p>}
       {access.trial && <p>Full {full} access includes the Question Bank and Practice Test Series for one year. One payment of £{JANUARY_OFFER_PRICE}.</p>}
       <div className={styles.links}>
-        {access.trial && <a className={styles.primary} href={januaryCheckout(exam)} target="_blank" rel="noopener noreferrer">Get full {full} access · £{JANUARY_OFFER_PRICE}</a>}
-        {access.practice && <a href={next} target="_blank" rel="noopener noreferrer">{exam === 'tmua' ? 'Open next mock' : 'Choose next mock'}</a>}
+        {access.practice && <a className={styles.primary} href={next}>View recommended test</a>}
+        {access.trial && <a className={access.practice ? undefined : styles.primary} href={januaryCheckout(exam)} target="_blank" rel="noopener noreferrer">Get full {full} access · £{JANUARY_OFFER_PRICE}</a>}
         {access.trial && <a href={'https://www.thrivingscholars.com/' + exam + '?share=parent#january-offer'} target="_blank" rel="noopener noreferrer">Share course with a parent</a>}
       </div>
     </>}

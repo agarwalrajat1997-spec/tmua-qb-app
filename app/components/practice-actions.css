@@ -1,0 +1,51 @@
+.ts-questionbank .practice-launch {
+  border: 1px solid #e9dcd1;
+  background: #fcf6ef;
+  color: #312127;
+  margin: 0 0 22px;
+  padding: clamp(16px, 3vw, 28px);
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 14px;
+}
+.ts-questionbank .practice-launch h1 {
+  color: #6c1520;
+  font-size: clamp(20px, 3vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  margin: 0 0 6px;
+}
+.ts-questionbank .practice-launch p { color: #665657; font-size: 14px; margin: 0 }
+.ts-questionbank .practice-choices { display:flex; gap:8px 16px; flex-wrap:wrap; align-items:center }
+.ts-questionbank .practice-choices .btn, .ts-questionbank .check-row.practice-actions .btn {
+  font-size: 14px; min-height: 44px; padding: 10px 16px;
+}
+.ts-questionbank .practice-actions .text-link,
+.ts-questionbank .practice-choices .text-link { min-height: 42px; font-size: 13px }
+.ts-questionbank .practice-actions .check-message { font-size: 13px; color: #665657 }
+.ts-questionbank .practice-actions .check-message.success { color: #246243 }
+.ts-questionbank .practice-modules .btn { background: white; border-color: #d3b6b4; color:#6c1520 }
+.ts-questionbank .practice-modules .btn:hover { background:#6c1520; color:white }
+.ts-questionbank .practice-launch :focus-visible, .ts-questionbank .practice-actions :focus-visible {
+  outline: 3px solid #963141; outline-offset: 4px;
+}
+.ts-questionbank .practice-results { scroll-margin-top: 120px }
+.ts-questionbank .practice-catalogue { scroll-margin-top: 140px }
+.tmua-bank-root .portal-account .tmua-dashboard-link { color:#6c1520; padding:10px 0; font-size:13px; font-weight:700 }
+@media (max-width:600px) {
+  .ts-questionbank .practice-choices { width: 100% }
+  .ts-questionbank .practice-choices .primary { width:100% }
+  .ts-questionbank .practice-choices.practice-modules {display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .ts-questionbank .practice-choices.practice-modules .btn {padding:10px 5px; font-size:13px; white-space:normal}
+  .ts-questionbank .practice-actions { gap: 6px 14px }
+}
+
+@media (max-width:375px) {
+  .tmua-bank-root .portal-header { gap: 4px; padding: 0 9px }
+  .tmua-bank-root .portal-header .portal-brand { font-size: 15px; white-space: normal; line-height: 1.05 }
+  .tmua-bank-root .portal-account .tmua-dashboard-link { font-size: 12px }
+  .ts-questionbank .practice-choices .primary { white-space: normal }
+}

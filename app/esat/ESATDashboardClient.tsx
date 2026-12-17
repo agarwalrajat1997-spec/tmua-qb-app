@@ -1,5 +1,7 @@
 "use client";
 
+import ErasableNotepadPopup from "../_components/ErasableNotepadPopup";
+import { initialSection, RecommendedTest, StudyNavigation } from "../dashboard/StudyNavigation";
 import NotepadBanner from "../_components/NotepadBanner";
 import React, { useEffect, useMemo, useState } from "react";
 import { supabaseBrowser } from "@/utils/supabase/browser";
@@ -14,7 +16,9 @@ import GoodLuckPopup from "../_components/GoodLuckPopup";
 
 import { usePortalTour } from "../_components/tour/PortalTour";
 import dynamic from "next/dynamic";
-const BankOverview = dynamic(() => import("../esat-question-bank/QuestionBank"));
+const BankOverview = dynamic(() => import("../esat-question-bank/QuestionBank"), {
+  loading: () => <p role="status">Loading your question bank…</p>,
+});
 
 type EsatProduct = "esat-practice-tests" | "esat-question-bank" | "esat-classes";
 type Section = "practice" | "bank" | "classes" | "resources";
@@ -205,13 +209,13 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
   const [loading, setLoading] = useState(true);
   const [viewer, setViewer] = useState("");
   const [selectedSection, setActive] = useState<Section>("practice");
-  const [activeTrack, setActiveTrack] = useState<TrackKey>("engineering");
+  const [activeTrack, setActiveTrack] = useState<TrackKey | null>(null);
   const [products, setProducts] = useState<EsatProduct[]>([]);
   const [err, setErr] = useState<string | null>(null);
   const [retryAttempt, setRetryAttempt] = useState(0);
 
   const [latestByTestId, setLatestByTestId] = useState<Record<string, AttemptSummary>>({});
-  const [attemptsLoading, setAttemptsLoading] = useState(false);
+  const [attemptsLoading, setAttemptsLoading] = useState(true);
   const [attemptsErr, setAttemptsErr] = useState<string | null>(null);
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -279,15 +283,14 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
         const unique = Array.from(new Set(ps));
         setProducts(unique);
 
-        const requestedSection = new URLSearchParams(window.location.search).get("section");
-        if (requestedSection === "resources") setActive("resources");
-        else if (requestedSection === "bank" && unique.includes("esat-question-bank")) setActive("bank");
-        else if (requestedSection === "classes" && unique.includes("esat-classes")) setActive("classes");
-        else if (unique.includes("esat-practice-tests")) setActive("practice");
-        else if (unique.includes("esat-question-bank")) setActive("bank");
-        else if (unique.includes("esat-classes")) setActive("classes");
-        else setActive("practice");
-
+        setActive(initialSection(window.location.search, {
+          bank: unique.includes("esat-question-bank"),
+          practice: unique.includes("esat-practice-tests"),
+          classes: unique.includes("esat-classes"),
+        }));
+        let savedTrack: string | null = null;
+        try { savedTrack = localStorage.getItem("ts:esat:pathway:v1:" + user.id); } catch {}
+        setActiveTrack(TRACKS.find(track => track.key === savedTrack)?.key ?? null);
         setLoading(false);
       } catch (e: unknown) {
         if (cancelled) return;
@@ -307,7 +310,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
   const hasPractice = products.includes("esat-practice-tests");
   const hasBank = products.includes("esat-question-bank");
   const hasClasses = products.includes("esat-classes");
-  const tour = usePortalTour("esat", viewer, hasBank, hasPractice, () => setActive("bank"));
+  const tour = usePortalTour("esat", viewer, hasBank, hasPractice);
   const active = tour.section ?? selectedSection;
 
   useEffect(() => {
@@ -355,13 +358,19 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
   }, [loading, hasPractice]);
 
   const showNoAccess = !loading && !hasPractice && !hasBank && !hasClasses;
-  const lockStyle: React.CSSProperties = { opacity: 0.45, cursor: "not-allowed" };
-  const currentTrack = TRACKS.find((t) => t.key === activeTrack) || TRACKS[0];
+  // A preview during the tour never saves a pathway on the student's behalf.
+  const currentTrack = TRACKS.find(t => t.key === activeTrack) ?? (tour.section === "practice" ? TRACKS[0] : undefined);
+  const visibleMocks = currentTrack?.mocks ?? [];
+  const nextRecommended = visibleMocks
+    .filter(mock => mock.available !== false && mock.href && !latestByTestId[mock.test_id])
+    .sort((a, b) => a.level - b.level)[0];
 
-  // ESAT practice-test display policy
-  // Every pathway uses the same scale: Level 0 Easy, Level 1 Standard,
-  // and Level 2 Hard. New releases appear first in each pathway.
-  const visibleMocks = currentTrack.mocks;
+  function chooseTrack(value: string) {
+    const track = TRACKS.find(item => item.key === value);
+    if (!track) return;
+    setActiveTrack(track.key);
+    try { localStorage.setItem("ts:esat:pathway:v1:" + viewer, track.key); } catch {}
+  }
 
   function openTest(t: MockTile) {
     if (t.available === false || !t.href) return;
@@ -427,10 +436,9 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
   }
 
   return (
-    <div className={styles.page} data-ui={uiMark} data-tour-pending={tour.pending || undefined} inert={tour.pending}>
+    <div className={`${styles.page} ${styles.study}`} data-ui={uiMark} data-portal-section={active}>
       {tour.overlay}
-      {!showNoAccess && <GoodLuckPopup programme="esat" />}
-      <div className={styles.topbar}>
+      <div className={styles.topbar} data-tmua-bank-header>
         <div className={styles.brand}>
           <div className={styles.brandName}>Thriving Scholars</div>
           <div className={styles.brandTag}>ESAT Student Portal</div>
@@ -438,9 +446,8 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
 
         <div className={styles.right}>
           <div className={styles.pill}>Signed in as {email || "student"}</div>
-          <button
-            type="button"
-            className={`${styles.btn} ${styles.btnPrimary}`}
+          {tour.start && <button type="button" onClick={tour.start}>Take a tour</button>}
+          <button type="button" className={styles.btn}
             onClick={() => (window.location.href = "/api/logout")}
           >
             Logout
@@ -450,115 +457,18 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
 
       <div className={styles.shell}>
         <aside className={styles.sidebar}>
-          <div className={styles.sideTitle}>
-            Your ESAT
-            <br />
-            Workspace
+          {!showNoAccess && (
+            <StudyNavigation exam="ESAT" active={active} onSelect={setActive}
+              access={{ bank: hasBank, practice: hasPractice, classes: hasClasses }} />
+          )}
+          <div className={`${styles.card} ${styles.supportCard}`}>
+            <strong>Support</strong>
+            <a href="mailto:outreach@thrivingscholars.com">outreach@<wbr/>thrivingscholars.com</a>
+            <a href="https://wa.me/447459070019">WhatsApp · +44 7459 070019</a>
           </div>
-
-          <div className={styles.sideSub}>
-            Practice tests + question bank + live classes.
-          </div>
-
-          <ul className={styles.nav}>
-            <li>
-              <button
-                className={`${styles.navBtn} ${active === "practice" ? styles.navBtnOn : ""}`}
-                onClick={() => hasPractice && setActive("practice")}
-                type="button"
-                aria-disabled={!hasPractice}
-                disabled={!hasPractice}
-                style={!hasPractice ? lockStyle : undefined}
-                title={!hasPractice ? "Locked: esat-practice-tests not enabled" : "Practice Tests"}
-              >
-                <span className={styles.step}>1</span>
-                <span className={styles.navLabel}>Practice Tests</span>
-              </button>
-            </li>
-
-            <li>
-              <button
-                className={`${styles.navBtn} ${active === "bank" ? styles.navBtnOn : ""}`}
-                onClick={() => hasBank && setActive("bank")}
-                type="button"
-                aria-disabled={!hasBank}
-                disabled={!hasBank}
-                style={!hasBank ? lockStyle : undefined}
-                title={!hasBank ? "Locked: esat-question-bank not enabled" : "Question Bank"}
-              >
-                <span className={styles.step}>2</span>
-                <span className={styles.navLabel}>Question Bank</span>
-              </button>
-            </li>
-
-            <li>
-              <button
-                className={`${styles.navBtn} ${active === "classes" ? styles.navBtnOn : ""}`}
-                onClick={() => hasClasses && setActive("classes")}
-                type="button"
-                aria-disabled={!hasClasses}
-                disabled={!hasClasses}
-                style={!hasClasses ? lockStyle : undefined}
-                title={!hasClasses ? "Locked: esat-classes not enabled" : "Classes"}
-              >
-                <span className={styles.step}>3</span>
-                <span className={styles.navLabel}>Classes</span>
-              </button>
-            </li>
-            <li
-              style={{
-                marginTop: 22,
-                paddingTop: 18,
-                borderTop: "1px solid #E5E7EB",
-              }}
-            >
-              <button
-                onClick={() => setActive("resources")}
-                type="button"
-                title="ESAT Resources"
-                style={{
-                  width: "100%",
-                  border: active === "resources" ? "1px solid #D0D5DD" : "1px solid #E5E7EB",
-                  borderLeft: active === "resources" ? "5px solid #98A2B3" : "1px solid #E5E7EB",
-                  background: active === "resources" ? "#F2F4F7" : "#FFFFFF",
-                  color: "#344054",
-                  borderRadius: 18,
-                  padding: "14px 16px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 14,
-                  cursor: "pointer",
-                  fontWeight: 950,
-                  fontSize: 20,
-                  boxShadow: active === "resources" ? "0 10px 24px rgba(16,24,39,.06)" : "none",
-                }}
-              >
-                <span
-                  style={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: 999,
-                    display: "grid",
-                    placeItems: "center",
-                    background: "#F9FAFB",
-                    border: "1px solid #D0D5DD",
-                    color: "#667085",
-                    fontSize: 17,
-                    flex: "0 0 auto",
-                  }}
-                >
-                  📁
-                </span>
-                <span>Resources</span>
-              </button>
-            </li>
-          </ul>
         </aside>
 
-        <main className={styles.main}>
-          {!showNoAccess && <NotepadBanner />}
-          {!showNoAccess ? <EsatPredictionStrip /> : null}
-
+        <div className={styles.main} role={active === "bank" && !tour.demo && !showNoAccess ? undefined : "main"}>
           {showNoAccess ? (
             <div className={styles.card}>
               <div className={styles.cardTitle}>No ESAT products enabled</div>
@@ -572,389 +482,69 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
                 ) : null}
               </div>
             </div>
-          ) : tour.demo ? tour.demo : tour.section === "bank" ? (
-            <BankOverview embedded />
-          ) : active === "practice" ? (
+          ) : tour.demo ? tour.demo : active === "practice" ? (
             <>
-              <div className={styles.h1}>Practice Tests</div>
-
-              <div className={styles.metaRow}>
-                <div className={styles.meta}>
-                  <span className={styles.dot} /> {currentTrack.subjects}
-                </div>
-                <div className={styles.meta}>
-                  {visibleMocks.length} full mock test{visibleMocks.length === 1 ? "" : "s"}
-                </div>
-                {attemptsLoading ? <div className={styles.meta}>Loading attempts...</div> : null}
-                {attemptsErr ? <div className={styles.meta}>Attempts not connected yet</div> : null}
+              <h1 className={styles.h1}>Practice tests</h1>
+              <div className={styles.studyTrack} data-tour-tracks="">
+                <label htmlFor="esat-track">Your ESAT modules</label>
+                <select id="esat-track" value={currentTrack?.key ?? ""} onChange={event => chooseTrack(event.target.value)}>
+                  <option value="" disabled>Choose your modules</option>
+                  {TRACKS.map(track => <option key={track.key} value={track.key}>{track.subjects}</option>)}
+                </select>
               </div>
-
-              <div data-tour-tracks=""
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: 10,
-                  margin: "0 0 18px",
-                }}
-              >
-                {TRACKS.map((track) => (
-                  <button
-                    key={track.key}
-                    type="button"
-                    onClick={() => setActiveTrack(track.key)}
-                    aria-pressed={activeTrack === track.key}
-                    style={{
-                      border: activeTrack === track.key ? "2px solid #7A1F24" : "2px solid rgba(0,0,0,.14)",
-                      background: activeTrack === track.key ? "#FFF3D1" : "#ffffff",
-                      color: "#141414",
-                      borderRadius: 999,
-                      padding: "10px 14px",
-                      fontWeight: 950,
-                      cursor: "pointer",
-                      fontSize: 13,
-                      letterSpacing: ".02em",
-                    }}
-                  >
-                    {track.label}
-                  </button>
-                ))}
-              </div>
-
-              <section
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(min(330px, 100%), 1fr))",
-                  gap: 12,
-                  maxWidth: 1120,
-                }}
-              >
-                {visibleMocks.map((mock) => {
-                  const latest = latestByTestId[mock.test_id];
-                  const attempted = !!latest;
-                  const total = latest?.total_questions || 0;
-                  const score = latest?.score ?? 0;
-                  const date = fmtDate(latest?.submitted_at);
-
-                  const level = mock.level;
-                  const unavailable = mock.available === false || !mock.href;
-                  const levelTag = `LEVEL ${level}`;
-                  const levelDescription =
-                    mock.difficulty === "easy"
-                      ? "Easy"
-                      : mock.difficulty === "standard"
-                        ? "Standard"
-                        : "Hard";
-
-                  const levelColor =
-                    mock.difficulty === "easy"
-                      ? "#2F7D4A"
-                      : mock.difficulty === "standard"
-                        ? "#D97706"
-                        : "#B4232C";
-
-                  const levelBackground =
-                    mock.difficulty === "easy"
-                      ? "#F7FCF8"
-                      : mock.difficulty === "standard"
-                        ? "#FFFBF2"
-                        : "#FFF8F8";
-
-                  const levelBorder =
-                    mock.difficulty === "easy"
-                      ? "#B9DDC3"
-                      : mock.difficulty === "standard"
-                        ? "#F2C56B"
-                        : "#E7BABC";
-
-                  const levelPillBackground =
-                    mock.difficulty === "easy"
-                      ? "#E4F4E8"
-                      : mock.difficulty === "standard"
-                        ? "#FFF1CC"
-                        : "#FBE7E8";
-
-                  return (
-                    <article
-                      key={mock.test_id} data-tour-test=""
-                      style={{
-                        background: mock.isNew ? "#9C1C28" : levelBackground,
-                        color: mock.isNew ? "#FFFFFF" : undefined,
-                        border: `1px solid ${mock.isNew ? "#7A1620" : levelBorder}`,
-                        borderTop: `4px solid ${mock.isNew ? "#FEC94F" : levelColor}`,
-                        borderRadius: 16,
-                        padding: 14,
-                        minHeight: 185,
-                        boxShadow: "0 1px 0 rgba(0,0,0,.04)",
-                      }}
-                    >
-                      <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 10 }}>
-                        <h3
-                          style={{
-                            margin: 0,
-                            flex: 1,
-                            fontSize: 17,
-                            lineHeight: 1.25,
-                            fontWeight: 950,
-                            letterSpacing: "-.01em",
-                          }}
-                        >
-                          {mock.title}
-                        </h3>
-                        {mock.isNew ? (
-                          <span
-                            style={{
-                              flexShrink: 0,
-                              padding: "7px 10px",
-                              background: "#FEC94F",
-                              color: "#60131B",
-                              borderRadius: 8,
-                              fontSize: 14,
-                              lineHeight: 1,
-                              fontWeight: 950,
-                              letterSpacing: ".06em",
-                            }}
-                          >
-                            NEW
-                          </span>
-                        ) : null}
-                      </div>
-
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          flexWrap: "wrap",
-                          gap: 7,
-                          marginBottom: 10,
-                        }}
-                      >
-                        <span
-                          style={{
-                            display: "inline-flex",
-                            alignItems: "center",
-                            padding: "5px 9px",
-                            borderRadius: 999,
-                            background: levelPillBackground,
-                            color: levelColor,
-                            border: `1px solid ${levelBorder}`,
-                            fontSize: 11,
-                            lineHeight: 1,
-                            fontWeight: 950,
-                            letterSpacing: ".035em",
-                          }}
-                        >
-                          {levelTag}
-                        </span>
-
-                        <span
-                          style={{
-                            color: mock.isNew ? "#FFFFFF" : levelColor,
-                            fontSize: 11,
-                            fontWeight: 850,
-                          }}
-                        >
-                          {levelDescription}
-                        </span>
-                      </div>
-
-                      <div
-                        style={{
-                          fontSize: 12,
-                          fontWeight: 950,
-                          color: mock.isNew ? "#FFFFFF" : "#4B5563",
-                          textTransform: "uppercase",
-                          letterSpacing: ".03em",
-                          marginBottom: 10,
-                        }}
-                      >
-                        {mock.badge} · {mock.duration_minutes} min
-                      </div>
-
-                      <div
-                        style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          border: "1px solid #E5E7EB",
-                          borderRadius: 999,
-                          padding: "7px 10px",
-                          fontSize: 12,
-                          fontWeight: 950,
-                          marginBottom: 12,
-                          background: "#fff",
-                          color: mock.isNew ? "#7A1620" : undefined,
-                        }}
-                      >
-                        {mock.subjects}
-                      </div>
-
-                      <div
-                        style={{
-                          fontSize: 12,
-                          fontWeight: 900,
-                          color: mock.isNew ? "#FFFFFF" : "#5E5E5E",
-                          marginBottom: 16,
-                          minHeight: 18,
-                        }}
-                      >
-                        {unavailable
-                          ? "Test content coming soon"
-                          : attempted
-                          ? `Attempt 1 · Score ${score}/${total || 81}${date ? ` · ${date}` : ""}`
-                          : "Not attempted yet"}
-                        <PracticeAttemptSettings settings={latest?.practice_settings} estimate={latest?.standard_time_estimate} programme="ESAT" />
-                      </div>
-
-                      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                        <button
-                          type="button"
-                          onClick={() => openTest(mock)}
-                          disabled={unavailable}
-                          style={{
-                            border: 0,
-                            background: unavailable ? "#E5E7EB" : "#FEC94F",
-                            color: unavailable ? "#6B7280" : "#141414",
-                            borderRadius: 12,
-                            padding: "11px 13px",
-                            fontSize: 13,
-                            fontWeight: 950,
-                            cursor: unavailable ? "not-allowed" : "pointer",
-                          }}
-                        >
-                          {unavailable ? "Coming soon" : attempted ? "Retake →" : "Start →"}
-                        </button>
-
-                        {!unavailable ? (
-                          <>
-                            <button
-                              type="button"
-                              onClick={() => openAttempts(mock)}
-                              style={{
-                                border: "1px solid #E5E7EB",
-                                background: "#ffffff",
-                                color: "#141414",
-                                borderRadius: 12,
-                                padding: "11px 13px",
-                                fontSize: 13,
-                                fontWeight: 950,
-                                cursor: "pointer",
-                              }}
-                            >
-                              View attempts
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() => openSolutions(mock)}
-                              style={{
-                                border: "1px solid #E5E7EB",
-                                background: "#ffffff",
-                                color: "#141414",
-                                borderRadius: 12,
-                                padding: "11px 13px",
-                                fontSize: 13,
-                                fontWeight: 950,
-                                cursor: "pointer",
-                              }}
-                            >
-                              Solutions
-                            </button>
-                          </>
-                        ) : null}
-                      </div>
-                    </article>
-                  );
-                })}
-              </section>
+              {currentTrack && <>
+                <RecommendedTest
+                  loading={attemptsLoading}
+                  failed={!!attemptsErr}
+                  title={nextRecommended?.title}
+                  detail={nextRecommended ? `${nextRecommended.duration_minutes} min · Level ${nextRecommended.level} · ${nextRecommended.difficulty}` : ""}
+                  onStart={() => nextRecommended && openTest(nextRecommended)}
+                />
+                <details key={currentTrack.key} className={styles.studyChoices} open={!!tour.overlay || !!attemptsErr || !nextRecommended}>
+                  <summary>Browse all {visibleMocks.length} tests</summary>
+                  <div className={styles.testGrid}>
+                    {visibleMocks.map(mock => {
+                      const latest = latestByTestId[mock.test_id];
+                      const date = fmtDate(latest?.submitted_at);
+                      const unavailable = mock.available === false || !mock.href;
+                      return (
+                        <article key={mock.test_id} className={styles.test} data-tour-test="">
+                          <div className={styles.testTitleRow}>
+                            <h2 className={styles.testTitle}>{mock.title}</h2>
+                            {mock.isNew && <span className={styles.newBadge}>New</span>}
+                          </div>
+                          <p className={styles.muted}>{mock.duration_minutes} min · Level {mock.level} · {mock.difficulty}</p>
+                          {latest && <p className={styles.muted}>
+                            Latest score {latest.score ?? "—"}/{latest.total_questions || 81}{date && " · " + date}
+                          </p>}
+                          <PracticeAttemptSettings settings={latest?.practice_settings} estimate={latest?.standard_time_estimate} programme="ESAT" />
+                          <div className={styles.studyActions}>
+                            {unavailable ? <span className={styles.muted}>Coming soon</span> : <>
+                              <button type="button" className={styles.btn} onClick={() => openTest(mock)}>{latest ? "Retake" : "Start"}</button>
+                              {latest && <button type="button" className={styles.btn} onClick={() => openAttempts(mock)}>View attempts</button>}
+                              {mock.solutionUrl && <button type="button" className={styles.btn} onClick={() => openSolutions(mock)}>Solutions</button>}
+                            </>}
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </details>
+              </>}
             </>
           ) : active === "bank" ? (
             <>
-              <div className={styles.h1}>Question Bank</div>
-
-              <div className={styles.metaRow}>
-                <div className={styles.meta}>
-                  <span className={styles.dot} /> ESAT Question Bank
+              <BankOverview embedded />
+              <details className={styles.studyChoices}>
+                <summary>More practice options</summary>
+                <div className={styles.card}>
+                  <a href="/esat-question-bank" className={styles.btn}>Open ESAT Question Bank on its own</a>
+                  <PastPaperPracticeLink />
                 </div>
-                <div className={styles.meta}>Topic practice · Difficulty filters · Solutions</div>
-              </div>
+              </details>
 
-              <div className={styles.card}>
-                <div className={styles.cardTitle}>Start a practice session</div>
-                <div className={styles.muted} style={{ marginTop: 6 }}>
-                  Choose one module and a topic. Try five questions, then review your answers.
-                </div>
-                <div style={{ marginTop: 12 }}>
-                  <a
-                    className={`${styles.btn} ${styles.btnPrimary}`}
-                    href="/esat-question-bank"
-                    style={{ display: "inline-flex", justifyContent: "center", textDecoration: "none" }}
-                  >
-                    Open ESAT Question Bank
-                  </a>
-                </div>
-                <PastPaperPracticeLink />
-              </div>
-
-              <div className={styles.card}>
-                <div className={styles.cardTitle}>Your ESAT Question Bank roadmap</div>
-                <div className={styles.muted} style={{ marginTop: 6, marginBottom: 14, lineHeight: 1.55 }}>
-                  The bank works across every ESAT pathway. Choose only the modules required for your application,
-                  focus on one skill at a time, then use your saved results to decide what to practise next.
-                </div>
-
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10 }}>
-                  {[
-                    ["1", "Choose your modules", "Use the module cards to select Mathematics 1, Mathematics 2, Physics, Chemistry or Biology for your ESAT pathway."],
-                    ["2", "Focus the practice", "Narrow the pool by topic, difficulty and status so each session targets a clear weakness rather than a random mix."],
-                    ["3", "Set your pace", "Show the per-question timer for paced work, or hide it while you learn a method without pressure."],
-                    ["4", "Check and review", "Use hints, worked solutions, Saved and Needs review to revisit questions that were slow, uncertain or incorrect."],
-                    ["5", "Follow your progress", "Your answered, correct and accuracy totals are saved. As practice evidence grows, your predicted ESAT module scores update."],
-                  ].map(([n, title, text]) => (
-                    <div key={n} style={{ border: "1px solid rgba(122,31,36,.16)", borderRadius: 14, padding: 14, background: "#FFFDF7" }}>
-                      <div style={{ width: 30, height: 30, display: "grid", placeItems: "center", borderRadius: 999, background: "#FEC94F", color: "#7A1F24", fontWeight: 950, marginBottom: 9 }}>
-                        {n}
-                      </div>
-                      <div style={{ color: "#141414", fontWeight: 900, fontSize: 14, marginBottom: 5 }}>{title}</div>
-                      <div style={{ color: "#667085", fontSize: 12, lineHeight: 1.5, fontWeight: 650 }}>{text}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <details className={styles.card}>
-                <summary
-                  style={{
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 14,
-                    listStyle: "none",
-                  }}
-                >
-                  <div>
-                    <div className={styles.cardTitle}>How to use the ESAT Question Bank</div>
-                    <div className={styles.muted} style={{ marginTop: 5, lineHeight: 1.5 }}>
-                      A quick guide to modules, filters, timing, navigation, review and your progress picture.
-                    </div>
-                  </div>
-
-                  <span
-                    style={{
-                      flex: "0 0 auto",
-                      padding: "8px 11px",
-                      borderRadius: 999,
-                      border: "1px solid rgba(122,31,36,.18)",
-                      background: "#FFFDF7",
-                      color: "#7A1F24",
-                      fontSize: 12,
-                      fontWeight: 900,
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    Open guide ↓
-                  </span>
-                </summary>
-
+              <details className={styles.studyChoices}>
+                <summary>How to use the ESAT Question Bank</summary>
                 <div style={{ marginTop: 16, paddingTop: 16, borderTop: "1px solid #ECECEC" }}>
                   <div className={styles.muted} style={{ marginBottom: 14, maxWidth: 920, lineHeight: 1.55 }}>
                     You do not need to practise every science module. Select the papers required by your chosen course,
@@ -1126,7 +716,19 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
               </div>
             </>
           )}
-        </main>
+          {!showNoAccess && (
+            <div className={styles.studyFooter}>
+              <EsatPredictionStrip />
+              <NotepadBanner />
+              {active === "resources" && !tour.overlay && (
+                <>
+                  <GoodLuckPopup programme="esat" />
+                  <ErasableNotepadPopup forcePortal />
+                </>
+              )}
+            </div>
+          )}
+        </div>
       </div>
 
       {modalOpen ? (

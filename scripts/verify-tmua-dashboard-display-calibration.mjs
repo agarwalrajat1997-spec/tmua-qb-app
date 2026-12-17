@@ -1,3 +1,8 @@
+import vm from "node:vm";
+import ts from "typescript";
+import * as React from "react";
+import * as jsxRuntime from "react/jsx-runtime";
+import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -23,51 +28,39 @@ function check(value, message) {
   }
 }
 
-const rankStart = prediction.indexOf("const displayedRank =");
-const cohortStart = prediction.indexOf("const displayedCohortSize =");
-const rankTextStart = prediction.indexOf("const rankText =");
-const preparationMetaStart = prediction.indexOf("const preparationMeta =");
-
-check(
-  rankStart >= 0 &&
-    cohortStart > rankStart &&
-    rankTextStart > cohortStart &&
-    preparationMetaStart > rankTextStart,
-  "ranking blocks are missing or out of order",
-);
-
-const rankBlock = prediction.slice(rankStart, cohortStart);
-const cohortBlock = prediction.slice(cohortStart, rankTextStart);
-const rankTextBlock = prediction.slice(rankTextStart, preparationMetaStart);
-
-check(
-  prediction.includes("const PREPARATION_RANK_DISPLAY_MULTIPLIER = 2.0000;"),
-  "rank display multiplier must stay 2.0000",
-);
-
-check(
-  prediction.includes("const PREPARATION_COHORT_DISPLAY_MULTIPLIER = 3.0000;"),
-  "cohort display multiplier must stay 3.0000",
-);
-
-check(
-  rankBlock.includes("calibratedDisplayInteger(") &&
-    rankBlock.includes("PREPARATION_RANK_DISPLAY_MULTIPLIER"),
-  "displayed rank must actually apply x2",
-);
-
-check(
-  cohortBlock.includes("calibratedDisplayInteger(") &&
-    cohortBlock.includes("PREPARATION_COHORT_DISPLAY_MULTIPLIER"),
-  "displayed cohort must actually apply x3",
-);
-
-check(
-  rankTextBlock.includes("${displayedRank}") &&
-    rankTextBlock.includes("${displayedCohortSize}") &&
-    rankTextBlock.includes("active users."),
-  "rank display must use the final active-users copy",
-);
+// Render both student-facing strips against controlled server snapshots. No
+// scaling, rounding or fabricated rank should survive this comparison.
+for (const [exam, source] of [
+  ["TMUA", prediction],
+  ["ESAT", fs.readFileSync("app/esat/EsatPredictionStrip.tsx", "utf8")],
+]) {
+  const compiled = ts.transpileModule(source, { compilerOptions: {
+    jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022,
+  } }).outputText;
+  const css = new Proxy({}, { get: (_, key) => String(key) });
+  function render(preparationRank) {
+    const overview = { ok: true, preparationRank, predictor: { status: "insufficient_evidence", score: null } };
+    const states = exam === "TMUA" ? [overview, true] : [overview, null, true];
+    const exports = {};
+    vm.runInNewContext(compiled, { exports, require(id) {
+      if (id === "react") return { ...React, useEffect() {}, useState: () => [states.shift(), () => {}] };
+      if (id === "react/jsx-runtime") return jsxRuntime;
+      if (id.endsWith(".css")) return { default: css };
+      if (id === "@/app/_components/ExamCountdown") return { default: () => null };
+      if (id === "@/utils/supabase/browser" || id === "@/lib/esat-predictions") return {};
+      throw new Error("Unexpected strip dependency: " + id);
+    } });
+    return renderToStaticMarkup(React.createElement(exports.default));
+  }
+  for (const [rank, cohortSize] of [[10, 100], [1, 1], [37, 37], [2, 81]]) {
+    const markup = render({ rank, cohortSize });
+    check(markup.includes(`#${rank} out of ${cohortSize} active users.`), `${exam} must show the actual rank and cohort`);
+  }
+  for (const rank of [undefined, null, 0, -1, 11, 2.5]) {
+    check(!render({ rank, cohortSize: 10 }).includes("You rank"), `${exam} must hide invalid or missing ranks`);
+  }
+  check(!render({ rank: 1, cohortSize: 0 }).includes("You rank"), `${exam} must hide empty cohorts`);
+}
 
 check(
   prediction.includes('You rank{" "}'),
@@ -96,10 +89,11 @@ check(
 );
 
 // The October bank release replaces the old entry-card roadmap/how-to with the
-// actual topic browser. Score/rank checks above remain unchanged.
+// actual topic browser and a short practice launcher.
 check(
   /active\s*===\s*["']bank["']\s*\?\s*\(\s*<QuestionBank\s+embedded\s*\/>\s*\)/.test(dashboard)
-    && bank.includes('<h1>QUESTION BANK</h1>') && bank.includes('className="topic-overview-grid"'),
+    && bank.includes('<PracticeStart resume={session.resume}')
+    && bank.includes('<h2>All topics</h2>') && bank.includes('className="topic-overview-grid"'),
   "The dashboard must embed the live question bank with its topic overview",
 );
 
@@ -122,4 +116,4 @@ check(
   "Solution and Studio must use labelled native dialogs with explicit close controls and default Escape dismissal",
 );
 
-console.log("TMUA dashboard display verifier passed.");
+console.log("TMUA and ESAT rank rendering and TMUA dashboard checks passed.");

@@ -8,11 +8,6 @@ const popup = readFileSync(
   "utf8",
 );
 const layout = readFileSync(join(root, "app", "layout.tsx"), "utf8");
-const dashboardRouter = readFileSync(
-  join(root, "app", "dashboard", "DashboardAccessRouterClient.tsx"),
-  "utf8",
-);
-
 const counter = readFileSync(join(root, "lib", "notepad-dismissals.ts"), "utf8");
 assert.match(counter, /Domain=thrivingscholars\.com/);
 assert.match(popup, /remember\(count\(\) \+ 1\)/);
@@ -25,9 +20,11 @@ for (const page of ["dashboard/DashboardClient", "esat/ESATDashboardClient"]) {
   assert.match(readFileSync(join(root, "app", page + ".tsx"), "utf8"), /<NotepadBanner/);
 }
 assert.match(layout, /<ErasableNotepadPopup\s*\/>/);
-assert.match(
-  dashboardRouter,
-  /state\.mode === "tmua"[\s\S]*?<ErasableNotepadPopup forcePortal\s*\/>/,
-);
+assert.doesNotMatch(popup, /ts-esat-attempt-saved|waitingForAnswer/);
+assert.match(popup, /const ANNOUNCEMENT_ROUTES = new Set\(\["\/classes", "\/tmua-classes", "\/group-sessions"\]\)/);
+for (const file of ["dashboard/DashboardClient", "esat/ESATDashboardClient"]) {
+  const source = readFileSync(join(root, "app", file + ".tsx"), "utf8");
+  assert.match(source, /<ErasableNotepadPopup forcePortal/);
+}
 
 console.log("Erasable notepad popup verification passed.");

@@ -307,6 +307,9 @@ async function dashboardScenario(failure, accessRows = [], section = '') {
     'next/navigation': { useRouter: () => ({ replace: value => redirects.push(value) }) },
     '@/utils/supabase/browser': { supabaseBrowser: () => dashboardDb },
     '../_components/NotepadBanner': { default() {} },
+    '../_components/ErasableNotepadPopup': { default: 'NotepadPopup' },
+    '../_components/GoodLuckPopup': { default: 'GoodLuckPopup' },
+    './StudyNavigation': moduleAt('app/dashboard/StudyNavigation.tsx', { './dashboard.module.css': { default: {} } }),
     './dashboard.module.css': { default: {} }, './TmuaPredictionStrip': { default() {} },
     '../_components/tour/PortalTour': { usePortalTour: () => ({ pending: false }) },
     './OneToOneSessions': { default: 'OneToOneSessions' },
@@ -328,12 +331,21 @@ async function dashboardScenario(failure, accessRows = [], section = '') {
     view = render();
     assert.notEqual(view.type, RetryComponent, 'Retry recovers when access service is available');
   }
-  if (section) { effects[1](); view = render(); }
   return JSON.stringify(view);
 }
 for (const failure of ['session-throws', 'session-error', 'access-error']) await dashboardScenario(failure);
 assert.match(await dashboardScenario(null), /No products enabled/, 'A successful empty entitlement response remains a genuine no-access state');
 assert.doesNotMatch(await dashboardScenario(null, [{ product: 'tmua-question-bank' }]), /No products enabled/);
+const combined = [{ product: 'tmua-question-bank' }, { product: 'practice-tests' }];
+const home = await dashboardScenario(null, combined);
+assert.match(home, /"data-portal-section":"bank"/, 'Students start in the question bank by default');
+assert.doesNotMatch(home, /NotepadPopup|GoodLuckPopup/, 'Practice has no promotional popups');
+const tests = await dashboardScenario(null, combined, 'practice');
+assert.match(tests, /"data-portal-section":"practice"/, 'The tests deep link opens the test chooser');
+assert.doesNotMatch(tests, /NotepadPopup|GoodLuckPopup/, 'Tests have no promotional popups');
+assert.match(await dashboardScenario(null, combined, 'resources'), /NotepadPopup/, 'Resources can display the notepad');
+assert.match(await dashboardScenario(null, [{ product: 'practice-tests' }], 'bank'), /"data-portal-section":"practice"/, 'Bank deep links respect test-only access');
+assert.match(await dashboardScenario(null, [{ product: 'tmua-question-bank' }], 'practice'), /"data-portal-section":"bank"/, 'Test deep links respect bank-only access');
 const privateClasses = await dashboardScenario(null, [{ product: 'tmua-question-bank' }], 'classes');
 assert.match(privateClasses, /OneToOneSessions/, 'TMUA students can open the 1:1 section without a group-class entitlement');
 assert.doesNotMatch(privateClasses, /tmua-classes\/index\.html/, '1:1 access must not grant access to the group schedule');

@@ -14,19 +14,19 @@ export function tourSteps(exam: Programme, bank: boolean, practice: boolean) {
     {
       title: `Welcome to your ${exam.toUpperCase()} portal`,
       text: bank
-        ? "Take a short tour, then try your first question. You’ll see how to share your working and learn from a mistake."
+        ? "See how to start practice, share your working and review mistakes. You can leave the tour at any time."
         : "Take a quick look at your performance, practice tests and revision materials before starting a paper.",
     },
     {
       title: esat ? "Your three module scores" : "Track your preparation",
       text: esat
-        ? "Your three predictions appear together once each module has enough evidence. Your estimated rank reflects your scores, topic coverage and consistency. Use the countdown to plan revision."
-        : "Your predicted TMUA score and estimated rank unlock as you practise. Rank reflects your scores, topic coverage and consistency. Use the countdown to plan revision.",
+        ? "Your predictions appear together once you’ve practised enough in each module. Rank reflects your scores, topic coverage and consistency."
+        : "Your predicted score and rank appear as you practise. Rank reflects your scores, topic coverage and consistency.",
       target: `[aria-label="${exam.toUpperCase()} preparation overview"]`,
     },
     ...(esat ? [{
       title: "Find your subject combination",
-      text: "Choose the subjects your course requires. For example, Engineering combines Mathematics 1, Mathematics 2 and Physics. Each tab shows the matching mocks.",
+      text: "Choose your subject combination once. The portal remembers it and recommends your next mock.",
       section: "practice" as const, target: "[data-tour-tracks]",
     }] : []),
     {
@@ -44,20 +44,20 @@ export function tourSteps(exam: Programme, bank: boolean, practice: boolean) {
       section: "resources", target: "[data-tour-resources]",
     },
     {
-      title: esat ? "Choose a Question Bank module" : "Start with a topic",
+      title: esat ? "Choose your module" : "Start with five questions",
       text: esat
-        ? "Open the ESAT Question Bank, choose one of your modules, then select a topic. Use All modules for mixed practice."
-        : "Open a topic card to work from Level 1 to Level 5. Bookmark harder questions and come back to them in Saved.",
-      section: "bank", target: esat ? ".esat-modules" : ".topic-overview-grid .topic-tile",
+        ? "Choose a module to start practising. You can switch modules or pick a topic whenever you like."
+        : "Try a set of five or continue your last set. You can also choose a topic and save harder questions for later.",
+      section: "bank", target: ".practice-launch",
     },
     {
-      title: "Pick up where you left off",
-      text: "Choose a topic, subtopic and difficulty. Under Progress, select Not attempted for fresh questions or Needs review to retry mistakes. Search for a specific skill.",
+      title: "Find a question",
+      text: "Choose a topic. Under Progress, select Not attempted for fresh questions or Needs review to retry mistakes.",
       section: "bank", scene: "filters",
     },
     {
       title: "Try a question first",
-      text: "Check your answer, then open Solution for the full method. Use Hint when available, bookmark questions to revisit and select Show timers to see your pace.",
+      text: "After a correct answer, move to the next question. For a mistake, open the worked solution and try again.",
       section: "bank", scene: "tools",
     },
     ...(!esat ? [{

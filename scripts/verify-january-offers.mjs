@@ -52,67 +52,57 @@ for (const programme of ['tmua', 'esat']) {
   assert.doesNotMatch(html, /classes|mandatory|upgrade now|alertdialog/i);
 }
 
-function renderLogin(next, selected = { tests: true, bank: true }) {
-  let stateIndex = 0;
-  const opened = [];
-  const states = ['', false, null, null, selected.tests, selected.bank];
-  const fakeReact = { ...React, useEffect() {}, useMemo: fn => fn(),
-    useState(initial) { const value = stateIndex < states.length ? states[stateIndex] : initial;
-      stateIndex++; return [value, () => {}]; } };
+const destinations = load('lib/auth/login-destination.ts', {}, { URL });
+async function verifyLogin(next, programme) {
+  let i = 0;
+  const state = ['Student@Example.com', false, null, null];
+  const calls = [];
   const Login = load('app/login/LoginClient.tsx', {
-    react: { __esModule: true, default: fakeReact, ...fakeReact },
+    react: { ...React, useEffect() {}, useMemo: fn => fn(), useState: () => [state[i++], () => {}] },
     'react/jsx-runtime': jsxRuntime,
     'next/navigation': { useRouter: () => ({ replace() {} }), useSearchParams: () => ({ get: key => key === 'next' ? next : null }) },
-    '@/utils/supabase/browser': { supabaseBrowser: () => ({ auth: {} }) },
-    '@/lib/auth/login-destination': { safeLoginDestination: value => value || '/dashboard' },
+    '@/utils/supabase/browser': { supabaseBrowser: () => ({ auth: {
+      signInWithOtp: async ({ email, options }) => {
+        calls.push([email, options.emailRedirectTo]);
+        return { error: null };
+      }
+    } }) },
+    '@/lib/auth/login-destination': destinations,
     '@/lib/auth/login-error': { loginErrorMessage: () => 'Error' },
-    '@/lib/january-offer': offer,
     './login.module.css': css,
-  }, { window: { open: (...args) => opened.push(args) } }).default;
-  const tree = Login({ uiMark: 'offer-test' });
-  function visit(node, callback) {
-    if (!node || typeof node !== 'object') return;
-    if (Array.isArray(node)) { node.forEach(child => visit(child, callback)); return; }
-    callback(node);
-    visit(node.props?.children, callback);
+  }, {
+    window: { location: { origin: 'https://portal.invalid' } },
+    fetch: async (url, request) => {
+      calls.push([url, request.method, JSON.parse(request.body).next]);
+      return { ok: true };
+    },
+  }).default;
+  const tree = Login({ uiMark: 'login-test' });
+  const html = renderToStaticMarkup(tree);
+  assert.ok(html.includes('Sign in to ' + programme));
+  assert.match(html, /trial or paid access/i);
+  assert.equal(html.match(/<input\b/g)?.length, 1);
+  assert.match(html, /type="email"/);
+  assert.equal(html.match(/<button\b/g)?.length, 1);
+  assert.match(html, /type="submit"[^>]*>Email my sign-in link/);
+  assert.doesNotMatch(html, /Holiday Offer|£|buy\.stripe\.com|checkout|type="checkbox"/i);
+  function findForm(node) {
+    if (!node || typeof node !== 'object' || node.type === 'form') return node?.type === 'form' ? node : undefined;
+    return React.Children.toArray(node.props.children).map(findForm).find(Boolean);
   }
-  let checkout;
-  visit(tree, node => {
-    if (node.type === 'button' && node.props.className?.includes('enrollBtn')) checkout = node;
-  });
-  assert.ok(checkout, 'Login retains its checkout button');
-  if (!checkout.props.disabled) checkout.props.onClick();
-  return { html: renderToStaticMarkup(tree), opened, checkout };
+  await findForm(tree).props.onSubmit({ preventDefault() {} });
+  assert.deepEqual(calls, [
+    ['/api/auth/login-intent', 'POST', next],
+    ['student@example.com', 'https://portal.invalid/auth/callback'],
+  ]);
 }
 
 for (const next of ['/esat', '/esat?section=bank', '/esat-question-bank', '/esat-practice-tests/tests/esat-mock-01/index.html']) {
-  const { html, opened } = renderLogin(next);
-  assert.doesNotMatch(html, /Holiday Offer/i);
-  assert.match(html, /Complete ESAT Access/);
-  assert.match(html, /Use the email you entered for your trial or at checkout/);
-  assert.match(html, /Get Complete Access for £119/);
-  assert.match(html, /<s>£149<\/s>/);
-  assert.doesNotMatch(html, /first 50|while available/i);
-  assert.equal(opened[0][0], offer.JANUARY_ESAT_CHECKOUT, 'Preserve entire ESAT URL, including any promotion query');
+  await verifyLogin(next, 'ESAT');
 }
-const tmua = renderLogin('/dashboard?view=tmua');
-assert.doesNotMatch(tmua.html, /Holiday Offer/i);
-assert.match(tmua.html, /£119/);
-assert.match(tmua.html, /<s>£149<\/s> standard bundle/);
-assert.match(tmua.html, /Save £30 on full access/);
-assert.doesNotMatch(tmua.html, /Save £59/);
-assert.equal(tmua.opened[0][0], offer.JANUARY_TMUA_CHECKOUT, 'Preserve entire TMUA URL, including any promotion query');
-for (const [selected, link] of [
-  [{ tests: true, bank: false }, 'https://buy.stripe.com/cNi7sN4I84d06cjbA60oM00'],
-  [{ tests: false, bank: true }, 'https://buy.stripe.com/7sYfZj7UkcJwcAH7jQ0oM01'],
-]) {
-  const result = renderLogin('/dashboard', selected);
-  assert.match(result.html, /class="price">£89/);
-  assert.equal(result.opened[0][0], link, 'Standalone checkout remains unchanged');
+for (const next of ['/dashboard', '/dashboard?view=tmua', '/tmua-question-bank?page=2', '/practice-tests']) {
+  await verifyLogin(next, 'TMUA');
 }
-const empty = renderLogin('/dashboard', { tests: false, bank: false });
-assert.equal(empty.checkout.props.disabled, true);
-assert.equal(empty.opened.length, 0);
 
 for (const [file, programme] of [
   ['app/dashboard/DashboardClient.tsx', 'tmua'],
@@ -124,4 +114,4 @@ for (const [file, programme] of [
 }
 assert.doesNotMatch(readFileSync('app/layout.tsx', 'utf8'), /JanuaryAccessOffer/,
   'Offer is not globally injected into active tests, SAT or AMC');
-console.log('PASS: Login offers retain £119 / £149 without banners, isolated exam checkout routes and unchanged £89 standalone products; signed-in TMUA and ESAT dashboards have no acquisition offer.');
+console.log('PASS: £119 course links, single-field TMUA and ESAT sign-in, deep-link destinations, and promotion-free dashboards.');

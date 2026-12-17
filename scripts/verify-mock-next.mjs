@@ -69,12 +69,12 @@ rows = [{ ...base, product: 'esat-question-bank', access_source: 'esat_free_tria
 assert.deepEqual(await access('esat'), { bank: true, practice: false, trial: true });
 
 const offer = load('lib/january-offer.ts');
-function render(value) {
+function render(value, exam = 'tmua') {
   const Complete = load('app/components/MockSetComplete.tsx', {
     '@/lib/january-offer': offer, './MockSetComplete.module.css': { default: {} },
     react: { useState: () => [value], useEffect() {} }, 'react/jsx-runtime': jsx,
   }).default;
-  return renderToStaticMarkup(React.createElement(Complete, { exam: 'tmua', correct: 3 }));
+  return renderToStaticMarkup(React.createElement(Complete, { exam, correct: 3 }));
 }
 for (const value of [paid, undefined, { bank: false }]) assert.doesNotMatch(render(value), /stripe|119|share=parent/);
 const html = render(trial);
@@ -82,7 +82,11 @@ assert.equal(html.match(/buy\.stripe\.com/g)?.length, 1);
 assert.match(html, /HOLIDAY119/);
 assert.match(html, /share=parent/);
 assert.match(html, /3 of 5 correct/);
-assert.match(html, /Full Mock 1/);
+assert.match(html, /dashboard[?]view=tmua&amp;section=practice/);
+assert.match(render(paid, 'esat'), /esat[?]section=practice/);
+assert.doesNotMatch(render({ bank: true, practice: false, trial: true }, 'esat'), /recommended test/);
+assert.doesNotMatch(render({ bank: false, practice: true }), /recommended test/);
+assert.ok(html.indexOf('View recommended test') < html.indexOf('buy.stripe.com'));
 
 // Exercise each standalone results layout with the same score and row structure
 // as the HTML templates. Capture every request and never allow a real network call.
@@ -108,7 +112,12 @@ async function run(path, selectors, anchor, expected, bankAccess = true) {
   await new Promise(resolve => setImmediate(resolve));
   if (!expected) { assert.equal(requests.length, 0); return; }
   assert.deepEqual(requests, ['/api/student/mock-next?exam=' + (path.startsWith('/esat') ? 'esat' : 'tmua')]);
-  const links = anchor.card.children.filter(n => n.href);
+  const links = anchor.card.children.filter(n => n.href && n.href !== '#solution-frame');
+  const review = anchor.card.children.find(n => n.href === '#solution-frame');
+  if (selectors['iframe#solution-frame[src]']) {
+    assert.equal(review.textContent, 'See worked solutions');
+    assert.equal(review.className, bankAccess ? 'ts-mock-review' : undefined);
+  } else assert.equal(review, undefined);
   if (!bankAccess) { assert.equal(links.length, 0); return; }
   assert.equal(links.length, 1);
   assert.ok(links[0].href.endsWith('followup=' + expected), links[0].href);
@@ -117,11 +126,22 @@ async function run(path, selectors, anchor, expected, bankAccess = true) {
 }
 const section = element();
 const topic = {
+  'iframe#solution-frame[src]': element(),
   '.result-card .result-meta': section, '.result-card .result-score': element('17 / 20'),
   '.result-card .analysis-table tbody tr': Array.from({ length: 20 }).map((_, i) => ({ lastElementChild: element(i >= 6 && i <= 8 ? '✗' : '✓') })),
 };
 await run('/practice-tests/tests/p1-mock-01-algebra-sequences-functions-geometry.html', topic, section, 'topic3');
+assert.equal(section.card.children.find(n => n.target).textContent, 'Practise your weakest topic');
 await run('/practice-tests/tests/p1-mock-01-algebra-sequences-functions-geometry.html', topic, section, 'topic3', false);
+// Two missed geometry questions and one of the two sequences questions.
+// Sequences has lower accuracy despite fewer misses.
+topic['.result-card .analysis-table tbody tr'] = Array.from({ length: 20 }, (_, i) => (
+  { lastElementChild: element([5, 6, 13].includes(i) ? '✗' : '✓') }
+));
+await run('/practice-tests/tests/p1-mock-01-algebra-sequences-functions-geometry.html', topic, section, 'topic2');
+topic['.result-card .analysis-table tbody tr'] = [];
+await run('/practice-tests/tests/p1-mock-01-algebra-sequences-functions-geometry.html', topic, section, 'paper1');
+assert.equal(section.card.children.find(n => n.target).textContent, 'Practise Paper 1');
 const summary = element();
 const headings = [18, 10].map((score, index) => ({
   textContent: 'Paper ' + (index + 1) + ' Analysis',
@@ -129,15 +149,18 @@ const headings = [18, 10].map((score, index) => ({
   parentElement: { previousElementSibling: summary, querySelectorAll: () => [] },
 }));
 await run('/practice-tests/tests/full-specimen.html', { h2: headings }, summary, 'paper2');
+assert.equal(summary.card.children.find(n => n.target).textContent, 'Practise your weakest paper');
 const grid = element();
 grid.querySelectorAll = () => ['Mathematics 1', 'Physics', 'Chemistry'].map((name, i) => ({
   querySelector: key => element(key === 'h3' ? name : (i === 1 ? 5 : 12) + ' / 27'),
 }));
 await run('/esat-practice-tests/tests/esat-mock-01/index.html', { '.result-grid': grid }, grid, 'physics');
+assert.equal(grid.card.children.find(n => n.target).textContent, 'Practise your weakest module');
 grid.parentElement = { querySelector: () => element('Test complete') };
 grid.querySelectorAll = () => [{ firstChild: element('Mathematics 2'), querySelector: () => element('27 / 27') }];
 await run('/esat-practice-tests/tests/oct/index.html', { '.finish-card .score-grid': grid }, grid, 'maths2');
 assert.equal(grid.card.children[0].textContent, 'Full marks');
+assert.equal(grid.card.children.find(n => n.target).textContent, 'Try 5 more questions');
 grid.parentElement.querySelector = () => element('Attempt ended early');
 await run('/esat-practice-tests/tests/oct/index.html', { '.finish-card .score-grid': grid }, grid);
 console.log('PASS mock results, topic and module practice, entitlement checks, trial checkout and parent link');

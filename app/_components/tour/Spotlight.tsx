@@ -13,7 +13,7 @@ type Props = {
   nextLabel: string;
   onNext: () => void;
   onBack?: () => void;
-  onStart?: () => void;
+  onSkip: () => void;
   exam: "tmua" | "esat";
 };
 
@@ -80,7 +80,7 @@ function position(dialog: HTMLDialogElement, card: HTMLElement, subject?: HTMLEl
   return { card: box, hole: { left, top, width: right - left, height: bottom - top }, side, tip };
 }
 
-export default function Spotlight({ target, title, text, step, total, nextLabel, onNext, onBack, onStart, exam }: Props) {
+export default function Spotlight({ target, title, text, step, total, nextLabel, onNext, onBack, onSkip, exam }: Props) {
   const modal = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const next = useRef<HTMLButtonElement>(null);
@@ -148,14 +148,18 @@ export default function Spotlight({ target, title, text, step, total, nextLabel,
   return (
     <dialog ref={modal} data-portal-tour={exam} data-step={step} className={styles.dialog}
       aria-modal="true" aria-labelledby={id} aria-describedby={id + "-text"}
-      onCancel={event => event.preventDefault()}
+      onCancel={event => { event.preventDefault(); onSkip(); }}
       onKeyDown={event => {
         event.stopPropagation();
-        if (event.key === "Escape") event.preventDefault();
         if (event.key === "Tab") {
-          event.preventDefault();
-          const previous = panel.current?.querySelector<HTMLButtonElement>("[data-tour-back], [data-tour-start]");
-          (previous && document.activeElement === next.current ? previous : next.current)?.focus();
+          const first = panel.current?.querySelector<HTMLButtonElement>("button");
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            next.current?.focus();
+          } else if (!event.shiftKey && document.activeElement === next.current) {
+            event.preventDefault();
+            first?.focus();
+          }
         }
       }}>
       {layout?.hole
@@ -174,8 +178,8 @@ export default function Spotlight({ target, title, text, step, total, nextLabel,
           <p id={id + "-text"}>{text}</p>
         </div>
         <div className={styles.actions}>
-          {onStart && <button type="button" data-tour-start="" onClick={onStart}>
-            Start practice
+          {step < total && <button type="button" data-tour-skip="" onClick={onSkip}>
+            Skip tour
           </button>}
           {onBack && <button type="button" data-tour-back="" onClick={onBack}>
             <ArrowLeft size={17} aria-hidden="true" /> Back

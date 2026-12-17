@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import DashboardClient from "./DashboardClient";
 import AMCDashboardClient from "./AMCDashboardClient";
 import SATDashboardClient from "./SATDashboardClient";
-import ErasableNotepadPopup from "../_components/ErasableNotepadPopup";
-import GoodLuckPopup from "../_components/GoodLuckPopup";
 import styles from "./dashboard.module.css";
 import { supabaseBrowser } from "@/utils/supabase/browser";
 import { isMissingSession, withServiceTimeout } from "@/lib/auth/service-recovery";
@@ -224,8 +222,6 @@ export default function DashboardAccessRouterClient() {
       <>
         <DashboardClient uiMark="TS_DASH_PORTAL_20260227142744" />
         <span hidden data-tmua-reminder-audience="true" />
-        <ErasableNotepadPopup forcePortal />
-        <GoodLuckPopup programme="tmua" />
       </>
     );
   }

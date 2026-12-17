@@ -1,6 +1,8 @@
 'use client';
 
-import { answersChecked, mockSet, type MockSet } from '@/lib/mock-practice';
+import { answersChecked, mockSet } from '@/lib/mock-practice';
+import { linkedSet, pendingIndex, startSet, type PracticeSet } from '@/lib/practice-session';
+import { CheckActions, PracticeStart, usePracticeSession } from '../components/PracticeActions';
 import MockSetComplete from '../components/MockSetComplete';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ChevronLeft, Clock3, Lightbulb, Sparkles, X } from 'lucide-react';
@@ -50,8 +52,9 @@ function BankLoading() {
   </section>;
 }
 
-function QuestionCard({ q, index, viewerId, state, onSave, onSolution, onStudio, getDetail, clock, timerVisible, onToggleTimer }: {
+function QuestionCard({ next, q, index, viewerId, state, onSave, onSolution, onStudio, getDetail, clock, timerVisible, onToggleTimer }: {
   q: BankQuestion; index: number; viewerId: string; state?: QuestionProgress;
+  next: { label: string; run: () => void };
   onSave: (q: BankQuestion, patch: Partial<QuestionProgress>) => void;
   onSolution: (q: BankQuestion) => void; onStudio: (q: BankQuestion) => void;
   getDetail: (q: BankQuestion) => Promise<Detail>;
@@ -99,7 +102,9 @@ function QuestionCard({ q, index, viewerId, state, onSave, onSolution, onStudio,
           {detail.question.options.map(o => <button key={o.label} className={`answer-option ${selection===o.label?'selected':''} ${checked && o.label===checked.answer?'correct':''} ${checked && selection===o.label && !checked.correct?'incorrect':''}`} aria-pressed={selection===o.label} disabled={!!checked || busy} onClick={() => setSelection(o.label)}><span className="answer-letter">{o.label}</span><MathHtml html={o.html} className="option-value" inline/></button>)}
         </div>
         {hints>0 && <div className="hint-box"><div className="hint-label"><Lightbulb className="icon small"/>Hint · {hints} / {detail.guide.enrichment.hints.length}</div>{detail.guide.enrichment.hints.slice(0,hints).map(h => <MathText key={h.hint_id} text={h.text} inline={false}/>)}{hints<detail.guide.enrichment.hints.length && <button className="text-link" onClick={() => setHints(n=>n+1)}>A little more help <ArrowRight className="icon small"/></button>}</div>}
-        <div className="check-row"><button className="btn primary" disabled={!selection || busy} onClick={() => { if(checked){clock.reset();setChecked(undefined);setSelection('');} else void check(); }}>{busy?'Checking…':checked?'Try again':'Check answer'}</button><p className="check-message" role="status">{checked ? checked.correct ? 'Correct — well done.' : 'That answer needs another look. Try a hint or open the solution.' : state?.selected_answer ? `Previous attempt: ${state.selected_answer} · ${attemptLabel}` : ''}</p></div>
+        <CheckActions next={next} correct={checked?.correct} busy={busy} disabled={!selection} check={check}
+          solution={() => onSolution(q)} retry={() => {clock.reset();setChecked(undefined);setSelection('');setHints(0);}}
+          previous={state?.selected_answer ? `Previous attempt: ${state.selected_answer} · ${attemptLabel}` : ''} />
       </> : <div className="question-loading" role="status">{error ? <><p>{error}</p><button className="btn" onClick={load}>Retry</button></> : 'Loading question…'}</div>}
       {detail && error && <p className="bank-error" role="alert">{error}</p>}
     </div><aside className="question-tools" aria-label={`Tools for question ${index}`}>
@@ -150,7 +155,10 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
     return clock;
   }
   const [questions,setQuestions] = useState<BankQuestion[]>([]);
-  const [followup, setFollowup] = useState<MockSet<BankQuestion>>();
+  const [followup, setFollowup] = useState<PracticeSet<BankQuestion>>();
+  const [catalogue, setCatalogue] = useState(false);
+  const catalogueRef = useRef<HTMLDivElement>(null);
+  const [filterProgress, setFilterProgress] = useState<Record<string, QuestionProgress>>({});
   const [viewer,setViewer] = useState('');
   useEffect(() => {
     if (!viewer) return;
@@ -202,12 +210,15 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
       viewerRef.current=data.viewerId;setViewer(data.viewerId);setQuestions(sorted);
       const restored=await loadProgress(data.viewerId,sorted);
       if(!active)return;
-      setProgress(restored.progress);currentProgress.current=restored.progress;
+      setProgress(restored.progress);currentProgress.current=restored.progress;setFilterProgress(restored.progress);
       if (!embedded) {
         const key = new URLSearchParams(window.location.search).get('followup');
         const set = mockSet('tmua', key, sorted, restored.progress, id => hasAttempt(restored.progress[id]));
-        if (set) {
-          setFollowup(set);
+        if (set && key) {
+          const group = linkedSet('tmua', data.viewerId, key, sorted, restored.progress, set);
+          setFollowup(group);
+          const next = pendingIndex(group, restored.progress);
+          if (next > 0) session.goTo(next, group.questions);
           setTopic('all');
         }
       }
@@ -215,7 +226,13 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
     }).catch(e=>active&&setError(e.message)).finally(()=>active&&setLoading(false));
     return()=>{active=false;};
   },[retry,embedded]);
-  useEffect(()=>{setPage(0);},[topic,subtopic,difficulty,status,search]);
+  // Snapshot at the filter event, never at save time. An answer stays visible
+  // for review even when it no longer satisfies the active progress filter.
+  function changeFilter(setValue: (value: string) => void, value: string) {
+    setFilterProgress(currentProgress.current);
+    setPage(0);
+    setValue(value);
+  }
   useEffect(()=>{
     function receive(event:MessageEvent){
       if(event.origin!==location.origin || event.source!==frame.current?.contentWindow)return;
@@ -235,12 +252,23 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
   },[studioQ,viewer,questions,loading]);
   const topics=useMemo(()=>[...new Set(questions.map(q=>q.topic))],[questions]);
   const filtered=useMemo(()=>followup?.questions ?? questions.filter(q=>{
-    const p=progress[q.qid];
+    const p=filterProgress[q.qid];
     return (!topic||topic==='all'||q.topic===topic) && (subtopic==='all'||q.subtopic===subtopic) && (difficulty==='all'||q.difficulty===Number(difficulty)) && (status==='all'||status==='saved'&&p?.flagged||status==='correct'&&p?.status==='correct'||status==='review'&&['wrong','incorrect'].includes(p?.status||'')||status==='attempted'&&hasAttempt(p)||status==='unattempted'&&!hasAttempt(p)) && (!search||`${q.qid} ${q.topic} ${q.subtopic} ${q.skill_search||''}`.toLowerCase().includes(search.toLowerCase()));
-  }),[followup,questions,topic,subtopic,difficulty,status,search,progress]);
+  }),[followup,questions,topic,subtopic,difficulty,status,search,filterProgress]);
   useEffect(()=>{setPage(p=>Math.min(p,Math.max(0,Math.ceil(filtered.length/PAGE_SIZE)-1)));},[filtered.length]);
   const visible=filtered.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE);
   const visibleKeys = visible.map(q => `${q.qid}@${q.content_version}`).join('|');
+  const session = usePracticeSession('tmua', viewer, questions, progress, !!topic && !loading, followup, visible, PAGE_SIZE, setPage);
+  function launch(restored?: PracticeSet<BankQuestion>) {
+    const set = restored ?? startSet('tmua', questions, progress, '', id => hasAttempt(progress[id]));
+    if (!set) { openTopic('all'); return; }
+    setFollowup(set); setTopic('all');
+    session.goTo(Math.max(0, pendingIndex(set, progress)), set.questions);
+  }
+  function browse() {
+    setCatalogue(true);
+    requestAnimationFrame(() => catalogueRef.current?.scrollIntoView());
+  }
   useEffect(()=>{
     const root = bankRoot.current;
     if (!root) return;
@@ -262,9 +290,10 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
     return()=>{observer.disconnect();cancelAnimationFrame(raf);window.removeEventListener('scroll',request,true);window.removeEventListener('resize',request);cards.forEach(c=>c.classList.remove('is-in-focus'));window.dispatchEvent(new Event('ts-bank-focus'));};
   },[visibleKeys, topic, loading, error]);
   const saved=questions.filter(q=>progress[q.qid]?.flagged).length;
-  function openTopic(name:string){setFollowup(undefined);setTopic(name);setSubtopic('all');setDifficulty('all');setStatus('all');setSearch('');setPage(0);}
+  function openTopic(name:string){setFollowup(undefined);setFilterProgress(currentProgress.current);setTopic(name);setSubtopic('all');setDifficulty('all');setStatus('all');setSearch('');setPage(0);}
   function save(q:BankQuestion,patch:Partial<QuestionProgress>){
     if (loading || !viewer) return;
+    if (patch.submission_id) session.recordAnswer(q.qid);
     const updated={...currentProgress.current[q.qid],...patch};
     currentProgress.current={...currentProgress.current,[q.qid]:updated};setProgress(currentProgress.current);setSync('Saving…');
     void saveQuestionProgress(viewer,q,updated).then(r=>setSync(r.warnings.join(' ') || (r.syncState==='synced'?'Progress saved.':'Saved on this device · sync pending.'))).catch(e=>setSync(e.message));
@@ -282,28 +311,42 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
   }
   async function logout(){await supabaseBrowser().auth.signOut();location.assign('/login');}
   const checkedCount = followup ? answersChecked(followup, progress) : 0;
+  const correctInSet = followup?.questions.filter(q => progress[q.qid]?.status === 'correct').length || 0;
   return <div ref={bankRoot} className={`ts-qb-preview tmua-bank-root ${embedded?'bank-embedded':''}`}>
-    {!embedded && <><a className="skip" href="#tmua-bank-main">Skip to question bank</a><header className="portal-header"><a className="portal-brand" href="/dashboard">Thriving Scholars</a><span className="portal-subtitle">TMUA STUDENT PORTAL</span><div className="portal-account"><button className="logout-btn" onClick={()=>void logout()}>Logout</button></div></header>
+    {!embedded && <><a className="skip" href="#tmua-bank-main">Skip to question bank</a><header className="portal-header"><a className="portal-brand" href="/dashboard?view=tmua">Thriving Scholars</a><span className="portal-subtitle">TMUA STUDENT PORTAL</span><div className="portal-account"><a className="tmua-dashboard-link" href="/dashboard?view=tmua">Dashboard</a><button className="logout-btn" onClick={()=>void logout()}>Logout</button></div></header>
       <aside className="portal-sidebar" aria-label="Portal navigation"><div className="workspace-label">YOUR TMUA<br/>WORKSPACE</div><nav className="workspace-nav"><button className="workspace-link active" aria-current="page" aria-label="Question Bank" onClick={()=>openTopic('')}><span className="nav-number">1</span><span className="nav-text">Question Bank</span></button><a className="workspace-link" href="/dashboard?view=tmua&section=practice" aria-label="Practice Tests"><span className="nav-number">2</span><span className="nav-text">Practice Tests</span></a><a className="workspace-link" href="/dashboard?view=tmua&section=classes" aria-label="Classes"><span className="nav-number">3</span><span className="nav-text">Classes</span></a></nav><div className="sidebar-secondary"><a className="resource-link" href="/dashboard?view=tmua&section=resources" aria-label="Resources"><BookOpen className="icon"/><span className="nav-text">Resources</span></a></div><div className="sidebar-foot"><strong>Support</strong><a href="mailto:outreach@thrivingscholars.com">outreach@<wbr/>thrivingscholars.com</a><a href="https://wa.me/447459070019">WhatsApp: +44 7459 070019</a></div></aside></>}
     <main className="ts-questionbank" id="tmua-bank-main" aria-busy={loading}>
       {loading && <BankLoading/>}
       {!loading && sync && <p className="bank-sync" role="status">{sync}</p>}
       {error && <div className="bank-error" role="alert"><p>{error}</p><button className="btn" onClick={()=>setRetry(n=>n+1)}>Retry loading</button><a className="btn" href="/login?next=%2Ftmua-question-bank">Sign in</a></div>}
-      {!loading && !error && (!topic ? <section id="overview" className="qb-view"><div className="page-heading"><div><h1>QUESTION BANK</h1><p>Choose a topic. Questions progress from Level 1 to Level 5.</p></div><button className="btn" onClick={()=>{openTopic('all');setStatus('saved');}}><Bookmark className="icon small"/>Saved {saved}</button></div><div className="topic-overview-grid">{topics.map((t,i)=>{
+      {!loading && !error && (!topic ? <section id="overview" className="qb-view">
+        <PracticeStart resume={session.resume} start={launch} browse={browse} />
+        <div className="practice-catalogue" ref={catalogueRef} hidden={!catalogue}>
+        <div className="page-heading"><div><h2>All topics</h2></div><button className="btn" onClick={()=>{openTopic('all');setStatus('saved');}}><Bookmark className="icon small"/>Saved {saved}</button></div><div className="topic-overview-grid">{topics.map((t,i)=>{
         const set=questions.filter(q=>q.topic===t), done=set.filter(q=>hasAttempt(progress[q.qid])).length;
         const subjects=[...new Set(set.map(q=>q.subtopic))].slice(0,3).map(cleanTopic).join(' · ');
         return <article className="topic-tile" key={t}><div className="topic-tile-head"><span className="topic-index">{String(i+1).padStart(2,'0')}</span><span className="topic-count">{set.length} questions</span></div><h2><button className="topic-open" onClick={()=>openTopic(t)}>{cleanTopic(t)}</button></h2><p className="topic-description">{subjects}</p><div className="topic-progress-meta"><span>{done} / {set.length} practised</span></div><div className="progress-track" role="progressbar" aria-label={`${cleanTopic(t)} questions practised`} aria-valuemin={0} aria-valuemax={set.length} aria-valuenow={done}><span style={{width:`${done/set.length*100}%`}}/></div><div className="topic-tile-foot"><button className="topic-open" onClick={()=>openTopic(t)}>Open topic <ArrowRight className="icon small"/></button></div></article>;
-      })}</div></section> : <section className="qb-view"><div className="practice-topline"><button className="text-link" onClick={()=>openTopic('')}><ArrowLeft className="icon small"/>All topics</button><span className="view-label">QUESTION BANK</span></div>
+      })}</div></div></section> : <section className="qb-view"><div className="practice-topline"><button className="text-link" onClick={()=>{openTopic('');browse();}}><ArrowLeft className="icon small"/>All topics</button><span className="view-label">QUESTION BANK</span></div>
         {followup ? <>
-          <div className="page-heading"><div><h1>{followup.label}</h1><p>After your mock · Check each answer, then review the worked solutions.</p></div></div>
-          <div className="results-bar"><span role="status">{checkedCount} of 5 checked</span><button className="text-link" onClick={() => openTopic('all')}>Browse all questions</button></div>
+          <div className="page-heading"><div><h1>{followup.label}</h1><p>{followup.kind === 'mock' ? 'After your mock · ' : ''}Check each answer, then review the worked solutions.</p></div></div>
+          <div className="results-bar"><span role="status">{checkedCount} of {followup.questions.length} checked</span><button className="text-link" onClick={() => openTopic('all')}>Browse all questions</button></div>
         </> : <>
-        <div className="page-heading"><div><h1>{topic==='all'?'All topics':cleanTopic(topic)}</h1><p>Start with the foundations and work towards harder questions.</p></div><button className="btn" onClick={()=>setStatus(status==='saved'?'all':'saved')} aria-pressed={status==='saved'}><Bookmark className="icon small"/>Saved {saved}</button></div>
-        <div className="filter-panel" aria-label="Filter questions"><div className="field"><label htmlFor="bank-topic">Topic</label><select id="bank-topic" value={topic} onChange={e=>openTopic(e.target.value)}><option value="all">All topics</option>{topics.map(t=><option key={t} value={t}>{cleanTopic(t)}</option>)}</select></div><div className="field"><label htmlFor="bank-subtopic">Subtopic</label><select id="bank-subtopic" value={subtopic} onChange={e=>setSubtopic(e.target.value)}><option value="all">All subtopics</option>{[...new Set(questions.filter(q=>topic==='all'||q.topic===topic).map(q=>q.subtopic))].map(s=><option key={s} value={s}>{cleanTopic(s)}</option>)}</select></div><div className="field"><label htmlFor="bank-level">Difficulty</label><select id="bank-level" value={difficulty} onChange={e=>setDifficulty(e.target.value)}><option value="all">All levels</option>{[1,2,3,4,5].map(l=><option key={l} value={l}>Level {l}</option>)}</select></div><div className="field"><label htmlFor="bank-progress">Progress</label><select id="bank-progress" value={status} onChange={e=>setStatus(e.target.value)}><option value="all">All questions</option><option value="unattempted">Not attempted</option><option value="attempted">Attempted</option><option value="review">Needs review</option><option value="correct">Correct</option><option value="saved">Saved</option></select></div><div className="field"><label htmlFor="bank-search">Search</label><input id="bank-search" type="search" placeholder="Search topics or skills…" value={search} onChange={e=>setSearch(e.target.value)}/></div></div>
+        <div className="page-heading"><div><h1>{topic==='all'?'All topics':cleanTopic(topic)}</h1><p>Start with the foundations and work towards harder questions.</p></div><button className="btn" onClick={()=>changeFilter(setStatus, status==='saved'?'all':'saved')} aria-pressed={status==='saved'}><Bookmark className="icon small"/>Saved {saved}</button></div>
+        <div className="filter-panel" aria-label="Filter questions"><div className="field"><label htmlFor="bank-topic">Topic</label><select id="bank-topic" value={topic} onChange={e=>openTopic(e.target.value)}><option value="all">All topics</option>{topics.map(t=><option key={t} value={t}>{cleanTopic(t)}</option>)}</select></div><div className="field"><label htmlFor="bank-subtopic">Subtopic</label><select id="bank-subtopic" value={subtopic} onChange={e=>changeFilter(setSubtopic, e.target.value)}><option value="all">All subtopics</option>{[...new Set(questions.filter(q=>topic==='all'||q.topic===topic).map(q=>q.subtopic))].map(s=><option key={s} value={s}>{cleanTopic(s)}</option>)}</select></div><div className="field"><label htmlFor="bank-level">Difficulty</label><select id="bank-level" value={difficulty} onChange={e=>changeFilter(setDifficulty, e.target.value)}><option value="all">All levels</option>{[1,2,3,4,5].map(l=><option key={l} value={l}>Level {l}</option>)}</select></div><div className="field"><label htmlFor="bank-progress">Progress</label><select id="bank-progress" value={status} onChange={e=>changeFilter(setStatus, e.target.value)}><option value="all">All questions</option><option value="unattempted">Not attempted</option><option value="attempted">Attempted</option><option value="review">Needs review</option><option value="correct">Correct</option><option value="saved">Saved</option></select></div><div className="field"><label htmlFor="bank-search">Search</label><input id="bank-search" type="search" placeholder="Search topics or skills…" value={search} onChange={e=>changeFilter(setSearch, e.target.value)}/></div></div>
         <div className="results-bar"><span>{filtered.length ? `${page*PAGE_SIZE+1}–${Math.min((page+1)*PAGE_SIZE,filtered.length)} of ${filtered.length}`:'No matching questions'} · Easiest to hardest</span><button className="text-link" onClick={()=>openTopic(topic)}>Clear filters</button></div>
         </>}
-        {visible.map((q,i)=><QuestionCard key={`${viewer}:${q.qid}@${q.content_version}`} q={q} viewerId={viewer} index={page*PAGE_SIZE+i+1} state={progress[q.qid]} onSave={save} onSolution={q=>void showSolution(q)} onStudio={showStudio} getDetail={getDetail} clock={questionClock(q)} timerVisible={timerVisible} onToggleTimer={toggleTimers}/>)}
-        {followup && checkedCount === 5 && <MockSetComplete exam="tmua" correct={followup.questions.filter(q => progress[q.qid]?.status === 'correct').length} />}
+        {visible.map((q,i)=><QuestionCard key={`${viewer}:${followup?.previous.get(q.qid) || ""}:${q.qid}@${q.content_version}`} next={session.next(page * PAGE_SIZE + i, filtered, () => {openTopic('');browse();})} q={q} viewerId={viewer} index={page*PAGE_SIZE+i+1} state={progress[q.qid]} onSave={save} onSolution={q=>void showSolution(q)} onStudio={showStudio} getDetail={getDetail} clock={questionClock(q)} timerVisible={timerVisible} onToggleTimer={toggleTimers}/>)}
+        {followup && checkedCount === followup.questions.length && <div id="tmua-set-results" tabIndex={-1} className="practice-results">
+            {followup.kind === 'mock'
+              ? <MockSetComplete exam="tmua" correct={correctInSet} />
+              : <div className="practice-launch">
+                <div><h2 role="status">{correctInSet} of {checkedCount} correct</h2><p>Practice complete</p></div>
+                <div className="practice-choices">
+                  {correctInSet < checkedCount && <button className="btn primary" onClick={() => session.goTo(followup.questions.findIndex(q => progress[q.qid]?.status !== 'correct'), followup.questions)}>Review mistakes</button>}
+                  <button className={correctInSet === checkedCount ? 'btn primary' : 'text-link'} onClick={() => launch()}>Start another set</button>
+                </div>
+              </div>}
+          </div>}
         {filtered.length>PAGE_SIZE && <nav className="bank-pagination" aria-label="Question pages"><button className="btn" disabled={page===0} onClick={()=>{setPage(n=>n-1);document.getElementById('tmua-bank-main')?.scrollIntoView();}}><ArrowLeft className="icon small"/>Previous</button><span>Page {page+1} of {Math.ceil(filtered.length/PAGE_SIZE)}</span><button className="btn" disabled={(page+1)*PAGE_SIZE>=filtered.length} onClick={()=>{setPage(n=>n+1);document.getElementById('tmua-bank-main')?.scrollIntoView();}}>Next<ArrowRight className="icon small"/></button></nav>}
       </section>)}
       {!loading && <footer className="bank-past-paper-link"><PastPaperPracticeLink /></footer>}

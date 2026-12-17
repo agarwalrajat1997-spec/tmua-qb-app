@@ -13,21 +13,6 @@ import styles from "./TmuaPredictionStrip.module.css";
 // Internal model identity. Visible student-facing label begins "You rank".
 const PREPARATION_RANK_MODEL_NAME = "Preparation Rank";
 
-// Display-only calibration for sample-bias adjustment.
-// Authoritative rank/cohort calculations remain unchanged.
-const PREPARATION_RANK_DISPLAY_MULTIPLIER = 2.0000;
-const PREPARATION_COHORT_DISPLAY_MULTIPLIER = 3.0000;
-
-function calibratedDisplayInteger(
-  value: number,
-  multiplier: number,
-): number {
-  return Math.max(
-    1,
-    Math.round(value * multiplier),
-  );
-}
-
 type PredictorOverview = {
   modelVersion: string;
 
@@ -508,34 +493,14 @@ export default function TmuaPredictionStrip() {
     overview.countdown ??
     null;
 
-  const hasRank =
-    preparationRank?.rank !==
-      null &&
-    preparationRank?.rank !==
-      undefined &&
-    preparationRank.cohortSize >
-      0;
-
-  const displayedRank =
-    hasRank
-      ? calibratedDisplayInteger(
-          preparationRank.rank as number,
-          PREPARATION_RANK_DISPLAY_MULTIPLIER,
-        )
-      : null;
-
-  const displayedCohortSize =
-    hasRank
-      ? calibratedDisplayInteger(
-          preparationRank.cohortSize,
-          PREPARATION_COHORT_DISPLAY_MULTIPLIER,
-        )
-      : null;
+  const rank = preparationRank?.rank;
+  const cohortSize = preparationRank?.cohortSize;
   const rankText =
-    displayedRank !== null &&
-    displayedCohortSize !== null
-      ? `#${displayedRank} out of ${displayedCohortSize} active users.`
+    typeof rank === "number" && Number.isSafeInteger(rank) && rank > 0 &&
+    typeof cohortSize === "number" && Number.isSafeInteger(cohortSize) && rank <= cohortSize
+      ? `#${rank} out of ${cohortSize} active users.`
       : null;
+
   const preparationMeta =
     rankText
       ? (

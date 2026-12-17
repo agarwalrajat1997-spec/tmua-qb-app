@@ -1,5 +1,8 @@
 "use client";
 
+import GoodLuckPopup from "../_components/GoodLuckPopup";
+import ErasableNotepadPopup from "../_components/ErasableNotepadPopup";
+import { initialSection, RecommendedTest, StudyNavigation } from "./StudyNavigation";
 import NotepadBanner from "../_components/NotepadBanner";
 import React, { useEffect, useMemo, useState } from "react";
 import OneToOneSessions from './OneToOneSessions';
@@ -171,7 +174,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
   const [accessErr, setAccessErr] = useState<string | null>(null);
   const [accessRetry, setAccessRetry] = useState(0);
 
-  const [attemptsLoading, setAttemptsLoading] = useState(false);
+  const [attemptsLoading, setAttemptsLoading] = useState(true);
   const [attemptsErr, setAttemptsErr] = useState<string | null>(null);
   const [latestByTestId, setLatestByTestId] = useState<Record<string, LatestAttemptSummary>>({});
 
@@ -456,8 +459,15 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
         if (error) throw error;
         const ps = (rows || [])
           .map((r: any) => r.product as Product)
-          .filter((p) => p === "practice-tests" || p === "tmua-question-bank" || p === "tmua-classes");
-        setProducts(Array.from(new Set(ps)));
+          .filter((p: Product) => p === "practice-tests" || p === "tmua-question-bank" || p === "tmua-classes");
+        const enabled = Array.from(new Set<Product>(ps));
+        setProducts(enabled);
+        // 1:1 bookings are available independently of group-class access.
+        setActive(initialSection(window.location.search, {
+          bank: enabled.includes("tmua-question-bank"),
+          practice: enabled.includes("practice-tests"),
+          classes: true,
+        }));
       } catch (error) {
         console.error("TMUA dashboard access temporarily unavailable", error);
         if (!cancelled) setAccessErr(SERVICE_RETRY_MESSAGE);
@@ -474,20 +484,8 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
   const hasPractice = products.includes("practice-tests");
   const hasBank = products.includes("tmua-question-bank");
   const hasClasses = products.includes("tmua-classes");
-  const tour = usePortalTour("tmua", viewer, hasBank, hasPractice, () => setActive("bank"));
+  const tour = usePortalTour("tmua", viewer, hasBank, hasPractice);
   const active = tour.section ?? selectedSection;
-
-  useEffect(() => {
-    if (accessLoading) return;
-    const section = new URLSearchParams(window.location.search).get("section");
-    if (section === "resources") setActive("resources");
-    else if (section === "bank" && hasBank) setActive("bank");
-    else if (section === "classes") setActive("classes");
-    else if (hasPractice) setActive("practice");
-    else if (hasBank) setActive("bank");
-    else if (hasClasses) setActive("classes");
-    else setActive("practice");
-  }, [accessLoading, hasPractice, hasBank, hasClasses]);
 
   useEffect(() => {
     if (loading || accessLoading || accessErr) return;
@@ -518,40 +516,31 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
   useEffect(() => {
     if (loading || accessLoading || accessErr) return;
     if (!hasPractice) return;
-    if (solutionsLoading) return;
-
-    (async () => {
-      setSolutionsLoading(true);
-      try {
-        const entries = await Promise.all(
-          TESTS.map(async (t) => {
-            const url = t.solution_url || (await fetchSolutionPdfForFile(t.file));
-            return [t.test_id, url] as const;
-          })
-        );
-        const map: Record<string, string> = {};
-        for (const [tid, url] of entries) {
-          if (url) map[tid] = url;
-        }
-        setSolutionByTestId(map);
-      } finally {
-        setSolutionsLoading(false);
-      }
-    })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, accessLoading, accessErr, hasPractice]);
+    if (active !== "practice" || attemptsLoading || attemptsErr) return;
+    let cancelled = false;
+    // Only completed papers need a solution link. Avoid downloading the full
+    // test library while the student is answering Question Bank questions.
+    const completed = TESTS.filter(t => latestByTestId[t.test_id]);
+    setSolutionsLoading(true);
+    void Promise.all(completed.map(async t => {
+      const url = t.solution_url || (await fetchSolutionPdfForFile(t.file));
+      return [t.test_id, url] as const;
+    })).then(entries => {
+      if (cancelled) return;
+      const map: Record<string, string> = {};
+      for (const [tid, url] of entries) if (url) map[tid] = url;
+      setSolutionByTestId(map);
+      setSolutionsLoading(false);
+    });
+    return () => { cancelled = true; };
+  }, [loading, accessLoading, accessErr, hasPractice, active, attemptsLoading, attemptsErr, TESTS, latestByTestId]);
 
   const topicTests = useMemo(() => TESTS.filter((t) => t.section === "topic"), [TESTS]);
   const thrivingFullTests = useMemo(() => TESTS.filter((t) => t.section === "thriving"), [TESTS]);
   const officialPastPapers = useMemo(() => TESTS.filter((t) => t.section === "official"), [TESTS]);
 
   const doneCount = useMemo(() => TESTS.filter((t) => !!latestByTestId[t.test_id]).length, [TESTS, latestByTestId]);
-  const leftCount = useMemo(() => Math.max(0, TESTS.length - doneCount), [TESTS.length, doneCount]);
-
-  const nextRecommended = useMemo(() => {
-    const next = TESTS.find((t) => !latestByTestId[t.test_id]);
-    return next ? `Next recommended: ${next.title}` : "All tests completed.";
-  }, [TESTS, latestByTestId]);
+  const nextRecommended = TESTS.find(t => !latestByTestId[t.test_id]);
 
   function openTest(t: PracticeTest) {
     window.location.href = `/practice-tests/tests/${t.file}`;
@@ -621,10 +610,8 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
 
   const showNoAccess = !accessLoading && !hasPractice && !hasBank && !hasClasses;
 
-  const lockStyle: React.CSSProperties = { opacity: 0.45, cursor: "not-allowed" };
-
   return (
-    <div className={styles.page} data-ui={uiMark} data-tour-pending={tour.pending || undefined} inert={tour.pending}>
+    <div className={`${styles.page} ${styles.study}`} data-ui={uiMark} data-portal-section={active}>
       {tour.overlay}
       <div className={styles.topbar} data-tmua-bank-header>
         <div className={styles.brand}>
@@ -635,7 +622,8 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
           <div className={styles.pill}>
             <b>Signed in:</b> {email || "—"}
           </div>
-          <button className={`${styles.btn} ${styles.btnPrimary}`} onClick={logout}>
+          {tour.start && <button type="button" onClick={tour.start}>Take a tour</button>}
+          <button type="button" className={styles.btn} onClick={logout}>
             Logout
           </button>
         </div>
@@ -643,127 +631,18 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
 
       <div className={`${styles.shell} ${active === "bank" ? styles.bankShell : ""}`}>
         <aside className={styles.sidebar}>
-          <div className={styles.sideTitle}>
-            Your TMUA
-            <br />
-            Workspace
-          </div>
-
-
-          <ul className={styles.nav}>
-            <li>
-              <button
-                className={`${styles.navBtn} ${active === "bank" ? styles.navBtnOn : ""}`}
-                onClick={() => hasBank && setActive("bank")}
-                type="button"
-                aria-disabled={!hasBank}
-                disabled={!hasBank}
-                style={!hasBank ? lockStyle : undefined}
-                title={!hasBank ? "Locked: tmua-question-bank not enabled" : "Question Bank"}
-              >
-                <span className={styles.step}>1</span>
-                <span className={styles.navLabel}>Question Bank</span>
-              </button>
-            </li>
-
-            <li>
-              <button
-                className={`${styles.navBtn} ${active === "practice" ? styles.navBtnOn : ""}`}
-                onClick={() => hasPractice && setActive("practice")}
-                type="button"
-                aria-disabled={!hasPractice}
-                disabled={!hasPractice}
-                style={!hasPractice ? lockStyle : undefined}
-                title={!hasPractice ? "Locked: practice-tests not enabled" : "Practice Tests"}
-              >
-                <span className={styles.step}>2</span>
-                <span className={styles.navLabel}>Practice Tests</span>
-              </button>
-            </li>
-
-            <li>
-              <button
-                className={`${styles.navBtn} ${active === "classes" ? styles.navBtnOn : ""}`}
-                onClick={() => setActive("classes")}
-                type="button"
-                title="Classes and 1:1 sessions"
-              >
-                <span className={styles.step}>3</span>
-                <span className={styles.navLabel}>Classes</span>
-              </button>
-            </li>
-            <li
-              style={{
-                marginTop: 22,
-                paddingTop: 18,
-                borderTop: "1px solid #E5E7EB",
-              }}
-            >
-              <button
-                onClick={() => setActive("resources")}
-                type="button"
-                title="TMUA Resources"
-                style={{
-                  width: "100%",
-                  border: active === "resources" ? "1px solid #D0D5DD" : "1px solid #E5E7EB",
-                  borderLeft: active === "resources" ? "5px solid #98A2B3" : "1px solid #E5E7EB",
-                  background: active === "resources" ? "#F2F4F7" : "#FFFFFF",
-                  color: "#344054",
-                  borderRadius: 18,
-                  padding: "14px 16px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 14,
-                  cursor: "pointer",
-                  fontWeight: 950,
-                  fontSize: 20,
-                  boxShadow: active === "resources" ? "0 10px 24px rgba(16,24,39,.06)" : "none",
-                }}
-              >
-                <span
-                  style={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: 999,
-                    display: "grid",
-                    placeItems: "center",
-                    background: "#F9FAFB",
-                    border: "1px solid #D0D5DD",
-                    color: "#667085",
-                    fontSize: 17,
-                    flex: "0 0 auto",
-                  }}
-                >
-                  📁
-                </span>
-                <span>Resources</span>
-              </button>
-            </li>
-</ul>
-
-          <div className={`${styles.card} ${styles.supportCard}`}>
-            <div className={styles.muted}>
-              <strong>Support</strong>
-              <a href="mailto:outreach@thrivingscholars.com">outreach@<wbr/>thrivingscholars.com</a>
-              <a href="https://wa.me/447459070019">WhatsApp: +44 7459 070019</a>
-            </div>
-          </div>
-
-          {!accessLoading && accessErr && (
-            <div className={styles.card} style={{ margin: "12px 18px 0" }}>
-              <div className={styles.cardTitle}>Access status</div>
-              <div className={styles.muted}>
-                Could not load product access.
-                <br />
-                <span style={{ opacity: 0.9 }}>{accessErr}</span>
-              </div>
-            </div>
+          {!showNoAccess && (
+            <StudyNavigation exam="TMUA" active={active} onSelect={setActive}
+              access={{ bank: hasBank, practice: hasPractice, classes: true }} />
           )}
+          <div className={`${styles.card} ${styles.supportCard}`}>
+            <strong>Support</strong>
+            <a href="mailto:outreach@thrivingscholars.com">outreach@<wbr/>thrivingscholars.com</a>
+            <a href="https://wa.me/447459070019">WhatsApp · +44 7459 070019</a>
+          </div>
         </aside>
 
-        <main className={styles.main}>
-          {!showNoAccess && <NotepadBanner />}
-        <TmuaPredictionStrip />
+        <div className={styles.main} role={active === "bank" && !tour.demo && !showNoAccess ? undefined : "main"}>
           {accessLoading ? (
             <div className={styles.card}>
               <div className={styles.cardTitle}>Loading access...</div>
@@ -778,46 +657,18 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
                 Please contact <b>outreach@thrivingscholars.com</b> (WhatsApp <b>+44 7459 070019</b>).
               </div>
             </div>
-          ) : active === "bank" && (tour.pending || (tour.overlay && !tour.section)) ? (
-            <div className={styles.h1}>Question Bank</div>
           ) : tour.demo ? tour.demo : active === "practice" ? (
             <>
-              <div className={styles.h1}>Practice Tests</div>
-
-              <div className={styles.metaRow}>
-                <div className={styles.meta}>
-                  <span className={styles.dot} /> Done {doneCount}/{TESTS.length}
-                </div>
-                <div className={styles.meta}>Left {leftCount}</div>
-                <div className={styles.meta}>TMUA 2026</div>
-              </div>
-
-              <div className={styles.card}>
-                <div className={styles.cardTitle}>Roadmap</div>
-                <div className={styles.muted}>
-                  Topic Tests {ARROW} Full-Length Tests by Thriving Scholars {ARROW} Official Past Papers
-                  <div style={{ marginTop: 8 }}>
-                    <b>{nextRecommended}</b>
-                  </div>
-
-                  {attemptsLoading && <div style={{ marginTop: 10, opacity: 0.85 }}>Loading your attempt history…</div>}
-                  {!attemptsLoading && attemptsErr && (
-                    <div style={{ marginTop: 10, opacity: 0.9 }}>
-                      Could not load attempts: <b>{attemptsErr}</b>
-                    </div>
-                  )}
-
-                  {solutionsLoading && <div style={{ marginTop: 10, opacity: 0.85 }}>Loading solution links…</div>}
-                </div>
-              </div>
-
-              {err && (
-                <div className={styles.card}>
-                  <div className={styles.cardTitle}>Supabase status</div>
-                  <div className={styles.muted}>{err}</div>
-                </div>
-              )}
-
+              <h1 className={styles.h1}>Practice tests</h1>
+              <RecommendedTest
+                loading={attemptsLoading}
+                failed={!!attemptsErr}
+                title={nextRecommended?.title}
+                detail={nextRecommended ? `${nextRecommended.duration_minutes} min · ${nextRecommended.topics.join(" · ")}` : ""}
+                onStart={() => nextRecommended && openTest(nextRecommended)}
+              />
+              <details className={styles.studyChoices} open={!!tour.overlay || !!attemptsErr || !nextRecommended}>
+                <summary>Browse all {TESTS.length} tests{!attemptsLoading && !attemptsErr && ` · ${doneCount} complete`}</summary>
               <div className={styles.card}>
                 <div className={styles.cardTitle}>Topic tests</div>
                 <div className={styles.tmuaTestGrid}>
@@ -888,7 +739,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
 
                           {attempted && !sol && (
                             <button className={styles.btn} type="button" disabled style={{ opacity: 0.5 }}>
-                              Solutions (missing)
+                              {solutionsLoading ? "Loading solutions…" : "Solutions unavailable"}
                             </button>
                           )}
                         </div>
@@ -968,7 +819,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
 
                           {attempted && !sol && (
                             <button className={styles.btn} type="button" disabled style={{ opacity: 0.5 }}>
-                              Solutions (missing)
+                              {solutionsLoading ? "Loading solutions…" : "Solutions unavailable"}
                             </button>
                           )}
                         </div>
@@ -1045,7 +896,7 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
 
                           {attempted && !sol && (
                             <button className={styles.btn} type="button" disabled style={{ opacity: 0.5 }}>
-                              Solutions (missing)
+                              {solutionsLoading ? "Loading solutions…" : "Solutions unavailable"}
                             </button>
                           )}
                         </div>
@@ -1054,10 +905,11 @@ export default function DashboardClient({ uiMark }: { uiMark: string }) {
                   })}
                 </div>
               </div>
+              </details>
             </>
           ) : active === "bank" ? (
             <QuestionBank embedded />
-                  ) : active === "resources" ? (
+          ) : active === "resources" ? (
             <>
               <div className={styles.h1}>Resources</div>
 
@@ -1204,7 +1056,19 @@ src="/tmua-classes/index.html"
               </div>}
             </>
           )}
-        </main>
+          {!showNoAccess && (
+            <div className={styles.studyFooter}>
+              <TmuaPredictionStrip />
+              <NotepadBanner />
+              {active === "resources" && !tour.overlay && (
+                <>
+                  <GoodLuckPopup programme="tmua" />
+                  <ErasableNotepadPopup forcePortal />
+                </>
+              )}
+            </div>
+          )}
+        </div>
       </div>
 
       {modalOpen && modalTest && (

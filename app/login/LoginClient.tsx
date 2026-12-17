@@ -5,31 +5,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { supabaseBrowser } from "@/utils/supabase/browser";
 import { safeLoginDestination } from "@/lib/auth/login-destination";
 import { loginErrorMessage } from "@/lib/auth/login-error";
-import { JANUARY_TMUA_CHECKOUT, JANUARY_ESAT_CHECKOUT, JANUARY_OFFER_PRICE, JANUARY_USUAL_PRICE, JANUARY_OFFER_SITTING } from "@/lib/january-offer";
 import styles from "./login.module.css";
 
 type Props = { uiMark: string };
-
-const TMUA_LINKS = {
-  tests: "https://buy.stripe.com/cNi7sN4I84d06cjbA60oM00",
-  bank: "https://buy.stripe.com/7sYfZj7UkcJwcAH7jQ0oM01",
-  both: JANUARY_TMUA_CHECKOUT,
-};
-
-const ESAT_LINK = JANUARY_ESAT_CHECKOUT;
-
-const INFO_LINKS = {
-  tmua: "https://www.thrivingscholars.com/tmua",
-  esat: "https://www.thrivingscholars.com/esat",
-};
-
-const PRICE = {
-  tests: 89,
-  bank: 89,
-  both: JANUARY_OFFER_PRICE,
-};
-
-const ESAT_PRICE = JANUARY_OFFER_PRICE;
 
 const LOGIN_ERROR_MESSAGES: Record<string, string> = {
   invalid_or_consumed_link:
@@ -60,47 +38,6 @@ export default function LoginClient({ uiMark }: Props) {
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
-  const [tests, setTests] = useState(true);
-  const [bank, setBank] = useState(true);
-
-  const enrollState = useMemo(() => {
-    const n = (tests ? 1 : 0) + (bank ? 1 : 0);
-
-    if (n === 0) {
-      return {
-        key: "none" as const,
-        label: "Select at least 1 option.",
-        price: 0,
-        save: 0,
-      };
-    }
-
-    if (n === 2) {
-      return {
-        key: "both" as const,
-        label: "Bundle selected: Practice Tests + Question Bank",
-        price: PRICE.both,
-        save: JANUARY_USUAL_PRICE - PRICE.both,
-      };
-    }
-
-    if (tests) {
-      return {
-        key: "tests" as const,
-        label: "Practice Test Series selected",
-        price: PRICE.tests,
-        save: 0,
-      };
-    }
-
-    return {
-      key: "bank" as const,
-      label: "Question Bank selected",
-      price: PRICE.bank,
-      save: 0,
-    };
-  }, [tests, bank]);
-
   useEffect(() => {
     const e = search?.get("e");
     if (e) {
@@ -123,6 +60,7 @@ export default function LoginClient({ uiMark }: Props) {
 
   async function sendLink(e: React.FormEvent) {
     e.preventDefault();
+    if (busy) return;
     setErr(null);
     setMsg(null);
 
@@ -157,7 +95,7 @@ export default function LoginClient({ uiMark }: Props) {
       if (error) throw error;
 
       setMsg(
-        "Login link sent. Check inbox + spam. Open ONLY the newest email link in this same browser and device.",
+        "Check your inbox or spam folder. Open the newest link in this browser on this device.",
       );
     } catch (ex: unknown) {
       setErr(loginErrorMessage(ex));
@@ -166,292 +104,55 @@ export default function LoginClient({ uiMark }: Props) {
     }
   }
 
-  function openExternal(url: string) {
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
-
-  function enroll() {
-    if (isEsat) {
-      openExternal(ESAT_LINK);
-      return;
-    }
-
-    if (enrollState.key === "none") return;
-
-    const url =
-      enrollState.key === "tests"
-        ? TMUA_LINKS.tests
-        : enrollState.key === "bank"
-          ? TMUA_LINKS.bank
-          : TMUA_LINKS.both;
-
-    openExternal(url);
-  }
-
-  const infoUrl =
-    isEsat
-      ? INFO_LINKS.esat
-      : INFO_LINKS.tmua;
-
-  const productName =
-    isEsat
-      ? "ESAT"
-      : "TMUA";
+  const productName = isEsat ? "ESAT" : "TMUA";
 
   return (
-    <div className={styles.page} data-ui={uiMark}>
-      <header className={styles.topbar}>
-        <div className={styles.brandLeft}>
-          <div className={styles.brandName}>Thriving Scholars</div>
-          <div className={styles.brandTag}>{productName} Apps</div>
-        </div>
+    <main className={styles.page} data-ui={uiMark}>
+      <section className={styles.card} aria-labelledby="login-heading">
+        <div className={styles.brand}>Thriving Scholars</div>
+        <h1 id="login-heading">Sign in to {productName}</h1>
+        <p id="email-help" className={styles.description}>
+          Use the student email registered for your trial or paid access.
+        </p>
 
-        <div className={styles.brandTag}>
-          {isEsat ? "Student Access" : "Paid Access"} <span aria-hidden="true">&bull;</span> Secure Login
-        </div>
-      </header>
+        <form className={styles.form} onSubmit={sendLink}>
+          <label htmlFor="login-email">Student email</label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            required
+            aria-describedby="email-help"
+            value={email}
+            onChange={(event) => {
+              setEmail(event.target.value);
+              setMsg(null);
+              setErr(null);
+            }}
+            readOnly={busy}
+            placeholder="name@example.com"
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
+          />
+          <button type="submit" disabled={busy}>
+            {busy ? "Sending…" : "Email my sign-in link"}
+          </button>
+          {err && <p role="alert" className={styles.error}>{err}</p>}
+          {msg && <p role="status" className={styles.success}>{msg}</p>}
+        </form>
 
-      <main className={styles.main}>
-        <div className={styles.grid}>
-          <section className={`${styles.card} ${styles.leftCard}`}>
-            <div className={styles.kicker}>{isEsat ? "Trial and paid access" : "Already enrolled?"}</div>
-
-            <div className={styles.bigLine}>
-              Sign in with your registered email
-            </div>
-
-            <p className={styles.subLine}>
-              {isEsat
-                ? "Use the email you entered for your trial or at checkout."
-                : "Use the same email you used at checkout."}{" "}
-              We will send a secure one-time login link to your inbox.
-            </p>
-
-            <div className={styles.hr}></div>
-
-            <form className={styles.form} onSubmit={sendLink}>
-              <label className={styles.label} htmlFor="login-email">Email</label>
-
-              <input
-                id="login-email"
-                type="email"
-                required
-                className={styles.input}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@email.com"
-                autoComplete="email"
-              />
-
-              <button
-                className={styles.primaryBtn}
-                type="submit"
-                disabled={busy}
-              >
-                {busy ? (
-                  "Sending..."
-                ) : (
-                  <>
-                    Send link on email &rarr;
-                  </>
-                )}
-              </button>
-
-              {err && (
-                <div role="alert" className={`${styles.alert} ${styles.err}`}>
-                  {err}
-                </div>
-              )}
-
-              {msg && (
-                <div role="status" className={`${styles.alert} ${styles.ok}`}>
-                  {msg}
-                </div>
-              )}
-            </form>
-
-            <div className={styles.note}>
-              <b>Support:</b> outreach@thrivingscholars.com{" "}
-              <span aria-hidden="true">&bull;</span>{" "}
-              WhatsApp +44 7459 070019
-              <br />
-              If you just purchased, approval may take a short time. If
-              you’re stuck, message us with your registered email.
-            </div>
-
-            <div className={styles.tiny}>
-              Tip: Email links are single-use. If you request multiple,
-              click the newest one.
-            </div>
-          </section>
-
-          <aside className={`${styles.card} ${styles.rightCard}`}>
-            <h3 className={styles.rightTitle}>
-              {isEsat
-                ? "New here? Get ESAT access"
-                : "New here? Enroll for access"}
-            </h3>
-
-            <p className={styles.rightSub}>
-              {isEsat ? (
-                <>
-                  One enrollment gives you complete access to the ESAT
-                  Question Bank and Practice Tests.
-                </>
-              ) : (
-                <>
-                  Prepare for {JANUARY_OFFER_SITTING}: Question Bank and Practice
-                  Test Series together, or choose either resource for &pound;89.
-                </>
-              )}
-            </p>
-
-            <a
-              className={styles.infoLink}
-              href={infoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learn more about {productName} preparation &rarr;
-            </a>
-
-            {isEsat ? (
-              <>
-                <div className={styles.esatOffer}>
-                  <div className={styles.esatOfferTitle}>
-                    Complete ESAT Access
-                  </div>
-
-                  <div className={styles.esatPriceRow}>
-                    <div className={styles.esatPrice}>
-                      &pound;{ESAT_PRICE}
-                    </div>
-
-                    <div className={styles.esatPriceMeta}>
-                      <s>&pound;{JANUARY_USUAL_PRICE}</s> standard price
-                      <br />Save &pound;{JANUARY_USUAL_PRICE - ESAT_PRICE} · one-time payment
-                    </div>
-                  </div>
-
-                  <div className={styles.esatIncludes}>
-                    <span>Question Bank</span>
-                    <span aria-hidden="true">&bull;</span>
-                    <span>Practice Test Series</span>
-                  </div>
-
-                  <div className={styles.esatOfferText}>
-                    One year of full ESAT access.
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  className={`${styles.enrollBtn} ${styles.singleEnroll}`}
-                  onClick={enroll}
-                >
-                  Get Complete Access for &pound;{ESAT_PRICE} &rarr;
-                </button>
-
-                <div className={styles.bundleNote}>
-                  Already purchased? Sign in with the same email you used at
-                  checkout.
-                </div>
-              </>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  className={`${styles.opt} ${tests ? styles.optOn : ""}`}
-                  onClick={() => setTests((v) => !v)}
-                >
-                  <span className={styles.chk}>
-                    <input type="checkbox" checked={tests} readOnly />
-                  </span>
-
-                  <span className={styles.optName}>
-                    Practice Test Series
-                  </span>
-
-                  <span className={styles.chip}>
-                    &pound;{PRICE.tests}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  className={`${styles.opt} ${bank ? styles.optOn : ""}`}
-                  onClick={() => setBank((v) => !v)}
-                >
-                  <span className={styles.chk}>
-                    <input type="checkbox" checked={bank} readOnly />
-                  </span>
-
-                  <span className={styles.optName}>
-                    Question Bank
-                  </span>
-
-                  <span className={styles.chip}>
-                    &pound;{PRICE.bank}
-                  </span>
-                </button>
-
-                <div className={styles.hr}></div>
-
-                <div className={styles.payRow}>
-                  <div>
-                    <div className={styles.price}>
-                      &pound;{enrollState.price}
-                      {enrollState.key === "both" ? <span className={styles.usualPrice}><s>&pound;{JANUARY_USUAL_PRICE}</s> standard bundle</span> : null}
-                    </div>
-
-                    <div className={styles.save}>
-                      {enrollState.key === "both" &&
-                      enrollState.save > 0 ? (
-                        <>
-                          Save &pound;{enrollState.save} on full access
-                        </>
-                      ) : (
-                        <>&mdash;</>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className={styles.actions}>
-                    <button
-                      type="button"
-                      className={styles.ghostBtn}
-                      onClick={() => {
-                        setTests(false);
-                        setBank(false);
-                      }}
-                    >
-                      Clear
-                    </button>
-
-                    <button
-                      type="button"
-                      className={styles.enrollBtn}
-                      onClick={enroll}
-                      disabled={enrollState.key === "none"}
-                    >
-                      Enroll Now &rarr;
-                    </button>
-                  </div>
-                </div>
-
-                <div className={styles.mini}>
-                  {enrollState.label}
-                </div>
-
-                <div className={styles.bundleNote}>
-                  Full access includes the TMUA Question Bank and Practice Test Series.
-                  One payment of &pound;119 gives you one year of full access.
-                </div>
-              </>
-            )}
-          </aside>
-        </div>
-      </main>
-    </div>
+        <details className={styles.help}>
+          <summary>Need help signing in?</summary>
+          <p>Each link works once. Use the latest email on the device where you requested it.</p>
+          <p>If someone paid for you, enter your student email. New purchases can take a few minutes to appear.</p>
+          <p>
+            <a href="mailto:outreach@thrivingscholars.com">Email support</a>
+            {" · "}
+            <a href="https://wa.me/447459070019" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+          </p>
+        </details>
+      </section>
+    </main>
   );
 }

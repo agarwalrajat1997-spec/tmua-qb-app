@@ -79,6 +79,11 @@
     };
   }
 
+  // Prefer the lowest accuracy on this attempt. More missed questions break ties.
+  function weakestFirst(a, b) {
+    return a.right / a.total - b.right / b.total || (b.total - b.right) - (a.total - a.right);
+  }
+
   function missedTopics(rows, scores) {
     const ids = topicIds[test];
     if (!rows || !ids || ids.length !== rows.length) return [];
@@ -95,7 +100,7 @@
     }
     if (right !== scores.reduce((sum, s) => sum + s.right, 0)) return [];
     return Array.from(counts.values()).filter(s => s.total > s.right)
-      .sort((a, b) => (b.total - b.right) - (a.total - a.right) || a.right / a.total - b.right / b.total);
+      .sort(weakestFirst);
   }
 
   function render(anchor, scores, missed, canPractise) {
@@ -111,19 +116,27 @@
       box.appendChild(node);
       return node;
     }
+    const solutions = document.querySelector('iframe#solution-frame[src]');
+    const label = missed.length ? 'topic' : exam === 'esat' ? 'module' : 'paper';
     add('span', perfect ? 'Full marks' : 'Your next step');
-    add('h2', (perfect ? 'Keep practising ' : 'Focus on ') + focus.name);
-    const detail = missed.length ? missed : scores;
-    add('p', detail.slice(0, 3).map(s => s.name + ' · ' + s.right + '/' + s.total + ' correct').join('   •   '));
-    add('p', perfect ? 'Try a timed set to check your pace.'
-      : canPractise ? 'Review the worked solutions for the questions you missed, then try a short set on ' + focus.name + '.'
-        : 'Review the worked solutions, then retry the questions you missed without looking at your notes.');
+    add('h2', focus.name + ' · ' + focus.right + '/' + focus.total + ' correct');
     if (canPractise) {
-      const link = add('a', 'Practise 5 questions →');
-      link.href = '/' + exam + '-question-bank?followup=' + focus.key + (test === 'full-mock-01-all-topics' ? '&nextMock=2' : '');
+      add('p', 'Five questions on ' + focus.name + '. Your results stay in this tab.');
+      const action = perfect ? 'Try 5 more questions'
+        : !missed.length && scores.length === 1 ? 'Practise ' + focus.name
+        : 'Practise your weakest ' + label;
+      const link = add('a', action);
+      link.href = '/' + exam + '-question-bank?followup=' + focus.key;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      add('small', 'Opens in a new tab. Your results stay here.');
+    } else {
+      add('p', perfect ? 'Check your method against the worked solutions.'
+        : 'Review the questions you missed, then try them again without notes.');
+    }
+    if (solutions) {
+      const review = add('a', 'See worked solutions');
+      review.href = '#solution-frame';
+      if (canPractise) review.className = 'ts-mock-review';
     }
     anchor.after(box);
   }
@@ -135,7 +148,7 @@
     if (!result?.anchor || !result.scores.length || result.scores.some(s => !s)) return;
     const { anchor, scores, rows } = result;
     const topics = missedTopics(rows, scores);
-    scores.sort((a, b) => a.right / a.total - b.right / b.total);
+    scores.sort(weakestFirst);
     if (!access) {
       const styles = document.createElement('link');
       styles.rel = 'stylesheet';

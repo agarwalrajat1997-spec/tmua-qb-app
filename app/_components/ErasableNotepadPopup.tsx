@@ -10,25 +10,16 @@ import { ERASABLE_NOTEPAD_AMAZON_URL } from "@/lib/erasable-notepad-popup";
 
 const PROMO_IMAGE_URL = "https://media.thrivingscholars.com/products/erasable-notepad/erasable-practice-notepad-kit.png";
 
-const PORTAL_ROUTE_PREFIXES = [
-  "/dashboard",
-  "/esat",
-  "/esat-question-bank",
-  "/esat-practice-tests",
-  "/tmua-question-bank",
-  "/question-bank-tmua",
-  "/practice-tests",
-  "/classes",
-  "/tmua-classes",
-  "/group-sessions",
-] as const;
+// Dashboards mount their own instance only in Resources. Practice, timed
+// tests, results and question banks must never mount a global promotion.
+const ANNOUNCEMENT_ROUTES = new Set(["/classes", "/tmua-classes", "/group-sessions"]);
 
-// The root layout and the TMUA dashboard router can both mount this component.
+// The root layout and the dashboard resource panels can both mount this component.
 // Only one instance should query or open the announcement on a page.
 let popupInstanceActive = false;
 
 type Props = {
-  /** Mount after the mixed dashboard router has confirmed TMUA access. */
+  /** Only mount this variant in a signed-in Resources panel. */
   forcePortal?: boolean;
 };
 
@@ -39,33 +30,15 @@ type PopupPayload = {
   remaining?: number;
 };
 
-function matchesPrefix(
-  pathname: string,
-  prefix: string,
-) {
-  return (
-    pathname === prefix ||
-    pathname.startsWith(`${prefix}/`)
-  );
-}
-
-function isEligiblePortalRoute(pathname: string) {
-  if (pathname === "/esat-question-bank/studio" || pathname === "/tmua-question-bank/studio") return false;
-  return PORTAL_ROUTE_PREFIXES.some(
-    (prefix) => matchesPrefix(pathname, prefix),
-  );
-}
-
 export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const dismissedThisViewRef = useRef(false);
   const [visible, setVisible] = useState(false);
 
+  const eligibleRoute = forcePortal || ANNOUNCEMENT_ROUTES.has((pathname || "").replace(/\/+$/, ""));
+
   useEffect(() => {
-    const eligibleRoute =
-      forcePortal ||
-      isEligiblePortalRoute(pathname || "");
 
     if (!eligibleRoute) {
       setVisible(false);
@@ -78,11 +51,6 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
 
     let cancelled = false;
     let inFlight = false;
-    // Give students an uninterrupted first question. The existing bank event
-    // fires only after a checked answer is saved, not for a view or bookmark.
-    const esatBank = pathname === "/esat-question-bank" || pathname === "/esat-question-bank/";
-    let waitingForAnswer = esatBank;
-    if (esatBank) setVisible(false);
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     async function check() {
@@ -164,19 +132,13 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
 
     function schedule() {
       clearTimeout(timer);
-      if (waitingForAnswer || cancelled || dismissedThisViewRef.current) return;
+      if (cancelled || dismissedThisViewRef.current) return;
 
       // Let the dashboard and any higher-priority announcement settle first.
       timer = setTimeout(() => {
         void check();
-      }, esatBank ? 12_000 : 1100);
+      }, 1100);
     }
-
-    function afterAnswer() {
-      waitingForAnswer = false;
-      schedule();
-    }
-    if (esatBank) window.addEventListener("ts-esat-attempt-saved", afterAnswer, { once: true });
 
     const sync = (event: StorageEvent) => {
       if (event.key === key && count() >= 2) setVisible(false);
@@ -190,17 +152,16 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
     return () => {
       cancelled = true;
       window.removeEventListener("storage", sync);
-      window.removeEventListener("ts-esat-attempt-saved", afterAnswer);
       popupInstanceActive = false;
       clearTimeout(timer);
       window.removeEventListener("focus", schedule);
       window.removeEventListener("online", schedule);
       document.removeEventListener("visibilitychange", schedule);
     };
-  }, [forcePortal, pathname]);
+  }, [eligibleRoute, pathname]);
 
   useEffect(() => {
-    if (!visible) return;
+    if (!eligibleRoute || !visible) return;
 
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -213,7 +174,7 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
     return () => {
       if (dialog.open && typeof dialog.close === "function") dialog.close();
     };
-  }, [visible]);
+  }, [eligibleRoute, visible]);
 
   function dismiss() {
     if (dismissedThisViewRef.current) return;
@@ -228,7 +189,7 @@ export default function ErasableNotepadPopup({ forcePortal = false }: Props) {
     }).catch(() => {});
   }
 
-  if (!visible) return null;
+  if (!eligibleRoute || !visible) return null;
 
   return (
     <dialog
