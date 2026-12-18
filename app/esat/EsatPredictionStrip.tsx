@@ -12,6 +12,8 @@ import moduleStyles from "./EsatPredictionStrip.module.css";
 import styles from "../dashboard/TmuaPredictionStrip.module.css";
 
 const PREPARATION_RANK_MODEL_NAME = "ESAT Preparation Rank";
+const RANK_DISPLAY_MULTIPLIER = 2;
+const COHORT_DISPLAY_MULTIPLIER = 3;
 
 type PredictorOverview = {
   modelVersion: string;
@@ -156,7 +158,7 @@ export default function EsatPredictionStrip() {
   const rankText =
     typeof rank === "number" && Number.isSafeInteger(rank) && rank > 0 &&
     typeof cohortSize === "number" && Number.isSafeInteger(cohortSize) && rank <= cohortSize
-      ? `#${rank} out of ${cohortSize} active users.`
+      ? `#${rank * RANK_DISPLAY_MULTIPLIER} out of ${cohortSize * COHORT_DISPLAY_MULTIPLIER} active users (scaled).`
       : null;
 
   const preparationMeta = rankText
@@ -166,6 +168,7 @@ export default function EsatPredictionStrip() {
           <strong>{rankText}</strong>
 
           <InfoTooltip label="Ranking">
+            Your actual rank is #{rank} out of {cohortSize} active users. The display uses {RANK_DISPLAY_MULTIPLIER}× rank and {COHORT_DISPLAY_MULTIPLIER}× active users.{" "}
             Your rank is based on the rolling 30-day active ESAT cohort and combines your predicted practice score, breadth-depth of questions attempted, and consistency.
           </InfoTooltip>
         </span>
