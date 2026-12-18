@@ -1,5 +1,14 @@
-.predictions {
+.overview {
   position: relative;
+}
+
+@media (min-width: 1181px) {
+  section.overview {
+    grid-template-columns: minmax(270px, 1fr) auto;
+  }
+}
+
+.predictions {
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
@@ -11,13 +20,20 @@
   gap: 7px;
 }
 
-.heading > span:last-child {
+/* Size explanations against the full overview, even beside a long ranking label. */
+.overview .hint {
   position: static;
 }
 
-.heading [role="tooltip"] {
+.overview [role="tooltip"] {
   box-sizing: border-box;
-  width: min(360px, 100%);
+  width: min(440px, 100%);
+  overflow-wrap: anywhere;
+}
+
+/* Invisible absolute boxes still contribute to the page's scrollable area. */
+.hint:not(:hover):not(:focus-within) [role="tooltip"] {
+  display: none;
 }
 
 .scores {

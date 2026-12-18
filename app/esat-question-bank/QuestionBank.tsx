@@ -4,6 +4,7 @@ import { answersChecked, mockSet } from '@/lib/mock-practice';
 import { clearPracticeLink, linkedSet, pendingIndex, startSet, type PracticeSet, lastModule, rememberModule } from '@/lib/practice-session';
 import { CheckActions, PracticeStart, usePracticeSession } from '../components/PracticeActions';
 import MockSetComplete from '../components/MockSetComplete';
+import BankLoading from '../components/BankLoading';
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { BookOpen, Bookmark, ChevronLeft, Clock3, Lightbulb, Sparkles, X } from 'lucide-react';
 import { MathHtml } from '@/src/tmua-studio/components/MathHtml';
@@ -338,7 +339,7 @@ export default function ESATQuestionBank({ embedded = false }: { embedded?: bool
     <aside className="portal-sidebar" aria-label="Portal navigation"><div className="workspace-label">YOUR ESAT<br />WORKSPACE</div><nav className="workspace-nav"><button className="workspace-link active" aria-current="page" onClick={browse}><span className="nav-number">1</span><span className="nav-text">Question Bank</span></button><a className="workspace-link" href="/esat?section=practice"><span className="nav-number">2</span><span className="nav-text">Practice Tests</span></a><a className="workspace-link" href="/esat?section=classes"><span className="nav-number">3</span><span className="nav-text">Classes</span></a></nav><div className="sidebar-secondary"><a className="resource-link" href="/esat?section=resources"><BookOpen className="icon" /><span className="nav-text">Resources</span></a></div><div className="sidebar-foot"><strong>Support</strong><a href="mailto:outreach@thrivingscholars.com">outreach@<wbr />thrivingscholars.com</a><a href="https://wa.me/447459070019">WhatsApp: +44 7459 070019</a></div></aside>
     </>}
     <main className="ts-questionbank" id="esat-bank-main" aria-busy={loading}>
-      {loading && <section className="bank-loading" role="status"><span className="bank-loading-spinner" aria-hidden="true" /><h1>Getting your ESAT question bank ready</h1><p>Loading your modules and saved progress…</p></section>}
+      {loading && <BankLoading exam="esat" />}
       {mathError && <div className="bank-error" role="alert">Math formatting could not load. <button className="btn" onClick={() => { setMathError(false); window.dispatchEvent(new Event('ts-retry-math')); }}>Retry math formatting</button></div>}
       {error && <div className="bank-error" role="alert"><p>{error}</p><button className="btn" onClick={() => setRetry(n => n + 1)}>Retry loading</button><a className="btn" href="/esat-login">Sign in</a></div>}
       {!loading && !error && <section className="qb-view">

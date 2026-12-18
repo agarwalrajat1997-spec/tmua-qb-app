@@ -1,5 +1,25 @@
 /* Shared TMUA composition; ESAT modules and readable science content. */
 .esat-bank-root { --muted:#68645d; }
+/* Keep navigation in document flow so short windows can reach Support by scrolling the page. */
+@media (min-width:721px) {
+  .esat-bank-root:not(.bank-embedded) {
+    display:grid;
+    grid-template-columns:var(--sidebar) minmax(0,1fr);
+    grid-template-rows:var(--header) 1fr;
+  }
+  .esat-bank-root > .portal-header {grid-column:1 / -1}
+  .esat-bank-root > .portal-sidebar {
+    position:sticky;
+    align-self:start;
+    bottom:auto;
+    min-height:calc(100dvh - var(--header));
+    overflow:visible;
+  }
+  .esat-bank-root:not(.bank-embedded) > .ts-questionbank {margin-left:0;min-width:0}
+}
+@media (min-width:721px) and (max-height:660px) {
+  .esat-bank-root > .portal-sidebar {position:static;align-self:stretch}
+}
 .esat-bank-root .esat-dashboard-link {font-size:14px;font-weight:700}
 .esat-bank-root .portal-account .logout-btn {font-size:14px}
 .esat-bank-root .page-heading p {font-size:16px;max-width:760px}

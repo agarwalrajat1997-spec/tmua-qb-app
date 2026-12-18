@@ -4,6 +4,7 @@ import { answersChecked, mockSet } from '@/lib/mock-practice';
 import { clearPracticeLink, linkedSet, pendingIndex, startSet, type PracticeSet } from '@/lib/practice-session';
 import { CheckActions, PracticeStart, usePracticeSession } from '../components/PracticeActions';
 import MockSetComplete from '../components/MockSetComplete';
+import BankLoading from '../components/BankLoading';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ChevronLeft, Clock3, Lightbulb, Sparkles, X } from 'lucide-react';
 import { MathHtml, MathText } from '@/src/tmua-studio/components/MathHtml';
@@ -41,15 +42,6 @@ function stateLabel(p?: QuestionProgress) {
 }
 function hasAttempt(p?: QuestionProgress) {
   return !!p?.selected_answer || ['correct','wrong','incorrect','answered','attempted'].includes(p?.status || '');
-}
-
-function BankLoading() {
-  return <section className="bank-loading" role="status" aria-live="polite">
-    <video className="bank-loading-mascot" autoPlay loop muted playsInline aria-hidden="true" poster="/tmua-studio/brand/thinking.png"><source src="/tmua-studio/brand/thinking.webm" type="video/webm"/><source src="/tmua-studio/brand/thinking.mp4" type="video/mp4"/></video>
-    <span className="bank-loading-spinner" aria-hidden="true"/>
-    <h1>Getting your question bank ready</h1>
-    <p>Loading your questions and saved progress…</p>
-  </section>;
 }
 
 function QuestionCard({ next, q, index, viewerId, state, onSave, onSolution, onStudio, getDetail, clock, timerVisible, onToggleTimer }: {
@@ -318,7 +310,7 @@ export default function QuestionBank({embedded=false}:{embedded?:boolean}) {
     {!embedded && <><a className="skip" href="#tmua-bank-main">Skip to question bank</a><header className="portal-header"><a className="portal-brand" href="/dashboard?view=tmua">Thriving Scholars</a><span className="portal-subtitle">TMUA STUDENT PORTAL</span><div className="portal-account"><a className="tmua-dashboard-link" href="/dashboard?view=tmua">Dashboard</a><button className="logout-btn" onClick={()=>void logout()}>Logout</button></div></header>
       <aside className="portal-sidebar" aria-label="Portal navigation"><div className="workspace-label">YOUR TMUA<br/>WORKSPACE</div><nav className="workspace-nav"><button className="workspace-link active" aria-current="page" aria-label="Question Bank" onClick={()=>openTopic('')}><span className="nav-number">1</span><span className="nav-text">Question Bank</span></button><a className="workspace-link" href="/dashboard?view=tmua&section=practice" aria-label="Practice Tests"><span className="nav-number">2</span><span className="nav-text">Practice Tests</span></a><a className="workspace-link" href="/dashboard?view=tmua&section=classes" aria-label="Classes"><span className="nav-number">3</span><span className="nav-text">Classes</span></a></nav><div className="sidebar-secondary"><a className="resource-link" href="/dashboard?view=tmua&section=resources" aria-label="Resources"><BookOpen className="icon"/><span className="nav-text">Resources</span></a></div><div className="sidebar-foot"><strong>Support</strong><a href="mailto:outreach@thrivingscholars.com">outreach@<wbr/>thrivingscholars.com</a><a href="https://wa.me/447459070019">WhatsApp: +44 7459 070019</a></div></aside></>}
     <main className="ts-questionbank" id="tmua-bank-main" aria-busy={loading}>
-      {loading && <BankLoading/>}
+      {loading && <BankLoading exam="tmua" />}
       {!loading && sync && <p className="bank-sync" role="status">{sync}</p>}
       {error && <div className="bank-error" role="alert"><p>{error}</p><button className="btn" onClick={()=>setRetry(n=>n+1)}>Retry loading</button><a className="btn" href="/login?next=%2Ftmua-question-bank">Sign in</a></div>}
       {!loading && !error && (!topic ? <section id="overview" className="qb-view">
