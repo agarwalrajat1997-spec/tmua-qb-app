@@ -1,0 +1,32 @@
+.bank-loading {
+  box-sizing: border-box;
+  min-height: min(620px, calc(100dvh - 180px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 20px;
+  gap: 14px;
+  line-height: 1.5;
+}
+
+.bank-loading .bank-loading-mascot { width: 112px; height: 112px; object-fit: contain; }
+.bank-loading h1 { margin: 0; font-size: 22px; color: var(--ink, #302f2d); }
+.bank-loading p { margin: 0; font-size: 14px; color: var(--muted, #68645d); }
+.bank-loading .bank-loading-spinner {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 3px solid #f1dfaf;
+  border-top-color: var(--maroon, #851c25);
+  border-radius: 50%;
+  animation: bank-loading-spin .8s linear infinite;
+}
+
+@keyframes bank-loading-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bank-loading .bank-loading-mascot { display: none; }
+  .bank-loading .bank-loading-spinner { animation: none; }
+}

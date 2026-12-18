@@ -78,7 +78,7 @@ function InfoTooltip({
   const tooltipId = useId();
 
   return (
-    <span className={styles.infoWrap}>
+    <span className={`${styles.infoWrap} ${moduleStyles.hint}`}>
       <button
         type="button"
         className={styles.infoButton}
@@ -185,7 +185,7 @@ export default function EsatPredictionStrip() {
   const ready = modules ? areEsatModulePredictionsReady(modules.predictions, modules.pathway.status) : false;
 
   return (
-    <section className={styles.strip} aria-label="ESAT preparation overview" data-preparation-rank-model={PREPARATION_RANK_MODEL_NAME}>
+    <section className={`${styles.strip} ${moduleStyles.overview}`} aria-label="ESAT preparation overview" data-preparation-rank-model={PREPARATION_RANK_MODEL_NAME}>
       <div className={`${styles.copy} ${moduleStyles.predictions}`}>
         <span className={moduleStyles.heading}>
           <span className={styles.label}>Your predicted ESAT scores</span>

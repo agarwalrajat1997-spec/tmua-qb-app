@@ -6,6 +6,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { supabaseBrowser } from "@/utils/supabase/browser";
 import { isMissingSession, withServiceTimeout, SERVICE_RETRY_MESSAGE } from "@/lib/auth/service-recovery";
 import ServiceRetry from "../components/ServiceRetry";
+import BankLoading from "../components/BankLoading";
 import PastPaperPracticeLink from "../components/PastPaperPracticeLink";
 import PracticeAttemptSettings from "../components/PracticeAttemptSettings";
 import type { PracticeSettings, StandardTimeEstimate } from "@/lib/practice-settings";
@@ -16,7 +17,7 @@ import GoodLuckPopup from "../_components/GoodLuckPopup";
 import { usePortalTour } from "../_components/tour/PortalTour";
 import dynamic from "next/dynamic";
 const BankOverview = dynamic(() => import("../esat-question-bank/QuestionBank"), {
-  loading: () => <p role="status">Loading your question bank…</p>,
+  loading: () => <BankLoading exam="esat" />,
 });
 
 type EsatProduct = "esat-practice-tests" | "esat-question-bank" | "esat-classes";
@@ -210,6 +211,34 @@ function fmtDate(value?: string | null) {
   } catch {
     return "";
   }
+}
+
+function EsatClassesSchedule() {
+  const observer = React.useRef<ResizeObserver | null>(null);
+  useEffect(() => () => observer.current?.disconnect(), []);
+
+  function fitSchedule(frame: HTMLIFrameElement) {
+    observer.current?.disconnect();
+    const body = frame.contentDocument?.body;
+    if (!body || typeof ResizeObserver === "undefined") return;
+
+    // The same-origin schedule loads asynchronously and reflows on narrow screens.
+    // Measure its body so the frame can shrink as well as grow.
+    observer.current = new ResizeObserver(() => {
+      frame.style.height = `${Math.ceil(body.getBoundingClientRect().height)}px`;
+    });
+    observer.current.observe(body);
+  }
+
+  return (
+    <iframe
+      src="/esat-classes/index.html"
+      title="ESAT Classes Schedule"
+      onLoad={event => fitSchedule(event.currentTarget)}
+      style={{ width: "100%", height: "78vh", display: "block", border: 0, borderRadius: 14, background: "white" }}
+      allow="clipboard-read; clipboard-write; fullscreen"
+    />
+  );
 }
 
 export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
@@ -439,7 +468,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
 
   if (loading || tour.pending) {
     return (
-      <div className={styles.page} data-ui={uiMark} data-tour-pending="">
+      <div className={`${styles.page} ${styles.esatPage}`} data-ui={uiMark} data-tour-pending="">
         <div className={styles.topbar}>
           <div className={styles.brand}>
             <div className={styles.brandName}>Thriving Scholars</div>
@@ -461,7 +490,8 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
   }
 
   return (
-    <div className={styles.page} data-ui={uiMark} data-portal-section={active}>
+    <div className={`${styles.page} ${styles.esatPage}`} data-ui={uiMark} data-portal-section={active}
+      data-dialog-open={modalOpen || solOpen ? "" : undefined}>
       {tour.overlay}
       <div className={styles.topbar} data-tmua-bank-header>
         <div className={styles.brand}>
@@ -956,29 +986,7 @@ export default function ESATDashboardClient({ uiMark }: { uiMark: string }) {
                   View the upcoming ESAT schedule below.
                 </div>
 
-                <div
-                  style={{
-                    width: "100%",
-                    height: "78vh",
-                    border: "1px solid #e5e7eb",
-                    borderRadius: 14,
-                    overflow: "hidden",
-                    background: "#fff",
-                  }}
-                >
-                  <iframe
-                    src="/esat-classes/index.html"
-                    title="ESAT Classes Schedule"
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      border: "none",
-                      display: "block",
-                      background: "white",
-                    }}
-                    allow="clipboard-read; clipboard-write; fullscreen"
-                  />
-                </div>
+                <EsatClassesSchedule />
               </div>
             </>
           )}

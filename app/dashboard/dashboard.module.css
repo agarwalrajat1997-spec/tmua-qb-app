@@ -188,6 +188,14 @@
   overflow-x: hidden;
 }
 
+/* Horizontal clipping must not turn ESAT's grid into nested vertical scrollers. */
+:global(body):has(.esatPage) { margin: 0; }
+.page.esatPage { overflow-x: clip; }
+.esatPage .shell, .esatPage .main { overflow: visible; }
+.esatPage .topbar { box-sizing: border-box; }
+.esatPage :global(.bank-loading) { min-height: min(500px, calc(100dvh - 360px)); }
+:global(body):has(.esatPage[data-dialog-open]) { overflow: hidden; }
+
 .main > * {
   max-width: 100%;
 }
