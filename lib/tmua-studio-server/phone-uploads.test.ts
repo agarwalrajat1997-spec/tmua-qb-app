@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import sharp from "sharp";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createPhoneUpload, finishPhoneUpload, phonePadKey, phoneTokenHash, phoneUploadStatus, readPhoneUpload, receivePhoneUpload, validatePhoneImage } from "./phone-uploads";
@@ -103,6 +104,46 @@ test("photos must decode, fit pixel/byte limits and be JPEG; tokens have full en
   const clean = await validatePhoneImage(await photo());
   const metadata = await sharp(Buffer.from(clean.image.slice(23), "base64")).metadata();
   assert.equal(metadata.width, 24); assert.equal(metadata.height, 32); assert.equal(metadata.exif, undefined);
+});
+test("camera photos retain the working but lose metadata on both exam pads", async () => {
+  const { db } = database();
+  const prefix = "data:image/jpeg;base64,";
+  const source = await sharp({create: {width: 1200, height: 1600, channels: 3, background: "white"}})
+    .composite([{input: Buffer.from('<svg width="1200" height="1600"><path d="M120 240H920M520 80V400" stroke="black" stroke-width="25"/></svg>')}])
+    .withExif({IFD0: {Artist: "Private camera metadata"}}).jpeg({quality: 86}).toBuffer();
+  assert.ok((await sharp(source).metadata()).exif);
+  const image = prefix + source.toString("base64");
+  for (const exam of ["tmua", "esat"]) {
+    const session = await createPhoneUpload(db, alice, `user:${alice}:practice:${exam}:q1@1:pad:one`);
+    assert.equal((await receivePhoneUpload(db, session.token, image)).state, "uploaded");
+    const saved = await readPhoneUpload(db, alice, session.id);
+    const bytes = Buffer.from(saved.image.slice(prefix.length), "base64");
+    const meta = await sharp(bytes).metadata();
+    assert.equal(meta.format, "jpeg");
+    assert.deepEqual([meta.width, meta.height], [1200, 1600]);
+    assert.equal(meta.exif, undefined);
+    assert.equal(meta.icc, undefined);
+    assert.ok(!bytes.includes("Private camera metadata"));
+    const pixels = await sharp(bytes).greyscale().raw().toBuffer();
+    assert.ok(pixels[240 * 1200 + 520] < 20 && pixels[900 * 1200 + 520] > 235);
+    await finishPhoneUpload(db, alice, session.id);
+    assert.equal((await readPhoneUpload(db, alice, session.id)).image, undefined);
+  }
+});
+test("damaged and disguised files leave the QR available for a valid retry", async () => {
+  const { db, rows } = database();
+  const session = await createPhoneUpload(db, alice, pad);
+  const prefix = "data:image/jpeg;base64,";
+  const valid = await photo();
+  const raw = Buffer.from(valid.slice(prefix.length), "base64");
+  const png = await sharp(raw).png().toBuffer();
+  for (const file of [raw.subarray(0,-2), png, Buffer.from([255,216,0,0,255,217])]) {
+    await assert.rejects(receivePhoneUpload(db, session.token, prefix + file.toString("base64")), isStatus(400));
+    assert.equal(rows[0].state, "waiting");
+    assert.equal(rows[0].image, null);
+  }
+  assert.equal((await receivePhoneUpload(db, session.token, valid)).state, "uploaded");
+  assert.equal(rows[0].image_hash, createHash("sha256").update(raw).digest("hex"));
 });
 test("live sessions are bounded per account while the same pad can regenerate", async () => {
   const { db } = database();

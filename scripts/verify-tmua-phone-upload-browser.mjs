@@ -1,11 +1,14 @@
 // Two independent browsers exercise the real UI. Cloud/AI transports are isolated
-// fixtures; service validation/ownership is covered by phone-uploads.test.ts.
+// fixtures. Run the real server JPEG decoder before the desktop imports a photo.
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { randomUUID, randomBytes } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import { require as requireTS } from 'tsx/cjs/api';
+
+const { validatePhoneImage } = requireTS('../lib/tmua-studio-server/phone-uploads.ts', import.meta.url);
 
 const base = process.env.STUDIO_TEST_URL || 'http://127.0.0.1:8450';
 const out = process.env.STUDIO_TEST_OUTPUT || path.resolve('test-results/phone-upload');
@@ -22,7 +25,11 @@ async function intercept(route) {
   const send = (value, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(value) });
   if (url.pathname.endsWith('/phone-upload')) {
     assert.equal(request.headers().authorization, `Bearer ${session.token}`);
-    if (request.method() === 'POST') { assert.ok(body.image.startsWith('data:image/jpeg;base64,')); session.image = body.image; session.state = 'uploaded'; }
+    if (request.method() === 'POST') {
+      const clean = await validatePhoneImage(body.image);
+      session.image = clean.image;
+      session.state = 'uploaded';
+    }
     return send({ state: session.state, expiresAt: session.expiresAt });
   }
   if (action === 'phone-create') {

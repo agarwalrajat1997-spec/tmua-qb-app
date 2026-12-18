@@ -1,10 +1,16 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import jpeg from "jpeg-js";
 import { z } from "zod/v3";
 import { StudioError } from "./http";
 
 export const PHONE_UPLOAD_TTL_MS = 15 * 60_000;
 export const PHONE_IMAGE_MAX_BYTES = 2_500_000;
+const JPEG_PREFIX = "data:image/jpeg;base64,";
+const MAX_SIDE = 1600;
+const invalidPhoto = () => new StudioError(400, "This photo could not be read. Choose another photo.");
+const smallerPhoto = () => new StudioError(413, "Choose a smaller photo and try again.");
+const processingUnavailable = () => new StudioError(503, "We couldn't process the photo just now. Keep it selected and try sending again.");
 const TABLE = "tmua_studio_phone_uploads";
 const idSchema = z.string().uuid();
 const expired = () => new StudioError(410, "This upload link has expired or closed. Open Add photo on your computer for a new QR code.");
@@ -76,23 +82,44 @@ export async function phoneUploadStatus(db: SupabaseClient, token: unknown) {
   return { state: row.state, expiresAt: row.expires_at };
 }
 export async function validatePhoneImage(value: unknown) {
-  if (typeof value !== "string" || !value.startsWith("data:image/jpeg;base64,") || value.length > Math.ceil(PHONE_IMAGE_MAX_BYTES * 4 / 3) + 32)
-    throw new StudioError(413, "Choose a smaller photo and try again.");
-  const encoded = value.slice(23);
-  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) throw new StudioError(400, "This photo could not be read. Choose another photo.");
+  if (typeof value !== "string" || !value.startsWith(JPEG_PREFIX) ||
+      value.length > JPEG_PREFIX.length + 4 * Math.ceil(PHONE_IMAGE_MAX_BYTES / 3)) throw smallerPhoto();
+  const encoded = value.slice(JPEG_PREFIX.length);
+  if (encoded.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) throw invalidPhoto();
   const bytes = Buffer.from(encoded, "base64");
-  if (!bytes.length || bytes.length > PHONE_IMAGE_MAX_BYTES) throw new StudioError(413, "Choose a smaller photo and try again.");
-  try {
-    const { default: sharp } = await import("sharp");
-    const decoded = sharp(bytes, { limitInputPixels: 2_560_000, failOn: "warning" });
-    const metadata = await decoded.metadata();
-    if (metadata.format !== "jpeg" || !metadata.width || !metadata.height || metadata.width > 1600 || metadata.height > 1600) throw Error();
-    // Decode and re-encode to reject malformed payloads and strip metadata.
-    const clean = await decoded.jpeg({ quality: 90 }).toBuffer();
-    return { image: `data:image/jpeg;base64,${clean.toString("base64")}`, hash: createHash("sha256").update(bytes).digest("hex") };
-  } catch {
-    throw new StudioError(400, "This photo could not be read. Choose another photo.");
+  if (bytes.length > PHONE_IMAGE_MAX_BYTES) throw smallerPhoto();
+  if (bytes.length < 4 || bytes.readUInt16BE(0) !== 0xffd8 || bytes.readUInt16BE(bytes.length - 2) !== 0xffd9)
+    throw invalidPhoto();
+
+  // Both studios send a bounded, browser-generated JPEG. Keep its codec inside
+  // the function bundle so QR uploads do not depend on a native binary at runtime.
+  if (typeof jpeg?.decode !== "function" || typeof jpeg?.encode !== "function") {
+    console.error("Phone upload JPEG codec unavailable");
+    throw processingUnavailable();
   }
+  let pixels;
+  try {
+    pixels = jpeg.decode(bytes, {
+      useTArray: true, formatAsRGBA: true, tolerantDecoding: false,
+      maxResolutionInMP: MAX_SIDE * MAX_SIDE / 1_000_000, maxMemoryUsageInMB: 96,
+    });
+  } catch {
+    throw invalidPhoto();
+  }
+  const { width, height, data } = pixels;
+  if (!width || !height || width > MAX_SIDE || height > MAX_SIDE || data.length !== width * height * 4)
+    throw invalidPhoto();
+  // Pass only pixels. Decoder results can also contain EXIF and comments.
+  let clean: Buffer;
+  try {
+    clean = jpeg.encode({ width, height, data }, 88).data;
+    if (clean.length > PHONE_IMAGE_MAX_BYTES) clean = jpeg.encode({ width, height, data }, 72).data;
+  } catch {
+    console.error("Phone upload JPEG encoding failed");
+    throw processingUnavailable();
+  }
+  if (clean.length > PHONE_IMAGE_MAX_BYTES) throw smallerPhoto();
+  return { image: JPEG_PREFIX + clean.toString("base64"), hash: createHash("sha256").update(bytes).digest("hex") };
 }
 export async function receivePhoneUpload(db: SupabaseClient, token: unknown, image: unknown) {
   const row = await capabilityRow(db, token);
