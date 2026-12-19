@@ -28,7 +28,7 @@ function check(value, message) {
   }
 }
 
-// Check the December 15 display multipliers and the underlying counts on both dashboards.
+// Verify that both dashboards show one prediction using the December 15 calculation.
 for (const [exam, source] of [
   ["TMUA", prediction],
   ["ESAT", fs.readFileSync("app/esat/EsatPredictionStrip.tsx", "utf8")],
@@ -53,8 +53,8 @@ for (const [exam, source] of [
   }
   for (const [rank, cohortSize] of [[10, 100], [1, 1], [37, 37], [2, 81]]) {
     const markup = render({ rank, cohortSize });
-    check(markup.includes(`#${rank * 2} out of ${cohortSize * 3} active users (scaled).`), `${exam} must label the scaled rank and cohort`);
-    check(markup.includes(`Your actual rank is #${rank} out of ${cohortSize} active users.`), `${exam} must retain the actual rank and cohort in the tooltip`);
+    check(markup.includes(`You rank <strong>#${rank * 2} among an estimated ${cohortSize * 3} active users.</strong>`), `${exam} must show the predicted rank and active user count`);
+    check(markup.includes("We predict your rank") && !/scaled|scaling|actual rank|display uses/i.test(markup), `${exam} must explain the prediction without a second rank or calculation details`);
   }
   for (const rank of [undefined, null, 0, -1, 11, 2.5]) {
     check(!render({ rank, cohortSize: 10 }).includes("You rank"), `${exam} must hide invalid or missing ranks`);
@@ -76,8 +76,8 @@ const tooltipSentence =
   "Your rank among the active students on the portal. Rank combines your predicted score, breadth-depth of questions attempted, and consistency.";
 
 check(
-  prediction.split(tooltipSentence).length - 1 === 2,
-  "both Ranking tooltip states must use the final tooltip copy",
+  prediction.includes(tooltipSentence),
+  "the locked Ranking tooltip must still explain how rank is calculated",
 );
 
 check(
