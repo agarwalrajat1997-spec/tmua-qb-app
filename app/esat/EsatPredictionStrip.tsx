@@ -158,7 +158,7 @@ export default function EsatPredictionStrip() {
   const rankText =
     typeof rank === "number" && Number.isSafeInteger(rank) && rank > 0 &&
     typeof cohortSize === "number" && Number.isSafeInteger(cohortSize) && rank <= cohortSize
-      ? `#${rank * RANK_DISPLAY_MULTIPLIER} out of ${cohortSize * COHORT_DISPLAY_MULTIPLIER} active users (scaled).`
+      ? `#${rank * RANK_DISPLAY_MULTIPLIER} among an estimated ${cohortSize * COHORT_DISPLAY_MULTIPLIER} active users.`
       : null;
 
   const preparationMeta = rankText
@@ -168,8 +168,7 @@ export default function EsatPredictionStrip() {
           <strong>{rankText}</strong>
 
           <InfoTooltip label="Ranking">
-            Your actual rank is #{rank} out of {cohortSize} active users. The display uses {RANK_DISPLAY_MULTIPLIER}× rank and {COHORT_DISPLAY_MULTIPLIER}× active users.{" "}
-            Your rank is based on the rolling 30-day active ESAT cohort and combines your predicted practice score, breadth-depth of questions attempted, and consistency.
+            We predict your rank among students active in ESAT over the past 30 days using your estimated score, the breadth and depth of your practice, and your consistency.
           </InfoTooltip>
         </span>
       )
