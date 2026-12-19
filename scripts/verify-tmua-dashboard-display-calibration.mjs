@@ -28,8 +28,7 @@ function check(value, message) {
   }
 }
 
-// Render both student-facing strips against controlled server snapshots. No
-// scaling, rounding or fabricated rank should survive this comparison.
+// Check the December 15 display multipliers and the underlying counts on both dashboards.
 for (const [exam, source] of [
   ["TMUA", prediction],
   ["ESAT", fs.readFileSync("app/esat/EsatPredictionStrip.tsx", "utf8")],
@@ -54,7 +53,8 @@ for (const [exam, source] of [
   }
   for (const [rank, cohortSize] of [[10, 100], [1, 1], [37, 37], [2, 81]]) {
     const markup = render({ rank, cohortSize });
-    check(markup.includes(`#${rank} out of ${cohortSize} active users.`), `${exam} must show the actual rank and cohort`);
+    check(markup.includes(`#${rank * 2} out of ${cohortSize * 3} active users (scaled).`), `${exam} must label the scaled rank and cohort`);
+    check(markup.includes(`Your actual rank is #${rank} out of ${cohortSize} active users.`), `${exam} must retain the actual rank and cohort in the tooltip`);
   }
   for (const rank of [undefined, null, 0, -1, 11, 2.5]) {
     check(!render({ rank, cohortSize: 10 }).includes("You rank"), `${exam} must hide invalid or missing ranks`);
