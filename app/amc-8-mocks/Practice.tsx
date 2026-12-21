@@ -180,7 +180,7 @@ export default function Practice({papers}:{papers: Record<Level, Question[]>}) {
             <h2>{labels[level]}</h2>
             <p>{i===0 ? "Slightly easier than a typical AMC 8." : "Close to contest level, with a slightly tougher finish."}</p>
           </div>
-          <button className={"primary " + (i===1?"navy":"")} data-start={level} onClick={()=>setPanel(level)}>
+          <button className="primary" data-start={level} onClick={()=>setPanel(level)}>
             Start {level} test <ArrowRight size={19}/>
           </button>
         </article>)}
