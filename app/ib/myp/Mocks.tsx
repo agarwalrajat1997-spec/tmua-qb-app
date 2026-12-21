@@ -52,7 +52,7 @@ export default function Mocks({course,exam,launch}:Props) {
         <p><b>{p.minutes} minutes · 100 marks</b> · Independent Thriving Scholars practice</p>
         {plan.map(([name,cr,n],i)=><div className={s.row} key={name}><b>{i+1}</b><span>{name}</span><span>{cr}</span><strong>{n} marks</strong></div>)}
         <p>Keep a calculator, ruler and paper nearby. Show your working. For sketches on paper, record key points and labels on screen. Use the sources inside the paper.</p>
-        <p>The clock keeps running if you leave. Return to this tab to resume. Written answers stay in this tab until it closes. The mark scheme opens on submission. You award marks for each part.</p>
+        <p>The clock keeps running if you leave. Return to this tab to resume. Written answers stay in this tab until it closes. The mark scheme opens on submission. A retake repeats the same questions. You award marks for each part.</p>
         {p.latest && <p><strong>{done?(p.latest.scores?"Last self-score · "+sum(Object.values(p.latest.scores))+" / 100":"Submitted · marking pending"):"In progress · "+new Date(p.latest.started_at).toLocaleString()}</strong></p>}
         <div className={s.flex}>
           {done&&p.latest&&<button className={s.solid} disabled={busy} onClick={()=>start(p.id,p.latest!.id)}>Review last sitting</button>}
@@ -78,7 +78,9 @@ function Desk({paper:p,exit}:{paper:Sitting;exit:()=>void}) {
   const [deadline]=useState(()=>Date.now()+p.remaining);
   const [seconds,setSeconds]=useState(Math.ceil(p.remaining/1000));
   const [key,setKey]=useState<Scheme|null>(null);
-  const [marks,setMarks]=useState<Record<string,number>>(p.session.scores??{});
+  const [marks,setMarks]=useState<Record<string,number>>(()=>p.session.scores??Object.fromEntries(
+    Object.entries(recover(storeKey+":marks")).map(([k,v])=>[k,Number(v)])));
+  useEffect(()=>{try{sessionStorage.setItem(storeKey+":marks",JSON.stringify(marks));}catch{setVolatile(true);}},[marks,storeKey]);
   const [saved,setSaved]=useState(!!p.session.scores);
   const [confirm,setConfirm]=useState(false);
   const [busy,setBusy]=useState(false);
