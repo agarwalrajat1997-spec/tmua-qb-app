@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { serviceFetch } from "@/lib/auth/service-recovery";
-import { sendTrialWelcomeEmail, type TrialProgram } from "@/lib/server/trial-welcome-email";
+import { sendTrialWelcomeEmail, trialDuration, type TrialProgram } from "@/lib/server/trial-welcome-email";
 
 const PRODUCTION_ORIGINS = new Set([
   "https://www.thrivingscholars.com",
@@ -166,6 +166,8 @@ export function createTrialHandlers(program: TrialProgram) {
         !result.out_expires_at || !Number.isFinite(Date.parse(result.out_expires_at))) {
         return json(origin, { ok: false, message: "Could not confirm the free trial. Please try again." }, 500);
       }
+      const duration = trialDuration(program, result.out_started_at, result.out_expires_at);
+      const confirmation = `Your ${duration.adjective} ${name} trial is active`;
       const active = { ok: true, status, expires_at: result.out_expires_at, dashboard_url: dashboardUrl };
       const now = new Date();
       // Existing trial metadata supplies a distributed, atomic resend claim.
@@ -184,7 +186,7 @@ export function createTrialHandlers(program: TrialProgram) {
       if (claimed.error) {
         console.error(`${name} trial email claim failed`, { code: claimed.error.code });
         return json(origin, { ...active, login_email_sent: false, welcome_email_sent: false,
-          message: `Your two-day ${name} trial is active, but we could not send the emails right now. Open the dashboard and request a sign-in link using the same email address.` });
+          message: `${confirmation}, but we could not send the emails right now. Open the dashboard and request a sign-in link using the same email address.` });
       }
       if (!claimed.data?.length) {
         return json(origin, { ...active, login_email_sent: false, welcome_email_sent: false,
@@ -208,14 +210,14 @@ export function createTrialHandlers(program: TrialProgram) {
         } catch { console.error(`${name} trial email marker unavailable`); }
       }
       const welcomeEmail = await sendTrialWelcomeEmail({
-        program, studentName, studentEmail: email, expiresAt: result.out_expires_at,
+        program, studentName, studentEmail: email, startedAt: result.out_started_at, expiresAt: result.out_expires_at,
       });
       return json(origin, { ...active, login_email_sent: loginEmailSent, welcome_email_sent: welcomeEmail.ok,
         message: loginEmailSent && welcomeEmail.ok
-          ? `Your two-day ${name} trial is active. We emailed your secure sign-in link and trial guide.`
-          : loginEmailSent ? `Your two-day ${name} trial is active. We emailed you a secure sign-in link.`
-          : welcomeEmail.ok ? `Your two-day ${name} trial is active. We emailed your trial guide. Open the dashboard and request a sign-in link using the same email address.`
-          : `Your two-day ${name} trial is active. Open the dashboard and request a sign-in link using the same email address.`,
+          ? `${confirmation}. We emailed your secure sign-in link and trial guide.`
+          : loginEmailSent ? `${confirmation}. We emailed you a secure sign-in link.`
+          : welcomeEmail.ok ? `${confirmation}. We emailed your trial guide. Open the dashboard and request a sign-in link using the same email address.`
+          : `${confirmation}. Open the dashboard and request a sign-in link using the same email address.`,
       });
     } catch {
       console.error(`${name} free-trial endpoint unavailable`);
