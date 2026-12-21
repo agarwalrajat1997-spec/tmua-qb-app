@@ -9,6 +9,7 @@ import rehypeKatex from "rehype-katex";
 import { getQuestion, markWritten, submitAnswer } from "./actions";
 import type { Summary } from "./model";
 import s from "./practice.module.css";
+import Figure from "./Figure";
 
 type PracticeProps = {
   queue: Summary[];
@@ -17,12 +18,14 @@ type PracticeProps = {
 };
 
 const Content = memo(function Content({ text }: { text: string }) {
+  const blocks = text.split(/^::myp-figure (.+)$/m);
   return <div className={s.content}>
-    <Markdown skipHtml unwrapDisallowed disallowedElements={["img", "a", "input"]}
-      remarkPlugins={[remarkGfm, remarkMath]}
-      rehypePlugins={[[rehypeKatex, { trust: false, maxSize: 25, maxExpand: 500 }]]}>
-      {text}
-    </Markdown>
+    {blocks.map((block,i) => i%2 ? <Figure key={i} source={block}/> :
+      <Markdown key={i} skipHtml unwrapDisallowed disallowedElements={["img", "a", "input"]}
+        remarkPlugins={[remarkGfm, remarkMath]}
+        rehypePlugins={[[rehypeKatex, { trust: false, maxSize: 25, maxExpand: 500 }]]}>
+        {block}
+      </Markdown>)}
   </div>;
 });
 
