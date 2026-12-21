@@ -17,6 +17,23 @@ export function experiment(id:string){
  if(id.startsWith("CHE06.11-TS03A"))return "CHE";
  return "";
 }
+// Read the original values from the authenticated prompt. If its format changes, keep the table.
+export function recordsFor(id:string,text:string){
+ const cylinder=id==="INT08.03-TS03A";
+ if(!cylinder&&id!=="INT08.03-TS03C")return null;
+ const table=text.match(/^\|[^\n]+(?:\n\|[^\n]+)+/m)?.[0];
+ if(!table)return null;
+ const rows=table.split("\n").slice(2).map(s=>s.slice(1,-1).split("|"));
+ if(rows.length!==5||rows.some(r=>r.length!==(cylinder?5:4)))return null;
+ const options=rows.map(r=>({
+   setting:cylinder?r[0]+" · "+r[1]+" g/kg · "+r[2]+" °C · "+r[3]+" g":r[0]+" g/cm³",
+   readings:(cylinder?r[4].split(/,\s*/):r.slice(1)).map(s=>s+(cylinder?" cm":" V"))
+ }));
+ if(options.some(o=>o.readings.length!==3))return null;
+ const cards:Cards={label:cylinder?"Cylinder releases":"Density probe at 20 °C",unit:"",options};
+ const note=cylinder?"Select a set and a release to read the submerged length.":"Choose each density and collect three readings from the probe at 20 °C.";
+ return {cards,table,prompt:text.replace(table,note)};
+}
 type Row={settings:string[];out:string;detail?:string};
 export function takeReading(m:string,v:number[],random=Math.random):Row{
  const [a,b,c,d,h]=v;

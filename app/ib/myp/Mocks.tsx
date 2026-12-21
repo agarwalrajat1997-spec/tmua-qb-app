@@ -8,14 +8,15 @@ import { Content, Stimulus } from "./Practice";
 import Workspace,{hasWork} from "./Workspace";
 import Lab from "./Lab";
 import s from "./mocks.module.css";
+import {paperResult} from "./plan";
 
-type Props={course:Course;exam:Sitting|null;launch:(q:Sitting|null)=>void};
+type Props={practise?:(c:string)=>void;course:Course;exam:Sitting|null;launch:(q:Sitting|null)=>void};
 const sum=(v:number[])=>v.reduce((a,b)=>a+b,0);
 const top=()=>window.scrollTo(0,0);
 const fault="Couldn’t connect. Check your access and connection, then try again.";
 const label=(id:Course)=>courses.find(c=>c.id===id)?.name;
 
-export default function Mocks({course,exam,launch}:Props) {
+export default function Mocks({course,exam,launch,practise}:Props) {
   const [offers,setOffers]=useState<Offer[]|null>(null);
   const [error,setError]=useState("");
   const [busy,setBusy]=useState(false);
@@ -42,18 +43,37 @@ export default function Mocks({course,exam,launch}:Props) {
       launch(p);top();
     }catch{setBusy(false);setError(fault);}
   }
+  const scores=(offers||[]).map(paperResult).filter(r=>r!==null);
+  const criteria=criteriaFor(course);
+  const phases:Record<string,string>={"02":"Fairness and development","03":"Orientation in space and time","04":"Personal and cultural expression","05":"Globalization and sustainability"};
   return <section className={s.box}>
     {!offers && !error && <p role="status">Checking available papers…</p>}
     {offers?.length===0 && <p>No papers are available in this subject yet.</p>}
-    {offers?.map(p=>{
-      const done=p.latest?.submitted_at;
-      return <article key={p.id}>
-        <div className={s.eyebrow}>MYP 5 · {label(course)} · {p.latest?"Previously opened":"New to this account"}</div>
-        <h2>{p.title}</h2>
-        <p><b>{p.minutes} minutes · 100 marks</b> · Independent Thriving Scholars practice</p>
+    {!!offers?.length&&<>
+     <div className={s.eyebrow}>Year 5 · Independent timed practice</div>
+     <h2>{offers.length} {offers.length===1?"paper":"papers"} available</h2>
+     <p>Each Thriving Scholars paper has three tasks. You can earn up to 25 marks for each criterion.</p>
         {plan.map(([name,cr,n],i)=><div className={s.row} key={name}><b>{i+1}</b><span>{name}</span><span>{cr}</span><strong>{n} marks</strong></div>)}
         <p>Keep a calculator, ruler and paper nearby. Working tools include a graph, histogram, table, sketch pad and statistics. Show your method and use the sources in the paper.</p>
         <p>The clock keeps running if you leave. Return to this tab to resume. Written answers stay in this tab until it closes. The mark scheme opens on submission. A retake repeats the same questions. You award marks for each part.</p>
+     {scores.length>0&&<div className={s.report}>
+      <h2>Your latest self-scores</h2>
+      <p>One result per paper whose latest sitting is marked. Each criterion is out of 25.</p>
+      {scores.map(r=><div key={r.id} className={s.scheme}>
+        <div className={s.band}><b>{r.title}</b><strong>{r.total} / 100</strong></div>
+        <div className={s.band}>{Object.entries(r.by).map(([id,v])=><b key={id}>{id} · {v}</b>)}</div>
+      </div>)}
+      {practise&&<><p>Choose a criterion to practise in the question bank.</p>
+        <div className={s.flex}>{Object.entries(criteria).map(([id,n])=><button className={s.line} key={id} onClick={()=>practise(id)}>{id} · {n}</button>)}</div></>}
+     </div>}
+    </>}
+    {offers?.map(p=>{
+      const context=phases[p.id.split("-")[3]];
+      const done=p.latest?.submitted_at;
+      return <article key={p.id} style={{borderTop:"1px solid var(--line)",paddingTop:22,marginTop:24}}>
+        <div className={s.eyebrow}>MYP 5 · {label(course)} · {p.latest?"Previously opened":"New to this account"}</div>
+        <h2>{p.title}</h2>
+        <p><b>{p.minutes} minutes · 100 marks</b>{context&&" · "+context}</p>
         {p.latest && <p><strong>{done?(p.latest.scores?"Last self-score · "+sum(Object.values(p.latest.scores))+" / 100":"Submitted · marking pending"):"In progress · "+new Date(p.latest.started_at).toLocaleString()}</strong></p>}
         <div className={s.flex}>
           {done&&p.latest&&<button className={s.solid} disabled={busy} onClick={()=>start(p.id,p.latest!.id)}>Review last sitting</button>}

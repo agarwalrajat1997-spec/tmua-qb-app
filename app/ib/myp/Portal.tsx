@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { ArrowRight, Bookmark, BookOpen, Check, ChevronDown, Clock3, Search, Settings2 } from "lucide-react";
+import { ArrowRight, ChartNoAxesCombined, Bookmark, BookOpen, Check, ChevronDown, Clock3, Search, Settings2 } from "lucide-react";
 import { courses, criteriaFor, getUnits, type Course } from "@/lib/myp/catalog";
 import { levels, type Bank, type Profile, type Summary } from "./model";
 import { saveObjective, saveProfile } from "./actions";
@@ -11,12 +11,14 @@ import Frame from "./Frame";
 import ib from "../ib.module.css";
 import s from "./myp.module.css";
 import tools from "./tools.module.css";
+import Study from "./Study";
 import {fieldwork,skills,tags} from "./skills";
 
 const Practice = dynamic(()=>import("./Practice"),{loading:()=> <p role="status">Loading practice…</p>});
 const Mocks = dynamic(()=>import("./Mocks"),{loading:()=> <p role="status">Loading papers…</p>});
 const views = [
   {id:"bank", title:"Question bank",Icon:BookOpen},
+  {id:"plan",title:"Study plan",Icon:ChartNoAxesCombined},
   {id:"saved",title:"Saved topics",Icon:Bookmark},
   {id:"mocks",title:"Mock tests",Icon:Clock3},
 ] as const;
@@ -161,12 +163,14 @@ export default function Portal({bank}:{bank:Bank}) {
         <section className={s.hero}>
           <div><div className={s.kicker}>{profile.year===5?"MYP 5 · eAssessment":"YEAR 4 · FOUNDATIONS"}</div>
             <h1>{accent.title}<span>.</span></h1>
-            <p>{view==="mocks" ? "Year 5 practice papers with a timer and worked mark schemes." : view==="saved" ? "Your revision list for this subject." :
+            <p>{view==="mocks" ? "Year 5 practice papers with a timer and worked mark schemes." : view==="plan" ? "Choose fresh practice using your year, saved topics and previous scores." : view==="saved" ? "Your revision list for this subject." :
               questions.length ? "Open a unit or filter by difficulty and assessment criterion." : "Explore the syllabus and save topics while questions are being added."}</p>
           </div>
           <Orbit symbol={symbols[profile.course]}/>
         </section>
-        {view==="mocks" ? <Mocks key={profile.course} course={profile.course} exam={null} launch={setExam}/> : <>
+        {view==="mocks" ? <Mocks key={profile.course} course={profile.course} exam={null} launch={setExam} practise={c=>{navigate("bank");setCriterion(c)}}/>
+          : view==="plan" ? <Study key={profile.course} items={questions} scores={scores} year={profile.year} saved={saved} criteria={criteria}
+              start={start} filter={c=>{navigate("bank");setCriterion(c)}} mocks={()=>navigate("mocks")}/> : <>
           <div className={s.stats}>
             <span><b>{all.length}</b> topics</span>
             <span><b>{questions.length}</b> published</span>

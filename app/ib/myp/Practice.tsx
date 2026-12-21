@@ -11,7 +11,7 @@ import type { Summary } from "./model";
 import s from "./practice.module.css";
 import Figure from "./Figure";
 import Workspace, {hasWork} from "./Workspace";
-import Lab,{experiment} from "./Lab";
+import Lab,{experiment,recordsFor} from "./Lab";
 import {tags} from "./skills";
 
 function rubric(t:string,total:number){
@@ -95,6 +95,7 @@ function Question({ item, number, count, onExit, onNext, onMarked }: {
   const [partMarks,award]=useState<Record<number,string>>({});
   const [working,setWorking]=useState("");
   const [lab,setLab]=useState("");
+  const records=recordsFor(item.id,question?.prompt||"");
   const parts=rubric(question?.prompt||"",item.marks);
   const selectedMark=parts.length?(parts.every((_,i)=>!!partMarks[i])?String(parts.reduce((n,_,i)=>n+Number(partMarks[i]),0)):""):single;
   const response=answer.trim()||(!question?.options&&hasWork(working)?"Working recorded in this tab":"");
@@ -165,7 +166,12 @@ function Question({ item, number, count, onExit, onNext, onMarked }: {
           <RotateCw size={15} /> Try again
         </button>
       </div> : <>
-        <Stimulus text={question.prompt} interactive={!!experiment(item.id)} />
+        <Stimulus text={records?.prompt??question.prompt} interactive={!!experiment(item.id)} />
+        {records&&<>
+          <Lab cards={records.cards} value={lab} edit={setLab} locked={pending||!!result}/>
+          <details className={s.backup}><summary>Alternative readings if you cannot use the controls</summary>
+            <Content text={records.table}/></details>
+        </>}
         {experiment(item.id)&&<Lab model={experiment(item.id)} value={lab} edit={setLab} locked={pending||!!result}/>}
         {!question.options&&<Workspace value={working} edit={setWorking} locked={pending||!!result} hint={question.prompt}/>} 
         <form onSubmit={save}>
