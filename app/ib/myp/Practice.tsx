@@ -17,7 +17,7 @@ type PracticeProps = {
   onResult: (id: string, score: number) => void;
 };
 
-const Content = memo(function Content({ text }: { text: string }) {
+export const Content = memo(function Content({ text }: { text: string }) {
   const blocks = text.split(/^::myp-figure (.+)$/m);
   return <div className={s.content}>
     {blocks.map((block,i) => i%2 ? <Figure key={i} source={block}/> :

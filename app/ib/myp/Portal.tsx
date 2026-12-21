@@ -12,6 +12,7 @@ import ib from "../ib.module.css";
 import s from "./myp.module.css";
 
 const Practice = dynamic(()=>import("./Practice"),{loading:()=> <p role="status">Loading practice…</p>});
+const Mocks = dynamic(()=>import("./Mocks"),{loading:()=> <p role="status">Loading papers…</p>});
 const views = [
   {id:"bank", title:"Question bank",Icon:BookOpen},
   {id:"saved",title:"Saved topics",Icon:Bookmark},
@@ -30,6 +31,7 @@ export default function Portal({bank}:{bank:Bank}) {
   const [error,setError]=useState("");
   const [scores,setScores]=useState(bank.scores);
   const [saved,setSaved]=useState(()=>new Set(bank.saved ?? []));
+  const [exam,setExam]=useState<import("./paper").Sitting|null>(null);
   const [queue,setQueue]=useState<Summary[]>([]);
   const [query,setQuery]=useState("");
   const [level,setLevel]=useState("");
@@ -92,6 +94,10 @@ export default function Portal({bank}:{bank:Bank}) {
     </main>
   </Frame>;
 
+  if(exam) return <Frame email={bank.email}><main id="myp" className={s.practice}>
+    <Mocks course={profile.course} exam={exam} launch={setExam} />
+  </main></Frame>;
+
   if (queue.length) return <Frame email={bank.email}><main id="myp" className={s.practice}>
     <Practice queue={queue} onExit={()=>{setQueue([]);window.scrollTo(0,0);}}
       onResult={(id,score)=>setScores(prev=>({...prev,[id]:score}))}/>
@@ -115,7 +121,7 @@ export default function Portal({bank}:{bank:Bank}) {
   const matched=units.map(u=>({...u,objectives:u.objectives.flatMap(o=>{
     if (view==="saved" && !saved.has(o.id)) return [];
     const direct=[u.name,o.topic,o.objective,o.id].join(" ").toLowerCase().includes(needle);
-    const items=(buckets.get(o.id)??[]).filter(q=>direct || q.title.toLowerCase().includes(needle));
+    const items=(buckets.get(o.id)??[]).filter(q=>direct || q.title.toLowerCase().includes(needle)).sort((a,b)=>levels.indexOf(a.level)-levels.indexOf(b.level));
     return items.length || (direct && !filters) ? [{...o,items}] : [];
   })})).filter(u=>u.objectives.length);
   const savedCount=all.filter(o=>saved.has(o.id)).length;
@@ -152,12 +158,12 @@ export default function Portal({bank}:{bank:Bank}) {
         <section className={s.hero}>
           <div><div className={s.kicker}>{profile.year===5?"MYP 5 · eAssessment":"YEAR 4 · FOUNDATIONS"}</div>
             <h1>{accent.title}<span>.</span></h1>
-            <p>{view==="mocks" ? "Plan your timed practice." : view==="saved" ? "Your revision list for this subject." :
+            <p>{view==="mocks" ? "Year 5 practice papers with a timer and worked mark schemes." : view==="saved" ? "Your revision list for this subject." :
               questions.length ? "Open a unit or filter by difficulty and assessment criterion." : "Explore the syllabus and save topics while questions are being added."}</p>
           </div>
           <Orbit symbol={symbols[profile.course]}/>
         </section>
-        {view==="mocks" ? <MockGuide course={profile.course}/> : <>
+        {view==="mocks" ? <Mocks key={profile.course} course={profile.course} exam={null} launch={setExam}/> : <>
           <div className={s.stats}>
             <span><b>{all.length}</b> topics</span>
             <span><b>{questions.length}</b> published</span>
@@ -212,18 +218,4 @@ export default function Portal({bank}:{bank:Bank}) {
       </main>
     </div>
   </Frame>;
-}
-
-function MockGuide({course}:{course:Course}) {
-  const maths=course==="MS"||course==="ME";
-  const tasks=maths ? [["Knowledge and techniques","A + C",33],["Real-life applications","D + C",33],["Investigating patterns","B + C",34]] :
-    [["Knowing and understanding","A",25],["Investigation and data analysis","B + C",50],["Science in context","D",25]];
-  return <section className={s.mock}>
-    <div className={s.kicker}>PLANNED PRACTICE FORMAT</div>
-    <h2>120 minutes · 100 marks</h2>
-    <p>No mock papers are published for this subject yet. This is the Thriving Scholars practice format.</p>
-    {tasks.map(([name,c,m],i)=><div key={i}><span className={s.number}>0{i+1}</span><strong>{name}</strong><span>{c}</span><b>{m} marks</b></div>)}
-    <h3>What to practise</h3>
-    {Object.entries(criteriaFor(course)).map(([k,n])=><p key={k}><strong>{k}</strong> · {n}</p>)}
-  </section>;
 }
