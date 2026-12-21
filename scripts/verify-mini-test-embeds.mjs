@@ -59,6 +59,8 @@ for (const exam of ['tmua', 'esat']) {
   ];
   const report = { email: 'private@example.com', attemptId: 'secret', sections: [{ name: 'Module', questions }] };
   const card = render(report);
+  assert.ok(card.includes(`Try ${exam.toUpperCase()} free for 2 hours`));
+  assert.doesNotMatch(card, /48[ -]hours?|two[ -]days?/i);
   assert.ok(card.indexOf('review-b') < card.indexOf('review-a'));
   assert.match(card, /Angles &lt; 90°/);
   assert.doesNotMatch(card, /review-c"|private|secret/);
