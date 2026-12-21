@@ -10,6 +10,18 @@ import { getQuestion, markWritten, submitAnswer } from "./actions";
 import type { Summary } from "./model";
 import s from "./practice.module.css";
 import Figure from "./Figure";
+import Workspace, {hasWork} from "./Workspace";
+import Lab,{experiment} from "./Lab";
+import {tags} from "./skills";
+
+function rubric(t:string,total:number){
+ const rows=t.split(/^###\s+/m).slice(1).map(s=>{
+  const [head,...body]=s.split("\n");
+  const m=Array.from(body.join(" ").matchAll(/\[(\d+)\]/g),x=>Number(x[1]));
+  return {head:head.trim(),max:m.reduce((a,b)=>a+b,0)};
+ });
+ return rows.length>=2&&rows.every(r=>r.max>0)&&rows.reduce((n,r)=>n+r.max,0)===total?rows:[];
+}
 
 type PracticeProps = {
   queue: Summary[];
@@ -28,6 +40,24 @@ export const Content = memo(function Content({ text }: { text: string }) {
       </Markdown>)}
   </div>;
 });
+
+// Keep the accessible data alternative available without revealing trials before a run.
+export function Stimulus({text,interactive}:{text:string;interactive:boolean}){
+ const match=interactive && /\bIf (?:the )?(?:observation )?(?:cards|controls?|picker|simulator|simulation) (?:cannot be|is unavailable|are unavailable|do not work|is not available|are not available)/i.exec(text);
+ if(!match)return <Content text={text}/>;
+ const start=match.index,rest=text.slice(start);
+ const end=rest.search(/\s*\[\d+\](?=\s*(?:\n|$))|\n### /);
+ const first=text.slice(0,start).trimEnd();
+ const marks=end>=0?rest.slice(end).match(/^\s*\[\d+\]/)?.[0]||"":"";
+ const next=end>=0?rest.slice(end+marks.length).trimStart():"";
+ return <>
+   <Content text={first+(marks?" "+marks.trim():"")}/>
+   <details className={s.backup}><summary>Alternative readings if you cannot use the controls</summary>
+     <Content text={end<0?rest:rest.slice(0,end)}/>
+   </details>
+   {next&&<Content text={next}/>}
+ </>;
+}
 
 export default function Practice({ queue, onExit, onResult }: PracticeProps) {
   // Marking may change the parent bank's filters. Keep this session in its original order.
@@ -61,7 +91,13 @@ function Question({ item, number, count, onExit, onNext, onMarked }: {
   const [question, setQuestion] = useState<Awaited<ReturnType<typeof getQuestion>>>();
   const [result, setResult] = useState<Awaited<ReturnType<typeof submitAnswer>>>(null);
   const [answer, setAnswer] = useState("");
-  const [selectedMark, setSelectedMark] = useState("");
+  const [single,setSelectedMark]=useState("");
+  const [partMarks,award]=useState<Record<number,string>>({});
+  const [working,setWorking]=useState("");
+  const [lab,setLab]=useState("");
+  const parts=rubric(question?.prompt||"",item.marks);
+  const selectedMark=parts.length?(parts.every((_,i)=>!!partMarks[i])?String(parts.reduce((n,_,i)=>n+Number(partMarks[i]),0)):""):single;
+  const response=answer.trim()||(!question?.options&&hasWork(working)?"Working recorded in this tab":"");
   const [score, setScore] = useState<number | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -81,7 +117,7 @@ function Question({ item, number, count, onExit, onNext, onMarked }: {
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!question || !answer.trim() || saving.current || score !== null || (result && !selectedMark)) return;
+    if (!question || !response || saving.current || score !== null || (result && !selectedMark)) return;
     saving.current = true;
     setPending(true);
     setError("");
@@ -93,7 +129,7 @@ function Question({ item, number, count, onExit, onNext, onMarked }: {
         setScore(mark);
         onMarked(mark);
       } else {
-        const checked = await submitAnswer(item.id, answer.trim());
+        const checked = await submitAnswer(item.id, response);
         if (!checked) throw new Error();
         if (!mounted.current) return;
         setResult(checked);
@@ -119,7 +155,7 @@ function Question({ item, number, count, onExit, onNext, onMarked }: {
     <progress aria-label="Questions completed" value={number - (score === null ? 1 : 0)} max={count} />
     <div className={s.panel}>
       <div className={s.meta}>
-        <span>{item.level}</span><span>Criterion {item.criterion}</span>
+        <span>{item.level}</span><span>{tags(item)}</span>
         <strong>{item.marks} {item.marks === 1 ? "mark" : "marks"}</strong>
       </div>
       <h2 id={uid} tabIndex={-1} ref={heading}>{item.title}</h2>
@@ -129,7 +165,9 @@ function Question({ item, number, count, onExit, onNext, onMarked }: {
           <RotateCw size={15} /> Try again
         </button>
       </div> : <>
-        <Content text={question.prompt} />
+        <Stimulus text={question.prompt} interactive={!!experiment(item.id)} />
+        {experiment(item.id)&&<Lab model={experiment(item.id)} value={lab} edit={setLab} locked={pending||!!result}/>}
+        {!question.options&&<Workspace value={working} edit={setWorking} locked={pending||!!result} hint={question.prompt}/>} 
         <form onSubmit={save}>
           {question.options ? <fieldset disabled={pending || !!result}>
             <legend>Choose one answer</legend>
@@ -156,7 +194,16 @@ function Question({ item, number, count, onExit, onNext, onMarked }: {
               {score !== null && <strong>{score} / {item.marks}</strong>}
             </div>
             <Content text={result.solution} />
-            {score === null && <div className={s.marks}>
+            {parts.length>0&&<div className={s.marks}>
+              <strong>Mark each part {selectedMark!==""?"· "+selectedMark+" / "+item.marks:""}</strong>
+              <p>Credit equivalent reasoning and valid follow-through. Count each mark once.</p>
+              {parts.map(({head,max},i)=><label key={i}>{head}
+                <select aria-label={"Award marks for "+head} disabled={pending||score!==null} value={partMarks[i]??""} onChange={e=>award({...partMarks,[i]:e.target.value})}>
+                  <option value="">Select marks</option>{Array.from({length:max+1},(_,n)=><option key={n} value={n}>{n} / {max}</option>)}
+                </select>
+              </label>)}
+            </div>}
+            {score === null && !parts.length && <div className={s.marks}>
               <label htmlFor={uid + "-score"}>How many marks did your work earn?</label>
               <select id={uid + "-score"} value={selectedMark} disabled={pending} onChange={e => setSelectedMark(e.target.value)}>
                 <option value="">Select marks</option>
@@ -168,7 +215,7 @@ function Question({ item, number, count, onExit, onNext, onMarked }: {
           <div className={s.bottom}>
             {score !== null ? <button type="button" className={s.primary} onClick={onNext}>
               {number === count ? "Finish practice" : "Next question"} <ArrowRight size={17} />
-            </button> : <button className={s.primary} type="submit" disabled={pending || !answer.trim() || (!!result && !selectedMark)}>
+            </button> : <button className={s.primary} type="submit" disabled={pending || !response || (!!result && !selectedMark)}>
               {pending ? "Saving…" : result ? "Save marks" : question.options ? "Check answer" : "Submit and view mark scheme"}
               <ArrowRight size={17} />
             </button>}

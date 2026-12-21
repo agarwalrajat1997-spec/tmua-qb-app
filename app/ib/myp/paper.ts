@@ -1,7 +1,7 @@
 import type { Course } from "@/lib/myp/catalog";
 
 export type Part = {id:string; ask:string; marks:Record<string,number>; graph?:boolean};
-export type Section = {name:string; groups:{name:string; source:string; parts:Part[]}[]};
+export type Section = {name:string; groups:{cards?:import("./Lab").Cards;name:string; source:string; parts:Part[]}[]};
 export type Paper = {id:string; course:Course; title:string; minutes:number};
 export type RecordCard = {id:string; started_at:string; submitted_at:string|null; scores:Record<string,number>|null};
 export type Offer = Paper & {latest:RecordCard|null};

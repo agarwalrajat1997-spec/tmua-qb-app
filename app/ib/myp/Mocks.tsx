@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { courses, criteriaFor, type Course } from "@/lib/myp/catalog";
 import { listPapers, openPaper, submitPaper, scorePaper } from "./papers";
 import { allocations, type Offer, type Sitting, type Scheme } from "./paper";
-import { Content } from "./Practice";
-import Plot from "./Plot";
+import { Content, Stimulus } from "./Practice";
+import Workspace,{hasWork} from "./Workspace";
+import Lab from "./Lab";
 import s from "./mocks.module.css";
 
 type Props={course:Course;exam:Sitting|null;launch:(q:Sitting|null)=>void};
@@ -47,11 +48,11 @@ export default function Mocks({course,exam,launch}:Props) {
     {offers?.map(p=>{
       const done=p.latest?.submitted_at;
       return <article key={p.id}>
-        <div className={s.eyebrow}>MYP 5 · {label(course)} · {p.latest?"Previously opened":"Unseen"}</div>
+        <div className={s.eyebrow}>MYP 5 · {label(course)} · {p.latest?"Previously opened":"New to this account"}</div>
         <h2>{p.title}</h2>
         <p><b>{p.minutes} minutes · 100 marks</b> · Independent Thriving Scholars practice</p>
         {plan.map(([name,cr,n],i)=><div className={s.row} key={name}><b>{i+1}</b><span>{name}</span><span>{cr}</span><strong>{n} marks</strong></div>)}
-        <p>Keep a calculator, ruler and paper nearby. Show your working. For sketches on paper, record key points and labels on screen. Use the sources inside the paper.</p>
+        <p>Keep a calculator, ruler and paper nearby. Working tools include a graph, histogram, table, sketch pad and statistics. Show your method and use the sources in the paper.</p>
         <p>The clock keeps running if you leave. Return to this tab to resume. Written answers stay in this tab until it closes. The mark scheme opens on submission. A retake repeats the same questions. You award marks for each part.</p>
         {p.latest && <p><strong>{done?(p.latest.scores?"Last self-score · "+sum(Object.values(p.latest.scores))+" / 100":"Submitted · marking pending"):"In progress · "+new Date(p.latest.started_at).toLocaleString()}</strong></p>}
         <div className={s.flex}>
@@ -90,11 +91,16 @@ function Desk({paper:p,exit}:{paper:Sitting;exit:()=>void}) {
   const pages=p.body.flatMap((task,i)=>task.groups.map(g=>({...g,task:task.name,n:i+1})));
   const parts=pages.flatMap(g=>g.parts);
   const rows=allocations(p.body);
-  const isDone=(id:string)=>!!(draft[id]?.trim()||draft[id+"-plot"]?.trim());
+  const isDone=(id:string)=>!!(draft[id]?.trim()||hasWork(draft[id+"-plot"]||""));
   const answered=parts.filter(q=>isDone(q.id)).length;
   const complete=rows.every(r=>Object.hasOwn(marks,r.key));
   const locked=!!key||!seconds||busy;
   const g=pages[pos];
+  const modelFor=(page:typeof g)=>page.parts.some(part=>part.id==="4b")&&p.id.endsWith("-01-V3")&&["PHY","CHE","BIO","INT"].includes(p.course)?p.course:"";
+  const labModel=modelFor(g);
+  const labKey="lab-"+g.parts[0].id;
+  const flagKey="flag-"+g.parts[0].id;
+  const flagged=pages.filter(page=>draft["flag-"+page.parts[0].id]);
   const submitted=!!p.session.submitted_at;
   function change(id:string,v:string){
     if(locked||Date.now()>=deadline)return;
@@ -141,7 +147,7 @@ function Desk({paper:p,exit}:{paper:Sitting;exit:()=>void}) {
       <strong>{key?"Review · "+Object.keys(marks).length+" / "+rows.length+" marked":answered+" / "+parts.length+" answered"}</strong>
       {key ? <b>{complete?total+" / 100":"Self-marking"}</b>:<b className={seconds<=300?s.low:""} role="timer">{clock(seconds)}</b>}
     </div>
-    <div className={s.eyebrow}>{label(p.course)} · {p.title}</div>
+    <div className={s.eyebrow}>{p.title.startsWith(label(p.course)+" · ")?p.title:label(p.course)+" · "+p.title}</div>
     {key && <div className={s.report}>
       <h2>{complete?(saved?"Self-score saved":"Ready to save")+" · "+total+" / 100":"Mark your work"}</h2>
       <p>Accept equivalent methods and defensible alternatives. Credit valid follow-through after an earlier slip. Count each point once. These are practice marks, without a grade conversion.</p>
@@ -158,17 +164,36 @@ function Desk({paper:p,exit}:{paper:Sitting;exit:()=>void}) {
     <nav aria-label="Question groups" className={s.nav}>
       {pages.map((page,i)=>{
         const ready=page.parts.every(q=>key?Object.keys(q.marks).every(c=>Object.hasOwn(marks,q.id+c)):isDone(q.id));
-        return <button key={i} title={page.name} aria-current={i===pos?"step":undefined} onClick={()=>move(i)}>{i+1}{ready?" ✓":""}</button>;
+        return <button key={i} title={page.name} aria-label={page.name+(ready?" complete":"")+(draft["flag-"+page.parts[0].id]?" flagged":"")} aria-current={i===pos?"step":undefined} onClick={()=>move(i)}>{i+1}{draft["flag-"+page.parts[0].id]?" ⚑":""}{ready?" ✓":""}</button>;
       })}
     </nav>
     <div className={s.box} key={pos}>
       <div className={s.eyebrow}>Task {g.n} · {g.task}</div>
       <h2>{pos+1}. {g.name}</h2>
-      <Content text={g.source}/>
+      {!locked&&<div className={s.flex}><button className={s.line} aria-pressed={!!draft[flagKey]} onClick={()=>change(flagKey,draft[flagKey]?"":"1")}>{draft[flagKey]?"⚑ Flagged · remove":"Flag for review"}</button>
+       {flagged.length>0&&<button className={s.line} onClick={()=>{const order=pages.map((_,i)=>(pos+1+i)%pages.length);move(order.find(k=>!!draft["flag-"+pages[k].parts[0].id])??pos)}}>Next flagged · {flagged.length}</button>}</div>}
+      {pos>0&&<details className={s.report}>
+        <summary style={{cursor:"pointer",fontWeight:650}}>Earlier sources, readings and your work</summary>
+        {pages.slice(0,pos).map((page,i)=>{
+          const record=draft["lab-"+page.parts[0].id];
+          return <details key={i} style={{marginTop:14}}>
+            <summary style={{cursor:"pointer"}}>{i+1}. {page.name}</summary>
+            <Stimulus text={page.source} interactive={!!(page.cards||modelFor(page))}/>
+            {record&&<Lab model={modelFor(page)} cards={page.cards} value={record} edit={()=>{}} locked/>}
+            {page.parts.filter(q=>isDone(q.id)).map(q=><div className={s.part} key={q.id}>
+              <b>{q.id}</b>
+              <p style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{draft[q.id]}</p>
+              {hasWork(draft[q.id+"-plot"]||"")&&<Workspace value={draft[q.id+"-plot"]} edit={()=>{}} locked hint={q.ask}/>}
+            </div>)}
+          </details>
+        })}
+      </details>}
+      <Stimulus text={g.source} interactive={!!(g.cards||labModel)}/>
+      {(g.cards||labModel)&&<Lab model={labModel} cards={g.cards} value={draft[labKey]||""} edit={v=>change(labKey,v)} locked={locked}/>} 
       {g.parts.map(q=><article key={q.id} className={s.part}>
         <div className={s.band}><b>{q.id}</b><strong>{sum(Object.values(q.marks))} marks</strong></div>
         <Content text={q.ask}/>
-        {q.graph&&<Plot value={draft[q.id+"-plot"]||""} edit={v=>change(q.id+"-plot",v)} locked={locked}/>}
+        <Workspace value={draft[q.id+"-plot"]||""} edit={v=>change(q.id+"-plot",v)} locked={locked} hint={q.ask+(q.graph?" plot":"")}/>
         <textarea aria-label={"Response "+q.id} rows={sum(Object.values(q.marks))>=6?6:3} maxLength={6000} placeholder="Answer and working" readOnly={locked} value={draft[q.id]??""} onChange={e=>change(q.id,e.target.value)}/>
         {key&&Object.entries(q.marks).map(([c,m])=>{
           const code=q.id+c;
@@ -192,7 +217,7 @@ function Desk({paper:p,exit}:{paper:Sitting;exit:()=>void}) {
         {!key&&!confirm&&<button disabled={locked} className={s.line} onClick={()=>setConfirm(true)}>Submit paper</button>}
       </div>
       {confirm&&!key&&<aside className={s.report}>
-        <p><b>{parts.length-answered} unanswered.</b> Submission locks all responses and opens the mark scheme.</p>
+        <p><b>{parts.length-answered} unanswered · {flagged.length} flagged groups.</b> Submission locks all responses and opens the mark scheme.</p>
         <div className={s.flex}><button disabled={busy} className={s.line} onClick={()=>setConfirm(false)}>Keep working</button>
         <button disabled={busy} className={s.solid} onClick={finish}>Confirm submission</button></div>
       </aside>}

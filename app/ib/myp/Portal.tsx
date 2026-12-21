@@ -10,6 +10,8 @@ import { Orbit, symbols } from "./Orbit";
 import Frame from "./Frame";
 import ib from "../ib.module.css";
 import s from "./myp.module.css";
+import tools from "./tools.module.css";
+import {fieldwork,skills,tags} from "./skills";
 
 const Practice = dynamic(()=>import("./Practice"),{loading:()=> <p role="status">Loading practice…</p>});
 const Mocks = dynamic(()=>import("./Mocks"),{loading:()=> <p role="status">Loading papers…</p>});
@@ -33,13 +35,14 @@ export default function Portal({bank}:{bank:Bank}) {
   const [saved,setSaved]=useState(()=>new Set(bank.saved ?? []));
   const [exam,setExam]=useState<import("./paper").Sitting|null>(null);
   const [queue,setQueue]=useState<Summary[]>([]);
+  const [format,setFormat]=useState("");
   const [query,setQuery]=useState("");
   const [level,setLevel]=useState("");
   const [criterion,setCriterion]=useState("");
   const [unmarked,setUnmarked]=useState(false);
 
   function resetFilters() {
-    setQuery("");setLevel("");setCriterion("");setUnmarked(false);
+    setFormat("");setQuery("");setLevel("");setCriterion("");setUnmarked(false);
   }
   function navigate(next:View) {
     resetFilters();
@@ -109,19 +112,19 @@ export default function Portal({bank}:{bank:Bank}) {
   const questions=bank.questions.filter(q=>ids.has(q.objective_id));
   const criteria=criteriaFor(profile.course);
   const completed=questions.filter(q=>Object.hasOwn(scores,q.id)).length;
-  const filters=!!(level || criterion || unmarked);
+  const filters=!!(format || level || criterion || unmarked);
   const needle=query.trim().toLowerCase();
   const buckets=new Map<string,Summary[]>();
   for (const q of questions) {
-    if ((level && q.level!==level) || (criterion && q.criterion!==criterion) ||
-      (unmarked && Object.hasOwn(scores,q.id))) continue;
+    if ((level && q.level!==level) || (criterion && !skills(q).includes(criterion)) ||
+      (format==="sets"&&!fieldwork(q)) || (format==="long"&&q.marks<10) || (format==="retry"&&(!Object.hasOwn(scores,q.id)||scores[q.id]>=q.marks)) || (unmarked && Object.hasOwn(scores,q.id))) continue;
     const list=buckets.get(q.objective_id) ?? [];
     list.push(q);buckets.set(q.objective_id,list);
   }
   const matched=units.map(u=>({...u,objectives:u.objectives.flatMap(o=>{
     if (view==="saved" && !saved.has(o.id)) return [];
     const direct=[u.name,o.topic,o.objective,o.id].join(" ").toLowerCase().includes(needle);
-    const items=(buckets.get(o.id)??[]).filter(q=>direct || q.title.toLowerCase().includes(needle)).sort((a,b)=>levels.indexOf(a.level)-levels.indexOf(b.level));
+    const items=(buckets.get(o.id)??[]).filter(q=>direct || q.id.toLowerCase().includes(needle) || q.title.toLowerCase().includes(needle)).sort((a,b)=>levels.indexOf(a.level)-levels.indexOf(b.level));
     return items.length || (direct && !filters) ? [{...o,items}] : [];
   })})).filter(u=>u.objectives.length);
   const savedCount=all.filter(o=>saved.has(o.id)).length;
@@ -170,6 +173,11 @@ export default function Portal({bank}:{bank:Bank}) {
             <span><b>{completed}</b> marked</span>
             <span><b>{savedCount}</b> saved</span>
           </div>
+          <div className={tools.discovery} aria-label="Practice focus">
+            <strong>Practice focus</strong>
+            {[["","All questions"],["sets","Exam skills"],["long","10+ marks"],["retry","Revisit lost marks"]].map(([id,text])=>
+              <button key={id} aria-pressed={format===id} onClick={()=>{setFormat(id);if(id==="retry")setUnmarked(false)}}>{text}</button>)}
+          </div>
           <div className={s.filters}>
             <label className={s.search}><Search size={17}/><input type="search" aria-label="Search topics and questions" placeholder="Search topics and questions" value={query} onChange={e=>setQuery(e.target.value)}/></label>
             {questions.length>0 && <>
@@ -179,18 +187,18 @@ export default function Portal({bank}:{bank:Bank}) {
               <select aria-label="Assessment criterion" value={criterion} onChange={e=>setCriterion(e.target.value)}>
                 <option value="">All criteria</option>{Object.entries(criteria).map(([id,name])=><option key={id} value={id}>{id} · {name}</option>)}
               </select>
-              <label className={s.check}><input type="checkbox" checked={unmarked} onChange={e=>setUnmarked(e.target.checked)}/>Unmarked</label>
+              <label className={s.check}><input type="checkbox" checked={unmarked} onChange={e=>{setUnmarked(e.target.checked);if(format==="retry")setFormat("")}}/>Unmarked</label>
             </>}
           </div>
           <div className={s.toolrow}>
             <b aria-live="polite">{count(matched.length,"unit")}{questions.length>0 ? " · "+count(available.length,"question") : ""}</b>
             {(needle || filters) && <button className={s.text} onClick={resetFilters}>Clear filters</button>}
-            {available.length>0 && <button className={s.primary} onClick={()=>start(available.slice(0,10))}>Practise {Math.min(available.length,10)} <ArrowRight size={15}/></button>}
+            {available.length>0 && <button className={s.primary} onClick={()=>start(available.slice(0,format==="long"?3:10))}>Practise {Math.min(available.length,format==="long"?3:10)} <ArrowRight size={15}/></button>}
           </div>
           {!matched.length && <section className={s.none}>{view==="saved" && !savedCount ?
             <><h2>No saved topics in this subject yet.</h2><p>Open a unit in the question bank and select the bookmark beside a topic.</p><button className={s.text} onClick={()=>navigate("bank")}>Browse topics →</button></> :
             <><h2>No matches.</h2><p>Try a different search or clear your filters.</p></>}</section>}
-          <div className={s.units} key={[view,profile.course,needle,level,criterion,unmarked].join("/")}>
+          <div className={s.units} key={[view,profile.course,needle,level,criterion,unmarked,format].join("/")}>
             {matched.map(u=>{
               const unitQs=u.objectives.flatMap(o=>o.items);
               return <details key={u.family} open={!!needle||filters||view==="saved"}>
@@ -206,7 +214,7 @@ export default function Portal({bank}:{bank:Bank}) {
                   <button className={s.save} aria-label={(saved.has(o.id)?"Remove bookmark for ":"Save ")+o.topic} aria-pressed={saved.has(o.id)} disabled={busy} onClick={()=>toggle(o.id)}><Bookmark size={18} fill={saved.has(o.id)?"currentColor":"none"}/></button>
                   <div><h3>{o.topic}</h3><p>{o.objective}</p>
                     {o.items.map(q=><button key={q.id} className={s.item} onClick={()=>start([q])}>
-                      <span>{q.title}<small>{q.level} · Criterion {q.criterion} · {count(q.marks,"mark")}</small></span>
+                      <span>{q.title}<small>{q.level} · {tags(q)} · {count(q.marks,"mark")}</small></span>
                       {Object.hasOwn(scores,q.id) && <b>{scores[q.id]}/{q.marks}</b>}<ArrowRight size={15}/>
                     </button>)}
                   </div>
