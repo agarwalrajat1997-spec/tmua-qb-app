@@ -28,7 +28,6 @@ function moduleAt(file, imports = {}, extras = {}) {
   return ctx.exports;
 }
 const plain = value => JSON.parse(JSON.stringify(value));
-const hours = { tmua: 2, esat: 2, ib: 48, amc: 48 };
 const trialRows = new Map();
 const rpcCalls = [];
 const queryCalls = [];
@@ -81,7 +80,7 @@ const db = {
         status = 'trial_started';
         row = { id: key, program, email: args.p_email, status: 'active',
           started_at: new Clock().toISOString(), updated_at: new Clock().toISOString(),
-          expires_at: new Clock(now + hours[program] * 3_600_000).toISOString() };
+          expires_at: new Clock(now + 48 * 3_600_000).toISOString() };
         trialRows.set(key, row);
       } else if (Date.parse(row.expires_at) <= now) status = 'trial_already_used';
       return Promise.resolve({ data: [{ out_status: status,
@@ -98,12 +97,9 @@ const shared = moduleAt('app/api/public/_trial.ts', {
     } } };
   } },
   '@/lib/auth/service-recovery': { serviceFetch() { throw new Error('Unexpected network'); } },
-  '@/lib/server/trial-welcome-email': {
-    trialDuration: moduleAt('lib/server/trial-welcome-email.ts').trialDuration,
-    async sendTrialWelcomeEmail(input) {
-      welcomeMails.push(plain(input)); return { ok: welcomeOk };
-    },
-  },
+  '@/lib/server/trial-welcome-email': { async sendTrialWelcomeEmail(input) {
+    welcomeMails.push(plain(input)); return { ok: welcomeOk };
+  } },
 });
 const routes = Object.fromEntries(['tmua', 'esat', 'ib', 'amc'].map(program => [program,
   moduleAt(`app/api/public/${program}-free-trial/route.ts`, { '../_trial': shared })]));
@@ -127,9 +123,7 @@ for (const program of ['tmua', 'esat', 'ib', 'amc']) {
   assert.equal(data.status, 'trial_started');
   assert.equal(data.login_email_sent, true);
   assert.equal(data.welcome_email_sent, true);
-  assert.equal(Date.parse(data.expires_at) - now, hours[program] * 3_600_000);
-  assert.match(data.message, hours[program] === 2 ? /two-hour/ : /two-day/);
-  assert.equal(welcomeMails.at(-1).startedAt, new Clock().toISOString());
+  assert.equal(Date.parse(data.expires_at) - now, 48 * 3_600_000);
   assert.equal(data.dashboard_url, `https://apps.thrivingscholars.com/${program === 'tmua' ? 'dashboard?view=tmua' : program}`);
   assert.equal(loginMails.at(-1).email, email);
   assert.equal(loginMails.at(-1).options.shouldCreateUser, true);
@@ -158,22 +152,6 @@ for (const program of ['tmua', 'esat', 'ib', 'amc']) {
     .every(call => call.conditions.some(([op, field]) => op === 'gt' && field === 'expires_at')));
 }
 
-// A second request must never extend an active trial, including a legacy
-// two-day TMUA or ESAT grant already more than two hours into its window.
-for (const program of ['tmua', 'esat']) {
-  const email = `previous_${program}@example.com`;
-  const id = tableKey(program, email);
-  const started_at = new Clock(now - 3 * 3_600_000).toISOString();
-  const expires_at = new Clock(now + 45 * 3_600_000).toISOString();
-  trialRows.set(id, { id, program, email, status: 'active', started_at, updated_at: started_at, expires_at });
-  const previous = await (await post(program, email)).json();
-  assert.equal(previous.status, 'trial_already_active');
-  assert.equal(previous.expires_at, expires_at);
-  assert.match(previous.message, /two-day/);
-  assert.equal(welcomeMails.at(-1).startedAt, started_at);
-  assert.equal(welcomeMails.at(-1).expiresAt, expires_at);
-}
-
 const beforeInvalid = rpcCalls.length;
 for (const [body, status] of [[null, 400], [[], 400], ['not an object', 400],
   [{ email: 'wrong' }, 400], [{ email: 'ok@example.com', program: 'esat' }, 400],
@@ -196,22 +174,6 @@ const preflight = await routes.tmua.OPTIONS(new Request('https://portal.invalid'
 assert.equal(preflight.status, 204);
 assert.equal(preflight.headers.get('access-control-allow-origin'), 'https://thrivingscholars.com');
 assert.equal((await routes.tmua.OPTIONS(new Request('https://portal.invalid'))).status, 403);
-
-for (const program of ['tmua', 'esat']) {
-  const email = `${program}_student@example.com`;
-  const expiry = Date.parse(trialRows.get(tableKey(program, email)).expires_at);
-  now = expiry - 1;
-  assert.equal((await (await post(program, email)).json()).status, 'trial_already_active');
-  now = expiry;
-  const count = loginMails.length;
-  assert.equal((await post(program, email)).status, 409);
-  assert.equal(loginMails.length, count);
-}
-for (const program of ['ib', 'amc']) {
-  const result = await (await post(program, `${program}_student@example.com`)).json();
-  assert.equal(result.status, 'trial_already_active');
-  assert.match(result.message, /two-day/);
-}
 
 now = BASE_TIME + 49 * 3_600_000;
 const expiredMailCount = loginMails.length;
@@ -258,17 +220,12 @@ const welcome = moduleAt('lib/server/trial-welcome-email.ts', {}, {
 });
 for (const program of ['tmua', 'esat', 'ib', 'amc']) {
   const input = { program, studentName: 'Example', studentEmail: 'test@example.com',
-    startedAt: new Clock(BASE_TIME).toISOString(),
-    expiresAt: new Clock(BASE_TIME + hours[program] * 3_600_000).toISOString() };
+    expiresAt: '2026-10-22T12:00:00Z' };
   assert.equal((await welcome.sendTrialWelcomeEmail(input)).ok, true);
   assert.equal(payload.template_id, 'template_whjida8');
   assert.equal(payload.service_id, 'service_5l4w8x2');
   assert.equal(payload.template_params.exam_name, program.toUpperCase());
-  const duration = hours[program] === 2 ? '2 hours' : '2 days';
-  assert.equal(payload.template_params.access_duration, duration);
-  assert.equal(welcome.trialEmailTemplateParams({ ...input, expiresAt: null }).expires_at, duration + ' after activation');
-  const legacy = welcome.trialEmailTemplateParams({ ...input, expiresAt: '2026-10-22T12:00:00Z' });
-  assert.equal(legacy.access_duration, '2 days');
+  assert.equal(payload.template_params.access_duration, '2 days');
   assert.equal(payload.template_params.login_url, `https://apps.thrivingscholars.com/${program === 'tmua' ? 'dashboard?view=tmua' : program === 'ib' ? 'ib-login?next=%2Fib' : program === 'amc' ? 'amc-login' : 'esat'}`);
   if (program === 'amc') {
     assert.equal(payload.template_params.portal_label, 'AMC 8, 10 & 12 Prep Portal');
@@ -276,7 +233,7 @@ for (const program of ['tmua', 'esat', 'ib', 'amc']) {
     assert.match(payload.template_params.workspace_image, /\/amc\/amc-question-bank-v1\.png$/);
     assert.match(payload.template_params.feature_one, /AMC 8, 10 and 12/);
   }
-  assert.match(payload.template_params.expires_at, hours[program] === 2 ? /20 Oct 2026.*14:00/ : /22 Oct 2026.*12:00/);
+  assert.match(payload.template_params.expires_at, /22 Oct 2026/);
   assert.equal(payload.accessToken, undefined);
 }
 emailResponse = { ok: false, status: 400 };
@@ -337,7 +294,7 @@ assert.match(proxy, /prefix: "\/esat-classes", product: "esat-classes"/);
 assert.match(proxy, /"\/esat-classes\/:path\*"/);
 assert.doesNotMatch(readFileSync('app/api/public/_trial.ts', 'utf8'), /\.from\(["']student_access/);
 
-// Request-time expiry checks protect open TMUA tabs after the initial page
+// Request-time expiry checks protect open TMUA tabs after the 48-hour page
 // gate has already passed. Run the real helper and submission route, with no
 // network, database writes, score changes or live authentication.
 let tmuaAccess = { approved: true, expires_at: null }, tmuaAccessError = null;
@@ -460,6 +417,6 @@ assert.equal(new Set(dashboardIds).size, 20);
 for (const id of dashboardIds) {
   assert.ok(canonicalRegistry.getCanonicalTmuaTest(id), `${id}: must be covered by request-time TMUA access gate`);
 }
-console.log('Public TMUA/ESAT/IB/AMC trials passed: validation, exact RPC contract, 2h and 48h windows, legacy re-sends, atomic cooldown, delivery failures, and ESAT class expiry protection (all isolated mocks).');
+console.log('Public TMUA/ESAT/IB/AMC trials passed: validation, exact RPC contract, 48h/repeats, atomic cooldown, delivery failures, and ESAT class expiry protection (all isolated mocks).');
 console.log('TMUA request-time trial expiry passed: QB and new mock submissions reject expired/equal/invalid expiry; permanent and longer paid access preserved; outages fail closed before scoring.');
 

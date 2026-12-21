@@ -59,14 +59,14 @@ for (const exam of ['tmua', 'esat']) {
   ];
   const report = { email: 'private@example.com', attemptId: 'secret', sections: [{ name: 'Module', questions }] };
   const card = render(report);
-  assert.ok(card.includes(`Try ${exam.toUpperCase()} free for 2 hours`));
-  assert.doesNotMatch(card, /48[ -]hours?|two[ -]days?/i);
+  assert.ok(card.includes("Full access · £119"));
+  assert.doesNotMatch(card, /trial|free for|48[ -]hours?|two[ -]days?/i);
   assert.ok(card.indexOf('review-b') < card.indexOf('review-a'));
   assert.match(card, /Angles &lt; 90°/);
   assert.doesNotMatch(card, /review-c"|private|secret/);
   const course = 'https://www.thrivingscholars.com/' + exam;
   assert.deepEqual([...card.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [
-    course + '#free-trial', course + '#january-offer', course + '?share=parent#january-offer',
+    course + '#january-offer', course + '?share=parent#january-offer',
   ]);
   questions.forEach(q => q.result = 'Correct');
   assert.match(render(report), /Every answer correct[\s\S]*review-a/);

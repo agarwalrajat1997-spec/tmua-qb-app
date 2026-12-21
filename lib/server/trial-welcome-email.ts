@@ -10,7 +10,6 @@ type TrialWelcomeEmailInput = {
   program: TrialProgram;
   studentName: string;
   studentEmail: string;
-  startedAt?: string | null;
   expiresAt: string | null;
 };
 const PROGRAM_DETAILS = {
@@ -46,18 +45,9 @@ const PROGRAM_DETAILS = {
   },
 } as const;
 
-// Use the original grant window on resends, never the time remaining.
-// Previously granted TMUA and ESAT trials keep their full two days.
-export function trialDuration(program: TrialProgram, startedAt?: string | null, expiresAt?: string | null) {
-  const previousGrant = startedAt && expiresAt && Date.parse(expiresAt) - Date.parse(startedAt) === 48 * 3_600_000;
-  return (program === "tmua" || program === "esat") && !previousGrant
-    ? { label: "2 hours", adjective: "two-hour" }
-    : { label: "2 days", adjective: "two-day" };
-}
-
-function expiryLabel(expiresAt: string | null, duration: string) {
+function expiryLabel(expiresAt: string | null) {
   const expiry = expiresAt ? new Date(expiresAt) : null;
-  if (!expiry || Number.isNaN(expiry.getTime())) return `${duration} after activation`;
+  if (!expiry || Number.isNaN(expiry.getTime())) return "2 days after activation";
   return new Intl.DateTimeFormat("en-GB", {
     day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
     hourCycle: "h23", timeZone: "UTC", timeZoneName: "short",
@@ -66,7 +56,6 @@ function expiryLabel(expiresAt: string | null, duration: string) {
 
 export function trialEmailTemplateParams(input: TrialWelcomeEmailInput) {
   const programme = PROGRAM_DETAILS[input.program];
-  const duration = trialDuration(input.program, input.startedAt, input.expiresAt);
   return {
     to_email: input.studentEmail, student_name: input.studentName || "Student",
     student_email: input.studentEmail, exam_name: programme.examName,
@@ -75,7 +64,7 @@ export function trialEmailTemplateParams(input: TrialWelcomeEmailInput) {
     workspace_image: input.program === "amc"
       ? "https://media.thrivingscholars.com/images/marketing/amc/amc-question-bank-v1.png"
       : input.program === "ib" ? "https://www.thrivingscholars.com/images/ib-prep/ib-maths-dashboard.png" : WORKSPACE_IMAGE,
-    access_duration: duration.label, expires_at: expiryLabel(input.expiresAt, duration.label),
+    access_duration: "2 days", expires_at: expiryLabel(input.expiresAt),
     feature_one: programme.featureOne, feature_two: programme.featureTwo,
     feature_three: programme.featureThree, current_year: String(new Date().getUTCFullYear()),
   };

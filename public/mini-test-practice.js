@@ -23,10 +23,9 @@
         return `<button type="button" data-solution="review-${escapeHtml(q.id)}">${label}<b aria-hidden="true">↓</b></button>`;
       }).join("")}</div>
       <div class="continue-practice">
-        <a href="${course}#free-trial" target="_blank" rel="noopener noreferrer">Try ${EXAM} free for 2 hours ↗</a>
         <a href="${course}#january-offer" target="_blank" rel="noopener noreferrer">Full access · £119 ↗</a>
         <a href="${course}?share=parent#january-offer" target="_blank" rel="noopener noreferrer">Share with a parent ↗</a>
-      </div><p class="small muted practice-scope">${EXAM === "ESAT" ? "The ESAT trial includes the Question Bank and classes area. Full mocks require paid access." : "The TMUA trial includes the Question Bank and Practice Tests."} Full access includes both the Question Bank and Practice Test Series for one year, paid once. Live classes are separate.</p>
+      </div><p class="small muted practice-scope">Full access includes both the Question Bank and Practice Test Series for one year, paid once. Live classes are separate.</p>
     </section>`;
   }
 
